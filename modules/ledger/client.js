@@ -1,25 +1,27 @@
 window.__ModuleLoader__.load({
   id: '@local/personal-ledger',
-  factory(require) {
+  factory(require, Subscriptions) {
     const React = require('react');
     const h = React.createElement;
     const NS = 'personal-ledger-ui';
     const LIMIT = 30;
+    const tabs = ['overview', 'entries', 'analysis', 'budgets', 'planning', ...(Subscriptions ? ['subscriptions'] : []), 'settings'];
     const MAX_CENTS = 100_000_000_000_000;
     const dictionaries = {
       zh: {
         ledger: '账本', title: '个人账本', subtitle: '收支、预算与规划，统一保存在 DSH Host。',
-        overview: '概览', entries: '交易明细', analysis: '统计', budgets: '预算', planning: '规划', settings: '分类与数据',
+        overview: '概览', entries: '交易明细', analysis: '统计', budgets: '预算', planning: '规划', subscriptions: '订阅', settings: '分类与数据',
         month: '月份', monthRange: '月', quarter: '季度', q1: '第一季度', q2: '第二季度', q3: '第三季度', q4: '第四季度', year: '年', granularity: '统计周期', range: '日期范围',
         refresh: '刷新', loading: '正在加载…', saving: '正在保存…', loadFailed: '加载失败', retry: '重试',
-        income: '收入', expense: '支出', balance: '本期结余', allBalance: '累计结余', count: '记录数',
+        income: '收入', expense: '支出', balance: '本期结余', periodEndBalance: '截至期末结余', allBalance: '全部账目净额', allDates: '不限日期', count: '记录数',
+        entrySaved: '已保存账目', viewEntry: '查看这笔', savedEntryDetails: '已保存账目详情',
         add: '新增', edit: '编辑', remove: '删除', save: '保存', cancel: '取消', close: '关闭', saved: '已保存到 Host。', deleted: '已删除。',
         newEntry: '新增账目', amount: '金额（元）', type: '收支方向', category: '分类', date: '日期', description: '备注',
         search: '搜索备注或分类', allTypes: '全部收支', allCategories: '全部分类', applyFilter: '筛选',
         previous: '上一页', next: '下一页', page: '页码', total: '总计', empty: '没有符合条件的记录。', noData: '暂无数据',
         periodTotals: '本期收支', categoryStats: '分类统计', trend: '收支趋势', cumulative: '累计结余',
-        budgetTitle: '分类预算', newBudget: '新增预算', budgetAmounts: '分类预算金额（元）', budgetHelp: '未设置的分类按 0 计算；保存将更新整个月份的预算。',
-        spent: '已支出', remaining: '剩余', budgetTotal: '预算总额', budgetProgress: '预算执行', budgetWarning: '支出已达到预算的 80%。', budgetExceeded: '支出已达到或超过预算。',
+        budgetTitle: '分类预算', newBudget: '新增预算', editMonthBudget: '编辑所选月份预算', budgetLimit: '预算', budgetAmounts: '分类预算金额（元）', budgetHelp: '未设置的分类按 0 计算；保存将更新整个月份的预算。',
+        spent: '已支出', remaining: '剩余', overBudget: '超支', unbudgeted: '未设预算', noPeriodBudgets: '所选期间没有预算。', budgetTotal: '预算总额', budgetProgress: '预算执行', budgetWarning: '支出已达到预算的 80%。', budgetExceeded: '支出已达到或超过预算。',
         goals: '储蓄目标', debts: '分期与借贷', reimbursements: '报销', settlements: '结算记录',
         newGoal: '新增储蓄目标', newDebt: '新增分期／借贷', newReimbursement: '新增报销',
         name: '名称', note: '说明', target: '目标金额（元）', startMonth: '起始月份', deadline: '截止日期',
@@ -43,17 +45,18 @@ window.__ModuleLoader__.load({
       },
       en: {
         ledger: 'Ledger', title: 'Personal ledger', subtitle: 'Income, budgets, and plans stored together on the DSH Host.',
-        overview: 'Overview', entries: 'Transactions', analysis: 'Analytics', budgets: 'Budgets', planning: 'Planning', settings: 'Categories and data',
+        overview: 'Overview', entries: 'Transactions', analysis: 'Analytics', budgets: 'Budgets', planning: 'Planning', subscriptions: 'Subscriptions', settings: 'Categories and data',
         month: 'Month', monthRange: 'Month', quarter: 'Quarter', q1: 'Q1', q2: 'Q2', q3: 'Q3', q4: 'Q4', year: 'Year', granularity: 'Period', range: 'Date range',
         refresh: 'Refresh', loading: 'Loading…', saving: 'Saving…', loadFailed: 'Could not load data', retry: 'Retry',
-        income: 'Income', expense: 'Expenses', balance: 'Period balance', allBalance: 'Cumulative balance', count: 'Transactions',
+        income: 'Income', expense: 'Expenses', balance: 'Period net', periodEndBalance: 'Net through period end', allBalance: 'All transactions net', allDates: 'All dates', count: 'Transactions',
+        entrySaved: 'Transaction saved', viewEntry: 'View transaction', savedEntryDetails: 'Saved transaction details',
         add: 'Add', edit: 'Edit', remove: 'Delete', save: 'Save', cancel: 'Cancel', close: 'Close', saved: 'Saved to Host.', deleted: 'Deleted.',
         newEntry: 'Add transaction', amount: 'Amount (CNY)', type: 'Transaction type', category: 'Category', date: 'Date', description: 'Description',
         search: 'Search description or category', allTypes: 'All types', allCategories: 'All categories', applyFilter: 'Filter',
         previous: 'Previous', next: 'Next', page: 'Page', total: 'Total', empty: 'No matching records.', noData: 'No data yet',
         periodTotals: 'Period totals', categoryStats: 'By category', trend: 'Income and expense trend', cumulative: 'Cumulative balance',
-        budgetTitle: 'Category budgets', newBudget: 'Add budget', budgetAmounts: 'Category amounts (CNY)', budgetHelp: 'Unset categories count as zero. Saving replaces the budget for the entire month.',
-        spent: 'Spent', remaining: 'Remaining', budgetTotal: 'Total budget', budgetProgress: 'Budget usage', budgetWarning: 'Expenses have reached 80% of the budget.', budgetExceeded: 'Expenses have reached or exceeded the budget.',
+        budgetTitle: 'Category budgets', newBudget: 'Add budget', editMonthBudget: 'Edit selected month’s budget', budgetLimit: 'Budget', budgetAmounts: 'Category amounts (CNY)', budgetHelp: 'Unset categories count as zero. Saving replaces the budget for the entire month.',
+        spent: 'Spent', remaining: 'Remaining', overBudget: 'Over budget', unbudgeted: 'No budget set', noPeriodBudgets: 'No budgets in the selected period.', budgetTotal: 'Total budget', budgetProgress: 'Budget usage', budgetWarning: 'Expenses have reached 80% of the budget.', budgetExceeded: 'Expenses have reached or exceeded the budget.',
         goals: 'Savings goals', debts: 'Installments and loans', reimbursements: 'Reimbursements', settlements: 'Settlements',
         newGoal: 'Add savings goal', newDebt: 'Add installment or loan', newReimbursement: 'Add reimbursement',
         name: 'Title', note: 'Notes', target: 'Target amount (CNY)', startMonth: 'Starting month', deadline: 'Deadline',
@@ -93,6 +96,28 @@ window.__ModuleLoader__.load({
       const last = first + (period === 'year' ? 11 : period === 'quarter' ? 2 : 0);
       const days = new Date(Date.UTC(year, last, 0)).getUTCDate();
       return { start: `${month.slice(0, 4)}-${String(first).padStart(2, '0')}-01`, end: `${month.slice(0, 4)}-${String(last).padStart(2, '0')}-${days}` };
+    }
+    function balanceCards(summary) {
+      const dateRange = `${summary.start} – ${summary.end}`;
+      return [
+        { key: 'income', cents: summary.income_cents, caption: dateRange },
+        { key: 'expense', cents: summary.expense_cents, caption: dateRange },
+        { key: 'balance', cents: summary.balance_cents, caption: dateRange },
+        { key: 'periodEndBalance', cents: summary.series.at(-1).cumulative_cents, caption: summary.end },
+        { key: 'allBalance', cents: summary.all_balance_cents, captionKey: 'allDates' },
+      ];
+    }
+    function budgetCategoryRows(amounts = {}, spending = {}, locale) {
+      const rows = new Map(Object.entries(amounts).map(([name, limit]) => [name, { name, limit, spent: 0 }]));
+      for (const [name, spent] of Object.entries(spending)) {
+        const row = rows.get(name) ?? { name, limit: 0 };
+        rows.set(name, { ...row, spent });
+      }
+      return [...rows.values()]
+        .filter(({ limit, spent }) => limit > 0 || spent > 0)
+        .map((row) => ({ ...row, remaining: row.limit - row.spent }))
+        .sort((a, b) => Number(b.remaining < 0) - Number(a.remaining < 0) ||
+          (a.remaining < 0 ? a.remaining - b.remaining : 0) || a.name.localeCompare(b.name, locale));
     }
     async function call(action, args, t, signal) {
       const response = await fetch('/api/personal-ledger', {
@@ -143,15 +168,11 @@ window.__ModuleLoader__.load({
 .pl-root *{box-sizing:border-box}
 .pl-shell{max-width:1180px;margin:auto}
 .pl-root h1{font-size:clamp(26px,2.4vw,32px);line-height:1.18;font-weight:600;letter-spacing:-.02em;margin:0}
-.pl-header>div>h1::before{content:'';display:block;width:42px;height:3px;border-radius:99px;margin-bottom:16px;background:linear-gradient(90deg,var(--dsw-alias-state-business-primary),color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent))}
 .pl-root h2{font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0 0 14px}
 .pl-root h3{font-size:15px;font-weight:600;margin:0}
 .pl-root p{margin:6px 0 12px}
-.pl-root>p,.pl-header p{font-size:14px;line-height:1.7;max-width:78ch}
 .pl-muted,.pl-root small{color:var(--dsw-alias-label-secondary);font-size:12.5px;line-height:1.6}
 .pl-muted{margin:0}
-.pl-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
-.pl-header p{margin:8px 0 0;color:var(--dsw-alias-label-secondary)}
 .pl-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pl-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pl-root button,.pl-root input,.pl-root select,.pl-root textarea{font:inherit;color:var(--dsw-alias-label-primary);border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-layer-1);padding:7px 12px;max-width:100%;transition:background .16s,border-color .16s,box-shadow .16s,color .16s,transform .08s}
@@ -232,14 +253,15 @@ window.__ModuleLoader__.load({
 .pl-modal>header{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--dsw-alias-border-l1)}
 .pl-modal>header h2{margin:0;font-size:18px}
 .pl-modal>header button{flex:none}
+.pl-entry-preview{margin:0}
+.pl-entry-preview dd{margin:0;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
 .pl-chart{width:100%;height:auto;display:block;margin:6px 0;overflow:visible}
 .pl-chart text{fill:var(--dsw-alias-label-secondary);font-size:13px}
 .pl-chart line{stroke:var(--dsw-alias-border-l1)}
 .pl-chart rect{rx:3px;transition:opacity .14s}
 .pl-chart rect:hover{opacity:.82}
 .pl-root [role=status]{color:var(--dsw-alias-label-secondary);font-size:13px}
-@media(max-width:820px){.pl-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-grid{grid-template-columns:1fr}.pl-header{align-items:flex-start}.pl-row{flex-wrap:wrap}.pl-row-copy{flex-basis:55%}.pl-form-grid{grid-template-columns:1fr}.pl-root{padding-inline:16px}.pl-toolbar{gap:8px}.pl-toolbar .pl-field{flex:1 1 140px}.pl-tabs button{padding:6px 10px}}
-@media(max-width:680px){.pl-chart{min-width:520px}.pl-card{overflow-x:auto}}
+@media(max-width:820px){.pl-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-grid{grid-template-columns:1fr}.pl-row{flex-wrap:wrap}.pl-row-copy{flex-basis:55%}.pl-form-grid{grid-template-columns:1fr}.pl-root{padding-inline:16px}.pl-toolbar{gap:8px}.pl-toolbar .pl-field{flex:1 1 140px}.pl-tabs button{padding:6px 10px}}
 @media(max-width:560px){.pl-totals{grid-template-columns:1fr 1fr;gap:8px}.pl-total{padding:13px 14px}.pl-total strong{font-size:21px}.pl-card{padding:14px}.pl-tabs{width:100%}.pl-tabs button{flex:1}.pl-root input,.pl-root select,.pl-root textarea{font-size:16px}}
 
 /* Card header alignment */
@@ -254,6 +276,27 @@ window.__ModuleLoader__.load({
       const money = (value) => new Intl.NumberFormat(localeSnapshot.active, { style: 'currency', currency: 'CNY' }).format((value || 0) / 100);
       const initialMonth = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit' }).format(new Date());
       const [tab, setTab] = React.useState('overview');
+      const subscriptionsActive = tab === 'subscriptions';
+      const [subscriptionsVisited, setSubscriptionsVisited] = React.useState(false);
+      const [subscriptionIntent, setSubscriptionIntent] = React.useState(null);
+      const showTab = next => {
+        if (next === 'subscriptions') setSubscriptionsVisited(true);
+        setTab(next);
+      };
+      React.useEffect(() => {
+        if (typeof workspaceNavigation === 'undefined' || !Subscriptions) return;
+        const panel = 'personal-ledger';
+        const receive = () => {
+          const intent = workspaceNavigation.take(panel);
+          if (intent?.area !== 'subscriptions' || !['personal', 'work'].includes(intent.scope)) return;
+          setSubscriptionIntent(intent);
+          setSubscriptionsVisited(true);
+          setTab('subscriptions');
+        };
+        const stop = workspaceNavigation.subscribe(panel, receive);
+        receive();
+        return stop;
+      }, []);
       const [month, setMonth] = React.useState(initialMonth);
       const [period, setPeriod] = React.useState('month');
       const [yearInput, setYearInput] = React.useState(initialMonth.slice(0,4));
@@ -261,8 +304,18 @@ window.__ModuleLoader__.load({
       const [data, setData] = React.useState(null);
       const [loading, setLoading] = React.useState(true);
       const [loadError, setLoadError] = React.useState('');
-      const [notice, setNotice] = React.useState('');
+      const [notice, setNotice] = React.useState(null);
+      const [entryPreview, setEntryPreview] = React.useState(null);
+      const viewSavedEntryButton = React.useRef(null);
+      const focusedNotice = React.useRef(null);
+      const savedEntryStatusId = React.useId();
       const [busy, setBusy] = React.useState(false);
+      React.useEffect(() => {
+        if (!busy && notice?.entry && focusedNotice.current !== notice && viewSavedEntryButton.current) {
+          focusedNotice.current = notice;
+          viewSavedEntryButton.current.focus();
+        }
+      }, [busy, notice]);
       const busyRef = React.useRef(false);
       const mounted = React.useRef(true);
       const downloads = React.useRef(new Map());
@@ -280,7 +333,6 @@ window.__ModuleLoader__.load({
       const [optionsForm, setOptionsForm] = React.useState(null);
       const optionsKey = React.useRef(null);
       const optionsDirty = React.useRef(false);
-      const [budgetOffset, setBudgetOffset] = React.useState(0);
       const range = rangeOf(month, period);
       const monthValue = Number(month.slice(5,7)), quarterValue = Math.floor((monthValue-1)/3)+1;
       const applyYear = (value) => { setYearInput(value); if (!/^\d{4}$/.test(value)) return; const year = Number(value); if (year < 1 || year > 9999) return; setMonth(`${value}-${month.slice(5,7)}`); };
@@ -293,12 +345,12 @@ window.__ModuleLoader__.load({
         const controller = new AbortController();
         if (!range) { setLoadError(t('invalidMonth')); setLoading(false); return () => controller.abort(); }
         setLoading(true); setLoadError('');
-        Promise.all([call('options', {}, t, controller.signal), call('summary', range, t, controller.signal), call('planning', {}, t, controller.signal), call('query', { kind: 'budgets', offset: budgetOffset, limit: LIMIT }, t, controller.signal)])
-          .then(([options, summary, planning, budgets]) => { if (!controller.signal.aborted) setData({ options, summary, planning, budgets: budgets.items || [], budgetTotal: budgets.total || 0 }); })
+        Promise.all([call('options', {}, t, controller.signal), call('summary', range, t, controller.signal), call('planning', {}, t, controller.signal)])
+          .then(([options, summary, planning]) => { if (!controller.signal.aborted) setData({ options, summary, planning }); })
           .catch((error) => { if (!controller.signal.aborted) setLoadError(error.message); })
           .finally(() => { if (!controller.signal.aborted) setLoading(false); });
         return () => controller.abort();
-      }, [month, period, revision, budgetOffset]);
+      }, [month, period, revision]);
       React.useEffect(() => {
         if (!range || !data) return;
         const controller = new AbortController();
@@ -324,10 +376,14 @@ window.__ModuleLoader__.load({
       const refresh = () => setRevision((value) => value + 1);
       async function mutate(action, args, success, after) {
         if (busyRef.current) return;
-        busyRef.current = true; setBusy(true); setFormError(''); setNotice('');
+        busyRef.current = true; setBusy(true); setFormError(''); setNotice(null);
         try {
           const value = await call(action, args, t);
-          if (mounted.current) { if (after) after(value); setNotice(t(success)); refresh(); }
+          if (mounted.current) {
+            if (after) after(value);
+            setNotice({ key: success, entry: success === 'entrySaved' ? value : null });
+            refresh();
+          }
           return true;
         } catch (error) {
           if (mounted.current) setFormError(`${t('requestFailed')}: ${error.message}. ${t('operationFailed')}`);
@@ -340,7 +396,7 @@ window.__ModuleLoader__.load({
         const value = record || {};
         let form;
         if (kind === 'entries') form = { type: value.type || 'expense', category: value.category || data.options.expense_categories[0], amount: record ? amountText(value.amount_cents) : '', date: value.date || data.options.today, description: value.description || '' };
-        else if (kind === 'budgets') form = { month: value.month || month, amounts: Object.fromEntries([...new Set([...data.options.expense_categories, ...Object.keys(value.amounts || {})])].map((name) => [name, amountText((value.amounts || {})[name] || 0)])) };
+        else if (kind === 'budgets') form = { month: value.month || (period === 'month' ? month : ''), amounts: Object.fromEntries([...new Set([...data.options.expense_categories, ...Object.keys(value.amounts || {})])].map((name) => [name, amountText((value.amounts || {})[name] || 0)])) };
         else if (kind === 'settlements') form = { amount: amountText(value.amount_cents || owner.next_amount_cents || owner.remaining_cents || 0), date: value.date || data.options.today, sync_entry: record ? value.sync_entry : true };
         else form = { title: value.title || '', note: value.note || '', amount: record ? amountText(value.target_cents || value.total_cents) : '', start_month: value.start_month || month, deadline: value.deadline || '', kind: value.kind || 'installment', direction: value.direction || 'out', periods: value.periods || 1, start_date: value.start_date || '', date: value.date || data.options.today, closed: !!value.closed, source: value.source || '' };
         setEditor({ kind, record, owner, form, key: crypto.randomUUID() });
@@ -366,7 +422,7 @@ window.__ModuleLoader__.load({
             if (kind === 'reimbursements') Object.assign(value, { total_cents: toCents(f.amount, t), source: f.source, date: f.date, closed: f.closed });
           }
           if (kind === 'settlements') await mutate('settle', { data: { ...value, ...(record ? { version: record.version } : {}) }, ...(record ? { id: record.id } : {}), idempotency_key: key }, 'saved', () => setEditor(null));
-          else await mutate('save', { kind, data: value, ...(record ? { id: record.id, version: record.version } : {}), idempotency_key: key }, 'saved', () => { setEditor(null); if (kind === 'entries') { setMonth(f.date.slice(0, 7)); setOffset(0); } if (kind === 'budgets') setMonth(f.month); });
+          else await mutate('save', { kind, data: value, ...(record ? { id: record.id, version: record.version } : {}), idempotency_key: key }, kind === 'entries' ? 'entrySaved' : 'saved', () => { setEditor(null); if (kind === 'budgets') setMonth(f.month); });
         } catch (error) { setFormError(error.message); }
       }
       function askDelete(kind, record) { setFormError(''); setConfirmDelete({ kind, record, key: crypto.randomUUID() }); }
@@ -376,7 +432,7 @@ window.__ModuleLoader__.load({
       }
       async function previewImport(payload) {
         if (busyRef.current) return;
-        setFormError(''); setNotice(''); setImportState(null); setBusy(true); busyRef.current = true;
+        setFormError(''); setNotice(null); setImportState(null); setBusy(true); busyRef.current = true;
         try { const report = await call('import_preview', { payload }, t); if (mounted.current) setImportState({ payload, report, key: crypto.randomUUID() }); }
         catch (error) { if (mounted.current) setFormError(error.message); }
         finally { busyRef.current = false; if (mounted.current) setBusy(false); }
@@ -407,13 +463,18 @@ window.__ModuleLoader__.load({
           const payload = await call('export', {}, t);
           const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
           const anchor = document.createElement('a'); anchor.href = url; anchor.download = `dsh-ledger-${data.options.today}.json`; anchor.click(); downloads.current.set(url, setTimeout(() => { URL.revokeObjectURL(url); downloads.current.delete(url); }, 1000));
-          if (mounted.current) setNotice(t('exported'));
+          if (mounted.current) setNotice({ key: 'exported' });
         } catch (error) { if (mounted.current) setFormError(error.message); }
         finally { busyRef.current = false; if (mounted.current) setBusy(false); }
       }
       const summary = data && data.summary;
       function totals() {
-        return h('section', { className: 'pl-totals', 'aria-label': t('periodTotals') }, [['income', 'income_cents'], ['expense', 'expense_cents'], ['balance', 'balance_cents'], ['allBalance', 'all_balance_cents']].map(([label, key]) => h('article', { key, className: 'pl-total' }, h('span', { className: 'pl-muted' }, t(label)), h('strong', { className: label === 'income' ? 'pl-income' : label === 'expense' ? 'pl-expense' : '' }, money(summary[key])), h('small', null, `${summary.start || range.start} – ${summary.end || range.end}`))));
+        const cards = balanceCards(summary);
+        const all = cards.pop();
+        return h(React.Fragment, null,
+          h('section', { className: 'pl-totals', 'aria-label': t('periodTotals') }, cards.map(({ key, cents, caption }) => h('article', { key, className: 'pl-total' },
+            h('span', { className: 'pl-muted' }, t(key)), h('strong', { className: key === 'income' ? 'pl-income' : key === 'expense' ? 'pl-expense' : '' }, money(cents)), h('small', null, caption)))),
+          h('p', { className: 'pl-muted' }, `${t(all.key)}（${t(all.captionKey)}）：`, h('strong', { className: 'pl-money' }, money(all.cents))));
       }
       function categories() {
         return h('section', { className: 'pl-card' }, h('h2', null, t('categoryStats')), (summary.categories || []).length ? h('div', { className: 'pl-list' }, summary.categories.map((row) => h('div', { className: 'pl-row', key: `${row.type}:${row.category}` }, h('div', { className: 'pl-row-copy' }, h('strong', null, row.category), h('small', null, t(row.type))), h('strong', { className: 'pl-money' }, money(row.amount_cents))))) : empty());
@@ -423,14 +484,15 @@ window.__ModuleLoader__.load({
         const max = Math.max(100, ...points.flatMap((row) => [row.income_cents || 0, row.expense_cents || 0]));
         const step = 560 / Math.max(1, points.length), base = 170;
         return h('section', { className: 'pl-card' }, h('h2', null, t('trend')), !points.length ? empty() : h(React.Fragment, null,
-          h('svg', { className: 'pl-chart', viewBox: '0 0 620 215', role: 'img', 'aria-label': t('trend') },
+          h('div', { className: 'pl-chart-scroll', tabIndex: 0, role: 'region', 'aria-label': t('trend') },
+            h('svg', { className: 'pl-chart', viewBox: '0 0 620 215', role: 'img', 'aria-label': t('trend') },
             [0, 1, 2].map((i) => h('g', { key: i }, h('line', { x1: 48, x2: 610, y1: 20 + i * 75, y2: 20 + i * 75 }), h('text', { x: 44, y: 24 + i * 75, textAnchor: 'end' }, Math.round(max * (1 - i / 2) / 100)))),
-            points.map((row, index) => h('g', { key: row.month || index }, ['income_cents', 'expense_cents'].map((key, k) => h('rect', { key, x: 50 + index * step + k * step * .34, y: base - (row[key] || 0) / max * 150, width: Math.max(1, step * .3), height: (row[key] || 0) / max * 150, fill: k ? 'var(--dsw-alias-state-warn-primary)' : 'var(--dsw-alias-state-success-primary)' }, h('title', null, `${row.month} ${t(k ? 'expense' : 'income')}: ${money(row[key])}`))), (points.length <= 12 || index % 5 === 0) ? h('text', { x: 50 + index * step, y: 195 }, (row.month || '').slice(5)) : null))),
-          h('div', { className: 'pl-actions' }, h('span', { className: 'pl-income' }, t('income')), h('span', { className: 'pl-expense' }, t('expense')))));
+            points.map((row, index) => h('g', { key: row.month || index }, ['income_cents', 'expense_cents'].map((key, k) => h('rect', { key, x: 50 + index * step + k * step * .34, y: base - (row[key] || 0) / max * 150, width: Math.max(1, step * .3), height: (row[key] || 0) / max * 150, fill: k ? 'var(--dsw-alias-state-warn-primary)' : 'var(--dsw-alias-state-success-primary)' }, h('title', null, `${row.month} ${t(k ? 'expense' : 'income')}: ${money(row[key])}`))), (points.length <= 12 || index % 5 === 0) ? h('text', { x: 50 + index * step, y: 195 }, (row.month || '').slice(5)) : null)))),
+          h('div', { className: 'pl-actions pl-legend' }, h('span', { className: 'pl-income' }, t('income')), h('span', { className: 'pl-expense' }, t('expense')))));
       }
       function entryList() {
         const categories = [...new Set([...data.options.income_categories, ...data.options.expense_categories])];
-        return h('section', { className: 'pl-card' }, h('div', { className: 'pl-line' }, h('h2', null, t('entries')), button('newEntry', () => open('entries'), { className: 'pl-primary' })),
+        return h('section', { className: 'pl-card' }, h('h2', null, t('entries')),
           h('form', { className: 'pl-toolbar', onSubmit: (event) => { event.preventDefault(); setOffset(0); setFilters({ ...draftFilters }); } },
             select('type', draftFilters.type, (value) => setDraftFilters((f) => ({ ...f, type: value })), [['', t('allTypes')], ['income', t('income')], ['expense', t('expense')]]),
             select('category', draftFilters.category, (value) => setDraftFilters((f) => ({ ...f, category: value })), [['', t('allCategories')], ...categories.map((name) => [name, name])]),
@@ -440,17 +502,22 @@ window.__ModuleLoader__.load({
           h('footer', { className: 'pl-line' }, h('small', null, `${t('total')}: ${entries.total} · ${t('page')}: ${Math.floor(offset / LIMIT) + 1}`), h('div', { className: 'pl-actions' }, button('previous', () => setOffset(Math.max(0, offset - LIMIT)), { disabled: busy || queryLoading || offset === 0 }), button('next', () => setOffset(offset + LIMIT), { disabled: busy || queryLoading || offset + LIMIT >= entries.total }))));
       }
       function budgetList() {
-        return h('section', { className: 'pl-card' }, h('div', { className: 'pl-line' }, h('h2', null, t('budgetTitle')), button('newBudget', () => open('budgets', data.budgets.find((b) => b.month === month) || (summary.budgets || []).find((b) => b.month === month) || null), { className: 'pl-primary' })),
-          data.budgets.length ? data.budgets.slice().sort((a, b) => b.month.localeCompare(a.month)).map((budget) => {
-            const status = (summary.budgets || []).find((b) => b.id === budget.id);
-            const total = Object.values(budget.amounts || {}).reduce((sum, n) => sum + n, 0);
+        const budgets = [...(summary.budgets || [])].reverse();
+        const currentBudget = period === 'month' ? budgets.find((budget) => budget.month === month) : null;
+        return h('section', { className: 'pl-card' }, h('div', { className: 'pl-line' }, h('h2', null, t('budgetTitle')), button(currentBudget ? 'editMonthBudget' : 'newBudget', () => open('budgets', currentBudget || null), { className: 'pl-primary' })),
+          budgets.length ? budgets.map((budget) => {
+            const { total_cents: total, spent_cents: spent, remaining_cents: remaining } = budget;
+            const rows = budgetCategoryRows(budget.amounts, budget.spent_by_category, localeSnapshot.active);
+            const remainingText = (amount) => `${t(amount < 0 ? 'overBudget' : 'remaining')}: ${money(Math.abs(amount))}`;
             return h('article', { className: 'pl-card', key: budget.id }, h('div', { className: 'pl-line' }, h('h3', null, budget.month), h('div', { className: 'pl-actions' }, button('edit', () => open('budgets', budget)), button('remove', () => askDelete('budgets', budget), { className: 'pl-danger' }))),
               h('p', null, `${t('budgetTotal')}: ${money(total)}`),
-              status ? h('div', null, h('progress', { value: Math.max(0, status.spent_cents || 0), max: Math.max(1, total), 'aria-label': t('budgetProgress') }), h('small', null, `${t('spent')}: ${money(status.spent_cents)} · ${t('remaining')}: ${money(status.remaining_cents)}`)) : null,
-              status && data.options.budget_alerts && total > 0 && status.spent_cents >= total * .8 ? h('p', { className: 'pl-expense', role: 'status' }, t(status.spent_cents >= total ? 'budgetExceeded' : 'budgetWarning')) : null,
-              h('div', { className: 'pl-list' }, Object.entries(budget.amounts || {}).map(([name, value]) => h('div', { className: 'pl-row', key: name }, h('span', null, name), h('span', { className: 'pl-money' }, money(value))))));
-          }) : empty(),
-          h('footer', { className: 'pl-line' }, h('small', null, `${t('total')}: ${data.budgetTotal} · ${t('page')}: ${Math.floor(budgetOffset / LIMIT) + 1}`), h('div', { className: 'pl-actions' }, button('previous', () => setBudgetOffset(Math.max(0, budgetOffset - LIMIT)), { disabled: busy || budgetOffset === 0 }), button('next', () => setBudgetOffset(budgetOffset + LIMIT), { disabled: busy || budgetOffset + LIMIT >= data.budgetTotal }))));
+              total > 0 ? h('progress', { value: Math.min(spent, total), max: total, 'aria-label': t('budgetProgress') }) : null,
+              h('small', null, `${t('spent')}: ${money(spent)} · ${remainingText(remaining)}`),
+              data.options.budget_alerts && total > 0 && spent >= total * .8 ? h('p', { className: 'pl-expense', role: 'status' }, t(spent >= total ? 'budgetExceeded' : 'budgetWarning')) : null,
+              h('div', { className: 'pl-list' }, rows.map((row) => h('div', { className: 'pl-row', key: row.name },
+                h('div', { className: 'pl-row-copy' }, h('strong', null, row.name), h('small', null, `${t('spent')}: ${money(row.spent)} · ${row.limit > 0 ? `${t('budgetLimit')}: ${money(row.limit)}` : t('unbudgeted')}`)),
+                h('strong', { className: `pl-money${row.remaining < 0 ? ' pl-expense' : ''}` }, remainingText(row.remaining))))));
+          }) : h('div', { className: 'pl-empty' }, t('noPeriodBudgets')));
       }
       function planList() {
         return h('div', { className: 'pl-grid' }, ['goals', 'debts', 'reimbursements'].map((kind) => h('section', { className: 'pl-card', key: kind }, h('div', { className: 'pl-line' }, h('h2', null, t(kind)), button(({ goals: 'newGoal', debts: 'newDebt', reimbursements: 'newReimbursement' })[kind], () => open(kind))),
@@ -493,25 +560,36 @@ window.__ModuleLoader__.load({
           kind === 'reimbursements' ? h(React.Fragment, null, input('source', 'source', { maxLength: 200 }), input('date', 'date', { type: 'date', required: true })) : null,
           kind !== 'goals' ? check('closed', 'closed') : null);
       }
-      return h('main', { className: 'pl-root' }, h('style', null, css), h('div', { className: 'pl-shell' },
-        h('header', { className: 'pl-header' }, h('div', null, h('h1', null, t('title')), h('p', { className: 'pl-muted' }, t('subtitle'))), button('refresh', refresh, { disabled: busy || loading })),
-        h('nav', { className: 'pl-tabs', role: 'tablist', 'aria-label': t('ledger') }, ['overview', 'entries', 'analysis', 'budgets', 'planning', 'settings'].map((key) => h('button', { type: 'button', key, role: 'tab', 'aria-selected': tab === key, tabIndex: tab === key ? 0 : -1, disabled: busy, onKeyDown: (event) => { const keys = ['overview', 'entries', 'analysis', 'budgets', 'planning', 'settings']; let index = keys.indexOf(key); if (event.key === 'ArrowRight') index = (index + 1) % keys.length; else if (event.key === 'ArrowLeft') index = (index + keys.length - 1) % keys.length; else if (event.key === 'Home') index = 0; else if (event.key === 'End') index = keys.length - 1; else return; event.preventDefault(); setTab(keys[index]); event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[index].focus(); }, onClick: () => setTab(key) }, t(key)))),
-        notice ? h('div', { className: 'pl-notice pl-success', role: 'status' }, notice) : null,
-        formError && !editor && !confirmDelete ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, formError) : null,
-        loadError ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, `${t('loadFailed')}: ${loadError} `, button('retry', refresh)) : null,
+      return h('main', { className: 'pl-root dwp-page' }, h('style', null, css), h('div', { className: 'pl-shell dwp-content' },
+        h('header', { className: 'dwp-heading' },
+          h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(WalletIcon)), h('div', { className: 'dwp-copy' }, h('h1', null, t('title')), h('p', null, t('subtitle')))),
+          !subscriptionsActive && h('div', { className: 'dwp-actions' }, button('refresh', refresh, { disabled: busy || loading }), data && !loading && !loadError && button('newEntry', () => open('entries'), { className: 'pl-primary', disabled: busy }))),
+        h('nav', { className: 'pl-tabs dwp-segments', role: 'tablist', 'aria-label': t('ledger') }, tabs.map((key) => h('button', { type: 'button', key, role: 'tab', 'aria-selected': tab === key, tabIndex: tab === key ? 0 : -1, disabled: busy, onKeyDown: (event) => { let index = tabs.indexOf(key); if (event.key === 'ArrowRight') index = (index + 1) % tabs.length; else if (event.key === 'ArrowLeft') index = (index + tabs.length - 1) % tabs.length; else if (event.key === 'Home') index = 0; else if (event.key === 'End') index = tabs.length - 1; else return; event.preventDefault(); showTab(tabs[index]); event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[index].focus(); }, onClick: () => showTab(key) }, t(key)))),
+        !subscriptionsActive && notice ? h('div', { className: 'pl-notice pl-success pl-line' },
+          h('span', { id: savedEntryStatusId, role: 'status' }, t(notice.key), notice.entry ? `: ${notice.entry.category} · ${money(notice.entry.amount_cents)} · ${notice.entry.date}` : null),
+          notice.entry ? button('viewEntry', () => setEntryPreview(notice.entry), { ref: viewSavedEntryButton, 'aria-describedby': savedEntryStatusId }) : null) : null,
+        !subscriptionsActive && formError && !editor && !confirmDelete ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, formError) : null,
+        !subscriptionsActive && loadError ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, `${t('loadFailed')}: ${loadError} `, button('retry', refresh)) : null,
         ['overview', 'entries', 'analysis', 'budgets'].includes(tab) ? h('div', { className: 'pl-toolbar' },
           period === 'month' ? field('month', month, setMonth, { type: 'month' }) : field('year', yearInput, applyYear, { type: 'number', min: 1, max: 9999, step: 1, inputMode: 'numeric', onBlur: commitYear }),
           period === 'quarter' ? select('quarter', String(quarterValue), setQuarter, [['1', t('q1')], ['2', t('q2')], ['3', t('q3')], ['4', t('q4')]]) : null,
           select('granularity', period, setPeriod, [['month', t('monthRange')], ['quarter', t('quarter')], ['year', t('year')]]),
           range ? h('small', { className: 'pl-period-range', 'aria-live': 'polite' }, `${periodTitle} · ${range.start} – ${range.end}`) : null
         ) : null,
-        loading ? h('p', { role: 'status', 'aria-live': 'polite' }, t('loading')) : null,
-        data && !loading && !loadError ? h('div', { role: 'tabpanel', 'aria-label': t(tab) },
-          tab === 'overview' ? h(React.Fragment, null, totals(), h('div', { className: 'pl-line' }, h('p', { className: 'pl-muted' }, `${t('count')}: ${summary.count || 0}`), button('newEntry', () => open('entries'), { className: 'pl-primary' })), h('div', { className: 'pl-grid' }, trend(), categories())) : null,
+        subscriptionsVisited && h('section', { role: 'tabpanel', 'aria-label': t('subscriptions'), hidden: !subscriptionsActive },
+          h(Subscriptions, { locale, active: subscriptionsActive, intent: subscriptionIntent })),
+        !subscriptionsActive && loading ? h('p', { role: 'status', 'aria-live': 'polite' }, t('loading')) : null,
+        !subscriptionsActive && data && !loading && !loadError ? h('div', { role: 'tabpanel', 'aria-label': t(tab) },
+          tab === 'overview' ? h(React.Fragment, null, totals(), h('p', { className: 'pl-muted' }, `${t('count')}: ${summary.count || 0}`), h('div', { className: 'pl-grid' }, trend(), categories())) : null,
           tab === 'entries' ? entryList() : null,
-          tab === 'analysis' ? h(React.Fragment, null, totals(), trend(), categories(), h('section', { className: 'pl-card pl-table-wrap' }, h('h2', null, t('cumulative')), h('table', null, h('thead', null, h('tr', null, ['month', 'income', 'expense', 'balance', 'cumulative'].map((key) => h('th', { key, scope: 'col' }, t(key))))), h('tbody', null, (summary.series || []).map((row) => h('tr', { key: row.month }, h('td', null, row.month), ...['income_cents', 'expense_cents', 'balance_cents', 'cumulative_cents'].map((key) => h('td', { key }, money(row[key]))))))))) : null,
+          tab === 'analysis' ? h(React.Fragment, null, totals(), trend(), categories(), h('section', { className: 'pl-card' }, h('h2', null, t('cumulative')), h('div', { className: 'pl-table-wrap', tabIndex: 0, role: 'region', 'aria-label': t('cumulative') }, h('table', null, h('thead', null, h('tr', null, ['month', 'income', 'expense', 'balance', 'cumulative'].map((key) => h('th', { key, scope: 'col' }, t(key))))), h('tbody', null, (summary.series || []).map((row) => h('tr', { key: row.month }, h('td', null, row.month), ...['income_cents', 'expense_cents', 'balance_cents', 'cumulative_cents'].map((key) => h('td', { key }, money(row[key])))))))))) : null,
           tab === 'budgets' ? budgetList() : null, tab === 'planning' ? planList() : null, tab === 'settings' ? settings() : null) : null,
-        h('footer', { className: 'pl-footer' }, t('hostStorage'))),
+        !subscriptionsActive && h('footer', { className: 'pl-footer' }, t('hostStorage'))),
+        entryPreview ? h(Modal, { title: t('savedEntryDetails'), onClose: () => setEntryPreview(null), busy, t },
+          h('dl', { className: 'pl-entry-preview' }, [
+            ['type', t(entryPreview.type)], ['category', entryPreview.category], ['amount', money(entryPreview.amount_cents)],
+            ['date', entryPreview.date], ['description', entryPreview.description || '—'],
+          ].map(([key, value]) => h('div', { className: 'pl-row', key }, h('dt', null, t(key)), h('dd', null, value))))) : null,
         editor ? h(Modal, { title: `${t(editor.record ? 'edit' : 'add')} · ${t(editor.kind)}`, onClose: closeEditor, busy, t },
           discard ? h('div', { className: 'pl-form' }, h('p', null, t('unsaved')), h('div', { className: 'pl-actions' }, button('confirmDiscard', () => { setEditor(null); setDiscard(false); setFormError(''); }, { className: 'pl-danger' }), button('cancel', () => setDiscard(false)))) :
             h('form', { className: 'pl-form', onSubmit: submit }, editorFields(), formError ? h('div', { className: 'pl-error', role: 'alert' }, formError) : null, h('div', { className: 'pl-actions' }, h('button', { type: 'submit', className: 'pl-primary', disabled: busy }, t(busy ? 'saving' : 'save')), button('cancel', closeEditor)))) : null,

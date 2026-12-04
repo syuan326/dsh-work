@@ -33,9 +33,10 @@ test('workspace scopes filter both schema admission and execution lookup', async
       register(`planner_${space}`)();
       register(`planner_${space}`);
       register(`plans_${space}`);
+      register(`desk_${space}_today`);
       register(`${space}_mail_list`, ({ agent }) => presetAllowed(lookup, [`${space}-mode`], agent));
     }
-    const unit = s => [`notes_${s}`, `planner_${s}`, `plans_${s}`, `${s}_mail_list`];
+    const unit = s => [`notes_${s}`, `planner_${s}`, `plans_${s}`, `desk_${s}_today`, `${s}_mail_list`];
     for (const [space, { key }] of scopes) {
       const agent = { ctx: { mode: `${space}-mode` } };
       const child = createScope(host, agent, { parent: key });

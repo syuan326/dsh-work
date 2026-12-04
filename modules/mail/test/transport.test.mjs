@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createTransport,isPublicAddress} from '../transport.mjs';
 const account={id:'personal_account_x',username:'me@example.com',imap_host:'imap.example.com',imap_port:993,imap_tls:'ssl',smtp_host:'smtp.example.com',smtp_port:465,smtp_tls:'ssl',allow_private:false};
 const lookup=async()=>[{address:'93.184.216.34',family:4}];
-function mockImap({uids=[1,2],sizes={1:50,2:50},validity=11n}={}){const calls=[];class ImapFlow{constructor(options){calls.push(['config',options]);this.mailbox={uidValidity:validity};}async connect(){calls.push(['connect']);}async getMailboxLock(name,options){calls.push(['lock',name,options]);return {release(){calls.push(['release']);}};}async search(q,o){calls.push(['search',q,o]);return uids;}async fetchOne(uid,q,o){calls.push(['fetch',uid,q,o]);return q.source?{source:Buffer.from('source'),uid}:{size:sizes[uid],uid};}close(){calls.push(['close']);}}
+function mockImap({uids=[1,2],sizes={1:50,2:50},validity=11n,sources={},removed=[]}={}){const calls=[];class ImapFlow{constructor(options){calls.push(['config',options]);this.mailbox={uidValidity:validity};}async connect(){calls.push(['connect']);}async getMailboxLock(name,options){calls.push(['lock',name,options]);return {release(){calls.push(['release']);}};}async search(q,o){calls.push(['search',q,o]);return uids;}async fetchOne(uid,q,o){calls.push(['fetch',uid,q,o]);return removed.includes(uid)?false:q.source?{source:sources[uid]||Buffer.from('source'),uid}:{size:sizes[uid],uid};}close(){calls.push(['close']);}}
 return {ImapFlow,calls};}
 const simpleParser=async()=>({subject:'Test',from:{text:'from@example.com'},to:{text:'to@example.com'},date:new Date('2026-01-01'),messageId:'<test>',text:'body'});
 test('public address checker blocks private, special and mapped addresses',()=>{for(const ip of ['127.0.0.1','10.1.1.1','169.254.1.1','172.16.0.1','192.168.1.1','100.64.0.1','0.0.0.0','224.0.0.1','::1','::ffff:127.0.0.1','fc00::1','fe80::1','2001:db8::1','2002:7f00:1::'])assert.equal(isPublicAddress(ip),false,ip);assert.equal(isPublicAddress('8.8.8.8'),true);assert.equal(isPublicAddress('2606:4700:4700::1111'),true);});
@@ -20,10 +20,10 @@ test('IMAP proxy keeps the real hostname and skips local DNS pinning', async () 
   const m = mockImap();
   let looked = 0;
   const t = createTransport({ ...m, lookup: async () => { looked++; return [{ address: '10.0.0.1', family: 4 }] }, simpleParser });
-  await t.sync({ ...account, proxy: 'socks5h://192.0.2.1:7890' }, 'SECRET', {}, {});
+  await t.sync({ ...account, proxy: 'socks5h://172.20.0.1:7890' }, 'SECRET', {}, {});
   const config = m.calls[0][1];
   assert.equal(config.host, 'imap.example.com');
-  assert.equal(config.proxy, 'socks5://192.0.2.1:7890');
+  assert.equal(config.proxy, 'socks5://172.20.0.1:7890');
   assert.equal(config.tls.servername, 'imap.example.com');
   assert.equal(looked, 0);
 });
@@ -45,10 +45,45 @@ test('SMTP proxy uses a loopback bridge while verifying the real server name', a
       return { verify: async () => {}, sendMail: async () => ({ accepted: ['you@example.com'], rejected: [] }), close: () => { closed++; } };
     },
   });
-  const result = await t.send({ ...account, proxy: 'socks5h://192.0.2.1:7890' }, 'SECRET', { id: 'personal_draft_y', to: ['you@example.com'], subject: 'Hi', body: 'Body' });
+  const result = await t.send({ ...account, proxy: 'socks5h://172.20.0.1:7890' }, 'SECRET', { id: 'personal_draft_y', to: ['you@example.com'], subject: 'Hi', body: 'Body' });
   assert.equal(result.status, 'accepted');
   assert.equal(config.host, '127.0.0.1');
   assert.ok(config.port > 0);
   assert.equal(config.tls.servername, 'smtp.example.com');
   assert.equal(closed, 1);
+});
+
+
+test('new mail gets an attempt even when oversized retries fill a single-item batch', async () => {
+  const m=mockImap({uids:[30,31],sizes:{1:5000,2:4000,30:50,31:50}});
+  const r=await createTransport({...m,lookup,simpleParser}).sync(account,'SECRET',{uidvalidity:'11',last_uid:20},{maxMessages:1,maxBytes:1024,retryUids:[1,2]});
+  assert.deepEqual(r.messages.map(m=>m.uid),[30]);
+  assert.deepEqual(r.retry_uids,[1,2]);
+  assert.equal(r.last_uid,30);
+  assert.equal(r.fresh_remaining,1);
+});
+
+test('persistent skips rotate behind untouched retries; deferred fresh UIDs retain their cursor', async () => {
+  const m=mockImap({uids:[30,31,32],sizes:{1:2100,2:40,3:20,30:700,31:700,32:9},sources:{30:Buffer.alloc(700)}});
+  const t=createTransport({...m,lookup,simpleParser});
+  const r=await t.sync(account,'SECRET',{uidvalidity:'11',last_uid:20},{maxMessages:3,maxBytes:1024,retryUids:[1,2,3]});
+  assert.deepEqual(r.messages.map(x=>x.uid),[30]);
+  assert.deepEqual(r.retry_uids,[2,3,1]);
+  assert.equal(r.last_uid,30);
+  assert.equal(r.fresh_remaining,2);
+  assert.deepEqual(m.calls.filter(row=>row[0]==='fetch'&&!row[2].source).map(row=>row[1]),[30,31,1]);
+});
+
+test('UIDVALIDITY reset never touches stale UIDs and expunged retry rows do not poison a batch', async () => {
+  const reset=mockImap({uids:[6],sizes:{6:50},validity:12n});
+  const r=await createTransport({...reset,lookup,simpleParser}).sync(account,'SECRET',{uidvalidity:'11',last_uid:20},{retryUids:[2,4]});
+  assert.equal(r.uidvalidity_reset,true);
+  assert.deepEqual(r.retry_uids,[]);
+  assert.deepEqual([...new Set(reset.calls.filter(x=>x[0]==='fetch').map(x=>x[1]))],[6]);
+  const deleted=mockImap({uids:[22,23],sizes:{23:30,4:40},removed:[2,22]});
+  const q=await createTransport({...deleted,lookup,simpleParser}).sync(account,'SECRET',{uidvalidity:'11',last_uid:20},{maxMessages:5,retryUids:[2,4]});
+  assert.deepEqual(q.messages.map(m=>m.uid),[23,4]);
+  assert.equal(q.removed,2);
+  assert.equal(q.last_uid,23);
+  assert.deepEqual(q.retry_uids,[]);
 });

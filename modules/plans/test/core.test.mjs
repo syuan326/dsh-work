@@ -162,3 +162,64 @@ test('HTTP browser-only auth, CSRF header, JSON, action allowlist, size bound', 
   assert.equal((await toolDefinition(f.core, 'work').execute({ action: 'summary' })).value.plans[0].id, result.body.value.item.id);
   assert.equal((await f.core.call('personal', 'summary')).value.plans.length, 0);
 });
+
+
+test('resuming counts a recorded pause day consistently without inventing unchecked paused days', async () => {
+  const f = fixture(); let p = await created(f, { start_date: '2026-11-19' });
+  const done = async date => { const r = await f.write('checkin', { id: p.id, date, status: 'done', version: p.version }); assert.equal(r.ok, true); p = r.value.plan; };
+  const status = async status => { const r = await f.write('save', { item: editable(p, { status }), version: p.version }); assert.equal(r.ok, true); p = r.value.item; };
+  await done('2026-11-19');
+  f.setNow('2026-11-20T04:00:00Z');
+  await done('2026-11-20'); await status('paused');
+  const pausedMonth = (await f.core.call('personal', 'calendar', { year: 2026, month: 11 })).value;
+  assert.equal(pausedMonth.days['2026-11-20'].checkins[p.id], 'done');
+  f.setNow('2026-11-22T04:00:00Z'); await status('active'); await done('2026-11-22');
+  const month = (await f.core.call('personal', 'calendar', { year: 2026, month: 11 })).value;
+  const stats = (await f.core.call('personal', 'summary')).value.stats[p.id];
+  assert.deepEqual(stats, { scheduled_count: 3, done_count: 3, skipped_count: 0, completion_rate: 100, current_streak: 3, longest_streak: 3, today_status: 'done' });
+  assert.deepEqual(month.stats[p.id], stats);
+  assert.deepEqual(month.days['2026-11-20'], { scheduled: [p.id], checkins: { [p.id]: 'done' } });
+  assert.deepEqual(month.days['2026-11-21'], { scheduled: [], checkins: {} });
+  assert.equal((await f.write('checkin', { id: p.id, date: '2026-11-21', status: 'done', version: p.version })).error.code, 'NOT_SCHEDULED');
+  p = (await f.write('checkin', { id: p.id, date: '2026-11-20', status: 'skipped', version: p.version })).value.plan;
+  const skipped = (await f.core.call('personal', 'summary')).value.stats[p.id];
+  assert.equal(skipped.scheduled_count, 3); assert.equal(skipped.skipped_count, 1);
+  assert.equal(skipped.completion_rate, 67); assert.equal(skipped.current_streak, 1);
+  await f.write('undo_checkin', { id: p.id, date: '2026-11-20', version: p.version });
+  const undone = (await f.core.call('personal', 'summary')).value.stats[p.id];
+  assert.equal(undone.scheduled_count, 2); assert.equal(undone.done_count, 2); assert.equal(undone.current_streak, 2);
+});
+
+test('plan capacity and browser backup keep check-ins and receipts in the same space', async () => {
+  const f = fixture(), p = await created(f, { content: '中文正文' });
+  const check = { id: p.id, version: p.version, status: 'done', date: '2026-11-19', note: '记录', request_id: 'durable-check' };
+  const first = await f.write('checkin', check);
+  const d = fixture();
+  const exportResult = await http(f.core, 'personal/backup_export', {});
+  assert.equal(exportResult.status, 200);
+  assert.equal(exportResult.headers['Cache-Control'], 'no-store');
+  const backup = exportResult.body.value;
+  assert.equal(backup.module, 'plans'); assert.equal(backup.scope, 'personal'); assert.equal(backup.timezone, 'Asia/Shanghai');
+  assert.deepEqual(backup.state, f.stores.personal.get('current'));
+  const usage = (await f.core.call('personal', 'usage')).value;
+  assert.equal(usage.counts.bytes, Buffer.byteLength(JSON.stringify(backup.state)));
+  assert.equal(usage.counts.receipts, 2); assert.equal(usage.limits.bytes, 16 * 1024 * 1024); assert.equal(usage.limits.receipts, 2000);
+  assert.equal((await f.core.call('work', 'usage')).value.counts.receipts, 0);
+  assert.equal((await http(f.core, 'personal/backup_export', {}, { apiPeer: true })).status, 403);
+  assert.equal((await toolDefinition(f.core, 'personal').execute({ action: 'backup_export' })).error.code, 'VALIDATION');
+  const request = (core, scope, action, args) => http(core, `${scope}/${action}`, args);
+  assert.equal((await request(d.core, 'work', 'backup_preview', { backup })).body.error.code, 'BACKUP_SCOPE');
+  assert.equal((await request(d.core, 'personal', 'backup_preview', { backup: { ...backup, module: 'notes' } })).body.error.code, 'BACKUP_SCOPE');
+  assert.equal((await request(d.core, 'personal', 'backup_preview', { backup: { ...backup, timezone: 'UTC' } })).body.error.code, 'BACKUP_TIMEZONE');
+  assert.equal((await request(d.core, 'personal', 'backup_restore', { backup })).body.error.code, 'BACKUP_CHANGED');
+  const preview = (await request(d.core, 'personal', 'backup_preview', { backup })).body.value;
+  assert.equal(preview.can_restore, true);
+  assert.equal((await d.core.call('personal', 'usage')).value.counts.plans, 0);
+  const args = { backup, confirmation_id: preview.confirmation_id };
+  assert.equal((await request(d.core, 'personal', 'backup_restore', { ...args, backup: { ...backup, exported_at: '2026-01-01T00:00:00.000Z' } })).body.error.code, 'BACKUP_CHANGED');
+  assert.deepEqual((await request(d.core, 'personal', 'backup_restore', args)).body.value, { restored: true, scope: 'personal' });
+  assert.deepEqual((await request(d.core, 'personal', 'backup_restore', args)).body.value, { restored: true, unchanged: true, scope: 'personal' });
+  assert.deepEqual(await d.make().call('personal', 'checkin', check), first);
+  assert.deepEqual(d.stores.personal.get('current'), backup.state);
+  assert.equal((await request(d.core, 'personal', 'backup_preview', { backup })).body.value.can_restore, false);
+});

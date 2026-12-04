@@ -2,7 +2,9 @@
 
 `@local/dsh-personal-workspace` 是一个面向 DeepSeek Harness（DSH）Web 的组合包。它在一个包里提供工作／个人邮件、日历与待办、周期计划与打卡、Markdown 笔记、个人账本，以及新会话的 **工作 / 个人** Agent 模式。
 
-从 **1.1.0** 起，原 `@local/dsh-workspace-agent-modes` 已合并，不再需要安装两个包。原有两个模式 ID、业务数据域和工具名称保持不变。
+从 **1.1.0** 起，本仓库已将原 `@local/dsh-workspace-agent-modes` 合并，**1.3.1** 将新版业务模块与模式一同发布，不再需要安装两个包。原有两个模式 ID、业务数据域和工具名称保持不变。
+
+**1.3.1**：新增同分区办公台「今天」、纪要产物直达和订阅；改进新邮件同步与模型授权（旧授权须重新确认）、草稿恢复、待办截止日期分组、暂停后打卡统计、笔记与计划的分区备份、账本结余及分类预算。备份仅可恢复到匹配的空分区，不覆盖现有数据，也不解除容量上限。
 
 | 项目 | 要求 |
 | --- | --- |
@@ -10,7 +12,7 @@
 | 兼容的 DSH 版本 | `0.2.2-rc.3`（精确版本） |
 | Node.js | `>=22` |
 | 界面 | DSH Web Profile；选项和插件元数据提供简体中文、英文 |
-| 仓库访问 | 本仓库是私有仓库，克隆需要相应权限 |
+| 仓库访问 | 公开仓库；安装前建议核对提交或版本 |
 
 ## 功能与模式
 
@@ -41,10 +43,10 @@ pnpm install --frozen-lockfile
 pnpm pack
 ```
 
-在 DSH 插件管理器中选择刚生成的 `local-dsh-personal-workspace-1.1.0.tgz` 安装并启用；也可在仓库根目录执行：
+在 DSH 插件管理器中选择刚生成的 `local-dsh-personal-workspace-1.3.1.tgz` 安装并启用；也可在仓库根目录执行：
 
 ```bash
-dsh plugin --profile web add ./local-dsh-personal-workspace-1.1.0.tgz
+dsh plugin --profile web add ./local-dsh-personal-workspace-1.3.1.tgz
 ```
 
 包内已经包含构建后的 Web 客户端，安装前不必重新构建。保留归档以便重新安装或回退。仅克隆仓库不会安装插件。仓库不包含邮箱凭据、业务数据或 Profile 的本地覆盖配置。

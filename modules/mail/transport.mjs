@@ -126,26 +126,45 @@ export function createTransport(deps={}) {
           const uids=await client.search(previous?{uid:`${previous+1}:*`}:{since},{uid:true});
           if(!Array.isArray(uids))throw safeFailure('SEARCH_FAILED');
           const fresh=[...new Set(uids.map(Number).filter(u=>Number.isSafeInteger(u)&&u>previous))].sort((a,b)=>a-b);
-          // Messages skipped for size are retried on later runs, so raising the limit recovers them.
-          const retry=Array.isArray(options.retryUids)?options.retryUids.map(Number).filter(u=>Number.isSafeInteger(u)&&u>0):[];
-          const selected=[...new Set([...retry,...fresh])].slice(0,maxMessages);
-          const messages=[],skipped=[];let last_uid=previous,totalBytes=0;
-          for(const uid of selected){
-            if(signal?.aborted)throw error('ABORTED','邮件操作已取消');
+          // The cursor and retry queue belong to the same mailbox generation.
+          const retry=same&&Array.isArray(options.retryUids)?[...new Set(options.retryUids.map(Number).filter(u=>Number.isSafeInteger(u)&&u>0&&u<=previous))]:[];
+          const pendingRetry=new Set(retry), messages=[], skipped=[];
+          let last_uid=previous,totalBytes=0,attempts=0,freshProcessed=0,removed=0;
+          async function fetchUid(uid) {
+            active(); attempts++;
             const meta=await client.fetchOne(uid,{uid:true,size:true},{uid:true});
+            if(meta===false){removed++;return 'done';}
             if(!meta||!Number.isSafeInteger(meta.size)||meta.size<0)throw safeFailure('FETCH_FAILED');
-            if(meta.size>maxBytes){skipped.push({uid,reason:'too_large',bytes:meta.size});last_uid=Math.max(last_uid,uid);continue;}
-            // Bound the whole batch as well as each message; leave remaining UIDs for the next run.
-            if(totalBytes+meta.size>maxBytes)break;
+            if(meta.size>maxBytes){skipped.push({uid,reason:'too_large',bytes:meta.size});return 'oversized';}
+            if(totalBytes+meta.size>maxBytes)return 'deferred';
             const full=await client.fetchOne(uid,{uid:true,source:true},{uid:true,markSeen:false});
+            if(full===false){removed++;return 'done';}
             if(!full?.source)throw safeFailure('FETCH_FAILED');
-            const source=Buffer.from(full.source);if(source.length>maxBytes) {skipped.push({uid,reason:'too_large',bytes:source.length});last_uid=Math.max(last_uid,uid);continue;}
-            totalBytes+=source.length;if(totalBytes>maxBytes)break;
+            const source=Buffer.from(full.source);
+            totalBytes+=source.length;
+            if(source.length>maxBytes){skipped.push({uid,reason:'too_large',bytes:source.length});return 'oversized';}
+            if(totalBytes>maxBytes)return 'deferred';
             const parsed=await simpleParser(source,{skipHtmlToText:false,skipTextToHtml:true,skipImageLinks:true,maxHtmlLengthToParse:maxBytes});
             const date=parsed.date instanceof Date&&!Number.isNaN(parsed.date.getTime())?parsed.date.toISOString():'';
-            messages.push({uid,subject:String(parsed.subject||'(无主题)').slice(0,2000),sender:String(parsed.from?.text||'').slice(0,2000),to:String(parsed.to?.text||'').slice(0,4000),date,message_id:String(parsed.messageId||'').slice(0,2000),body:String(parsed.text||'').slice(0,200000)});last_uid=Math.max(last_uid,uid);
+            messages.push({uid,subject:String(parsed.subject||'(无主题)').slice(0,2000),sender:String(parsed.from?.text||'').slice(0,2000),to:String(parsed.to?.text||'').slice(0,4000),date,message_id:String(parsed.messageId||'').slice(0,2000),body:String(parsed.text||'').slice(0,200000)});
+            return 'done';
           }
-          return {messages,uidvalidity,last_uid,skipped};
+          // Always try new mail first. Reserve an attempt for old mail if the count allows.
+          const freshSlots=retry.length&&maxMessages>1?maxMessages-1:maxMessages;
+          for(const uid of fresh.slice(0,freshSlots)) {
+            const outcome=await fetchUid(uid);
+            if(outcome==='deferred')break; // Never jump over an unprocessed fresh UID.
+            if(outcome==='oversized')pendingRetry.add(uid);
+            last_uid=uid; freshProcessed++;
+            if(totalBytes>=maxBytes)break;
+          }
+          for(const uid of retry) {
+            if(attempts>=maxMessages||totalBytes>=maxBytes)break;
+            const outcome=await fetchUid(uid);
+            if(outcome==='done')pendingRetry.delete(uid);
+            if(outcome==='oversized'){pendingRetry.delete(uid);pendingRetry.add(uid);} // Rotate persistent skips behind unattempted retries.
+          }
+          return {messages,uidvalidity,last_uid,skipped,retry_uids:[...pendingRetry],fresh_remaining:fresh.length-freshProcessed,removed,uidvalidity_reset:state.uidvalidity!=null&&!same};
         },{signal,timeoutMs,close:()=>client?.close()});
       }catch(e){if(debug)throw error(e?.code||'TRANSPORT_FAILED',[String(e?.message||'transport failed'),e?.responseText?`text=${String(e.responseText).slice(0,160)}`:'',e?.serverResponseCode?`code=${e.serverResponseCode}`:'',e?.authenticationFailed?'auth=failed':''].filter(Boolean).join(' | '));if(['PRIVATE_ADDRESS','ABORTED','TIMEOUT','INVALID_OPTIONS','TLS_REQUIRED','INVALID_HOST','INVALID_PORT','INVALID_PROXY','INVALID_DRAFT','INVALID_ACCOUNT'].includes(e?.code))throw error(e.code,e.message);throw safeFailure();}
       finally{try{lock?.release();}catch{}try{client?.close();}catch{}}

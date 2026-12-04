@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-export const DEFAULT_OPTIONS = Object.freeze({ categories: ['收件箱','重要','通知','其他'], tags: [], default_category: '收件箱', auto_sync: false, sync_interval_minutes: 5, initial_days: 30, max_messages: 50, max_bytes: 5242880, auto_analyze: false, analysis_consent: false, analysis_provider: '', analysis_model: '' });
+export const DEFAULT_OPTIONS = Object.freeze({ categories: ['收件箱','重要','通知','其他'], tags: [], default_category: '收件箱', auto_sync: false, sync_interval_minutes: 5, initial_days: 30, max_messages: 50, max_bytes: 5242880, auto_analyze: false, analysis_consent: false, analysis_provider: '', analysis_model: '', analysis_consent_route: null });
 const SCOPES = ['personal','work'];
 const fail = (code,message) => { throw Object.assign(new Error(message), { code, safe:true }); };
 const bounded = (value, fallback, min, max) => { const n = value === undefined ? fallback : Number(value); if (!Number.isInteger(n) || n < min || n > max) fail('INVALID_ARGUMENT','数值参数超出允许范围'); return n; };
@@ -9,7 +9,12 @@ const values = table => [...table.entries()].map(([,v])=>v);
 const clone = v => structuredClone(v);
 const noHeaders = v => !/[\r\n\0]/.test(v);
 function stringList(v,max=100) { if (!Array.isArray(v) || v.length>max || v.some(x=>typeof x!=='string'||!x.trim()||x.length>100)) fail('INVALID_ARGUMENT','列表格式无效'); return [...new Set(v.map(x=>x.trim()))]; }
+const routeToken = value => typeof value === 'string' && value.length > 0 && value.length <= 200 && !/[\r\n\0]/.test(value);
+const sameRoute = (a,b) => Boolean(a && b && a.mode === b.mode && a.provider === b.provider && a.model === b.model);
+const cleanRoute = r => r && ['default','explicit'].includes(r.mode) && routeToken(r.provider) && routeToken(r.model)
+  ? { mode:r.mode, provider:r.provider, model:r.model } : null;
 function optionsOf(raw={}) { const o={...clone(DEFAULT_OPTIONS),...raw}; for(const k of ['analysis_provider','analysis_model']) if(typeof o[k]!=='string'||o[k].length>200||/[\r\n\0]/.test(o[k])) fail('INVALID_OPTIONS','分析模型配置无效');
+  o.analysis_consent_route=cleanRoute(o.analysis_consent_route);
   if(o.analysis_model && !o.analysis_provider) fail('INVALID_OPTIONS','选择分析模型前请先选择供应商');
   o.categories=stringList(o.categories,100); o.tags=stringList(o.tags,200); if (!o.categories.length || !o.categories.includes(o.default_category)) fail('INVALID_OPTIONS','默认分类必须位于分类选项中'); for(const k of ['auto_sync','auto_analyze','analysis_consent']) if(typeof o[k]!=='boolean') fail('INVALID_OPTIONS','开关必须为布尔值'); o.sync_interval_minutes=bounded(o.sync_interval_minutes,5,1,1440); o.initial_days=bounded(o.initial_days,30,1,3650); o.max_messages=bounded(o.max_messages,50,1,200); o.max_bytes=bounded(o.max_bytes,5242880,1024,26214400); return Object.fromEntries(Object.keys(DEFAULT_OPTIONS).map(k=>[k,o[k]])); }
 function identity(a) { return JSON.stringify([a.username,a.imap_host,a.imap_port,a.imap_tls,a.smtp_host,a.smtp_port,a.smtp_tls,a.allow_private]); }
@@ -17,8 +22,8 @@ function validateAccount(a) { for(const k of ['username','imap_host','smtp_host'
   if(a.proxy===undefined)a.proxy='';
   if(typeof a.proxy!=='string'||a.proxy.length>300||(a.proxy&&! /^(?:socks5h|socks5|socks4a|socks4|http):\/\/[^\s/?#@]+(?::\d{1,5})?$/.test(a.proxy)))fail('INVALID_ACCOUNT','代理地址无效'); a.imap_port=bounded(a.imap_port,993,1,65535); a.smtp_port=bounded(a.smtp_port,465,1,65535); for(const k of ['imap_tls','smtp_tls']) if(!['ssl','starttls'].includes(a[k])) fail('INVALID_ACCOUNT','只允许SSL或STARTTLS'); for(const k of ['enabled','allow_private']) if(typeof a[k]!=='boolean') fail('INVALID_ACCOUNT','开关必须为布尔值'); return a; }
 
-export async function createMailCore({ stores, credentials, transport, analyze, now=()=>new Date() }) {
-  const locks=new Set();
+export async function createMailCore({ stores, credentials, transport, analyze, defaultModel, now=()=>new Date() }) {
+  const locks=new Set(), settingsQueue=new Map();
   const stamp=()=>new Date(now()).toISOString();
   const key=(scope,kind)=>`${scope}_${kind}_${randomUUID()}`;
   const scoped=(scope,id)=>{ if(typeof id!=='string'||!id.startsWith(`${scope}_`)) fail('SCOPE_MISMATCH','对象不属于当前邮件分区'); };
@@ -29,6 +34,43 @@ export async function createMailCore({ stores, credentials, transport, analyze, 
   const withLock=async(k,fn)=>{ if(locks.has(k)) fail('BUSY','此对象正在处理，请稍后重试'); locks.add(k); try{return await fn();}finally{locks.delete(k);} };
   const revision=(row,v)=>{ if(row && v!==row.version) fail('VERSION_CONFLICT','内容已变化，请重新读取后操作'); };
   const pagination=(rows,args,name)=>{ const offset=bounded(args.offset,0,0,10000000),limit=bounded(args.limit,25,1,100); return {[name]:rows.slice(offset,offset+limit),total:rows.length,next_offset:offset+limit<rows.length?offset+limit:null}; };
+  function withSettings(scope,run) {
+    const task=(settingsQueue.get(scope)||Promise.resolve()).then(run);
+    const settled=task.catch(()=>{});
+    settingsQueue.set(scope,settled);
+    return task.finally(()=>{ if(settingsQueue.get(scope)===settled) settingsQueue.delete(scope); });
+  }
+  function analysisState(o) {
+    const explicit=Boolean(o.analysis_provider && o.analysis_model);
+    let selection;
+    try { selection=explicit?{provider:o.analysis_provider,model:o.analysis_model}:defaultModel?.(); }
+    catch { selection=null; }
+    const route=cleanRoute({mode:explicit?'explicit':'default',provider:selection?.provider,model:selection?.model});
+    const confirmed=o.analysis_consent && sameRoute(o.analysis_consent_route,route);
+    return { route, confirmed, needs_confirmation:o.analysis_consent&&!confirmed, selection:route?selection:null };
+  }
+  function settingsResult(o) {
+    const { route, confirmed, needs_confirmation }=analysisState(o);
+    return { options:{...o,analysis_consent:confirmed,auto_analyze:confirmed&&o.auto_analyze}, analysis:{route,confirmed,needs_confirmation} };
+  }
+  async function observeAnalysis(s) {
+    let options=optionsOf(s.options.get()||{}), status=analysisState(options);
+    if(status.route && !status.confirmed && options.analysis_consent && (options.analysis_consent_route || options.auto_analyze)) {
+      // A previously approved route is not silently reactivated after observed drift.
+      options={...options,analysis_consent_route:null,auto_analyze:false};
+      await s.options.set(options);
+      status=analysisState(options);
+    }
+    return {options,...status};
+  }
+  async function authorizedAnalysis(scope,s,expected) {
+    return withSettings(scope,async()=>{
+      const status=await observeAnalysis(s);
+      if (!status.route) fail('MODEL_UNAVAILABLE','无法读取实际分析模型，请检查 DSH 模型设置');
+      if (!status.confirmed || (expected && !sameRoute(status.route,expected))) fail('CONSENT_REQUIRED','当前模型未获授权或模型已变更，请在邮件配置中核对并重新确认');
+      return status;
+    });
+  }
   async function callInternal(scope,action,args,context) {
     if(!SCOPES.includes(scope)) fail('INVALID_SCOPE','邮件分区无效');
     const s=stores[scope]; if(!s) fail('UNAVAILABLE','邮件存储不可用');
@@ -36,10 +78,29 @@ export async function createMailCore({ stores, credentials, transport, analyze, 
     ensureSignal(signal);
     if(action==='accounts') return {accounts:await Promise.all(values(s.accounts).filter(a=>a.scope===scope).map(async a=>{
       const state=s.state.get(a.id)||{};
-      return {...await publicAccount(a),sync:{status:clean(state.status,40)||'idle',last_sync:clean(state.last_sync,40),error:state.error?'同步失败，请检查认证、TLS和网络':'',skipped:(state.skipped||[]).length,retry:(state.retry_uids||[]).length}};
+      return {...await publicAccount(a),sync:{status:clean(state.status,40)||'idle',last_sync:clean(state.last_sync,40),error:state.error?'同步失败，请检查认证、TLS和网络':'',skipped:(state.skipped||[]).length,retry:(state.retry_uids||[]).length,fresh_remaining:state.fresh_remaining||0,uidvalidity_reset:state.uidvalidity_reset===true}};
     }))};
-    if(action==='options') return {options:o};
-    if(action==='settings_save') { user(context); const next=optionsOf({...o,...(args.options||args)}); await s.options.set(next); return {options:next}; }
+    if(action==='options') return withSettings(scope,async()=>settingsResult((await observeAnalysis(s)).options));
+    if(action==='settings_save') {
+      user(context);
+      return withSettings(scope,async()=>{
+        const { options:previous }=await observeAnalysis(s), input=args.options||args;
+        const next=optionsOf({...previous,...input,analysis_consent_route:null});
+        const configured=analysisState(next).route;
+        const confirmedRoute=cleanRoute(args.analysis_confirmation);
+        if (args.analysis_confirmation!=null) {
+          if(!next.analysis_consent||!sameRoute(confirmedRoute,configured)) fail('MODEL_CHANGED','生效模型已变更或不可用，请刷新模型并重新确认');
+          next.analysis_consent_route=configured;
+        } else if (next.analysis_consent) {
+          if(previous.analysis_consent&&sameRoute(previous.analysis_consent_route,configured))next.analysis_consent_route=previous.analysis_consent_route;
+          else if (Object.hasOwn(input,'analysis_consent')) fail('CONSENT_REQUIRED','请明确确认实际生效的分析模型');
+          else next.analysis_consent=false;
+        }
+        if (!next.analysis_consent_route) next.auto_analyze=false;
+        await s.options.set(next);
+        return settingsResult(next);
+      });
+    }
     if(action==='account_save') {
       user(context); const input=args.account||args; const id=input.id||key(scope,'account');
       return withLock(`${scope}:account:${id}`,async()=>{
@@ -93,10 +154,15 @@ export async function createMailCore({ stores, credentials, transport, analyze, 
               const mail={id,scope,mailbox_id:account.id,dedup,uid:Number(raw.uid),uidvalidity:String(result.uidvalidity),subject:clean(raw.subject,2000),sender:clean(raw.sender,2000),to:clean(raw.to,4000),date:clean(raw.date,100),message_id:clean(raw.message_id,2000),body:clean(raw.body,200000),summary:'',category:o.default_category,category_source:'default',manual_tags:[],ai_tags:[],tags:[],analyzed:false,version:1,created_at:stamp()};
               await s.messages.put(id,mail); imported.push(id);
             }
-            await s.state.put(account.id,{scope,uidvalidity:String(result.uidvalidity),last_uid:Number(result.last_uid)||0,status:'idle',last_sync:stamp(),skipped:(result.skipped||[]).slice(0,200),retry_uids:(result.skipped||[]).map(item=>item.uid).slice(0,200)});
+            const retry_uids=Array.isArray(result.retry_uids)?result.retry_uids:[];
+            const fresh_remaining=result.fresh_remaining||0, uidvalidity_reset=result.uidvalidity_reset===true;
+            await s.state.put(account.id,{scope,uidvalidity:String(result.uidvalidity),last_uid:Number(result.last_uid)||0,status:'idle',last_sync:stamp(),skipped:result.skipped||[],retry_uids,fresh_remaining,uidvalidity_reset});
             const analysis_errors=[];
-            if(o.auto_analyze&&o.analysis_consent&&analyze) for(const id of imported.slice(0,10)) { try{await callInternal(scope,'analyze',{mail_id:id},context);}catch{analysis_errors.push({mail_id:id,code:'ANALYSIS_FAILED'});} }
-            return {account_id:account.id,imported:imported.length,imported_ids:imported,skipped:result.skipped||[],analysis_errors};
+            if(o.auto_analyze&&o.analysis_consent&&analyze) for(const id of imported.slice(0,10)) {
+              try{await callInternal(scope,'analyze',{mail_id:id},{...context,automaticAnalysis:true});}
+              catch(e){const code=e.safe?e.code:'ANALYSIS_FAILED';analysis_errors.push({mail_id:id,code});if(['CONSENT_REQUIRED','MODEL_UNAVAILABLE','AUTO_ANALYSIS_DISABLED'].includes(code))break;}
+            }
+            return {account_id:account.id,imported:imported.length,imported_ids:imported,skipped:result.skipped||[],retry_remaining:retry_uids.length,fresh_remaining,uidvalidity_reset,removed:result.removed||0,analysis_errors};
           } catch(e) { await s.state.put(account.id,{...previous,scope,status:'failed',error:'同步失败，请检查认证、TLS和网络'}); throw e; }
         }); results.push(result); }
         catch(e) { errors.push({account_id:account.id,code:e.safe?e.code:'SYNC_FAILED',message:e.safe?e.message:'同步失败，请检查认证、TLS和网络'}); }
@@ -113,15 +179,22 @@ export async function createMailCore({ stores, credentials, transport, analyze, 
       });
     }
     if(action==='analyze') {
-      if(!o.analysis_consent) fail('CONSENT_REQUIRED','请先在当前分区启用模型分析授权'); if(typeof analyze!=='function') fail('MODEL_UNAVAILABLE','DSH模型分析不可用');
+      if(typeof analyze!=='function') fail('MODEL_UNAVAILABLE','DSH模型分析不可用');
+      const initial=await authorizedAnalysis(scope,s,args.analysis_route==null?null:cleanRoute(args.analysis_route)||{});
       const ids=args.mail_ids||[args.mail_id||args.id]; if(!Array.isArray(ids)||!ids.length||ids.length>10) fail('INVALID_ARGUMENT','一次最多分析10封邮件');
       const results=[];
+      const guard=async()=>{
+        const current=await authorizedAnalysis(scope,s,initial.route);
+        if(context.automaticAnalysis&&!current.options.auto_analyze) fail('AUTO_ANALYSIS_DISABLED','此分区的自动分析已关闭');
+        return current;
+      };
       for(const id of ids) { get(s,scope,id,'messages'); results.push(await withLock(`${scope}:mail:${id}`,async()=>{
         const m=get(s,scope,id,'messages');
-        try { ensureSignal(signal); const result=await analyze({scope,mail:clone(m),options:{...clone(o),tools:[]},signal}); ensureSignal(signal);
-          if(!result||typeof result.summary!=='string'||!o.categories.includes(result.category)||!Array.isArray(result.tags)||result.tags.length>20||result.tags.some(t=>!o.tags.includes(t))) fail('ANALYSIS_INVALID','模型返回的分类或标签不符合白名单');
+        const approved=await guard();
+        try { ensureSignal(signal); const result=await analyze({scope,mail:clone(m),options:{...clone(approved.options),tools:[]},selection:approved.selection,guard,signal}); ensureSignal(signal);
+          if(!result||typeof result.summary!=='string'||!approved.options.categories.includes(result.category)||!Array.isArray(result.tags)||result.tags.length>20||result.tags.some(t=>!approved.options.tags.includes(t))) fail('ANALYSIS_INVALID','模型返回的分类或标签不符合白名单');
           const next={...m,summary:clean(result.summary,12000),category:m.category_source==='manual'?m.category:result.category,category_source:m.category_source==='manual'?'manual':'ai',ai_tags:[...new Set(result.tags)],analyzed:true,analysis_error:null,model:clean(result.model,300),usage:result.usage&&typeof result.usage==='object'?JSON.parse(JSON.stringify(result.usage)):null,analyzed_at:stamp(),version:m.version+1}; next.tags=[...new Set([...(next.manual_tags||[]),...next.ai_tags])]; await s.messages.put(id,next); return {mail:next};
-        }catch(e){await s.messages.put(id,{...m,analysis_error:'分析失败，可重试',version:m.version+1}); throw e;}
+        }catch(e){if(!e.safe||!['CONSENT_REQUIRED','MODEL_UNAVAILABLE','AUTO_ANALYSIS_DISABLED'].includes(e.code))await s.messages.put(id,{...m,analysis_error:'分析失败，可重试',version:m.version+1}); throw e;}
       })); }
       return {results};
     }

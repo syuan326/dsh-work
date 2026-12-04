@@ -1,4 +1,4 @@
-import { ACTIONS } from './core.mjs';
+import { UI_ACTIONS, BACKUP_BODY_BYTES } from './core.mjs';
 // 100000 characters can occupy 600000 bytes when JSON-escaped as \\uXXXX.
 // Additional room covers title, tags and protocol fields, including escapes.
 export const MAX_BODY_BYTES = 1024 * 1024;
@@ -14,14 +14,15 @@ export function createUiHandler({ connection, core }) {
       if (admission.rejection || admission.peer !== connection.browserPeer) return error(admission.rejection || 403, 'UNAUTHORIZED', '请从已登录的 DSH 页面访问');
       if (req.method !== 'POST' || req.headers['x-dsh-notes-ui'] !== '1' || !/^application\/json(?:\s*;|$)/i.test(String(req.headers['content-type']))) return error(403, 'INVALID_REQUEST', '请求格式无效');
       const match = new URL(req.url, 'http://local').pathname.match(/^\/api\/split-notes\/(personal|work)\/([a-z_]+)$/);
-      if (!match || !ACTIONS.includes(match[2])) return error(404, 'NOT_FOUND', '操作不存在');
+      if (!match || !UI_ACTIONS.includes(match[2])) return error(404, 'NOT_FOUND', '操作不存在');
+      const limit = ['backup_preview', 'backup_restore'].includes(match[2]) ? BACKUP_BODY_BYTES : MAX_BODY_BYTES;
       const declared = req.headers['content-length'];
-      if (declared !== undefined && (!/^\d+$/.test(String(declared)) || Number(declared) > MAX_BODY_BYTES)) return error(413, 'TOO_LARGE', '请求内容不能超过 1 MiB');
+      if (declared !== undefined && (!/^\d+$/.test(String(declared)) || Number(declared) > limit)) return error(413, 'TOO_LARGE', '请求内容超过此操作的大小上限');
       const chunks = [];
       let bytes = 0;
       for await (const chunk of req) {
         bytes += Buffer.byteLength(chunk);
-        if (bytes > MAX_BODY_BYTES) return error(413, 'TOO_LARGE', '请求内容不能超过 1 MiB');
+        if (bytes > limit) return error(413, 'TOO_LARGE', '请求内容超过此操作的大小上限');
         chunks.push(Buffer.from(chunk));
       }
       const args = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');

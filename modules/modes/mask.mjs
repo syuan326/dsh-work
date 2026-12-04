@@ -7,7 +7,7 @@ const personalLedger = new Set([
 
 function belongsTo(name, space) {
   return name === `notes_${space}` || name === `planner_${space}` || name === `plans_${space}`
-    || name.startsWith(`${space}_mail_`);
+    || name.startsWith(`${space}_mail_`) || name.startsWith(`desk_${space}_`);
 }
 
 export function apply(ctx, { space }) {

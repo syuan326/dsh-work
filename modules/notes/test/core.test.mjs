@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
 import { createNotesCore, LIMITS } from '../core.mjs';
-import { toolDefinition } from '../tools.mjs';
+import { toolDefinition, RESUME_CARD_TAG } from '../tools.mjs';
 import { createUiHandler, MAX_BODY_BYTES } from '../ui-api.mjs';
 
 function setup() {
@@ -183,6 +183,30 @@ async function ui({ body = '{}', headers = {}, method = 'POST', url = '/api/spli
   return output;
 }
 
+test('resume cards are shared between page and Agent only inside the selected notes space', async () => {
+  const { core } = setup();
+  const work = toolDefinition(core, 'work'), personal = toolDefinition(core, 'personal');
+  const lookup = { tag: RESUME_CARD_TAG, query: '报价项目' };
+  const template = item({ title: '报价项目', tags: [RESUME_CARD_TAG], content: '## 回来先做什么\n核对交付周期' });
+  const saved = await work.execute({ action: 'save', item: template, request_id: 'work-checkpoint' });
+  assert.equal(saved.ok, true);
+  const original = saved.value.item;
+  assert.deepEqual((await personal.execute({ action: 'list', ...lookup })).value.notes, []);
+  code(await personal.execute({ action: 'get', id: original.id }), 'NOT_FOUND');
+  const local = await create(core, { ...template, content: '个人备注' }, 'personal-checkpoint');
+  const list = await ui({ url: '/api/split-notes/work/list', body: JSON.stringify(lookup) }, core);
+  assert.equal(list.status, 200);
+  assert.deepEqual(list.body.value.notes.map(n => n.id), [original.id]);
+  assert.deepEqual((await personal.execute({ action: 'list', ...lookup })).value.notes.map(n => n.id), [local.id]);
+  await work.execute({ action: 'save', item: item({ title: '报价项目' }), request_id: 'ordinary-note' });
+  assert.deepEqual((await work.execute({ action: 'list', ...lookup })).value.notes.map(n => n.id), [original.id]);
+  const args = { action: 'save', item: { ...template, id: original.id, content: '## 回来先做什么\n复核报价表' }, version: 1, request_id: 'updated-checkpoint' };
+  const updated = await work.execute(args);
+  assert.equal(updated.value.item.version, 2);
+  assert.deepEqual(await work.execute(args), updated);
+  assert.deepEqual((await work.execute({ action: 'versions', id: original.id })).value.versions.map(n => n.content), [args.item.content, template.content]);
+});
+
 test('UI authentication and CSRF fence, JSON/object validation, routing and body cap', async () => {
   const { core } = setup();
   assert.equal((await ui({}, core)).status, 200);
@@ -202,4 +226,52 @@ test('UI authentication and CSRF fence, JSON/object validation, routing and body
   assert.equal(response.status, 200);
   assert.equal(response.body.value.item.content.length, 100000);
   assert.equal(response.headers['Cache-Control'], 'no-store');
+});
+
+
+test('browser backup restores complete notes, historical snapshots and receipts only to an empty same space', async () => {
+  const f = setup(), d = setup();
+  const originalArgs = { item: item({ content: '历史正文' }), request_id: 'note-first' };
+  const first = (await f.core.call('work', 'save', originalArgs)).value.item;
+  const updated = (await f.core.call('work', 'save', { item: { ...originalArgs.item, id: first.id, content: '当前正文' }, version: 1, request_id: 'note-update' })).value.item;
+  const deletedArgs = { item: item({ content: '已删正文' }), request_id: 'deleted-old-save' };
+  const deleted = (await f.core.call('work', 'save', deletedArgs)).value.item;
+  assert.equal((await f.core.call('work', 'delete', { id: deleted.id, version: 1, request_id: 'note-delete' })).ok, true);
+  await create(f.core, { content: '另一分区' });
+  const request = (core, scope, action, args = {}, extra = {}) => ui({ url: `/api/split-notes/${scope}/${action}`, body: JSON.stringify(args), ...extra }, core);
+  const exported = await request(f.core, 'work', 'backup_export');
+  assert.equal(exported.headers['Cache-Control'], 'no-store');
+  const backup = exported.body.value;
+  assert.equal(backup.scope, 'work'); assert.equal(backup.module, 'notes');
+  assert.deepEqual(backup.state, f.stores.work.get('current'));
+  assert.deepEqual(backup.state.snapshots.map(n => n.content), ['历史正文', '当前正文']);
+  assert.equal(backup.state.receipts.some(r => r.value?.item?.content === '已删正文'), true);
+  const usage = (await toolDefinition(f.core, 'work').execute({ action: 'usage' })).value;
+  assert.equal(usage.counts.bytes, Buffer.byteLength(JSON.stringify(backup.state), 'utf8'));
+  assert.equal(usage.counts.receipts, 4); assert.equal(usage.limits.receipts, 2000); assert.equal(usage.limits.bytes, 32 * 1024 * 1024);
+  assert.equal((await request(f.core, 'work', 'backup_export', {}, { admission: { peer: {} } })).status, 403);
+  code(await toolDefinition(f.core, 'work').execute({ action: 'backup_export' }), 'VALIDATION');
+  code((await request(d.core, 'personal', 'backup_preview', { backup })).body, 'BACKUP_SCOPE');
+  code((await request(d.core, 'work', 'backup_restore', { backup })).body, 'BACKUP_CHANGED');
+  const corrupt = structuredClone(backup); corrupt.state.snapshots[1].content += 'changed';
+  code((await request(d.core, 'work', 'backup_preview', { backup: corrupt })).body, 'BACKUP_INVALID');
+  const preview = (await request(d.core, 'work', 'backup_preview', { backup })).body.value;
+  assert.equal(preview.can_restore, true); assert.equal(d.stores.work.get('current'), undefined);
+  const args = { backup, confirmation_id: preview.confirmation_id };
+  assert.equal((await request(d.core, 'work', 'backup_restore', args)).status, 200);
+  assert.equal((await request(d.core, 'work', 'backup_restore', args)).body.value.unchanged, true);
+  assert.deepEqual((await d.core.call('work', 'get', { id: first.id })).value, updated);
+  assert.deepEqual((await d.core.call('work', 'versions', { id: first.id })).value.versions, [updated, first]);
+  assert.deepEqual((await d.make().call('work', 'save', deletedArgs)).value.item, deleted);
+  assert.equal((await d.core.call('work', 'get', { id: deleted.id })).error.code, 'NOT_FOUND');
+  assert.deepEqual(d.stores.work.get('current'), backup.state);
+  assert.equal(d.stores.personal.get('current'), undefined);
+
+  const occupied = setup();
+  const staged = (await request(occupied.core, 'work', 'backup_preview', { backup })).body.value;
+  const occupying = (await occupied.core.call('work', 'save', { item: item(), request_id: 'occupied' })).value.item;
+  await occupied.core.call('work', 'delete', { id: occupying.id, version: 1, request_id: 'leave-receipts' });
+  assert.equal((await occupied.core.call('work', 'list')).value.notes.length, 0);
+  code((await request(occupied.core, 'work', 'backup_restore', { backup, confirmation_id: staged.confirmation_id })).body, 'BACKUP_NOT_EMPTY');
+  assert.equal((await request(occupied.core, 'work', 'backup_preview', { backup })).body.value.can_restore, false);
 });

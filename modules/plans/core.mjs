@@ -1,9 +1,12 @@
 import { randomUUID, createHash } from 'node:crypto';
 
 export const SCOPES = ['personal', 'work'];
-export const ACTIONS = ['summary', 'calendar', 'save', 'delete', 'checkin', 'undo_checkin'];
+export const ACTIONS = ['summary', 'calendar', 'usage', 'save', 'delete', 'checkin', 'undo_checkin'];
+export const UI_ACTIONS = [...ACTIONS, 'backup_export', 'backup_preview', 'backup_restore'];
 export const LIMITS = { plans: 200, checkins: 50000, receipts: 2000, bytes: 16 * 1024 * 1024 };
+export const BACKUP_BODY_BYTES = LIMITS.bytes + 8192;
 const DAY = 86400000;
+const EMPTY = () => ({ plans: [], checkins: [], receipts: [] });
 const clone = value => structuredClone(value);
 const fail = (code, message) => { throw Object.assign(new Error(message), { code }); };
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
@@ -35,6 +38,11 @@ export function matches(plan, date, history = false) {
   if (history && (plan._paused_ranges || []).some(r => r.start <= date && date <= r.end)) return false;
   return plan.start_date <= date && (!plan.end_date || date <= plan.end_date) && (plan.frequency === 'daily' || plan.weekdays.includes(weekday(date)));
 }
+function wasScheduled(plan, date, hasCheckin) {
+  // A persisted check-in is evidence that this date was actionable before a
+  // pause/backdated projection changed. Never invent an unlogged paused day.
+  return hasCheckin || matches(plan, date, true);
+}
 function cleanItem(raw) {
   exact(raw, ['id', 'title', 'description', 'content', 'start_date', 'end_date', 'frequency', 'weekdays', 'status', 'reminder_enabled']);
   if (raw.reminder_enabled !== undefined && raw.reminder_enabled !== false) fail('VALIDATION', '没有自动提醒，不支持开启 reminder_enabled');
@@ -52,17 +60,18 @@ function cleanItem(raw) {
 }
 function statsFor(plans, checkins, today) {
   return Object.fromEntries(plans.map(plan => {
-    const logs = checkins.filter(c => c.plan_id === plan.id), done = new Set(logs.filter(c => c.status === 'done').map(c => c.date));
-    let scheduled_count = 0, longest_streak = 0, run = 0;
+    const logs = new Map(checkins.filter(c => c.plan_id === plan.id).map(c => [c.date, c.status]));
+    let scheduled_count = 0, done_count = 0, skipped_count = 0, longest_streak = 0, run = 0;
     const last = plan.end_date && plan.end_date < today ? plan.end_date : today;
     for (let date = plan.start_date; date <= last; date = shift(date, 1)) {
-      if (!matches(plan, date, true)) continue;
+      const status = logs.get(date);
+      if (!wasScheduled(plan, date, logs.has(date))) continue;
       scheduled_count++;
-      run = done.has(date) ? run + 1 : 0;
+      if (status === 'done') { done_count++; run++; }
+      else { if (status === 'skipped') skipped_count++; run = 0; }
       longest_streak = Math.max(longest_streak, run);
     }
-    const done_count = logs.filter(c => c.status === 'done').length;
-    return [plan.id, { scheduled_count, done_count, skipped_count: logs.filter(c => c.status === 'skipped').length, completion_rate: scheduled_count ? Math.round(done_count / scheduled_count * 100) : 0, current_streak: run, longest_streak, today_status: logs.find(c => c.date === today)?.status ?? null }];
+    return [plan.id, { scheduled_count, done_count, skipped_count, completion_rate: scheduled_count ? Math.round(done_count / scheduled_count * 100) : 0, current_streak: run, longest_streak, today_status: logs.get(today) ?? null }];
   }));
 }
 function transition(previous, item, today) {
@@ -80,17 +89,120 @@ function transition(previous, item, today) {
   if (ranges.length) item._paused_ranges = ranges;
   return item;
 }
+function usage(state) {
+  const counts = { plans: state.plans.length, checkins: state.checkins.length, receipts: state.receipts.length, bytes: Buffer.byteLength(JSON.stringify(state)) };
+  return { counts, limits: { ...LIMITS } };
+}
+function backupId(id) {
+  if (typeof id !== 'string' || !id || id.length > 128) fail('BACKUP_INVALID', '计划备份包含无效记录编号');
+}
+function backupVersion(version) {
+  if (!Number.isSafeInteger(version) || version < 1) fail('BACKUP_INVALID', '计划备份包含无效版本');
+}
+function backupIso(stamp) {
+  if (typeof stamp !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(stamp) || !Number.isFinite(Date.parse(stamp)) || new Date(stamp).toISOString() !== stamp) fail('BACKUP_INVALID', '计划备份包含无效时间');
+}
+function validatePlan(plan) {
+  const { id, version, created_at, updated_at, _paused_at, _completed_at, _paused_ranges, ...fields } = plan;
+  backupId(id); backupVersion(version); backupIso(created_at); backupIso(updated_at);
+  if (JSON.stringify(canonical(fields)) !== JSON.stringify(canonical(cleanItem(fields)))) fail('BACKUP_INVALID', '计划备份包含不完整的计划');
+  if (_paused_at !== undefined) day(_paused_at);
+  if (_completed_at !== undefined) day(_completed_at);
+  if (_paused_ranges !== undefined) {
+    if (!Array.isArray(_paused_ranges)) fail('BACKUP_INVALID', '暂停历史无效');
+    for (const r of _paused_ranges) { exact(r, ['start', 'end']); if (day(r.start) > day(r.end)) fail('BACKUP_INVALID', '暂停日期范围无效'); }
+  }
+}
+function validateCheckin(item) {
+  exact(item, ['plan_id', 'date', 'status', 'note', 'version']);
+  backupId(item.plan_id); day(item.date); backupVersion(item.version); text(item.note, 1000);
+  if (!['done', 'skipped'].includes(item.status)) fail('BACKUP_INVALID', '打卡状态无效');
+}
+function validateBackup(backup, scope, timezone) {
+  exact(backup, ['format', 'version', 'module', 'scope', 'exported_at', 'timezone', 'state']);
+  if (backup.format !== 'dsh-workspace-backup' || backup.version !== 1 || backup.module !== 'plans' || backup.scope !== scope) fail('BACKUP_SCOPE', '请选择同一分区、同一模块的 v1 计划备份');
+  if (backup.timezone !== timezone) fail('BACKUP_TIMEZONE', '备份时区与当前计划时区不同；请先核对配置');
+  backupIso(backup.exported_at);
+  const state = backup.state;
+  exact(state, ['plans', 'checkins', 'receipts']);
+  if (!['plans', 'checkins', 'receipts'].every(key => Array.isArray(state[key]))) fail('BACKUP_INVALID', '备份数据不完整');
+  const report = usage(state);
+  if (Object.keys(report.counts).some(key => report.counts[key] > LIMITS[key])) fail('CAPACITY', '备份超过此版本的容量上限');
+  const plans = new Set(), checkins = new Set(), receipts = new Set();
+  for (const plan of state.plans) {
+    if (!object(plan)) fail('BACKUP_INVALID', '计划记录无效');
+    validatePlan(plan);
+    if (plans.has(plan.id)) fail('BACKUP_INVALID', '备份计划编号重复');
+    plans.add(plan.id);
+  }
+  for (const item of state.checkins) {
+    validateCheckin(item);
+    const key = JSON.stringify([item.plan_id, item.date]);
+    if (!plans.has(item.plan_id) || checkins.has(key)) fail('BACKUP_INVALID', '打卡所属计划不存在或日期重复');
+    checkins.add(key);
+  }
+  for (const r of state.receipts) {
+    exact(r, ['key', 'fingerprint', 'value']);
+    if (typeof r.key !== 'string' || !/^[A-Za-z0-9._:-]{1,128}$/.test(r.key) || receipts.has(r.key) || typeof r.fingerprint !== 'string' || !/^[0-9a-f]{64}$/.test(r.fingerprint)) fail('BACKUP_INVALID', '防重复写入回执无效');
+    receipts.add(r.key);
+    const v = r.value;
+    if (!object(v)) fail('BACKUP_INVALID', '回执内容无效');
+    if (Object.hasOwn(v, 'plan')) {
+      if (!object(v.plan)) fail('BACKUP_INVALID', '回执计划无效');
+      validatePlan(v.plan);
+      if (Object.hasOwn(v, 'item')) {
+        exact(v, ['item', 'plan']); validateCheckin(v.item);
+        if (v.item.plan_id !== v.plan.id) fail('BACKUP_INVALID', '回执打卡与计划不匹配');
+      } else {
+        exact(v, ['deleted', 'plan_id', 'date', 'plan']); day(v.date);
+        if (typeof v.deleted !== 'boolean' || v.plan_id !== v.plan.id) fail('BACKUP_INVALID', '撤销回执无效');
+      }
+    } else if (Object.hasOwn(v, 'item')) {
+      exact(v, ['item']); if (!object(v.item)) fail('BACKUP_INVALID', '回执计划无效'); validatePlan(v.item);
+    } else {
+      exact(v, ['deleted', 'id']); backupId(v.id); if (v.deleted !== true) fail('BACKUP_INVALID', '删除回执无效');
+    }
+  }
+  return report;
+}
 export function createPlansCore({ stores, timezone = 'Asia/Shanghai', now = () => new Date() }) {
   const formatter = new Intl.DateTimeFormat('en-CA', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit' });
   let queue = Promise.resolve();
+  const backupPreviews = new Map(); // One short-lived browser preview per module and space.
   function todayAt() {
     const parts = Object.fromEntries(formatter.formatToParts(new Date(now())).map(p => [p.type, p.value]));
     return day(`${parts.year}-${parts.month}-${parts.day}`);
   }
   async function run(scope, action, args) {
-    if (!SCOPES.includes(scope) || !ACTIONS.includes(action)) fail('VALIDATION', '空间或操作无效');
+    if (!SCOPES.includes(scope) || !UI_ACTIONS.includes(action)) fail('VALIDATION', '空间或操作无效');
     const table = stores[scope];
-    const state = clone(table.get('current') || { plans: [], checkins: [], receipts: [] });
+    const state = clone(table.get('current') || EMPTY());
+    if (action === 'usage') { exact(args, []); return usage(state); }
+    if (action === 'backup_export') {
+      exact(args, []);
+      return { format: 'dsh-workspace-backup', version: 1, module: 'plans', scope, timezone, exported_at: new Date(now()).toISOString(), state };
+    }
+    if (action === 'backup_preview' || action === 'backup_restore') {
+      exact(args, action === 'backup_preview' ? ['backup'] : ['backup', 'confirmation_id']);
+      const report = validateBackup(args.backup, scope, timezone);
+      const fingerprint = createHash('sha256').update(JSON.stringify(args.backup)).digest('hex');
+      const empty = state.plans.length === 0 && state.checkins.length === 0 && state.receipts.length === 0;
+      if (action === 'backup_preview') {
+        const confirmation_id = empty ? randomUUID() : null;
+        if (empty) backupPreviews.set(scope, { confirmation_id, fingerprint, expires: Date.now() + 10 * 60_000 });
+        return { ...report, scope, confirmation_id, can_restore: empty };
+      }
+      const preview = backupPreviews.get(scope);
+      if (!preview || preview.confirmation_id !== args.confirmation_id || preview.fingerprint !== fingerprint || preview.expires <= Date.now()) {
+        fail('BACKUP_CHANGED', '备份或预览已变化或过期，请重新预览');
+      }
+      if (!empty) {
+        if (JSON.stringify(canonical(state)) === JSON.stringify(canonical(args.backup.state))) return { restored: true, unchanged: true, scope };
+        fail('BACKUP_NOT_EMPTY', '当前分区已有计划、打卡或回执，不允许覆盖或合并');
+      }
+      await table.put('current', args.backup.state);
+      return { restored: true, scope };
+    }
     exact(args, action === 'summary' ? [] : action === 'calendar' ? ['year', 'month'] : action === 'save' ? ['item', 'version', 'request_id'] : action === 'delete' ? ['id', 'version', 'request_id'] : action === 'checkin' ? ['id', 'date', 'status', 'note', 'version', 'request_id'] : ['id', 'date', 'version', 'request_id']);
     const write = !['summary', 'calendar'].includes(action);
     let fingerprint;
@@ -108,15 +220,19 @@ export function createPlansCore({ stores, timezone = 'Asia/Shanghai', now = () =
     if (!write) {
       const plans = state.plans.slice().sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id.localeCompare(a.id));
       const stats = statsFor(plans, state.checkins, today);
-      if (action === 'summary') return { plans, stats, today, today_scheduled: plans.filter(p => matches(p, today, true)).map(p => p.id), today_checkins: Object.fromEntries(state.checkins.filter(c => c.date === today).map(c => [c.plan_id, c.status])), timezone };
+      if (action === 'summary') {
+        const today_checkins = Object.fromEntries(state.checkins.filter(c => c.date === today).map(c => [c.plan_id, c.status]));
+        return { plans, stats, today, today_scheduled: plans.filter(p => wasScheduled(p, today, Object.hasOwn(today_checkins, p.id))).map(p => p.id), today_checkins, timezone };
+      }
       const { year, month } = args;
       if (!Number.isInteger(year) || year < 2000 || year > 2099 || !Number.isInteger(month) || month < 1 || month > 12) fail('VALIDATION', '年月限 2000–2099 年、1–12 月');
       const prefix = `${year}-${String(month).padStart(2, '0')}`;
       const checkins = state.checkins.filter(c => c.date.startsWith(prefix)), days = {};
       for (let n = 1; n <= new Date(Date.UTC(year, month, 0)).getUTCDate(); n++) {
         const date = `${prefix}-${String(n).padStart(2, '0')}`;
-        const scheduled = plans.filter(p => matches(p, date, date <= today)).map(p => p.id);
-        days[date] = { scheduled, checkins: Object.fromEntries(checkins.filter(c => c.date === date && scheduled.includes(c.plan_id)).map(c => [c.plan_id, c.status])) };
+        const logged = Object.fromEntries(checkins.filter(c => c.date === date).map(c => [c.plan_id, c.status]));
+        const scheduled = plans.filter(p => date <= today ? wasScheduled(p, date, Object.hasOwn(logged, p.id)) : matches(p, date)).map(p => p.id);
+        days[date] = { scheduled, checkins: Object.fromEntries(scheduled.filter(id => Object.hasOwn(logged, id)).map(id => [id, logged[id]])) };
       }
       return { year, month, days, checkins, stats };
     }
@@ -146,7 +262,7 @@ export function createPlansCore({ stores, timezone = 'Asia/Shanghai', now = () =
       const existing = state.checkins.find(c => c.plan_id === id && c.date === date);
       if (action === 'checkin') {
         if (!['done', 'skipped'].includes(args.status)) fail('VALIDATION', '打卡状态只能为 done/skipped');
-        if (!matches(plan, date, date < today)) fail('NOT_SCHEDULED', '该日期不在计划执行日内');
+        if (!(date < today ? wasScheduled(plan, date, !!existing) : matches(plan, date))) fail('NOT_SCHEDULED', '该日期不在计划执行日内');
         const note = text(args.note, 1000, '');
         if (!existing && state.checkins.length >= LIMITS.checkins) fail('CAPACITY', '打卡记录容量已满');
         const item = { plan_id: id, date, status: args.status, note, version: (existing?.version || 0) + 1 };

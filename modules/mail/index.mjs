@@ -71,13 +71,16 @@ export async function apply(ctx, config = {}) {
     delete: async (scope, id) => { await ctx.credentials.deleteRecord(credentialKeyOf(scope, id)); },
   };
 
-  const analyze = async ({ scope, mail, options, signal }) => {
-    const configured = options.analysis_provider && options.analysis_model
-      ? { provider: options.analysis_provider, model: options.analysis_model }
-      : undefined;
-    const selection = configured ?? ctx.agentDefaultModel.currentSelection();
+  const defaultModel = () => ctx.agentDefaultModel.currentSelection();
+  const analyze = async ({ scope, mail, options, selection, guard, signal }) => {
     const fused = AbortSignal.any([abort.signal, signal ?? new AbortController().signal, AbortSignal.timeout(120000)]);
     const prepared = await ctx.llm.prepareCall({ ...selection, maxTokens: 2500 }, fused);
+    if (prepared.config.provider !== selection.provider || prepared.config.model !== selection.model) {
+      throw Object.assign(new Error('实际模型与已授权模型不一致，未发送邮件内容'), { code:'MODEL_UNAVAILABLE', safe:true });
+    }
+    // Options or the global default could change while the provider is prepared.
+    await guard();
+    fused.throwIfAborted();
     let text = '', usage = null, finished = false;
     for await (const chunk of prepared.stream({
       ...prepared.config,
@@ -96,7 +99,7 @@ export async function apply(ctx, config = {}) {
     return { ...parsed, model: `${prepared.config.provider}/${prepared.config.model}`, usage };
   };
 
-  const core = await createMailCore({ stores, credentials, transport: createTransport(), analyze });
+  const core = await createMailCore({ stores, credentials, transport: createTransport(), analyze, defaultModel });
 
   function call(scope, action, args = {}, context = {}) {
     if (closing) return Promise.reject(new Error('邮件服务正在关闭，请稍后重试'));
@@ -114,8 +117,9 @@ export async function apply(ctx, config = {}) {
   let modelCache = null;
   let modelCacheAt = 0;
   const models = async () => {
-    if (modelCache && Date.now() - modelCacheAt < 5 * 60 * 1000) return modelCache;
-    const fallback = ctx.agentDefaultModel.currentSelection();
+    const fallback = defaultModel();
+    const fallbackRoute = () => { const { provider, model } = defaultModel(); return { provider, model }; };
+    if (modelCache && Date.now() - modelCacheAt < 5 * 60 * 1000) return { default:{ provider:fallback.provider, model:fallback.model }, ...modelCache };
     const providers = await Promise.all(ctx.llm.listProviders().map(async provider => {
       let list = [];
       try {
@@ -132,11 +136,10 @@ export async function apply(ctx, config = {}) {
       };
     }));
     modelCache = {
-      default: { provider: fallback.provider, model: fallback.model },
       providers: providers.filter(provider => provider.models.length > 0),
     };
     modelCacheAt = Date.now();
-    return modelCache;
+    return { default:fallbackRoute(), ...modelCache };
   };
   ctx.effect(() => ctx.provide('splitMail', { call, toolAccess, saveToolAccess, models }));
 

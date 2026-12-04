@@ -1,14 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createWorkspaceNavigation } from './workspace-navigation.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const names = ['mail', 'planner', 'plans', 'notes', 'ledger', 'modes'];
+const names = ['mail', 'planner', 'plans', 'notes', 'ledger', 'desk', 'modes'];
+const workspaceCss = fs.readFileSync(path.join(root, 'scripts', 'workspace.css'), 'utf8');
 const factories = names.map(name => {
   const text = fs.readFileSync(path.join(root, 'modules', name, 'client.js'), 'utf8');
-  const match = text.match(/^window\.__ModuleLoader__\.load\(\{\s*id:\s*['"][^'"]+['"],\s*factory\(require\)\s*\{([\s\S]*)\n\s*\},?\s*\}\);\s*$/);
+  const match = text.match(/^window\.__ModuleLoader__\.load\(\{\s*id:\s*['"][^'"]+['"],\s*factory\((require(?:, Subscriptions)?)\)\s*\{([\s\S]*)\n\s*\},?\s*\}\);\s*$/);
   if (!match) throw new Error('Unexpected Client artifact wrapper: ' + name);
-  return `function create_${name}(require) {${match[1]}\n}\n`;
+  const [, parameters, source] = match;
+  const body = name === 'modes' ? source : source.replace(/(const css = `[\s\S]*?\n`);/, '$1 + workspaceCss;');
+  if (name !== 'modes' && body === source) throw new Error('Client CSS not found: ' + name);
+  return `function create_${name}(${parameters}) {${body}\n}\n`;
 });
-const output = `// Generated from the workspace module factories by scripts/build-client.mjs.\nwindow.__ModuleLoader__.load({\n  id: '@local/dsh-personal-workspace',\n  factory(require) {\n${factories.join('\n')}\n    const views = [${names.filter(name => name !== 'modes').map(name => `create_${name}(require)`).join(', ')}];\n    const modes = create_modes(require);\n    return { inject: ['slots', 'locale'], apply(ctx) {\n      for (const view of views) ctx.effect(() => view.apply(ctx));\n      ctx.inject(modes.inject, scoped => scoped.effect(() => modes.apply(scoped)));\n    } };\n  },\n});\n`;
+const pluginExpressions = names.filter(name => !['desk', 'modes'].includes(name)).map(name => `create_${name}(require${name === 'ledger' ? ', desk.Subscriptions' : ''})`);
+const output = `// Generated from the module factories by scripts/build-client.mjs.\nwindow.__ModuleLoader__.load({\n  id: '@local/dsh-personal-workspace',\n  factory(require) {\n    const workspaceCss = ${JSON.stringify(workspaceCss)};\n    const workspaceNavigation = (${createWorkspaceNavigation.toString()})();\n${factories.join('\n')}\n    const desk = create_desk(require);\n    const modes = create_modes(require);\n    const plugins = [desk, ${pluginExpressions.join(', ')}];\n    return { inject: ['slots', 'locale', 'layout'], apply(ctx) {\n      for (const plugin of plugins) ctx.effect(() => plugin.apply(ctx));\n      ctx.inject(modes.inject, scoped => scoped.effect(() => modes.apply(scoped)));\n    } };\n  },\n});\n`;
 fs.writeFileSync(path.join(root, 'client.js'), output);
 console.log('Built one Client artifact from ' + names.length + ' modules');

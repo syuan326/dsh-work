@@ -17,8 +17,9 @@ function fixture() {
     provide(_name, value) { service = value; return () => {}; },
     storageDomain: { async open(spec) {
       const tables = new Map();
+      let state = spec.global.initial;
       const domain = {
-        closed: false, global: { get: () => structuredClone(spec.global.initial), set: async () => {} },
+        closed: false, global: { get: () => structuredClone(state), set: async value => {state=structuredClone(value);} },
         table(name) {
           if (!tables.has(name)) {
             const rows = new Map();
@@ -82,3 +83,26 @@ for (const path of ['service', 'http']) {
     assert.ok(f.domains.every(domain => domain.closed));
   });
 }
+
+
+test('Host uses the bound route and never streams mail when the prepared model differs', async () => {
+  const f=fixture();
+  const route={provider:'offline',model:'expected'};
+  f.ctx.agentDefaultModel.currentSelection=()=>route;
+  let prepared=0, streamed=0;
+  f.ctx.llm.prepareCall=async config=>{
+    prepared++; assert.equal(config.provider,route.provider); assert.equal(config.model,route.model);
+    return {config:{...config,model:'unexpected'},stream(){streamed++; throw Error('should not stream');}};
+  };
+  await apply(f.ctx);
+  try {
+    const ui={source:'ui'}, id='personal_mail_fixture';
+    await f.domains[0].table('messages').put(id,{id,scope:'personal',body:'fixture',subject:'fixture'});
+    const approved=await f.service.call('personal','settings_save',{options:{analysis_consent:true},analysis_confirmation:{...route,mode:'default'}},ui);
+    assert.equal(approved.analysis.confirmed,true);
+    const r=await f.service.call('personal','analyze',{id},ui);
+    assert.equal(r.error.code,'MODEL_UNAVAILABLE');
+    assert.equal(prepared,1);
+    assert.equal(streamed,0);
+  } finally { await f.dispose(); }
+});

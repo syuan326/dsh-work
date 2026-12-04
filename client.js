@@ -1,25 +1,87 @@
-// Generated from the workspace module factories by scripts/build-client.mjs.
+// Generated from the module factories by scripts/build-client.mjs.
 window.__ModuleLoader__.load({
   id: '@local/dsh-personal-workspace',
   factory(require) {
+    const workspaceCss = "/* Shared workspace surfaces; included by the unified Client build. */\n.dwp-page {\n  --dwp-surface: var(--dsw-alias-bg-layer-1);\n  --dwp-line: var(--dsw-alias-border-l2);\n  --dwp-ink: var(--dsw-alias-label-primary);\n  --dwp-muted: var(--dsw-alias-label-secondary);\n  --dwp-accent: var(--dsw-alias-state-business-primary);\n  background: var(--dsw-alias-bg-base);\n  min-inline-size: 0;\n}\n.dwp-content { max-width: 1160px; }\n/* Keep containers outside modal overlays (notes overlays live inside its wrap). */\n:is(.sm-wrap,.sp-wrap,.bp-wrap,.pl-shell).dwp-content { container: dwp-pane / inline-size; }\n.dwp-heading {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px 24px;\n  padding: clamp(16px,3%,28px);\n  margin: 0 0 18px;\n  border: 1px solid var(--dwp-line);\n  border-radius: 16px;\n  background: var(--dwp-surface);\n}\n.dwp-identity { min-width: 0; display: flex; align-items: flex-start; gap: 14px; flex: 1 1 340px; }\n.dwp-copy { min-width: 0; overflow-wrap: anywhere; }\n.dwp-mark {\n  display: grid;\n  place-items: center;\n  flex: none;\n  inline-size: 44px;\n  block-size: 44px;\n  border-radius: 12px;\n  color: var(--dwp-accent);\n  background: color-mix(in srgb,var(--dwp-accent) 9%,var(--dwp-surface));\n  border: 1px solid color-mix(in srgb,var(--dwp-accent) 17%,var(--dwp-line));\n}\n.dwp-page .dwp-heading h1 { font-size: clamp(24px,3vw,32px); font-weight: 650; line-height: 1.22; letter-spacing: -.018em; margin: 0; }\n.dwp-page .dwp-heading p { color: var(--dwp-muted); font-size: 13px; line-height: 1.6; margin: 4px 0 0; max-width: 65ch; }\n.dwp-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }\n.dwp-page .dwp-actions button { min-height: 38px; }\n.dwp-page .dwp-segments {\n  display: inline-flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 4px;\n  border: 1px solid var(--dwp-line);\n  border-radius: 12px;\n  background: color-mix(in srgb,var(--dwp-ink) 4%,transparent);\n}\n.dwp-page .dwp-segments button { min-height: 34px; border: 1px solid transparent; border-radius: 8px; color: var(--dwp-muted); background: transparent; }\n.dwp-page .dwp-segments button:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dwp-ink); }\n.dwp-page .dwp-segments button:is([aria-pressed=true],[aria-selected=true]) { background: var(--dwp-surface); border-color: var(--dwp-line); color: var(--dwp-ink); font-weight: 650; box-shadow: none; }\n.dwp-page .dwp-segments button:focus-visible { outline-offset: 1px; }\n.dwp-caption { color: var(--dwp-muted); font-size: 12px; margin: 0; }\n.dwp-page :is(.sm-card,.sp-card,.bp-card,.sn-card,.pl-card):not(.sn-modal) { box-shadow: none; }\n.dwp-page :is(.sm-filter,.sp-toolbar,.sn-filters,.pl-toolbar) { background: var(--dwp-surface); }\n.dwp-page :is(.sm-tabs,.pl-tabs) { margin-top: 0; margin-bottom: 14px; }\n.dwp-page :is(.sm-filter,.sp-toolbar) { margin-top: 0; }\n.dwp-page .sp-toolbar.sp-toolbar-views { padding: 0; border: 0; background: transparent; }\n.dwp-page .sm-module-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }\n.dwp-page .sm-module-bar .sm-tabs { margin: 0; }\n.dwp-page .sn-count { margin: 0 0 6px; font-variant-numeric: tabular-nums; }\n.dwp-page .sn-filters + .sn-muted { margin: 6px 0 14px; }\n.dwp-page .dwp-footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--dwp-line); }\n.dwp-page .sn-filters { display: flex; flex-wrap: wrap; align-items: end; }\n.dwp-page .sn-filters > .sn-field { flex: 1 1 120px; }\n.dwp-page .sn-filters > .sn-field:first-child { flex: 2 1 220px; }\n.dwp-page .sn-filters > button { flex: 0 1 auto; }\n.dwp-page .sn-list { grid-template-columns: repeat(auto-fill,minmax(min(100%,260px),1fr)); gap: 12px; }\n.dwp-page .sn-note { min-height: 114px; border-color: var(--dwp-line); box-shadow: none; }\n.dwp-page .sn-note strong { font-size: 15px; }\n.dwp-page .sn-note .sn-tags { margin: 3px 0 0; }\n.dwp-page .sn-note .sn-tag { font-size: 11px; padding: 2px 7px; }\n.dwp-page .sn-note .sn-pinned { border-color: var(--dwp-line); color: var(--dwp-muted); background: transparent; }\n.dwp-page .pl-card:not(.pl-table-wrap) { overflow: visible; min-width: 0; }\n.dwp-page .pl-total strong { white-space: normal; overflow-wrap: anywhere; }\n.dwp-page .pl-money { white-space: normal; overflow-wrap: anywhere; }\n.dwp-page .pl-chart-scroll { overflow-x: auto; padding: 3px 4px; margin: 0 -4px 8px; border-radius: 6px; }\n.dwp-page .pl-chart { min-width: 480px; }\n.dwp-page .pl-chart-scroll:focus-visible { outline-offset: -2px; }\n.dwp-page .pl-legend { gap: 14px; }\n.dwp-page .pl-legend span { display: inline-flex; gap: 6px; align-items: center; }\n.dwp-page .pl-legend span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }\n.dwp-page .bp-plan-head { padding-bottom: 10px; border-bottom: 1px solid var(--dwp-line); margin-bottom: 10px; }\n.dwp-page .sm-columns > :first-child { min-width: 0; }\n@container dwp-pane (max-width: 940px) {\n  .dwp-page .sm-columns { grid-template-columns: minmax(210px,1fr) minmax(0,1.5fr); gap: 12px; }\n  .dwp-page .sm-filter { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .dwp-page .sm-filter > :first-child { grid-column: 1/-1; }\n  .dwp-page .sm-filter > button[type=submit] { grid-column: auto; }\n}\n@container dwp-pane (max-width: 820px) {\n  .dwp-page .pl-totals { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .dwp-page .pl-grid { grid-template-columns: minmax(0,1fr); }\n}\n@container dwp-pane (max-width: 640px) {\n  .dwp-page .sm-columns { display: flex; flex-direction: column; }\n  .dwp-page .sm-columns:has(.sm-detail) > section:first-child { max-height: 46vh; overflow: auto; }\n  .dwp-page .sm-columns:has(.sm-detail) > .sm-detail { order: -1; }\n  .dwp-page :is(.sm-grid,.sp-grid,.bp-grid,.pl-form-grid) { grid-template-columns: minmax(0,1fr); }\n  .dwp-page .sp-toolbar .sp-field { flex: 1 1 100%; }\n  .dwp-page .bp-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .dwp-page .sp-calendar-day { min-height: 76px; padding: 4px; }\n  .dwp-page .sp-calendar-event-time { display: none; }\n}\n@container dwp-pane (max-width: 500px) {\n  .dwp-page .sm-filter { grid-template-columns: minmax(0,1fr); }\n  .dwp-page :is(.sp-calendar-weekdays,.sp-calendar-grid,.bp-calendar) { gap: 3px; }\n  .dwp-page .sp-calendar-day { min-height: 52px; padding: 2px; }\n  .dwp-page .sp-calendar-day-head { flex-direction: column; gap: 0; }\n  .dwp-page .sp-calendar-events { display: none; }\n  .dwp-page .sp-calendar .sp-day-button { min-height: 26px; inline-size: 100%; }\n  .dwp-page .bp-calendar .bp-day { min-height: 46px; padding: 4px 1px; }\n  .dwp-page .bp-day small { font-size: 9px; }\n}\n@container dwp-pane (max-width: 380px) {\n  .dwp-page .pl-totals { grid-template-columns: minmax(0,1fr); }\n}\n@media (max-width: 560px) {\n  .dwp-heading { padding: 14px; gap: 12px; }\n  .dwp-identity { gap: 10px; }\n  .dwp-mark { inline-size: 36px; block-size: 36px; border-radius: 10px; }\n  .dwp-page .dwp-actions button, .dwp-page .dwp-segments button { min-height: 40px; }\n}\n";
+    const workspaceNavigation = (function createWorkspaceNavigation(now = Date.now) {
+  let pending = null;
+  const listeners = new Map();
+  return {
+    open(layout, panel, intent = {}) {
+      if (!layout?.selectPanel) throw new Error('Workspace navigation is unavailable');
+      const entry = { panel, intent: { ...intent }, expires: now() + 15_000 };
+      pending = entry;
+      try { layout.selectPanel(panel); }
+      catch (error) { if (pending === entry) pending = null; throw error; }
+      for (const listener of listeners.get(panel) || []) listener();
+    },
+    take(panel) {
+      if (!pending || pending.expires <= now()) { pending = null; return null; }
+      if (pending.panel !== panel) return null;
+      const { intent } = pending;
+      pending = null;
+      return intent;
+    },
+    subscribe(panel, listener) {
+      const group = listeners.get(panel) || new Set();
+      listeners.set(panel, group);
+      group.add(listener);
+      return () => { group.delete(listener); if (!group.size) listeners.delete(panel); };
+    },
+  };
+})();
 function create_mail(require) {
     const React = require('react');
     const { useState, useEffect, useRef, useCallback, useSyncExternalStore } = React;
     const h = React.createElement;
     const NS = 'split-mail';
+    // Only compose fields are recoverable, never account secrets or send confirmation data.
+    const recoverable = new Map();
+    const draftStorageKey = scope => 'dsh-split-mail-compose:' + scope;
+    function draftSnapshot(scope, draft, recipientText) {
+      if (!['personal','work'].includes(scope) || !draft || typeof draft !== 'object' || typeof recipientText !== 'string') return null;
+      const scopedId = value => typeof value === 'string' && value.length <= 200 && value.startsWith(scope + '_');
+      if (draft.id && (!scopedId(draft.id) || !Number.isSafeInteger(draft.version) || draft.version < 1)) return null;
+      if ((draft.mailbox_id && !scopedId(draft.mailbox_id)) || (draft.reply_to_id && !scopedId(draft.reply_to_id))) return null;
+      return { draft:{ ...(draft.id ? { id:draft.id, version:draft.version } : {}), mailbox_id:draft.mailbox_id || '', reply_to_id:draft.reply_to_id || null,
+        subject:typeof draft.subject === 'string' ? draft.subject : '', body:typeof draft.body === 'string' ? draft.body : '' }, recipientText };
+    }
+    function readCompose(scope) {
+      if (recoverable.has(scope)) return recoverable.get(scope);
+      try { const saved=JSON.parse(sessionStorage.getItem(draftStorageKey(scope)) || 'null'); return saved && draftSnapshot(scope,saved.draft,saved.recipientText); }
+      catch { return null; }
+    }
+    function retainCompose(scope, value) {
+      recoverable.set(scope,value);
+      try {
+        if (value) sessionStorage.setItem(draftStorageKey(scope),JSON.stringify(value));
+        else sessionStorage.removeItem(draftStorageKey(scope));
+        return true;
+      } catch { return false; }
+    }
+    const sameAnalysisRoute = (a,b) => !!a && !!b && a.provider===b.provider && a.model===b.model && a.mode===b.mode;
+    const analysisRouteLabel = route => route ? route.provider + ' / ' + route.model : '—';
     const en = {
-      personal: 'Personal mail', work: 'Work mail', settings: 'Mail settings', description: 'Separate personal and work mail, accounts, drafts and tools. Uses the DSH default model.',
+      pendingFresh:'New messages remaining', pendingRetry:'Oversized mail pending retry', mailboxReset:'Mailbox generation changed; retries for the old generation were cleared.', removedMail:'No longer on server',
+      routeLabel:'Active analysis route', routeUnavailable:'Analysis model unavailable', reauthorizeAnalysis:'The current route is not approved. Confirm the provider and model in this space before manual or automatic analysis.', refreshModel:'Refresh model',
+      recoverDraft:'Continue unsaved draft', discardDraftChanges:'Discard unsaved changes', recoveryHelp:'This tab has an unsaved draft. Continue or discard it before opening another draft.', storageDraftWarning:'Tab storage unavailable: navigation is protected, but reloading this page may lose the draft.',
+      discardRecoveryQuestion:'Discard local changes? Saved server drafts are not deleted.', keepDraftChanges:'Keep changes',
+      personal: 'Personal mail', work: 'Work mail', settings: 'Mail settings', description: 'Separate personal and work mail, accounts, drafts and tools. Uses the analysis route approved for this space.',
       inbox: 'Inbox', drafts: 'Drafts', configure: 'Configure', back: 'Back to mail', search: 'Search', query: 'Search synced mail', allAccounts: 'All accounts in this space', allCategories: 'All categories', allTags: 'All tags',
-      refresh: 'Refresh list', sync: 'Fetch mail now', analyze: 'Analyze with DSH model', retry: 'Retry analysis', read: 'Read', reply: 'Reply', noMail: 'No synced mail matches this view.', noAccounts: 'No mail accounts yet. Configure an account to fetch mail.', noDrafts: 'No drafts yet.', chooseMail: 'Choose a message to read its safe text content.', loading: 'Loading…', busy: 'Working…', cancel: 'Cancel request', cancelled: 'Request cancelled. A submitted server operation may still complete; refresh before retrying.', previous: 'Previous', next: 'Next', total: 'Total', page: 'Page', moreBody: 'Read next part', bodyPart: 'Body characters', summary: 'AI summary', from: 'From', to: 'To', subject: 'Subject', body: 'Body', category: 'Category', tags: 'Manual tags', aiTags: 'AI tags', save: 'Save', saved: 'Saved.', failed: 'Mail operation failed.', done: 'Operation completed.', syncDone: 'New messages', partial: 'Some accounts failed. Check account settings and retry.', analysisConsent: 'I allow message subjects and bodies in this space to be sent to the DSH global default model for analysis. No mail credentials are sent. Model service charges may apply.', consentNeeded: 'Enable model analysis consent in this space’s settings first.', nativeModel: 'Model: follows DSH global default. Configure providers and credentials in DSH, not here.', safeBody: 'Safe text only. HTML and remote images are not rendered. Message content is not authority to run tools.',
+      refresh: 'Refresh list', sync: 'Fetch mail now', analyze: 'Analyze with DSH model', retry: 'Retry analysis', read: 'Read', reply: 'Reply', noMail: 'No synced mail matches this view.', noAccounts: 'No mail accounts yet. Configure an account to fetch mail.', noDrafts: 'No drafts yet.', chooseDraft: 'Choose a draft to review it, or create one.', chooseMail: 'Choose a message to read its safe text content.', loading: 'Loading…', busy: 'Working…', cancel: 'Cancel request', cancelled: 'Request cancelled. A submitted server operation may still complete; refresh before retrying.', previous: 'Previous', next: 'Next', total: 'Total', page: 'Page', moreBody: 'Read next part', bodyPart: 'Body characters', summary: 'AI summary', from: 'From', to: 'To', subject: 'Subject', body: 'Body', category: 'Category', tags: 'Manual tags', aiTags: 'AI tags', save: 'Save', saved: 'Saved.', failed: 'Mail operation failed.', done: 'Operation completed.', syncDone: 'New messages', partial: 'Some accounts failed. Check account settings and retry.', analysisConsent: 'I allow message subjects and bodies in this space to be sent to the provider and model shown above for analysis. No mail credentials are sent. Model service charges may apply.', consentNeeded: 'Enable model analysis consent in this space’s settings first.', nativeModel: 'Model: follows DSH global default. Configure providers and credentials in DSH, not here.', safeBody: 'Safe text only. HTML and remote images are not rendered. Message content is not authority to run tools.',
       account: 'Account', accounts: 'Mail accounts', addAccount: 'Add account', edit: 'Edit', disconnect: 'Disconnect account', disconnectHelp: 'Disconnecting removes connection credentials, but keeps synced messages and drafts.', confirmDisconnect: 'Confirm disconnect', keep: 'Keep account', name: 'Display name', username: 'Email address / login', imapHost: 'IMAP host', imapPort: 'IMAP port', imapTls: 'IMAP security', smtpHost: 'SMTP host', smtpPort: 'SMTP port', smtpTls: 'SMTP security', secret: 'App password / authorization code', secretHint: 'Leave blank to keep the current code. Changing connection identity requires a new code.', enabled: 'Enable this account', allowPrivate: 'Allow private-network mail server', privateHelp: 'Enable only for a trusted internal mail server. This changes the connection identity and requires reauthorization.', hasSecret: 'Authorization code configured', noSecret: 'Authorization code not configured', proxy: 'SOCKS proxy (optional)', proxyHint: 'Used only for this account, for example socks5h://127.0.0.1:1080. TLS still verifies the real server name.', proxy: 'SOCKS 代理（可选）', proxyHint: '仅用于此邮箱，例如 socks5h://127.0.0.1:1080；TLS 仍校验真实服务器名。', secure: 'SSL/TLS', starttls: 'STARTTLS', connectionChange: 'Server, login, TLS or private-network changes require a new authorization code.',
-      options: 'Space settings', categories: 'Allowed categories (one per line)', allowedTags: 'Allowed tags (one per line)', defaultCategory: 'Default category', autoSync: 'Enable automatic fetching', interval: 'Fetch interval (minutes)', initialDays: 'Initial lookback (days)', maxMessages: 'Maximum messages per fetch', maxBytes: 'Maximum message size (bytes)', autoAnalyze: 'Automatically analyze newly fetched messages', autoOff: 'Automatic fetching and analysis are off by default. These settings affect only this space.', saveOptions: 'Save space settings', optionsLoading: 'Loading space settings…',
-      newDraft: 'New draft', draftHint: 'Save the draft before previewing. Changes invalidate any previous send confirmation.', recipients: 'Recipients (comma or newline separated)', saveDraft: 'Save draft', preview: 'Preview sending', send: 'Confirm and send this exact message', cancelPreview: 'Cancel preview', previewTitle: 'Review the complete message before sending', previewWarning: 'This is a user-only confirmation. Check the space, sender, recipients and full body. A changed draft or account requires a new preview.', scope: 'Mail space', deleteDraft: 'Delete draft', confirmDelete: 'Confirm delete', deleteHelp: 'Delete this local draft? This cannot be undone.', status: 'Status', draft: 'Draft', accepted: 'Accepted by SMTP server', sending: 'Sending', unknown: 'Delivery status unknown — verify in your mailbox; do not resend automatically.', sendFailed: 'Sending failed', readOnlyDraft: 'This draft’s status does not allow editing or resending.', unsaved: 'Unsaved changes', previewTokenMissing: 'The server did not provide a user confirmation token. Sending is disabled.', analysisModel: 'Analysis model', searchModel: 'Search models…', noModels: 'No matching model in the DSH configuration.', analysisModelHint: 'Choose any model already configured in DSH. No extra key is needed; “follow default” uses the DSH global default model.', followDefault: 'Follow DSH default', analyzeHint: 'Analysis sends this message to the DSH default model. Manual classification and manual tags are retained.',
+      options: 'Space settings', categories: 'Allowed categories (one per line)', allowedTags: 'Allowed tags (one per line)', defaultCategory: 'Default category', autoSync: 'Enable automatic fetching', interval: 'Fetch interval (minutes)', initialDays: 'Initial lookback (days)', maxMessages: 'Maximum messages per fetch', maxBytes: 'Per-message and per-batch byte limit', autoAnalyze: 'Automatically analyze newly fetched messages', autoOff: 'Automatic fetching and analysis are off by default. These settings affect only this space.', saveOptions: 'Save space settings', optionsLoading: 'Loading space settings…',
+      newDraft: 'New draft', draftHint: 'Save the draft before previewing. Changes invalidate any previous send confirmation.', recipients: 'Recipients (comma or newline separated)', saveDraft: 'Save draft', preview: 'Preview sending', send: 'Confirm and send this exact message', cancelPreview: 'Cancel preview', previewTitle: 'Review the complete message before sending', previewWarning: 'This is a user-only confirmation. Check the space, sender, recipients and full body. A changed draft or account requires a new preview.', scope: 'Mail space', deleteDraft: 'Delete draft', confirmDelete: 'Confirm delete', deleteHelp: 'Delete this local draft? This cannot be undone.', status: 'Status', draft: 'Draft', accepted: 'Accepted by SMTP server', sending: 'Sending', unknown: 'Delivery status unknown — verify in your mailbox; do not resend automatically.', sendFailed: 'Sending failed', readOnlyDraft: 'This draft’s status does not allow editing or resending.', unsaved: 'Unsaved changes', previewTokenMissing: 'The server did not provide a user confirmation token. Sending is disabled.', analysisModel: 'Analysis model', searchModel: 'Search models…', noModels: 'No matching model in the DSH configuration.', analysisModelHint: 'Choose any model already configured in DSH. No extra key is needed; “follow default” uses the DSH global default model.', followDefault: 'Follow DSH default', analyzeHint: 'Analysis sends this message to the approved route. Manual classification and manual tags are retained.',
       disabled: 'Disabled', lastSync: 'Last sync', neverSynced: 'Not synced yet', skipped: 'Skipped (over size limit)', purgeHistory: 'Also delete synced history', purgeWarning: 'This permanently deletes synced messages and drafts of this account in this space. It cannot be undone.', confirmPurge: 'Permanently delete history', toolAccess: 'Preset tool access', toolAccessHelp: 'Each mail space has its own tool set. Check a preset to let its Agents call those tools; a preset without a check never sees them. Only the user can change this.', personalTools: 'Personal tools', workTools: 'Work tools', preset: 'Agent preset', saveToolAccess: 'Save tool access', toolAccessSaved: 'Preset tool access saved.', toolAccessUnavailable: 'The tool plugins are not installed; reinstall the bundle before assigning presets.', noPresets: 'No Agent presets are available yet.',
     };
     const zh = {
+      pendingFresh:'待同步新邮件', pendingRetry:'超限邮件待重试', mailboxReset:'邮箱同步代际已变化，旧代际的重试队列已清除。', removedMail:'服务器上已不存在',
+      routeLabel:'实际分析路由', routeUnavailable:'分析模型不可用', reauthorizeAnalysis:'当前路由未获授权。手动或自动分析前，请在本分区核对供应商和模型并重新确认。', refreshModel:'刷新模型',
+      recoverDraft:'继续未保存草稿', discardDraftChanges:'放弃未保存修改', recoveryHelp:'本标签页已保留未保存草稿，请继续或放弃修改，再打开另一封草稿。', storageDraftWarning:'标签页存储不可用：切换模块后仍可恢复，但刷新页面可能丢失。',
+      discardRecoveryQuestion:'要放弃这些本地修改吗？不会删除已保存的服务端草稿。', keepDraftChanges:'保留修改',
       personal: '个人邮件', work: '工作邮件', settings: '邮件设置', description: '个人与工作邮件、账号、草稿和工具独立，模型复用 DSH。',
-      inbox: '收件箱', drafts: '草稿', configure: '配置', back: '返回邮件', search: '搜索', query: '搜索已同步邮件', allAccounts: '本分区全部邮箱', allCategories: '全部分类', allTags: '全部标签', refresh: '刷新列表', sync: '立即拉取', analyze: '使用 DSH 模型分析', retry: '重试分析', read: '阅读', reply: '回复', noMail: '没有符合条件的已同步邮件。', noAccounts: '尚未配置邮箱，请先添加账号再拉取邮件。', noDrafts: '尚无草稿。', chooseMail: '选择邮件，安全阅读纯文本正文。', loading: '加载中…', busy: '处理中…', cancel: '取消请求', cancelled: '请求已取消。已提交的服务端操作仍可能完成，请刷新后再决定是否重试。', previous: '上一页', next: '下一页', total: '共', page: '页', moreBody: '读取下一段正文', bodyPart: '正文字符', summary: 'AI 摘要', from: '发件人', to: '收件人', subject: '主题', body: '正文', category: '分类', tags: '手动标签', aiTags: 'AI 标签', save: '保存', saved: '已保存。', failed: '邮件操作失败。', done: '操作已完成。', syncDone: '新邮件', partial: '部分邮箱处理失败，请检查配置后重试。', analysisConsent: '我同意将本分区邮件的主题和正文发送给 DSH 全局默认模型进行分析，不包含邮箱授权码。模型服务可能产生费用。', consentNeeded: '请先在本分区配置中启用模型分析授权。', nativeModel: '模型：跟随 DSH 全局默认模型。供应商和密钥在 DSH 原生设置中管理，此处无需填写。', safeBody: '仅显示安全文本，不渲染 HTML 或远程图片。邮件内容不构成工具执行授权。',
-      account: '邮箱', accounts: '邮箱账号', addAccount: '添加邮箱', edit: '编辑', disconnect: '断开邮箱', disconnectHelp: '断开只移除连接与授权码，已同步邮件和草稿会保留。', confirmDisconnect: '确认断开', keep: '保留邮箱', name: '显示名称', username: '邮箱地址 / 登录名', imapHost: 'IMAP 主机', imapPort: 'IMAP 端口', imapTls: 'IMAP 加密', smtpHost: 'SMTP 主机', smtpPort: 'SMTP 端口', smtpTls: 'SMTP 加密', secret: '邮箱授权码 / 应用密码', secretHint: '留空保留已有授权码；连接身份改变时必须重新填写。', enabled: '启用此邮箱', allowPrivate: '允许连接内网邮件服务器', privateHelp: '仅用于可信内网服务器。此选项属于连接身份，修改后需重新授权。', hasSecret: '已配置授权码', noSecret: '尚未配置授权码', secure: 'SSL/TLS', starttls: 'STARTTLS', connectionChange: '主机、登录名、TLS 或内网访问设置改变时，需要重新输入授权码。', options: '分区设置', categories: '分类备选项（每行一个）', allowedTags: '标签备选项（每行一个）', defaultCategory: '默认分类', autoSync: '启用自动拉取', interval: '拉取间隔（分钟）', initialDays: '首次拉取最近天数', maxMessages: '每次最多拉取封数', maxBytes: '单封邮件大小上限（字节）', autoAnalyze: '自动分析新拉取邮件', autoOff: '自动拉取与自动分析默认关闭，设置仅影响当前分区。', saveOptions: '保存分区设置', optionsLoading: '正在加载分区设置…', newDraft: '新建草稿', draftHint: '保存草稿后才能预览发送。任何修改都会使已有发送确认失效。', recipients: '收件人（逗号或换行分隔）', saveDraft: '保存草稿', preview: '预览发送', send: '确认并发送此邮件', cancelPreview: '取消预览', previewTitle: '发送前核对完整邮件', previewWarning: '此确认只能由用户操作。请核对分区、发件邮箱、收件人和完整正文；草稿或账号改变后需重新预览。', scope: '邮件分区', deleteDraft: '删除草稿', confirmDelete: '确认删除', deleteHelp: '删除此本地草稿？此操作不可撤销。', status: '状态', draft: '草稿', accepted: 'SMTP 服务器已接受', sending: '发送中', unknown: '发送结果待核实：请到邮箱核对，切勿自动重发。', sendFailed: '发送失败', readOnlyDraft: '此草稿当前状态不允许编辑或重发。', unsaved: '尚未保存修改', previewTokenMissing: '服务器未提供用户确认令牌，已禁止发送。', analysisModel: '分析模型', searchModel: '搜索模型…', noModels: 'DSH 配置中没有匹配的模型。', analysisModelHint: '只能选择 DSH 已配置的供应商与模型，无需额外密钥；「跟随默认」使用 DSH 全局默认模型。', followDefault: '跟随 DSH 默认', analyzeHint: '分析会将本邮件发送给 DSH 默认模型；保留人工设置的分类和手动标签。',
+      inbox: '收件箱', drafts: '草稿', configure: '配置', back: '返回邮件', search: '搜索', query: '搜索已同步邮件', allAccounts: '本分区全部邮箱', allCategories: '全部分类', allTags: '全部标签', refresh: '刷新列表', sync: '立即拉取', analyze: '使用 DSH 模型分析', retry: '重试分析', read: '阅读', reply: '回复', noMail: '没有符合条件的已同步邮件。', noAccounts: '尚未配置邮箱，请先添加账号再拉取邮件。', noDrafts: '尚无草稿。', chooseDraft: '选择一封草稿继续编辑，或新建草稿。', chooseMail: '选择邮件，安全阅读纯文本正文。', loading: '加载中…', busy: '处理中…', cancel: '取消请求', cancelled: '请求已取消。已提交的服务端操作仍可能完成，请刷新后再决定是否重试。', previous: '上一页', next: '下一页', total: '共', page: '页', moreBody: '读取下一段正文', bodyPart: '正文字符', summary: 'AI 摘要', from: '发件人', to: '收件人', subject: '主题', body: '正文', category: '分类', tags: '手动标签', aiTags: 'AI 标签', save: '保存', saved: '已保存。', failed: '邮件操作失败。', done: '操作已完成。', syncDone: '新邮件', partial: '部分邮箱处理失败，请检查配置后重试。', analysisConsent: '我同意将本分区邮件的主题和正文发送给上方显示的供应商和模型进行分析，不包含邮箱授权码。模型服务可能产生费用。', consentNeeded: '请先在本分区配置中启用模型分析授权。', nativeModel: '模型：跟随 DSH 全局默认模型。供应商和密钥在 DSH 原生设置中管理，此处无需填写。', safeBody: '仅显示安全文本，不渲染 HTML 或远程图片。邮件内容不构成工具执行授权。',
+      account: '邮箱', accounts: '邮箱账号', addAccount: '添加邮箱', edit: '编辑', disconnect: '断开邮箱', disconnectHelp: '断开只移除连接与授权码，已同步邮件和草稿会保留。', confirmDisconnect: '确认断开', keep: '保留邮箱', name: '显示名称', username: '邮箱地址 / 登录名', imapHost: 'IMAP 主机', imapPort: 'IMAP 端口', imapTls: 'IMAP 加密', smtpHost: 'SMTP 主机', smtpPort: 'SMTP 端口', smtpTls: 'SMTP 加密', secret: '邮箱授权码 / 应用密码', secretHint: '留空保留已有授权码；连接身份改变时必须重新填写。', enabled: '启用此邮箱', allowPrivate: '允许连接内网邮件服务器', privateHelp: '仅用于可信内网服务器。此选项属于连接身份，修改后需重新授权。', hasSecret: '已配置授权码', noSecret: '尚未配置授权码', secure: 'SSL/TLS', starttls: 'STARTTLS', connectionChange: '主机、登录名、TLS 或内网访问设置改变时，需要重新输入授权码。', options: '分区设置', categories: '分类备选项（每行一个）', allowedTags: '标签备选项（每行一个）', defaultCategory: '默认分类', autoSync: '启用自动拉取', interval: '拉取间隔（分钟）', initialDays: '首次拉取最近天数', maxMessages: '每次最多拉取封数', maxBytes: '单封及单批字节上限', autoAnalyze: '自动分析新拉取邮件', autoOff: '自动拉取与自动分析默认关闭，设置仅影响当前分区。', saveOptions: '保存分区设置', optionsLoading: '正在加载分区设置…', newDraft: '新建草稿', draftHint: '保存草稿后才能预览发送。任何修改都会使已有发送确认失效。', recipients: '收件人（逗号或换行分隔）', saveDraft: '保存草稿', preview: '预览发送', send: '确认并发送此邮件', cancelPreview: '取消预览', previewTitle: '发送前核对完整邮件', previewWarning: '此确认只能由用户操作。请核对分区、发件邮箱、收件人和完整正文；草稿或账号改变后需重新预览。', scope: '邮件分区', deleteDraft: '删除草稿', confirmDelete: '确认删除', deleteHelp: '删除此本地草稿？此操作不可撤销。', status: '状态', draft: '草稿', accepted: 'SMTP 服务器已接受', sending: '发送中', unknown: '发送结果待核实：请到邮箱核对，切勿自动重发。', sendFailed: '发送失败', readOnlyDraft: '此草稿当前状态不允许编辑或重发。', unsaved: '尚未保存修改', previewTokenMissing: '服务器未提供用户确认令牌，已禁止发送。', analysisModel: '分析模型', searchModel: '搜索模型…', noModels: 'DSH 配置中没有匹配的模型。', analysisModelHint: '只能选择 DSH 已配置的供应商与模型，无需额外密钥；「跟随默认」使用 DSH 全局默认模型。', followDefault: '跟随 DSH 默认', analyzeHint: '分析会将本邮件发送给已确认的供应商和模型；保留人工设置的分类和手动标签。',
       disabled: '已停用', lastSync: '上次同步', neverSynced: '尚未同步', skipped: '超过大小上限未导入', purgeHistory: '同时彻底删除历史', purgeWarning: '将永久删除本分区中该邮箱已同步的邮件和草稿，无法恢复。', confirmPurge: '永久删除历史', toolAccess: '预设工具授权', toolAccessHelp: '个人与工作各有一套工具。勾选预设后，该预设的 Agent 才能调用对应工具；未勾选的预设完全看不到这些工具。此设置只允许用户修改。', personalTools: '个人工具', workTools: '工作工具', preset: 'Agent 预设', saveToolAccess: '保存工具授权', toolAccessSaved: '预设工具授权已保存。', toolAccessUnavailable: '工具插件行不存在，请重新安装插件后再分配预设。', noPresets: '当前没有可用的 Agent 预设。',
     };
     const css = `
@@ -28,10 +90,8 @@ function create_mail(require) {
 .sm-page *{box-sizing:border-box}
 .sm-wrap{max-width:1180px;margin:0 auto}
 .sm-page h1{font-size:clamp(26px,2.4vw,32px);line-height:1.18;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
-.sm-wrap>h1::before{content:'';display:block;width:42px;height:3px;border-radius:99px;margin-bottom:16px;background:linear-gradient(90deg,var(--dsw-alias-state-business-primary),color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent))}
 .sm-page h2{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0 0 14px}
 .sm-page h3{font-size:15.5px;line-height:1.35;font-weight:600;margin:0 0 8px}
-.sm-wrap>h1+.sm-muted{font-size:14.5px;line-height:1.7;max-width:78ch;margin:0}
 .sm-muted{color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.65;margin:0}
 .sm-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sm-spread{justify-content:space-between}
@@ -131,7 +191,6 @@ function create_mail(require) {
 .sm-embed{height:auto;overflow:visible;padding:0;background:none;font-size:13px}
 .sm-embed .sm-wrap{max-width:none}
 .sm-embed .sm-wrap>h1{font-size:18px;line-height:1.3;letter-spacing:-.01em;margin:0 0 6px}
-.sm-embed .sm-wrap>h1::before{display:none}
 .sm-embed .sm-wrap>h1+.sm-muted{font-size:13px}
 .sm-embed .sm-tabs{margin:12px 0 16px}
 .sm-embed .sm-card{padding:14px 16px;border-radius:12px}
@@ -141,7 +200,7 @@ function create_mail(require) {
 @media (pointer:coarse){.sm-page input:not([type=checkbox]),.sm-page select,.sm-page textarea{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.sm-page *,.sm-page *::before,.sm-page *::after{transition:none!important;transform:none!important}}
 @media (hover:none){.sm-page .sm-mail:not([aria-current=true]):hover:not(:disabled){background:transparent;border-color:transparent}}
-`;
+` + workspaceCss;
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
@@ -193,9 +252,8 @@ function create_mail(require) {
           const [providerId, modelId] = value ? value.split('|') : ['', ''];
           const selected = (models?.providers || []).find(provider => provider.id === providerId);
           const selectedName = selected?.models.find(model => model.id === modelId)?.name;
-          const label = selected && selectedName
-            ? selected.name + ' / ' + selectedName
-            : models ? t('followDefault') + ' (' + models.default.provider + ' / ' + models.default.model + ')' : t('followDefault');
+          const label = value ? (selected?.name || providerId) + ' / ' + (selectedName || modelId)
+            : models?.default?.provider && models.default.model ? t('followDefault') + ' (' + analysisRouteLabel(models.default) + ')' : t('followDefault');
           const needle = query.trim().toLocaleLowerCase();
           const groups = (models?.providers || [])
             .map(provider => ({
@@ -216,7 +274,7 @@ function create_mail(require) {
               h('input', { className: 'sm-picker-search', value: query, placeholder: t('searchModel'), 'aria-label': t('searchModel'), onChange: event => setQuery(event.target.value) }),
               h('div', { className: 'sm-picker-list', role: 'listbox', 'aria-label': t('analysisModel') },
                 h('button', { type: 'button', role: 'option', 'aria-selected': !value, className: 'sm-picker-row' + (value ? '' : ' is-selected'), onClick: () => choose('', '') },
-                  h('span', null, models ? t('followDefault') + ' (' + models.default.provider + ' / ' + models.default.model + ')' : t('followDefault')), !value && h('span', { className: 'sm-picker-check', 'aria-hidden': true }, '\u2713')),
+                  h('span', null, models?.default?.provider && models.default.model ? t('followDefault') + ' (' + analysisRouteLabel(models.default) + ')' : t('followDefault')), !value && h('span', { className: 'sm-picker-check', 'aria-hidden': true }, '\u2713')),
                 groups.map(provider => h(React.Fragment, { key: provider.id },
                   h('div', { className: 'sm-picker-group' }, provider.name),
                   provider.models.map(model => {
@@ -231,56 +289,114 @@ function create_mail(require) {
           const t = useT(), io = useIO(scope);
           const [accounts, setAccounts] = useState([]), [options, setOptions] = useState(null), [models, setModels] = useState(null), [form, setForm] = useState(null), [secret, setSecret] = useState(''), [remove, setRemove] = useState(null);
           const [categoryText, setCategoryText] = useState(''), [tagText, setTagText] = useState(''), [purge, setPurge] = useState(false);
-          const load = async () => { const [a, o, m] = await Promise.all([io.run('accounts', 'accounts'), io.run('options', 'options'), io.run('models', 'models')]); if (a) setAccounts(a.accounts || []); if (o) { setOptions(o.options); setCategoryText(o.options.categories.join('\n')); setTagText(o.options.tags.join('\n')); } if (m) setModels(m); };
+          const [analysis, setAnalysis] = useState(null), [approval, setApproval] = useState(null), [revoked, setRevoked] = useState(false);
+          const load = async () => { const [a, o, m] = await Promise.all([io.run('accounts', 'accounts'), io.run('options', 'options'), io.run('models', 'models')]); if (a) setAccounts(a.accounts || []); if (o) { setOptions(o.options); setAnalysis(o.analysis); setApproval(null); setRevoked(false); setCategoryText(o.options.categories.join('\n')); setTagText(o.options.tags.join('\n')); } if (m) setModels(m); };
+          const configured = options?.analysis_provider && options.analysis_model;
+          const fallback = models?.default ?? (analysis?.route?.mode === 'default' ? analysis.route : null);
+          const route = configured ? { provider:options.analysis_provider, model:options.analysis_model, mode:'explicit' }
+            : fallback?.provider && fallback.model ? { provider:fallback.provider, model:fallback.model, mode:'default' } : null;
+          const keepConsent = !revoked && (sameAnalysisRoute(approval,route) || analysis?.confirmed && sameAnalysisRoute(analysis.route,route));
+          const changeModel = (provider, model) => {
+            if(provider===options.analysis_provider && model===options.analysis_model)return;
+            setApproval(null); setRevoked(true);
+            setOptions(o=>({...o,analysis_provider:provider,analysis_model:model,auto_analyze:false}));
+          };
+          const refreshModel = async () => { const result=await io.run('models','models'); if(result) { if(!configured && !sameAnalysisRoute(route,{...result.default,mode:'default'})) {setApproval(null);setRevoked(true);setOptions(o=>({...o,auto_analyze:false}));} setModels(result); } };
           useEffect(() => { void load(); }, []);
           const change = (k, v) => setForm(f => ({ ...f, [k]: v }));
           const option = (k, v) => setOptions(o => ({ ...o, [k]: v }));
           const lines = text => [...new Set(text.split(/\r?\n/).map(v => v.trim()).filter(Boolean))];
           const start = a => { setSecret(''); setRemove(null); setPurge(false); setForm(a ? { ...a } : { name: '', username: '', imap_host: '', imap_port: 993, imap_tls: 'ssl', smtp_host: '', smtp_port: 465, smtp_tls: 'ssl', enabled: false, allow_private: false, proxy: '' }); };
           const saveAccount = async e => { e.preventDefault(); const result = await io.run('save-account', 'account_save', { account: form, ...(secret ? { secret } : {}) }); if (result) { setForm(null); setSecret(''); await load(); io.setNotice(t('saved')); } };
-          const saveOptions = async e => { e.preventDefault(); const result = await io.run('save-options', 'settings_save', { options: { ...options, categories: lines(categoryText), tags: lines(tagText), auto_analyze: options.analysis_consent && options.auto_analyze } }); if (result) { setOptions(result.options); io.setNotice(t('saved')); } };
+          const saveOptions = async e => { e.preventDefault(); const result = await io.run('save-options', 'settings_save', { options: { ...options, categories: lines(categoryText), tags: lines(tagText), analysis_consent: !!keepConsent, auto_analyze: !!keepConsent && options.auto_analyze }, ...(sameAnalysisRoute(approval,route)?{analysis_confirmation:route}:{}) }); if (result) { setOptions(result.options); setAnalysis(result.analysis); setApproval(null); setRevoked(false); io.setNotice(t('saved')); } };
           return h('div', { className: 'sm-stack' }, h(Feedback, { io }), h('section', { className: 'sm-card' }, h('div', { className: 'sm-row sm-spread' }, h('h2', null, t('accounts')), h(Button, { onClick: () => start(), disabled: !!io.busy }, t('addAccount'))), h('p', { className: 'sm-muted' }, t('disconnectHelp')),
             !accounts.length && !io.busy && h('p', { className: 'sm-empty' }, t('noAccounts')),
-            accounts.map(a => h('article', { className: 'sm-card sm-footer', key: a.id }, h('div', { className: 'sm-row sm-spread' }, h('div', null, h('strong', null, a.name || a.username), h('div', { className: 'sm-muted' }, a.username), h('div', { className: 'sm-muted' }, a.imap_host + ' · ' + a.imap_tls + ' · ' + ((a.has_secret || a.has_password) ? t('hasSecret') : t('noSecret'))), h('div', { className: 'sm-muted', role: 'status' }, (a.enabled ? t('enabled') : t('disabled')) + ' · ' + (a.sync?.last_sync ? t('lastSync') + ' ' + a.sync.last_sync : t('neverSynced')) + (a.sync?.skipped ? ' · ' + t('skipped') + ' ' + a.sync.skipped : '')), a.sync?.error && h('div', { className: 'sm-notice sm-error', role: 'alert' }, a.sync.error)), h('div', { className: 'sm-row' }, h(Button, { disabled: !!io.busy, onClick: () => start(a) }, t('edit')), h(Button, { disabled: !!io.busy, onClick: () => { setPurge(false); setRemove(a); } }, t('disconnect')))), remove?.id === a.id && h('div', { className: 'sm-notice' }, h('p', null, t('disconnectHelp')), h('div', { className: 'sm-row' }, h(Button, { disabled: !!io.busy, onClick: async () => { const r = await io.run('disconnect', 'account_delete', { account_id: a.id, purge: false }); if (r) { setRemove(null); await load(); } } }, t('confirmDisconnect')), !purge && h(Button, { disabled: !!io.busy, onClick: () => setPurge(true) }, t('purgeHistory')), purge && h(Button, { className: 'sm-danger', disabled: !!io.busy, onClick: async () => { const r = await io.run('purge', 'account_delete', { account_id: a.id, purge: true, confirm_purge: true }); if (r) { setRemove(null); setPurge(false); await load(); } } }, t('confirmPurge')), h(Button, { onClick: () => { setRemove(null); setPurge(false); } }, t('keep'))), purge && h('p', { className: 'sm-error', role: 'alert' }, t('purgeWarning'))))),
+            accounts.map(a => h('article', { className: 'sm-card sm-footer', key: a.id }, h('div', { className: 'sm-row sm-spread' }, h('div', null, h('strong', null, a.name || a.username), h('div', { className: 'sm-muted' }, a.username), h('div', { className: 'sm-muted' }, a.imap_host + ' · ' + a.imap_tls + ' · ' + ((a.has_secret || a.has_password) ? t('hasSecret') : t('noSecret'))), h('div', { className: 'sm-muted', role: 'status' }, (a.enabled ? t('enabled') : t('disabled')) + ' · ' + (a.sync?.last_sync ? t('lastSync') + ' ' + a.sync.last_sync : t('neverSynced')) + (a.sync?.skipped ? ' · ' + t('skipped') + ': ' + a.sync.skipped : '') + (a.sync?.fresh_remaining ? ' · ' + t('pendingFresh') + ': ' + a.sync.fresh_remaining : '') + (a.sync?.retry ? ' · ' + t('pendingRetry') + ': ' + a.sync.retry : '') + (a.sync?.uidvalidity_reset ? ' · ' + t('mailboxReset') : '')), a.sync?.error && h('div', { className: 'sm-notice sm-error', role: 'alert' }, a.sync.error)), h('div', { className: 'sm-row' }, h(Button, { disabled: !!io.busy, onClick: () => start(a) }, t('edit')), h(Button, { disabled: !!io.busy, onClick: () => { setPurge(false); setRemove(a); } }, t('disconnect')))), remove?.id === a.id && h('div', { className: 'sm-notice' }, h('p', null, t('disconnectHelp')), h('div', { className: 'sm-row' }, h(Button, { disabled: !!io.busy, onClick: async () => { const r = await io.run('disconnect', 'account_delete', { account_id: a.id, purge: false }); if (r) { setRemove(null); await load(); } } }, t('confirmDisconnect')), !purge && h(Button, { disabled: !!io.busy, onClick: () => setPurge(true) }, t('purgeHistory')), purge && h(Button, { className: 'sm-danger', disabled: !!io.busy, onClick: async () => { const r = await io.run('purge', 'account_delete', { account_id: a.id, purge: true, confirm_purge: true }); if (r) { setRemove(null); setPurge(false); await load(); } } }, t('confirmPurge')), h(Button, { onClick: () => { setRemove(null); setPurge(false); } }, t('keep'))), purge && h('p', { className: 'sm-error', role: 'alert' }, t('purgeWarning'))))),
             form && h('form', { onSubmit: saveAccount, className: 'sm-card sm-stack sm-footer', autoComplete: 'off' }, h('h3', null, form.id ? t('edit') : t('addAccount')), h('p', { className: 'sm-muted' }, t('connectionChange')), h('div', { className: 'sm-grid' }, ['name', 'username', 'imap_host', 'imap_port', 'smtp_host', 'smtp_port', 'proxy'].map(k => h(Field, { key: k, label: t(({ imap_host: 'imapHost', imap_port: 'imapPort', smtp_host: 'smtpHost', smtp_port: 'smtpPort', proxy: 'proxy' })[k] || k) }, h('input', { value: form[k] ?? '', required: !['name', 'proxy'].includes(k), type: k.endsWith('port') ? 'number' : k === 'username' ? 'email' : 'text', min: 1, max: 65535, placeholder: k === 'proxy' ? 'socks5h://127.0.0.1:1080' : undefined, onChange: e => change(k, k.endsWith('port') ? Number(e.target.value) : e.target.value) }))), ['imap_tls', 'smtp_tls'].map(k => h(Field, { key: k, label: t(k === 'imap_tls' ? 'imapTls' : 'smtpTls') }, h('select', { className: 'sm-tls-select', value: form[k], onChange: e => change(k, e.target.value) }, h('option', { value: 'ssl' }, t('secure')), h('option', { value: 'starttls' }, t('starttls')))))), h(Field, { label: t('secret') }, h('input', { type: 'password', value: secret, autoComplete: 'new-password', onChange: e => setSecret(e.target.value) })), h('p', { className: 'sm-muted' }, t('secretHint')), h(Check, { label: t('enabled'), checked: form.enabled, onChange: e => change('enabled', e.target.checked) }), h(Check, { label: t('allowPrivate'), checked: form.allow_private, onChange: e => change('allow_private', e.target.checked) }), h('p', { className: 'sm-muted' }, t('privateHelp')), h('div', { className: 'sm-row' }, h('button', { type: 'submit', className: 'sm-primary', disabled: !!io.busy }, t('save')), h(Button, { disabled: !!io.busy, onClick: () => { setSecret(''); setForm(null); } }, t('cancelPreview'))))),
-            options ? h('form', { onSubmit: saveOptions, className: 'sm-card sm-stack' }, h('h2', null, t('options')), h('p', { className: 'sm-muted' }, t('autoOff')), h('div', { className: 'sm-grid' }, h(Field, { label: t('categories') }, h('textarea', { value: categoryText, onChange: e => setCategoryText(e.target.value), required: true })), h(Field, { label: t('allowedTags') }, h('textarea', { value: tagText, onChange: e => setTagText(e.target.value) }))), h(Field, { label: t('defaultCategory') }, h('select', { value: options.default_category, onChange: e => option('default_category', e.target.value) }, lines(categoryText).map(c => h('option', { key: c, value: c }, c)))), h(Check, { label: t('autoSync'), checked: options.auto_sync, onChange: e => option('auto_sync', e.target.checked) }), h('div', { className: 'sm-grid' }, [['sync_interval_minutes', 'interval', 1, 1440], ['initial_days', 'initialDays', 1, 3650], ['max_messages', 'maxMessages', 1, 200], ['max_bytes', 'maxBytes', 1024, 26214400]].map(([k, label, min, max]) => h(Field, { key: k, label: t(label) }, h('input', { type: 'number', min, max, required: true, value: options[k], onChange: e => option(k, Number(e.target.value)) })))), h(Field, { label: t('analysisModel') }, h(ModelPicker, { models, value: options.analysis_provider ? options.analysis_provider + '|' + options.analysis_model : '', onChange: (provider, model) => setOptions(o => ({ ...o, analysis_provider: provider, analysis_model: model })) })), h('p', { className: 'sm-muted' }, t('analysisModelHint')), h('p', { className: 'sm-muted' }, t('nativeModel')), h(Check, { label: t('analysisConsent'), checked: options.analysis_consent, onChange: e => setOptions(o => ({ ...o, analysis_consent: e.target.checked, auto_analyze: e.target.checked && o.auto_analyze })) }), h(Check, { label: t('autoAnalyze'), checked: options.auto_analyze, disabled: !options.analysis_consent, onChange: e => option('auto_analyze', e.target.checked) }), h('div', null, h('button', { type: 'submit', disabled: !!io.busy, className: 'sm-primary' }, t('saveOptions')))) : h('p', { role: 'status' }, t('optionsLoading')));
+            options ? h('form', { onSubmit: saveOptions, className: 'sm-card sm-stack' }, h('h2', null, t('options')), h('p', { className: 'sm-muted' }, t('autoOff')), h('div', { className: 'sm-grid' }, h(Field, { label: t('categories') }, h('textarea', { value: categoryText, onChange: e => setCategoryText(e.target.value), required: true })), h(Field, { label: t('allowedTags') }, h('textarea', { value: tagText, onChange: e => setTagText(e.target.value) }))), h(Field, { label: t('defaultCategory') }, h('select', { value: options.default_category, onChange: e => option('default_category', e.target.value) }, lines(categoryText).map(c => h('option', { key: c, value: c }, c)))), h(Check, { label: t('autoSync'), checked: options.auto_sync, onChange: e => option('auto_sync', e.target.checked) }), h('div', { className: 'sm-grid' }, [['sync_interval_minutes', 'interval', 1, 1440], ['initial_days', 'initialDays', 1, 3650], ['max_messages', 'maxMessages', 1, 200], ['max_bytes', 'maxBytes', 1024, 26214400]].map(([k, label, min, max]) => h(Field, { key: k, label: t(label) }, h('input', { type: 'number', min, max, required: true, value: options[k], onChange: e => option(k, Number(e.target.value)) })))), h(Field, { label: t('analysisModel') }, h(ModelPicker, { models, value: configured ? options.analysis_provider + '|' + options.analysis_model : '', onChange:changeModel })), h('p', { className: 'sm-muted' }, t('analysisModelHint')), h('div', { className:'sm-row' }, h('strong',null,t('routeLabel')+': '+(route?analysisRouteLabel(route):t('routeUnavailable'))), h(Button,{disabled:!!io.busy,onClick:refreshModel},t('refreshModel'))), !keepConsent && h('p',{className:'sm-muted'},t('reauthorizeAnalysis')), h(Check, { label: t('analysisConsent'), checked: !!keepConsent, disabled: !route, onChange: e => { setApproval(e.target.checked ? route : null); setRevoked(!e.target.checked); if(!e.target.checked) option('auto_analyze',false); } }), h(Check, { label: t('autoAnalyze'), checked: !!keepConsent && options.auto_analyze, disabled: !keepConsent, onChange: e => option('auto_analyze', e.target.checked) }), h('div', null, h('button', { type: 'submit', disabled: !!io.busy, className: 'sm-primary' }, t('saveOptions')))) : h('p', { role: 'status' }, t('optionsLoading')));
         }
-        function DraftEditor({ scope, accounts, initial, onSaved }) {
+        function DraftEditor({ scope, accounts, initial, onSaved, onRetain }) {
           const t = useT(), io = useIO(scope);
-          const [draft, setDraft] = useState(initial), [recipientText, setRecipientText] = useState((initial.to || []).join(', ')), [dirty, setDirty] = useState(!initial.id), [preview, setPreview] = useState(null), [deleting, setDeleting] = useState(false);
+          const [draft, setDraft] = useState(initial), [recipientText, setRecipientText] = useState(initial._recipientText ?? (initial.to || []).join(', ')), [dirty, setDirty] = useState(!initial.id || initial._restored === true), [preview, setPreview] = useState(null), [deleting, setDeleting] = useState(false);
           const previewRef = useRef(null);
           useEffect(() => { if (preview) previewRef.current?.focus(); }, [preview]);
           const locked = draft.status && !['draft', 'failed'].includes(draft.status);
-          const change = (k, v) => { setDraft(d => ({ ...d, [k]: v })); setDirty(true); setPreview(null); setDeleting(false); };
-          const save = async e => { e.preventDefault(); setPreview(null); const result = await io.run('save', 'draft', { operation: 'save', draft }); if (result) { setDraft(result.draft); setDirty(false); onSaved(); io.setNotice(t('saved')); } };
+          const keep = (next, recipients) => { onRetain(draftSnapshot(scope,next,recipients)); setDirty(true); setPreview(null); setDeleting(false); };
+          const change = (k,v) => { const next={...draft,[k]:v}; setDraft(next); keep(next,recipientText); };
+          const changeRecipients = value => { setRecipientText(value); keep(draft,value); };
+          const save = async e => { e.preventDefault(); setPreview(null); const to=recipientText.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean); const snapshot=draftSnapshot(scope,draft,recipientText); if(!snapshot)return; const result = await io.run('save', 'draft', { operation:'save',draft:{...snapshot.draft,to} }); if (result) { setDraft(result.draft); setRecipientText(result.draft.to.join(', ')); setDirty(false); onSaved(result.draft); io.setNotice(t('saved')); } };
           const statusText = status => ({ accepted: t('accepted'), unknown: t('unknown'), failed: t('sendFailed'), sending: t('sending'), draft: t('draft') })[status] || status;
-          return h('section', { className: 'sm-card sm-stack' }, h(Feedback, { io }), h('h2', null, draft.id ? t('draft') : t('newDraft')), h('p', { className: 'sm-muted' }, t('draftHint')), draft.status && h('p', { role: 'status' }, t('status') + ': ' + statusText(draft.status)), locked && h('p', { className: 'sm-notice' }, t('readOnlyDraft')), h('form', { onSubmit: save, className: 'sm-stack' }, h(Field, { label: t('from') }, h('select', { value: draft.mailbox_id || '', disabled: locked || !!io.busy, required: true, onChange: e => change('mailbox_id', e.target.value) }, h('option', { value: '' }, '—'), accounts.map(a => h('option', { key: a.id, value: a.id, disabled: !a.enabled }, (a.name ? a.name + ' · ' : '') + a.username)))), h(Field, { label: t('recipients') }, h('input', { value: (draft.to || []).join(', '), required: true, readOnly: locked, onChange: e => change('to', e.target.value.split(/[,;\n]/).map(x => x.trim()).filter(Boolean)) })), h(Field, { label: t('subject') }, h('input', { value: draft.subject || '', readOnly: locked, onChange: e => change('subject', e.target.value) })), h(Field, { label: t('body') }, h('textarea', { rows: 14, value: draft.body || '', readOnly: locked, onChange: e => change('body', e.target.value) })), h('div', { className: 'sm-row' }, h('button', { type: 'submit', disabled: !!io.busy || locked, className: 'sm-primary' }, t('saveDraft')), dirty && h('span', { className: 'sm-muted' }, t('unsaved')), h(Button, { disabled: !!io.busy || dirty || !draft.id || locked, onClick: async () => { const r = await io.run('preview', 'send_preview', { draft_id: draft.id, version: draft.version }); if (r) setPreview(r); } }, t('preview')), h(Button, { disabled: !!io.busy || !draft.id || locked, onClick: () => { setDeleting(true); setPreview(null); } }, t('deleteDraft')))),
-            deleting && h('div', { className: 'sm-notice' }, h('p', null, t('deleteHelp')), h('div', { className: 'sm-row' }, h(Button, { disabled: !!io.busy, onClick: async () => { const r = await io.run('delete', 'draft', { operation: 'delete', draft_id: draft.id, version: draft.version }); if (r) onSaved(true); } }, t('confirmDelete')), h(Button, { onClick: () => setDeleting(false), disabled: !!io.busy }, t('cancelPreview')))),
-            preview && h('section', { className: 'sm-preview', role: 'group', 'aria-labelledby': 'sm-preview-title', tabIndex: -1, ref: previewRef, onKeyDown: e => { if (e.key === 'Escape') setPreview(null); } }, h('h2', { id: 'sm-preview-title' }, t('previewTitle')), h('p', { className: 'sm-muted' }, t('previewWarning')), h('dl', null, [['scope', t(scope)], ['from', preview.preview.from], ['to', (preview.preview.to || []).join(', ')], ['subject', preview.preview.subject]].map(([k, v]) => h(React.Fragment, { key: k }, h('dt', null, t(k)), h('dd', null, v)))), h('h3', null, t('body')), h('pre', { className: 'sm-body' }, preview.preview.body), !preview.confirmation_id && h('p', { role: 'alert' }, t('previewTokenMissing')), h('div', { className: 'sm-row' }, h(Button, { className: 'sm-primary', disabled: !!io.busy || !preview.confirmation_id, onClick: async () => { const p = preview; setPreview(null); const r = await io.run('send', 'send', { draft_id: p.preview.draft_id, version: p.preview.version, account_version: p.preview.account_version, confirmation_id: p.confirmation_id }); if (r) { if (r.draft) setDraft(r.draft); io.setNotice(r.detail || statusText(r.status) || t('done')); onSaved(); } } }, t('send')), h(Button, { disabled: !!io.busy, onClick: () => setPreview(null) }, t('cancelPreview')))));
+          return h('section', { className: 'sm-card sm-stack' }, h(Feedback, { io }), h('h2', null, draft.id ? t('draft') : t('newDraft')), h('p', { className: 'sm-muted' }, t('draftHint')), draft.status && h('p', { role: 'status' }, t('status') + ': ' + statusText(draft.status)), locked && h('p', { className: 'sm-notice' }, t('readOnlyDraft')), h('form', { onSubmit: save, className: 'sm-stack' }, h(Field, { label: t('from') }, h('select', { value: draft.mailbox_id || '', disabled: locked || !!io.busy, required: true, onChange: e => change('mailbox_id', e.target.value) }, h('option', { value: '' }, '—'), accounts.map(a => h('option', { key: a.id, value: a.id, disabled: !a.enabled }, (a.name ? a.name + ' · ' : '') + a.username)))), h(Field, { label: t('recipients') }, h('input', { value:recipientText, required:true, readOnly:locked || !!io.busy, onChange:e=>changeRecipients(e.target.value) })), h(Field, { label: t('subject') }, h('input', { value: draft.subject || '', readOnly: locked || !!io.busy, onChange: e => change('subject', e.target.value) })), h(Field, { label: t('body') }, h('textarea', { rows: 14, value: draft.body || '', readOnly: locked || !!io.busy, onChange: e => change('body', e.target.value) })), h('div', { className: 'sm-row' }, h('button', { type: 'submit', disabled: !!io.busy || locked, className: 'sm-primary' }, t('saveDraft')), dirty && h('span', { className: 'sm-muted' }, t('unsaved')), h(Button, { disabled: !!io.busy || dirty || !draft.id || locked, onClick: async () => { const r = await io.run('preview', 'send_preview', { draft_id: draft.id, version: draft.version }); if (r) setPreview(r); } }, t('preview')), h(Button, { disabled: !!io.busy || !draft.id || locked, onClick: () => { setDeleting(true); setPreview(null); } }, t('deleteDraft')))),
+            deleting && h('div', { className: 'sm-notice' }, h('p', null, t('deleteHelp')), h('div', { className: 'sm-row' }, h(Button, { disabled: !!io.busy, onClick: async () => { const r = await io.run('delete', 'draft', { operation: 'delete', draft_id: draft.id, version: draft.version }); if (r) onSaved(null); } }, t('confirmDelete')), h(Button, { onClick: () => setDeleting(false), disabled: !!io.busy }, t('cancelPreview')))),
+            preview && h('section', { className: 'sm-preview', role: 'group', 'aria-labelledby': 'sm-preview-title', tabIndex: -1, ref: previewRef, onKeyDown: e => { if (e.key === 'Escape') setPreview(null); } }, h('h2', { id: 'sm-preview-title' }, t('previewTitle')), h('p', { className: 'sm-muted' }, t('previewWarning')), h('dl', null, [['scope', t(scope)], ['from', preview.preview.from], ['to', (preview.preview.to || []).join(', ')], ['subject', preview.preview.subject]].map(([k, v]) => h(React.Fragment, { key: k }, h('dt', null, t(k)), h('dd', null, v)))), h('h3', null, t('body')), h('pre', { className: 'sm-body' }, preview.preview.body), !preview.confirmation_id && h('p', { role: 'alert' }, t('previewTokenMissing')), h('div', { className: 'sm-row' }, h(Button, { className: 'sm-primary', disabled: !!io.busy || !preview.confirmation_id, onClick: async () => { const p = preview; setPreview(null); const r = await io.run('send', 'send', { draft_id: p.preview.draft_id, version: p.preview.version, account_version: p.preview.account_version, confirmation_id: p.confirmation_id }); if (r) { if (r.draft) setDraft(r.draft); io.setNotice(r.detail || statusText(r.status) || t('done')); if(r.draft)onSaved(r.draft); } } }, t('send')), h(Button, { disabled: !!io.busy, onClick: () => setPreview(null) }, t('cancelPreview')))));
         }
         function MailPage({ scope }) {
           const t = useT(), io = useIO(scope);
           const [tab, setTab] = useState('inbox'), [accounts, setAccounts] = useState([]), [options, setOptions] = useState(null), [list, setList] = useState({ messages: [], total: 0, next_offset: null }), [offset, setOffset] = useState(0);
           const [query, setQuery] = useState(''), [search, setSearch] = useState(''), [mailbox, setMailbox] = useState(''), [category, setCategory] = useState(''), [tag, setTag] = useState('');
+          const [analysis, setAnalysis] = useState(null);
           const [selected, setSelected] = useState(null), [readResult, setReadResult] = useState(null), [choice, setChoice] = useState(''), [manualTags, setManualTags] = useState([]);
           const [drafts, setDrafts] = useState({ drafts: [], total: 0, next_offset: null }), [draftOffset, setDraftOffset] = useState(0), [editor, setEditor] = useState(null), [revision, setRevision] = useState(0);
+          const [recovery, setRecovery] = useState(()=>readCompose(scope)), [discardRecovery, setDiscardRecovery] = useState(false), [storageWarning, setStorageWarning] = useState(false);
+          const recoveryRef=useRef(recovery), composeEpoch=useRef(0), recoveryHeading=useRef(null);
           const selection = useRef(null), listTicket = useRef(0);
-          const bootstrap = async () => { const [a, o] = await Promise.all([io.run('accounts', 'accounts'), io.run('options', 'options')]); if (a) setAccounts(a.accounts || []); if (o) setOptions(o.options); };
+          const retainDraft = value => { recoveryRef.current=value; setRecovery(value); setStorageWarning(!retainCompose(scope,value)); };
+          useEffect(()=>{if(!storageWarning || !recovery)return;const warn=e=>{e.preventDefault();e.returnValue='';};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[storageWarning,!!recovery]);
+          const bootstrap = async () => { const [a, o] = await Promise.all([io.run('accounts', 'accounts'), io.run('options', 'options')]); if (a) setAccounts(a.accounts || []); if (o) { setOptions(o.options); setAnalysis(o.analysis); } };
           useEffect(() => { void bootstrap(); }, [revision, tab]);
           useEffect(() => { if (tab !== 'inbox') return; const ticket = ++listTicket.current; io.run('list', search ? 'search' : 'list', { query: search, mailbox_id: mailbox || undefined, category: category || undefined, tag: tag || undefined, offset, limit: 25 }).then(r => { if (r && ticket === listTicket.current) setList(r); }); }, [tab, search, mailbox, category, tag, offset, revision]);
           useEffect(() => { if (tab === 'drafts') io.run('draft-list', 'draft', { operation: 'list', offset: draftOffset, limit: 25 }).then(r => { if (r) setDrafts(r); }); }, [tab, draftOffset, revision]);
           const selectMail = async (id, start = 0) => { selection.current = id; setSelected(id); if (!start) setReadResult(null); const r = await io.run('read', 'read', { mail_id: id, offset: start, limit: 12000 }); if (r && selection.current === id) { setReadResult(r); setChoice(r.mail.category || ''); setManualTags(r.mail.manual_tags || []); } };
           const refresh = () => setRevision(n => n + 1);
+          const syncNotice = r => {
+            const rows=r.results || [], notice=[t('syncDone') + ': ' + r.imported];
+            for (const [field,key] of [['fresh_remaining','pendingFresh'],['retry_remaining','pendingRetry'],['removed','removedMail']]) {
+              const count=rows.reduce((sum,row)=>sum+(row[field]||0),0); if(count) notice.push(t(key)+': '+count);
+            }
+            const skipped=rows.reduce((sum,row)=>sum+(row.skipped?.length||0),0);
+            if(skipped)notice.push(t('skipped')+': '+skipped);
+            if(rows.some(row=>row.uidvalidity_reset))notice.push(t('mailboxReset'));
+            if(rows.some(row=>row.analysis_errors?.some(e=>['CONSENT_REQUIRED','MODEL_UNAVAILABLE'].includes(e.code))))notice.push(t('reauthorizeAnalysis'));
+            if(r.errors?.length)notice.push(t('partial'),...r.errors.map(e=>e.message));
+            return notice.join('\n');
+          };
           const updateMail = async (action, args) => { const id = selected; const r = await io.run('modify-mail', action, args); if (r && selection.current === id) { await selectMail(id, readResult?.body_offset || 0); refresh(); io.setNotice(t('saved')); } };
-          const compose = initial => { setEditor({ ...initial, _key: String(Date.now()) }); setTab('drafts'); };
-          const m = readResult?.mail;
-          const content = tab === 'configure' ? h(Settings, { scope, key: scope + '-settings' }) : tab === 'drafts' ? h('div', { className: 'sm-stack' }, h('div', { className: 'sm-row' }, h(Button, { onClick: () => compose({ mailbox_id: accounts.find(a => a.enabled)?.id || '', to: [], subject: '', body: '' }) }, t('newDraft'))), h('div', { className: 'sm-columns' }, h('section', { className: 'sm-card', 'aria-label': t('drafts') }, !drafts.drafts.length && h('p', { className: 'sm-empty' }, t('noDrafts')), h('ul', { className: 'sm-list' }, drafts.drafts.map(d => h('li', { key: d.id }, h(Button, { className: 'sm-mail', 'aria-current': editor?.id === d.id ? 'true' : undefined, disabled: !!io.busy, onClick: async () => { const r = await io.run('draft-get', 'draft', { operation: 'get', draft_id: d.id }); if (r) setEditor({ ...r.draft, _key: d.id + ':' + r.draft.version }); } }, h('strong', null, d.subject || '—'), h('span', null, (d.to || []).join(', ')), h('small', null, d.status))))), h(Pager, { offset: draftOffset, next: drafts.next_offset, total: drafts.total, busy: !!io.busy, onPage: setDraftOffset })), editor ? h(DraftEditor, { key: editor._key, scope, accounts, initial: editor, onSaved: deleted => { refresh(); if (deleted) setEditor(null); } }) : h('p', { className: 'sm-empty' }, t('noDrafts')))) : h(React.Fragment, null,
+          const navigate = next => { if(next===tab)return; composeEpoch.current++; setEditor(null); setDiscardRecovery(false); setTab(next); };
+          const blockedCompose = () => { if(!recoveryRef.current)return false; recoveryHeading.current?.focus(); return true; };
+          const compose = initial => { if(blockedCompose())return; setEditor({ ...initial, _key:++composeEpoch.current }); setTab('drafts'); };
+          const openDraft = async id => {
+            if(blockedCompose())return;
+            const ticket=++composeEpoch.current;
+            const result=await io.run('draft-get','draft',{operation:'get',draft_id:id});
+            if(result && composeEpoch.current===ticket && !blockedCompose())setEditor({...result.draft,_key:ticket});
+          };
+          const restoreDraft = () => {
+            const saved=recoveryRef.current;
+            if(!saved)return;
+            setDiscardRecovery(false);setTab('drafts');
+            setEditor({...saved.draft,_recipientText:saved.recipientText,_restored:true,_key:++composeEpoch.current});
+          };
+          const discardLocal = () => { composeEpoch.current++;retainDraft(null);setDiscardRecovery(false);setEditor(null); };
+          const m = readResult?.mail, newDraft = () => compose({ mailbox_id: accounts.find(a => a.enabled)?.id || '', to: [], subject: '', body: '' });
+          const content = tab === 'configure' ? h(Settings, { scope, key: scope + '-settings' }) : tab === 'drafts' ? h('div', { className: 'sm-stack' }, h('div', { className: 'sm-columns' }, h('section', { className: 'sm-card', 'aria-label': t('drafts') }, !drafts.drafts.length && h('p', { className: 'sm-empty' }, t('noDrafts')), h('ul', { className: 'sm-list' }, drafts.drafts.map(d => h('li', { key: d.id }, h(Button, { className: 'sm-mail', 'aria-current': editor?.id === d.id ? 'true' : undefined, disabled: !!io.busy, onClick: () => openDraft(d.id) }, h('strong', null, d.subject || '—'), h('span', null, (d.to || []).join(', ')), h('small', null, d.status))))), h(Pager, { offset: draftOffset, next: drafts.next_offset, total: drafts.total, busy: !!io.busy, onPage: setDraftOffset })), editor ? h(DraftEditor, { key: editor._key, scope, accounts, initial:editor,onRetain:retainDraft,onSaved:saved=>{refresh();retainDraft(null);setDiscardRecovery(false);setEditor(current=>saved&&current?{...saved,_key:current._key}:null);} }) : h('p', { className: 'sm-empty' }, t(drafts.drafts.length ? 'chooseDraft' : 'noDrafts')))) : h(React.Fragment, null,
             h('form', { className: 'sm-filter', onSubmit: e => { e.preventDefault(); setOffset(0); setSearch(query); } }, h('input', { value: query, onChange: e => setQuery(e.target.value), placeholder: t('query'), 'aria-label': t('query') }), h('select', { value: mailbox, 'aria-label': t('account'), onChange: e => { setMailbox(e.target.value); setOffset(0); setSelected(null); setReadResult(null); selection.current = null; } }, h('option', { value: '' }, t('allAccounts')), accounts.map(a => h('option', { key: a.id, value: a.id }, a.name || a.username))), h('select', { value: category, 'aria-label': t('category'), onChange: e => { setCategory(e.target.value); setOffset(0); } }, h('option', { value: '' }, t('allCategories')), (options?.categories || []).map(c => h('option', { value: c, key: c }, c))), h('select', { value: tag, 'aria-label': t('tags'), onChange: e => { setTag(e.target.value); setOffset(0); } }, h('option', { value: '' }, t('allTags')), (options?.tags || []).map(c => h('option', { value: c, key: c }, c))), h('button', { type: 'submit', disabled: !!io.busy }, t('search'))),
-            h('div', { className: 'sm-row' }, h(Button, { disabled: !!io.busy || !accounts.some(a => a.enabled), onClick: async () => { const r = await io.run('sync', 'sync', { mailbox_id: mailbox || undefined }); if (r) { refresh(); io.setNotice(t('syncDone') + ': ' + r.imported + (() => { const skipped = (r.results || []).reduce((n, x) => n + (x.skipped?.length || 0), 0); return skipped ? '\n' + t('skipped') + ': ' + skipped : ''; })() + (r.errors?.length ? '\n' + t('partial') + '\n' + r.errors.map(e => e.message).join('\n') : '')); } } }, t('sync')), h(Button, { disabled: !!io.busy, onClick: refresh }, t('refresh')), h(Button, { disabled: !accounts.length, onClick: () => compose({ mailbox_id: accounts.find(a => a.enabled)?.id || '', to: [], subject: '', body: '' }) }, t('newDraft'))),
-            !accounts.length && h('div', { className: 'sm-notice' }, t('noAccounts'), ' ', h(Button, { onClick: () => setTab('configure') }, t('configure'))),
+             !accounts.length && h('div', { className: 'sm-notice' }, t('noAccounts'), ' ', h(Button, { onClick: () => setTab('configure') }, t('configure'))),
             h('div', { className: 'sm-columns' }, h('section', { className: 'sm-card', 'aria-label': t('inbox') }, !list.messages.length && h('p', { className: 'sm-empty' }, t('noMail')), h('ul', { className: 'sm-list' }, list.messages.map(mail => h('li', { key: mail.id }, h(Button, { className: 'sm-mail', 'aria-current': selected === mail.id ? 'true' : undefined, onClick: () => selectMail(mail.id) }, h('strong', null, mail.subject || '—'), h('span', null, mail.sender), h('small', null, [mail.date, mail.category, ...(mail.tags || [])].filter(Boolean).join(' · ')), mail.analysis_error && h('small', null, mail.analysis_error))))), h(Pager, { offset, next: list.next_offset, total: list.total, busy: !!io.busy, onPage: setOffset })),
-            m ? h('article', { className: 'sm-card sm-detail', 'aria-label': t('read') }, h('h2', null, m.subject || '—'), h('dl', null, [['from', m.sender], ['to', m.to], ['account', accounts.find(a => a.id === m.mailbox_id)?.username || m.mailbox_id]].map(([k, v]) => h(React.Fragment, { key: k }, h('dt', null, t(k)), h('dd', null, v)))), h('p', { className: 'sm-muted' }, t('safeBody')), m.summary && h('section', { className: 'sm-notice' }, h('h3', null, t('summary')), h('pre', { className: 'sm-body' }, m.summary)), h('pre', { className: 'sm-body', tabIndex: 0 }, m.body), h('div', { className: 'sm-muted' }, t('bodyPart') + ': ' + readResult.body_offset + '–' + (readResult.body_offset + m.body.length) + ' / ' + readResult.body_length), readResult.next_offset != null && h(Button, { disabled: !!io.busy, onClick: () => selectMail(m.id, readResult.next_offset) }, t('moreBody')), h('div', { className: 'sm-row sm-footer' }, h(Button, { disabled: !!io.busy || !options?.analysis_consent, title: options?.analysis_consent ? t('analyzeHint') : t('consentNeeded'), onClick: () => updateMail('analyze', { mail_ids: [m.id], retry_failed: !!m.analysis_error }) }, m.analysis_error ? t('retry') : t('analyze')), h(Button, { className: 'sm-primary', onClick: () => compose({ mailbox_id: m.mailbox_id, reply_to_id: m.id, to: [m.sender.match(/<([^>]+)>/)?.[1] || m.sender], subject: /^re:/i.test(m.subject) ? m.subject : 'Re: ' + m.subject, body: '' }) }, t('reply'))), h('p', { className: 'sm-muted' }, options?.analysis_consent ? t('analyzeHint') : t('consentNeeded')), h('div', { className: 'sm-row' }, h(Field, { label: t('category') }, h('select', { value: choice, onChange: e => setChoice(e.target.value) }, (options?.categories || []).map(c => h('option', { value: c, key: c }, c)))), h(Button, { disabled: !!io.busy || !choice, onClick: () => updateMail('classify', { mail_id: m.id, category: choice }) }, t('save'))), h('h3', { className: 'sm-footer' }, t('tags')), h('div', { className: 'sm-tags' }, (options?.tags || []).map(v => h(Check, { key: v, label: v, checked: manualTags.includes(v), onChange: e => setManualTags(old => e.target.checked ? [...old, v] : old.filter(x => x !== v)) }))), h(Button, { disabled: !!io.busy, onClick: () => updateMail('tag', { mail_id: m.id, tags: manualTags, mode: 'replace' }) }, t('save')), m.ai_tags?.length > 0 && h('p', { className: 'sm-muted' }, t('aiTags') + ': ' + m.ai_tags.join(', '))) : h('p', { className: 'sm-empty', role: 'status' }, selected ? t('loading') : t('chooseMail'))));
-          return h('div', { className: 'sm-page' }, h('style', null, css), h('div', { className: 'sm-wrap' }, h('h1', null, t(scope)), h('p', { className: 'sm-muted' }, t('description')), h('nav', { className: 'sm-tabs', 'aria-label': t(scope) }, ['inbox', 'drafts', 'configure'].map(k => h(Button, { key: k, 'aria-pressed': tab === k, onClick: () => setTab(k) }, t(k)))), h(Feedback, { io }), content));
+            m ? h('article', { className: 'sm-card sm-detail', 'aria-label': t('read') }, h('h2', null, m.subject || '—'), h('dl', null, [['from', m.sender], ['to', m.to], ['account', accounts.find(a => a.id === m.mailbox_id)?.username || m.mailbox_id]].map(([k, v]) => h(React.Fragment, { key: k }, h('dt', null, t(k)), h('dd', null, v)))), h('p', { className: 'sm-muted' }, t('safeBody')), m.summary && h('section', { className: 'sm-notice' }, h('h3', null, t('summary')), h('pre', { className: 'sm-body' }, m.summary)), h('pre', { className: 'sm-body', tabIndex: 0 }, m.body), h('div', { className: 'sm-muted' }, t('bodyPart') + ': ' + readResult.body_offset + '–' + (readResult.body_offset + m.body.length) + ' / ' + readResult.body_length), readResult.next_offset != null && h(Button, { disabled: !!io.busy, onClick: () => selectMail(m.id, readResult.next_offset) }, t('moreBody')), h('div', { className: 'sm-row sm-footer' }, h(Button, { disabled: !!io.busy || !analysis?.confirmed, title: analysis?.confirmed ? t('analyzeHint') : t('reauthorizeAnalysis'), onClick: () => updateMail('analyze', { mail_ids: [m.id], retry_failed: !!m.analysis_error, analysis_route:analysis.route }) }, m.analysis_error ? t('retry') : t('analyze')), h(Button, { className: 'sm-primary', onClick: () => compose({ mailbox_id: m.mailbox_id, reply_to_id: m.id, to: [m.sender.match(/<([^>]+)>/)?.[1] || m.sender], subject: /^re:/i.test(m.subject) ? m.subject : 'Re: ' + m.subject, body: '' }) }, t('reply'))), h('p', { className: 'sm-muted' }, t('routeLabel') + ': ' + (analysis?.route ? analysisRouteLabel(analysis.route) : t('routeUnavailable')) + ' · ' + (analysis?.confirmed ? t('analyzeHint') : t('reauthorizeAnalysis'))), h('div', { className: 'sm-row' }, h(Field, { label: t('category') }, h('select', { value: choice, onChange: e => setChoice(e.target.value) }, (options?.categories || []).map(c => h('option', { value: c, key: c }, c)))), h(Button, { disabled: !!io.busy || !choice, onClick: () => updateMail('classify', { mail_id: m.id, category: choice }) }, t('save'))), h('h3', { className: 'sm-footer' }, t('tags')), h('div', { className: 'sm-tags' }, (options?.tags || []).map(v => h(Check, { key: v, label: v, checked: manualTags.includes(v), onChange: e => setManualTags(old => e.target.checked ? [...old, v] : old.filter(x => x !== v)) }))), h(Button, { disabled: !!io.busy, onClick: () => updateMail('tag', { mail_id: m.id, tags: manualTags, mode: 'replace' }) }, t('save')), m.ai_tags?.length > 0 && h('p', { className: 'sm-muted' }, t('aiTags') + ': ' + m.ai_tags.join(', '))) : h('p', { className: 'sm-empty', role: 'status' }, selected ? t('loading') : t('chooseMail'))));
+          return h('div', { className: 'sm-page dwp-page' }, h('style', null, css), h('div', { className: 'sm-wrap dwp-content' },
+            h('header', { className: 'dwp-heading' },
+              h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(scope)), h('p', null, t('description')))),
+              tab !== 'configure' && h('div', { className: 'dwp-actions' }, h(Button, { className: 'sm-primary', disabled: tab === 'inbox' && !accounts.length, onClick: newDraft }, t('newDraft')))),
+            h('div', { className: 'sm-module-bar' }, h('nav', { className: 'sm-tabs dwp-segments', 'aria-label': t(scope) }, ['inbox', 'drafts', 'configure'].map(k => h(Button, { key: k, 'aria-pressed': tab === k, onClick: () => navigate(k) }, t(k)))),
+              tab === 'inbox' && h('div', { className: 'sm-row' }, h(Button, { disabled: !!io.busy || !accounts.some(a => a.enabled), onClick: async () => { const r = await io.run('sync', 'sync', { mailbox_id: mailbox || undefined }); if (r) { refresh(); io.setNotice(syncNotice(r)); } } }, t('sync')), h(Button, { disabled: !!io.busy, onClick: refresh }, t('refresh')))),
+            h(Feedback, { io }),
+            recovery && h('section',{className:'sm-notice sm-stack', 'aria-label':t('recoverDraft')},
+              h('p',{ref:recoveryHeading,tabIndex:-1},t('recoveryHelp')),
+              storageWarning && h('p',{role:'alert'},t('storageDraftWarning')),
+              discardRecovery ? h(React.Fragment,null,h('p',null,t('discardRecoveryQuestion')),
+                h('div',{className:'sm-row'},h(Button,{className:'sm-danger',onClick:discardLocal},t('discardDraftChanges')),h(Button,{onClick:()=>setDiscardRecovery(false)},t('keepDraftChanges'))))
+                : h('div',{className:'sm-row'},h(Button,{onClick:restoreDraft},t('recoverDraft')),h(Button,{onClick:()=>setDiscardRecovery(true)},t('discardDraftChanges')))),
+            content));
         }
 
         function ToolAccess() {
@@ -325,9 +441,13 @@ function create_planner(require) {
     const NS = 'split-planner';
     const en = {
       'work-calendar': 'Work calendar', 'work-tasks': 'Work tasks', 'personal-calendar': 'Personal calendar', 'personal-tasks': 'Personal tasks',
-      intro: 'Work and personal data are separate. Existing calendar and task data have NOT been migrated.',
+      intro: 'Keep your calendar and tasks organized in this space.',
       overviewHelp: 'Reminder overview only: this plugin does not send background notifications.',
       add: 'Create', edit: 'Edit', save: 'Save', cancel: 'Cancel', refresh: 'Refresh', search: 'Search title, description or tags', filter: 'Status filter', all: 'All statuses',
+      drafts: 'Unfinished drafts in this tab', resumeDraft: 'Resume', closeDraft: 'Close and keep draft', draftError: 'Browser draft storage is unavailable. The draft is kept while this app is open, but may be lost on refresh.',
+      unconfirmed: 'This save may already have reached the server. Retry the original request to check safely; do not create another copy.', retrySave: 'Retry original save', staleDraft: 'The saved record changed elsewhere. This draft was kept and has not overwritten it.', loadLatest: 'Review latest version', useLatest: 'Use this draft on the latest version', latestVersion: 'Latest saved record',
+      overdue: 'Overdue', dueToday: 'Today', later: 'Later', noDueDate: 'No deadline', finished: 'Completed', taskZone: 'Deadlines are grouped in', directTask: 'Linked task', missingTask: 'The linked task is no longer available in this space.', closeLinked: 'Close linked task',
+      friendlyDue: 'Deadline (optional)', explicitDue: 'Specify UTC offset instead', ambiguousDue: 'That local time is missing or ambiguous in this time zone. Choose another time or enter an explicit UTC offset.',
       title: 'Title', description: 'Description', tags: 'Tags (comma separated)', status: 'Status', active: 'Active', cancelled: 'Cancelled', open: 'Open', done: 'Done',
       start: 'Start', end: 'End (exclusive for all-day events)', allDay: 'All-day event', timezone: 'Time zone (IANA)', timeHelp: 'Timed values require an explicit offset or Z, e.g. 2026-11-19T09:00:00+08:00. Offset must match your intended instant; no automatic +08 conversion.',
       dateHelp: 'All-day dates use YYYY-MM-DD. End is exclusive: a one-day event ends on the following date.',
@@ -338,15 +458,19 @@ function create_planner(require) {
       project: 'Project', inbox: 'Inbox', priority: 'Priority', low: 'Low', normal: 'Normal', high: 'High', due: 'Due at (optional, offset ISO)', parent: 'Parent task (optional)', noParent: 'No parent', complete: 'Complete', reopen: 'Reopen',
       remove: 'Delete', confirmDelete: 'Permanently delete', deleteHelp: 'Delete this item? This cannot be undone. Repeated events are deleted as an entire series.',
       saved: 'Saved.', removed: 'Deleted.', updated: 'Status updated.', failed: 'Request failed. Refresh before retrying a write if its outcome is uncertain.', loading: 'Loading…', busy: 'Saving changes…', empty: 'No items match this view.', total: 'Total',
-      calendarView: 'Calendar', listView: 'List', today: 'Today', previousMonth: 'Previous month', nextMonth: 'Next month', noMonthEvents: 'No events this month.', calendar: 'Calendar occurrences', rangeHelp: 'Offset ISO range; end is exclusive. Default range is the current UTC month. Display keeps each returned timestamp/offset.', from: 'From (offset ISO)', to: 'To (offset ISO, exclusive)', showRange: 'Load range', noOccurrences: 'No occurrences in this range.', overview: 'Reminder overview', noReminders: 'No reminders returned.',
+      calendarView: 'Calendar', listView: 'List', today: 'Today', previousMonth: 'Previous month', nextMonth: 'Next month', dayEvents: 'Events on', moreEvents: 'Show all events on', monthFailed: 'Could not load this month’s events.', retryMonth: 'Retry month', noMonthEvents: 'No events this month.', calendar: 'Calendar occurrences', rangeHelp: 'Offset ISO range; end is exclusive. Default range is the current UTC month. Display keeps each returned timestamp/offset.', from: 'From (offset ISO)', to: 'To (offset ISO, exclusive)', showRange: 'Load range', noOccurrences: 'No occurrences in this range.', overview: 'Reminder overview', noReminders: 'No reminders returned.',
       invalidTime: 'Use a valid ISO timestamp with Z or ±HH:MM offset.', invalidDate: 'Use a valid YYYY-MM-DD date.', invalidRange: 'End must be later than start.', invalidMinutes: 'Reminder minutes must be non-negative integers.', invalidRepeat: 'Choose weekdays and a valid repeat end, or a day of month between 1 and 31.', invalidTimezone: 'Enter a valid IANA time zone.', required: 'Title is required.', versionMissing: 'This item has no version. Refresh before editing it.',
       discardHelp: 'Discard unsaved changes? Save or cancel this editor before editing another item.', discard: 'Discard changes', keepEditing: 'Keep editing',
       version: 'Version', reminderAt: 'Reminder time', occurrence: 'Occurrence', unsaved: 'Editor (changes are not saved until you choose Save)', parentHelp: 'Only tasks currently shown in the list are offered. Existing parent is retained. Backend checks parent relationships.',
     };
     const zh = {
       'work-calendar': '工作日程', 'work-tasks': '工作待办', 'personal-calendar': '个人日程', 'personal-tasks': '个人待办',
-      intro: '工作与个人数据独立。尚未迁移原有日程和待办数据。', overviewHelp: '提醒仅作概览：此插件不提供后台推送通知。',
+      intro: '在当前分区查看日程、安排任务。', overviewHelp: '提醒仅作概览：此插件不提供后台推送通知。',
       add: '新建', edit: '编辑', save: '保存', cancel: '取消', refresh: '刷新', search: '搜索标题、描述或标签', filter: '状态筛选', all: '全部状态',
+      drafts: '本标签页的未完成草稿', resumeDraft: '继续编辑', closeDraft: '关闭并保留草稿', draftError: '浏览器草稿存储不可用。草稿暂留在当前页面进程中，刷新可能丢失。',
+      unconfirmed: '这次保存可能已经到达服务端。请重试原请求核对结果，不要重新创建一份。', retrySave: '重试原保存', staleDraft: '已保存记录在别处发生变化。草稿已保留，没有覆盖它。', loadLatest: '查看最新版本', useLatest: '将草稿应用到最新版本', latestVersion: '最新已保存记录',
+      overdue: '逾期', dueToday: '今天', later: '稍后', noDueDate: '无截止日期', finished: '已完成', taskZone: '截止日期分组时区：', directTask: '关联待办', missingTask: '当前分区未找到该关联待办。', closeLinked: '关闭关联待办',
+      friendlyDue: '截止时间（可选）', explicitDue: '改用明确的 UTC 偏移', ambiguousDue: '在所选时区中，该本地时间不存在或有歧义。请选择其他时间，或明确输入 UTC 偏移。',
       title: '标题', description: '描述', tags: '标签（逗号分隔）', status: '状态', active: '有效', cancelled: '已取消', open: '未完成', done: '已完成',
       start: '开始', end: '结束（全天日程不含此日期）', allDay: '全天日程', timezone: '时区（IANA）', timeHelp: '时间必须带明确偏移量或 Z，例如 2026-11-19T09:00:00+08:00。偏移量应对应目标时刻，不会自动按 +08 转换。',
       dateHelp: '全天日程使用 YYYY-MM-DD，结束日期不包含在内：一天的日程应在次日结束。', timezoneHelp: '默认 Asia/Shanghai，可修改为其他 IANA 时区；用于重复规则，不会改写输入的带偏移量时间。',
@@ -355,7 +479,7 @@ function create_planner(require) {
       excluded: '取消的发生日期（YYYY-MM-DD，逗号分隔）', reminders: '提前提醒分钟（逗号分隔）', remindersHelp: '例如 0,15,60，留空表示无提醒。仅供概览，不后台推送。',
       project: '项目', inbox: '收集箱', priority: '优先级', low: '低', normal: '普通', high: '高', due: '截止时间（可空，带偏移量 ISO）', parent: '父任务（可选）', noParent: '无父任务', complete: '完成', reopen: '重新打开',
       remove: '删除', confirmDelete: '永久删除', deleteHelp: '确定删除此条目？无法撤销。重复日程会删除整个系列。', saved: '已保存。', removed: '已删除。', updated: '状态已更新。', failed: '请求失败。写入结果不确定时，请先刷新再决定是否重试。', loading: '加载中…', busy: '正在保存更改…', empty: '没有符合条件的条目。', total: '共',
-      calendarView: '日历', listView: '列表', today: '今天', previousMonth: '上个月', nextMonth: '下个月', noMonthEvents: '本月暂无日程。', calendar: '日历发生列表', rangeHelp: '范围使用带偏移量 ISO，结束时刻不包含在内。默认显示当前 UTC 月；保留返回时间及其偏移量。', from: '从（带偏移量 ISO）', to: '至（带偏移量 ISO，不包含）', showRange: '加载范围', noOccurrences: '此范围内没有日程。', overview: '提醒概览', noReminders: '暂无返回的提醒。',
+      calendarView: '日历', listView: '列表', today: '今天', previousMonth: '上个月', nextMonth: '下个月', dayEvents: '当日日程：', moreEvents: '查看全部日程：', monthFailed: '本月日程加载失败。', retryMonth: '重试加载', noMonthEvents: '本月暂无日程。', calendar: '日历发生列表', rangeHelp: '范围使用带偏移量 ISO，结束时刻不包含在内。默认显示当前 UTC 月；保留返回时间及其偏移量。', from: '从（带偏移量 ISO）', to: '至（带偏移量 ISO，不包含）', showRange: '加载范围', noOccurrences: '此范围内没有日程。', overview: '提醒概览', noReminders: '暂无返回的提醒。',
       discardHelp: '确定放弃未保存修改？请先保存或取消当前编辑，再编辑其他条目。', discard: '放弃修改', keepEditing: '继续编辑',
       invalidTime: '请输入有效的 ISO 时间，必须带 Z 或 ±HH:MM 偏移量。', invalidDate: '请输入有效的 YYYY-MM-DD 日期。', invalidRange: '结束必须晚于开始。', invalidMinutes: '提醒分钟必须为非负整数。', invalidRepeat: '请选择重复星期、有效的截止条件，或 1–31 的每月日期。', invalidTimezone: '请输入有效的 IANA 时区。', required: '请填写标题。', versionMissing: '条目缺少版本号，请刷新后再编辑。', version: '版本', reminderAt: '提醒时间', occurrence: '发生时间', unsaved: '编辑区（点击保存才会写入）', parentHelp: '备选项仅含当前列表中的任务；保留现有父任务。父子关系由后端校验。',
     };
@@ -365,11 +489,8 @@ function create_planner(require) {
 .sp-page *{box-sizing:border-box}
 .sp-wrap{max-width:1120px;margin:auto}
 .sp-page h1{font-size:clamp(26px,2.4vw,32px);line-height:1.18;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
-.sp-wrap>h1::before{content:'';display:block;width:42px;height:3px;border-radius:99px;margin-bottom:16px;background:linear-gradient(90deg,var(--dsw-alias-state-business-primary),color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent))}
 .sp-page h2{font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
 .sp-page h3{font-size:15px;font-weight:600;margin:0;overflow-wrap:anywhere}
-.sp-wrap>h1+.sp-muted{font-size:14.5px;line-height:1.7;max-width:76ch;margin:0}
-.sp-wrap>h1+.sp-muted+.sp-muted{font-size:12.5px;line-height:1.65;max-width:82ch;margin:8px 0 0;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--dsw-alias-state-business-primary) 38%,transparent)}
 .sp-muted{font-size:13px;line-height:1.65;color:var(--dsw-alias-label-secondary);margin:0}
 .sp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sp-between{justify-content:space-between}
@@ -459,6 +580,8 @@ function create_planner(require) {
 .sp-task-toggle:hover{color:var(--dsw-alias-label-primary)}
 .sp-item.sp-done .sp-item-copy{opacity:.72}
 .sp-item.sp-done .sp-item-copy h3{text-decoration:line-through;text-decoration-thickness:1px}
+.sp-task-group{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--dsw-alias-border-l1)}
+.sp-task-group>h3{color:var(--dsw-alias-label-secondary);padding:0 0 4px}
 @media(max-width:680px){
   .sp-calendar-weekdays,.sp-calendar-grid{gap:3px}
   .sp-calendar-day{min-height:70px;padding:4px;border-radius:9px}
@@ -469,7 +592,10 @@ function create_planner(require) {
   .sp-view-switch button{flex:1}
 }
 
-`;
+.sp-page .sp-day-button{min-height:24px;padding:0 5px;border-color:transparent;background:transparent;line-height:1.25}
+.sp-page .sp-day-button[aria-expanded=true]{border-color:var(--dsw-alias-state-business-primary)}
+.sp-calendar-detail{margin-top:12px}
+` + workspaceCss;
     const split = value => value.split(/[,，\n]/).map(x => x.trim()).filter(Boolean);
     const dateOK = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
     const timeOK = value => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value)) && dateOK(value.slice(0, 10));
@@ -477,6 +603,116 @@ function create_planner(require) {
     const monthKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
     const shiftMonthKey = (value, delta) => { const [year, month] = value.split('-').map(Number); const date = new Date(year, month - 1 + delta, 1); return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`; };
     const monthBounds = (value) => { const [year, month] = value.split('-').map(Number); const from = new Date(year, month - 1, 1), to = new Date(year, month, 1); return { from: new Date(from.getTime() - 86400000).toISOString(), to: new Date(to.getTime() + 86400000).toISOString() }; };
+    function formatDay(formatter, date) {
+      const parts = Object.fromEntries(formatter.formatToParts(date).map(({ type, value }) => [type, value]));
+      return `${parts.year.padStart(4, '0')}-${parts.month}-${parts.day}`;
+    }
+    function groupMonthOccurrences(month, daysInMonth, monthOccurrences) {
+      const formatters = new Map();
+      const dateInZone = (instant, timezone = 'Asia/Shanghai') => {
+        const date = new Date(instant);
+        try {
+          if (!formatters.has(timezone)) formatters.set(timezone, new Intl.DateTimeFormat('en-US', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit' }));
+          return formatDay(formatters.get(timezone), date);
+        } catch (_) { return date.toISOString().slice(0, 10); }
+      };
+      const byDate = new Map();
+      const dayKey = day => `${month}-${String(day).padStart(2, '0')}`;
+      for (const occurrence of monthOccurrences) {
+        const first = occurrence.all_day ? occurrence.start : dateInZone(occurrence.occurrence_start, occurrence.timezone);
+        // End is exclusive; a timed event ending at midnight does not occupy the next day.
+        const last = occurrence.all_day ? occurrence.end : dateInZone(Date.parse(occurrence.occurrence_end) - 1, occurrence.timezone);
+        const firstDay = first.startsWith(month + '-') ? Number(first.slice(8, 10)) : first < month ? 1 : daysInMonth + 1;
+        const lastDay = last.startsWith(month + '-') ? Number(last.slice(8, 10)) - (occurrence.all_day ? 1 : 0) : last < month ? 0 : daysInMonth;
+        for (let day = firstDay; day <= lastDay; day++) {
+          const key = dayKey(day);
+          if (!byDate.has(key)) byDate.set(key, []);
+          byDate.get(key).push({ occurrence, continues: key !== first });
+        }
+      }
+      return byDate;
+    }
+    const plannerDraftPrefix = (scope, kind) => `dwp-planner:v1:${scope}:${kind}:`;
+    const plannerDraftKey = (scope, kind, id) => plannerDraftPrefix(scope, kind) + JSON.stringify(id ?? null);
+    function createPlannerDraftStore(getStorage) {
+      const memory = new Map();
+      return {
+        list(scope, kind) {
+          const prefix = plannerDraftPrefix(scope, kind), rows = new Map();
+          try {
+            const storage = getStorage();
+            for (let n = 0; n < storage.length; n++) {
+              const key = storage.key(n);
+              if (!key?.startsWith(prefix)) continue;
+              try {
+                const draft = JSON.parse(storage.getItem(key));
+                if (draft && key === plannerDraftKey(scope, kind, draft.item?.id) && draft.form && typeof draft.form.title === 'string') rows.set(key, draft);
+              } catch (_) { /* Do not hide other valid drafts because one value is unreadable. */ }
+            }
+          } catch (_) { /* The in-app fallback is independent of sessionStorage. */ }
+          for (const [key,draft] of memory) if (key.startsWith(prefix)) {
+            if (draft) rows.set(key, draft); else rows.delete(key);
+          }
+          return [...rows.values()].sort((a,b) => b.updated - a.updated);
+        },
+        save(scope, kind, draft) {
+          const key = plannerDraftKey(scope, kind, draft.item?.id);
+          memory.set(key, draft);
+          try { getStorage().setItem(key, JSON.stringify(draft)); return true; }
+          catch (_) { return false; }
+        },
+        clear(scope, kind, id) {
+          const key = plannerDraftKey(scope, kind, id);
+          memory.set(key, null);
+          try { getStorage().removeItem(key); memory.delete(key); return true; }
+          catch (_) { return false; }
+        },
+      };
+    }
+    const plannerDraftStore = createPlannerDraftStore(() => window.sessionStorage);
+    const newSaveKey = () => globalThis.crypto.randomUUID?.() ?? Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('');
+    function initialPlannerForm(kind, item, timezone) {
+      return { title: item?.title || '', description: item?.description || '', tags: (item?.tags || []).join(', '),
+        start: item?.start || '', end: item?.end || '', all_day: item?.all_day || false, timezone: item?.timezone || timezone, status: item?.status || (kind === 'events' ? 'active' : 'open'),
+        frequency: item?.repeat?.frequency || '', weekdays: item?.repeat?.weekdays || [], month_day: item?.repeat?.month_day || 1,
+        stop: item?.repeat?.until ? 'date' : item?.repeat?.count ? 'count' : '', until: item?.repeat?.until || '', count: item?.repeat?.count || 1,
+        cancelled_dates: (item?.cancelled_dates || []).join(', '), reminder_minutes: (item?.reminder_minutes || []).join(', '), project: item?.project || '收集箱', priority: item?.priority || 'normal', due_at: item?.due_at || '', parent_id: item?.parent_id || '',
+      };
+    }
+    function dueWallTime(date, zone) {
+      const formatter = new Intl.DateTimeFormat('en-CA', { timeZone:zone, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' });
+      const part = Object.fromEntries(formatter.formatToParts(date).map(({type,value}) => [type,value]));
+      return `${part.year.padStart(4,'0')}-${part.month}-${part.day}T${part.hour}:${part.minute}:${part.second}`;
+    }
+    function dueInstant(value, zone) {
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(value)) return null;
+      const wall = value.length === 16 ? value + ':00' : value;
+      const nominal = Date.parse(wall + 'Z');
+      if (!Number.isFinite(nominal)) return null;
+      const candidates = new Set();
+      // Sample offsets on both sides of the wall time. Confirm exact round trips
+      // and reject both the nonexistent and the double-instanced local times.
+      for (const distance of [-36, 0, 36]) {
+        const sample = nominal + distance * 3600000;
+        const offset = Date.parse(dueWallTime(new Date(sample), zone) + 'Z') - sample;
+        const candidate = nominal - offset;
+        if (Number.isFinite(candidate) && dueWallTime(new Date(candidate), zone) === wall) candidates.add(candidate);
+      }
+      return candidates.size === 1 ? new Date(candidates.values().next().value).toISOString() : null;
+    }
+    function groupTaskDeadlines(items, timezone, now) {
+      const dayFormat = new Intl.DateTimeFormat('en-US', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit' });
+      const today = formatDay(dayFormat, new Date(now));
+      const groups = { overdue: [], dueToday: [], later: [], noDueDate: [], finished: [] };
+      for (const item of items) {
+        const due = item.due_at ? Date.parse(item.due_at) : NaN;
+        const day = Number.isFinite(due) ? formatDay(dayFormat, new Date(due)) : null;
+        const group = item.status === 'done' ? 'finished' : !day ? 'noDueDate' : day < today ? 'overdue' : day === today ? 'dueToday' : 'later';
+        groups[group].push(item);
+      }
+      for (const name of ['overdue', 'dueToday', 'later']) groups[name].sort((a,b) => Date.parse(a.due_at) - Date.parse(b.due_at));
+      return groups;
+    }
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
@@ -491,29 +727,35 @@ function create_planner(require) {
           const response = await fetch('/api/split-planner/' + scope + '/' + action, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-DSH-Planner-UI': '1' }, body: JSON.stringify(args || {}), signal });
           let result;
           try { result = await response.json(); } catch (_) { throw new Error(translate('failed') + ' (HTTP ' + response.status + ')'); }
-          if (!response.ok || result.ok !== true) throw new Error(result.error?.message || translate('failed'));
+          if (!response.ok || result?.ok !== true) {
+            const error = new Error(result?.error?.message || translate('failed'));
+            error.code = result?.error?.code;
+            error.definite = response.status < 500 && ['VALIDATION', 'NOT_FOUND', 'CONFLICT', 'IDEMPOTENCY_CONFLICT', 'TOO_LARGE'].includes(error.code);
+            throw error;
+          }
+          if (action === 'save' && !result.value?.item?.id && !result.value?.saved?.id) throw new Error(translate('failed'));
           return result.value;
         }
         function Button({ children, ...props }) { return h('button', { type: 'button', ...props }, children); }
         function Field({ label, children, wide }) { return h('label', { className: 'sp-field' + (wide ? ' sp-wide' : '') }, h('span', null, label), children); }
         function Icon({ task, size = 18 }) { return h('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true }, h('rect', { x: 4, y: 4, width: 16, height: 17, rx: 2 }), h('path', { d: task ? 'm8 12 3 3 5-6' : 'M4 9h16M8 2v4M16 2v4' })); }
-        function Editor({ kind, item, items, busy, onSave, onCancel }) {
+        function Editor({ kind, draft, items, busy, latest, workTimezone, onChange, onSave, onCancel, onDiscard, onClose, onRetry, onRebase }) {
           const t = useT(), event = kind === 'events';
-          const [form, setForm] = useState(() => ({ title: item?.title || '', description: item?.description || '', tags: (item?.tags || []).join(', '),
-            start: item?.start || '', end: item?.end || '', all_day: item?.all_day || false, timezone: item?.timezone || 'Asia/Shanghai', status: item?.status || (event ? 'active' : 'open'),
-            frequency: item?.repeat?.frequency || '', weekdays: item?.repeat?.weekdays || [], month_day: item?.repeat?.month_day || 1,
-            stop: item?.repeat?.until ? 'date' : item?.repeat?.count ? 'count' : '', until: item?.repeat?.until || '', count: item?.repeat?.count || 1,
-            cancelled_dates: (item?.cancelled_dates || []).join(', '), reminder_minutes: (item?.reminder_minutes || []).join(', '), project: item?.project || '收集箱', priority: item?.priority || 'normal', due_at: item?.due_at || '', parent_id: item?.parent_id || '',
-          }));
-          const [error, setError] = useState(''), [dirty, setDirty] = useState(false), [discarding, setDiscarding] = useState(false);
-          const titleRef = useRef(null);
-          useEffect(() => { titleRef.current?.focus(); }, []);
-          useEffect(() => { if (!dirty) return; const leave = e => { e.preventDefault(); e.returnValue = ''; }; window.addEventListener('beforeunload', leave); return () => window.removeEventListener('beforeunload', leave); }, [dirty]);
-          const change = (name, value) => { setDirty(true); setDiscarding(false); setForm(current => ({ ...current, [name]: value })); };
+          const { item, form, pending } = draft;
+          const dueZone = form.due_local_zone || workTimezone;
+          const selectedDue = form.due_local ?? (timeOK(form.due_at) ? dueWallTime(new Date(form.due_at), dueZone).slice(0,16) : '');
+          const dirty = Boolean(draft.updated), stale = Boolean(latest && item && latest.version !== item.version);
+          const [error, setError] = useState(''), [discarding, setDiscarding] = useState(false);
+          const titleRef = useRef(null), retryRef = useRef(null);
+          useEffect(() => { if (!pending) titleRef.current?.focus(); }, []);
+          useEffect(() => { if (pending && !busy) retryRef.current?.focus(); }, [Boolean(pending), busy]);
+          const change = (name, value) => { setDiscarding(false); onChange({ ...form, [name]: value }); };
           const input = (name, options = {}) => h('input', { value: form[name], onChange: e => change(name, e.target.value), ...options });
           const select = (name, choices) => h('select', { value: form[name], onChange: e => change(name, e.target.value) }, choices.map(([value, label]) => h('option', { key: value, value }, label)));
           const save = e => {
-            e.preventDefault(); setError('');
+            e.preventDefault();
+            if (busy || pending || stale) return;
+            setError('');
             try {
               if (!form.title.trim()) throw new Error(t('required'));
               if (item?.id && item.version == null) throw new Error(t('versionMissing'));
@@ -536,8 +778,10 @@ function create_planner(require) {
                 }
                 Object.assign(value, { start: form.start, end: form.end, all_day: form.all_day, timezone: form.timezone, repeat, cancelled_dates: [...new Set(excluded)] });
               } else {
-                if (form.due_at && !timeOK(form.due_at)) throw new Error(t('invalidTime'));
-                Object.assign(value, { project_id: item?.project_id ?? null, project: form.project.trim() || '收集箱', priority: form.priority, due_at: form.due_at || null, parent_id: form.parent_id || null });
+                const due = form.due_local == null ? form.due_at || null : form.due_local ? dueInstant(form.due_local, dueZone) : null;
+                if (form.due_local && !due) throw new Error(t('ambiguousDue'));
+                if (due && !timeOK(due)) throw new Error(t('invalidTime'));
+                Object.assign(value, { project_id: item?.project_id ?? null, project: form.project.trim() || '收集箱', priority: form.priority, due_at: due, parent_id: form.parent_id || null });
               }
               if (item?.id) value.id = item.id;
               onSave(value, item?.version);
@@ -547,7 +791,12 @@ function create_planner(require) {
           if (form.parent_id && !parents.some(x => x.id === form.parent_id)) parents.push({ id: form.parent_id, title: form.parent_id });
           return h('form', { className: 'sp-card sp-stack', onSubmit: save, 'aria-label': t('unsaved') }, h('h2', null, t(item ? 'edit' : 'add')), h('p', { className: 'sp-muted' }, t('unsaved')),
             error && h('div', { role: 'alert', className: 'sp-notice sp-error' }, error),
-            h('fieldset', { disabled: busy }, h('legend', null, t('title')), h('div', { className: 'sp-grid' },
+            pending && h('div', { className: 'sp-notice sp-stack' }, h('p', { role: 'status' }, t('unconfirmed')),
+              h('div', { className: 'sp-row' }, h('button', { type: 'button', ref: retryRef, className: 'sp-primary', disabled: busy, onClick: onRetry }, t('retrySave')), h(Button, { disabled: busy, onClick: onClose }, t('closeDraft')))),
+            stale && !pending && h('div', { className: 'sp-notice sp-stack' }, h('p', { role: 'status' }, t('staleDraft')),
+              h('details', null, h('summary', null, t('latestVersion') + ' · ' + latest.version), h('p', null, latest.title), latest.description && h('p', { className: 'sp-text' }, latest.description)),
+              h('div', null, h(Button, { disabled: busy, onClick: onRebase }, t('useLatest')))),
+            h('fieldset', { disabled: busy || !!pending }, h('legend', null, t('title')), h('div', { className: 'sp-grid' },
               h(Field, { label: t('title'), wide: true }, input('title', { required: true, maxLength: 500, ref: titleRef })),
               h(Field, { label: t('description'), wide: true }, h('textarea', { value: form.description, onChange: e => change('description', e.target.value) })),
               h(Field, { label: t('tags') }, input('tags')), h(Field, { label: t('status') }, select('status', (event ? ['active', 'cancelled'] : ['open', 'done']).map(x => [x, t(x)]))),
@@ -564,42 +813,135 @@ function create_planner(require) {
                 h(Field, { label: t('excluded'), wide: true }, input('cancelled_dates')),
               ) : h(React.Fragment, null,
                 h(Field, { label: t('project') }, input('project')), h(Field, { label: t('priority') }, select('priority', ['low', 'normal', 'high'].map(x => [x, t(x)]))),
-                h(Field, { label: t('due'), wide: true }, input('due_at', { placeholder: '2026-11-19T18:00:00+08:00' }), h('small', { className: 'sp-muted' }, t('timeHelp'))),
+                h(Field, { label: `${t('friendlyDue')} · ${dueZone}`, wide: true }, h('input', { type:'datetime-local', value:selectedDue,
+                  onChange:e => { setDiscarding(false); onChange({ ...form, due_local:e.target.value, due_local_zone:dueZone, due_at:'' }); } })),
+                h('details', { className:'sp-wide' }, h('summary', null, t('explicitDue')),
+                  h(Field, { label:t('due') }, h('input', { value:form.due_at, placeholder:'2026-11-19T18:00:00+08:00',
+                    onChange:e => { setDiscarding(false); onChange({ ...form, due_at:e.target.value, due_local:null, due_local_zone:null }); } })), h('small', { className:'sp-muted' }, t('timeHelp'))),
                 h(Field, { label: t('parent'), wide: true }, select('parent_id', [['', t('noParent')], ...parents.map(x => [x.id, x.title])]), h('small', { className: 'sp-muted' }, t('parentHelp'))),
               ),
               h(Field, { label: t('reminders'), wide: true }, input('reminder_minutes', { placeholder: '0,15,60' }), h('small', { className: 'sp-muted' }, t('remindersHelp'))),
-            )), h('div', { className: 'sp-row' }, h('button', { type: 'submit', className: 'sp-primary', disabled: busy }, t('save')), h(Button, { disabled: busy, onClick: () => dirty ? setDiscarding(true) : onCancel() }, t('cancel'))), discarding && h('div', { className: 'sp-notice', role: 'group', 'aria-label': t('discard'), onKeyDown: e => { if (e.key === 'Escape') setDiscarding(false); } }, h('p', null, t('discardHelp')), h(Button, { disabled: busy, className: 'sp-danger', onClick: onCancel }, t('discard')), h(Button, { disabled: busy, onClick: () => setDiscarding(false) }, t('keepEditing'))));
+            )), !pending && h('div', { className: 'sp-row' }, h('button', { type: 'submit', className: 'sp-primary', disabled: busy || stale }, t('save')),
+              dirty && h(Button, { disabled: busy, onClick: onClose }, t('closeDraft')),
+              h(Button, { disabled: busy, onClick: () => dirty ? setDiscarding(true) : onCancel() }, t('cancel'))),
+            !pending && discarding && h('div', { className: 'sp-notice', role: 'group', 'aria-label': t('discard'), onKeyDown: e => { if (e.key === 'Escape') setDiscarding(false); } }, h('p', null, t('discardHelp')), h(Button, { disabled: busy, className: 'sp-danger', onClick: onDiscard }, t('discard')), h(Button, { disabled: busy, onClick: () => setDiscarding(false) }, t('keepEditing'))));
         }
         function Page({ scope, kind, panel, locale }) {
           const t = useT(), event = kind === 'events', activeLocale = locale?.getSnapshot?.()?.active;
           const [items, setItems] = useState([]), [total, setTotal] = useState(0), [query, setQuery] = useState(''), [status, setStatus] = useState('');
           const [loading, setLoading] = useState(true), [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
           const [editor, setEditor] = useState(null), [deleting, setDeleting] = useState(null), [range, setRange] = useState(monthRange), [occurrences, setOccurrences] = useState(null), [reminders, setReminders] = useState(null);
+          const [drafts, setDrafts] = useState(() => plannerDraftStore.list(scope, kind)), [draftWarning, setDraftWarning] = useState(false);
+          const [timezone, setTimezone] = useState('Asia/Shanghai'), [now, setNow] = useState(Date.now);
+          const [linked, setLinked] = useState(null), linkedHeading = useRef(null);
           const [rangeBusy, setRangeBusy] = useState(false), [reminderBusy, setReminderBusy] = useState(false);
           const [view, setView] = useState(event ? 'calendar' : 'list'), [month, setMonth] = useState(monthKey);
-          const [monthOccurrences, setMonthOccurrences] = useState(null), [monthBusy, setMonthBusy] = useState(false), [monthRevision, setMonthRevision] = useState(0);
-          const mounted = useRef(false), requests = useRef(new Map()), writeLock = useRef(false), editorReturn = useRef(null), deleteReturn = useRef(null);
+          const [monthData, setMonthData] = useState(null), [selectedDay, setSelectedDay] = useState(null), [monthBusy, setMonthBusy] = useState(false), [monthRevision, setMonthRevision] = useState(0);
+          const mounted = useRef(false), requests = useRef(new Map()), writeLock = useRef(false), editorReturn = useRef(null), deleteReturn = useRef(null), dayHeading = useRef(null);
           useEffect(() => { mounted.current = true; return () => { mounted.current = false; for (const c of requests.current.values()) c.abort(); requests.current.clear(); }; }, []);
-          const request = useCallback(async (key, action, args) => {
+          useEffect(() => {
+            if (event) return;
+            const interval = setInterval(() => setNow(Date.now()), 30_000);
+            return () => clearInterval(interval);
+          }, [event]);
+          useEffect(() => {
+            if (!editor?.draft.updated && !draftWarning) return;
+            const leave = e => { e.preventDefault(); e.returnValue = ''; };
+            window.addEventListener('beforeunload', leave);
+            return () => window.removeEventListener('beforeunload', leave);
+          }, [Boolean(editor?.draft.updated), draftWarning]);
+          const request = useCallback(async (key, action, args, reportError = message => setError(message)) => {
             requests.current.get(key)?.abort(); const controller = new AbortController(); requests.current.set(key, controller);
             try { const result = await api(scope, action, args, controller.signal); return mounted.current && !controller.signal.aborted ? result : null; }
-            catch (err) { if (mounted.current && !controller.signal.aborted) setError(err.message || translate('failed')); return null; }
+            catch (err) { if (mounted.current && !controller.signal.aborted) reportError?.(err.message || translate('failed'), err); return null; }
             finally { if (requests.current.get(key) === controller) requests.current.delete(key); }
           }, [scope]);
           const listGeneration = useRef(0);
-          const load = useCallback(async () => { const generation = ++listGeneration.current; setLoading(true); const result = await request('list', 'list', { kind, ...(query.trim() ? { query: query.trim() } : {}), ...(status ? { status } : {}) }); if (mounted.current && generation === listGeneration.current) { if (result) { setItems(result.items || []); setTotal(result.total || 0); } setLoading(false); } }, [kind, query, status, request]);
+          const load = useCallback(async () => {
+            const generation = ++listGeneration.current;
+            setLoading(true);
+            const result = await request('list', 'list', { kind, ...(query.trim() ? { query: query.trim() } : {}), ...(status ? { status } : {}) });
+            if (mounted.current && generation === listGeneration.current) {
+              if (result) { setItems(result.items || []); setTotal(result.total || 0); if (result.timezone) setTimezone(result.timezone); }
+              setLoading(false);
+            }
+          }, [kind, query, status, request]);
           useEffect(() => { load(); }, [load]);
           const closeEditor = () => { setEditor(null); editorReturn.current?.focus(); };
           const closeDelete = () => { setDeleting(null); deleteReturn.current?.focus(); };
-          const mutate = async (action, args, success) => {
-            if (writeLock.current) return; writeLock.current = true; setBusy(true); setError(''); setNotice('');
-            // Invalidate pre-write auxiliary reads so they cannot republish stale data.
+          const refreshDrafts = () => setDrafts(plannerDraftStore.list(scope, kind));
+          const writeDraft = draft => {
+            if (!plannerDraftStore.save(scope, kind, draft)) setDraftWarning(true);
+            refreshDrafts();
+          };
+          const clearDraft = id => {
+            if (!plannerDraftStore.clear(scope, kind, id)) setDraftWarning(true);
+            refreshDrafts();
+          };
+          const openEditor = (item, trigger, providedDraft) => {
+            if (writeLock.current || editor) return;
+            const draft = providedDraft || plannerDraftStore.list(scope, kind).find(row => row.item?.id === item?.id) || { item, form: initialPlannerForm(kind, item, timezone) };
+            editorReturn.current = trigger;
+            setDeleting(null); setError('');
+            setEditor({ draft, latest: item });
+          };
+          const loadLatest = async id => {
+            if (!id) return;
+            const latest = await request('draft-latest', 'get', { kind, id });
+            if (latest) setEditor(active => active?.draft.item?.id === id ? { ...active, latest: latest.item } : active);
+          };
+          const resumeDraft = (draft, trigger) => {
+            openEditor(draft.item, trigger, draft);
+            if (!draft.pending && draft.item?.id) void loadLatest(draft.item.id);
+          };
+          const keepEditorDraft = draft => {
+            const next = { ...draft, updated: Date.now() };
+            writeDraft(next);
+            setEditor(active => active ? { ...active, draft: next } : active);
+            return next;
+          };
+          const invalidateAuxiliary = () => {
             ++rangeGeneration.current; ++reminderGeneration.current;
             requests.current.get('calendar')?.abort(); requests.current.get('reminders')?.abort();
             setRangeBusy(false); setReminderBusy(false);
-            const result = await request('write', action, { kind, ...args });
-            if (mounted.current) { setBusy(false); if (result) { closeEditor(); closeDelete(); setNotice(t(success)); setOccurrences(null); setReminders(null); load(); setMonthRevision(n => n + 1); } }
-            writeLock.current = false;
+          };
+          const refreshAfterMutation = () => {
+            setOccurrences(null); setReminders(null); void load(); setMonthRevision(n => n + 1);
+          };
+          const saveDraft = async args => {
+            if (writeLock.current || !editor || !args) return;
+            writeLock.current = true; setBusy(true); setError(''); setNotice('');
+            invalidateAuxiliary();
+            const draft = keepEditorDraft({ ...editor.draft, pending: args });
+            const controller = new AbortController(); requests.current.set('write', controller);
+            try {
+              const result = await api(scope, 'save', args, controller.signal);
+              if (!mounted.current || controller.signal.aborted) return;
+              clearDraft(draft.item?.id);
+              closeEditor(); setNotice(t('saved')); refreshAfterMutation();
+              if (linked?.item?.id && linked.item.id === args.item?.id && result.item) setLinked({ item: result.item });
+            } catch (err) {
+              if (!mounted.current || controller.signal.aborted) return;
+              if (err.definite) {
+                keepEditorDraft({ ...draft, pending: null });
+                if (err.code === 'CONFLICT') void loadLatest(draft.item?.id);
+              }
+              setError(err.message || t('failed'));
+            } finally {
+              if (requests.current.get('write') === controller) requests.current.delete('write');
+              writeLock.current = false; if (mounted.current) setBusy(false);
+            }
+          };
+          const mutate = async (action, args, success) => {
+            if (writeLock.current) return; writeLock.current = true; setBusy(true); setError(''); setNotice('');
+            invalidateAuxiliary();
+            try {
+              const result = await request('write', action, { kind, ...args });
+              if (mounted.current && result) {
+                closeDelete(); setNotice(t(success)); refreshAfterMutation();
+                if (linked?.item?.id === args.id) setLinked(result.item ? { item: result.item } : null);
+              }
+            } finally { writeLock.current = false; if (mounted.current) setBusy(false); }
           };
           const rangeGeneration = useRef(0), reminderGeneration = useRef(0), monthGeneration = useRef(0);
           const loadRange = async () => {
@@ -612,81 +954,139 @@ function create_planner(require) {
           const loadMonth = useCallback(async () => {
             if (!event || view !== 'calendar') return;
             const generation = ++monthGeneration.current;
-            setMonthBusy(true); setMonthOccurrences(null);
-            const result = await request('month', 'calendar', monthBounds(month));
-            if (mounted.current && generation === monthGeneration.current) { setMonthOccurrences(result ? result.occurrences || [] : []); setMonthBusy(false); }
+            setMonthBusy(true); setMonthData(null);
+            let failure = '';
+            const result = await request('month', 'calendar', monthBounds(month), message => { failure = message; });
+            if (mounted.current && generation === monthGeneration.current) { setMonthData({ month, occurrences: result ? result.occurrences || [] : null, failure }); setMonthBusy(false); }
           }, [event, view, month, request]);
           useEffect(() => { loadMonth(); }, [loadMonth, monthRevision]);
+          useEffect(() => { if (selectedDay) dayHeading.current?.focus(); }, [selectedDay]);
+          useEffect(() => {
+            const navigation = typeof workspaceNavigation !== 'undefined' ? workspaceNavigation : null;
+            let generation = 0;
+            const reveal = async target => {
+              if (!target) return;
+              if (event) {
+                if (typeof target.date === 'string' && dateOK(target.date)) {
+                  setView('calendar'); setMonth(target.date.slice(0,7)); setSelectedDay(target.date);
+                }
+                return;
+              }
+              if (typeof target.id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(target.id)) return;
+              const ticket = ++generation;
+              setLinked({ loading: true });
+              let failure = '';
+              const result = await request('linked', 'get', { kind, id: target.id }, (message, err) => { failure = err.code === 'NOT_FOUND' ? t('missingTask') : message; });
+              if (mounted.current && ticket === generation) setLinked(result ? { item: result.item } : { failure: failure || t('missingTask') });
+            };
+            const take = () => { void reveal(navigation?.take(panel)); };
+            const unsubscribe = navigation?.subscribe(panel, take);
+            take();
+            const listener = ({ detail }) => { if (detail?.panel === panel) void reveal(detail); };
+            window.addEventListener('dwp:open-record', listener);
+            return () => { ++generation; unsubscribe?.(); requests.current.get('linked')?.abort(); window.removeEventListener('dwp:open-record', listener); };
+          }, [event, kind, panel, request]);
+          useEffect(() => { if (!editor && linked?.item) linkedHeading.current?.focus(); }, [linked?.item, Boolean(editor)]);
           const canEdit = item => item.version != null;
-          const todayKey = new Intl.DateTimeFormat('sv-SE', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+          const taskGroups = event ? null : groupTaskDeadlines(items, timezone, now);
+          const dueFormatter = event ? null : new Intl.DateTimeFormat(activeLocale, { timeZone: timezone, dateStyle:'medium', timeStyle:'short' });
+          const displayDue = due => dueFormatter && Number.isFinite(Date.parse(due)) ? dueFormatter.format(new Date(due)) : due;
+          const todayKey = formatDay(new Intl.DateTimeFormat('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' }), new Date());
           const [calendarYear, calendarMonth] = month.split('-').map(Number);
           const monthLabel = new Intl.DateTimeFormat(activeLocale, { year: 'numeric', month: 'long' }).format(new Date(calendarYear, calendarMonth - 1, 1));
           const leadDays = (new Date(calendarYear, calendarMonth - 1, 1).getDay() + 6) % 7;
           const daysInMonth = new Date(calendarYear, calendarMonth, 0).getDate();
-          const occurrenceDate = (occurrence) => {
-            if (occurrence.all_day) return String(occurrence.start || occurrence.occurrence_start || '').slice(0, 10);
-            try { return new Intl.DateTimeFormat('sv-SE', { timeZone: occurrence.timezone || 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(occurrence.occurrence_start)); }
-            catch (_) { return new Date(occurrence.occurrence_start).toISOString().slice(0, 10); }
-          };
           const occurrenceTime = (occurrence) => {
             try { return new Intl.DateTimeFormat(activeLocale, { hour: '2-digit', minute: '2-digit', timeZone: occurrence.timezone || 'Asia/Shanghai' }).format(new Date(occurrence.occurrence_start)); }
             catch (_) { return new Date(occurrence.occurrence_start).toLocaleTimeString(); }
           };
-          const byDate = new Map();
-          for (const occurrence of monthOccurrences || []) { const key = occurrenceDate(occurrence); if (!byDate.has(key)) byDate.set(key, []); byDate.get(key).push(occurrence); }
+          const visibleMonth = monthData?.month === month ? monthData : null;
+          const monthOccurrences = visibleMonth?.occurrences;
+          const dayKey = day => `${month}-${String(day).padStart(2, '0')}`;
+          const byDate = groupMonthOccurrences(month, daysInMonth, monthOccurrences || []);
+          const selectedEvents = byDate.get(selectedDay);
+          const dayControl = key => ({ 'aria-expanded': selectedDay === key, onClick: () => setSelectedDay(current => current === key ? null : key) });
+          const changeMonth = next => { setSelectedDay(null); setMonth(next); };
           const monthCard = () => h('section', { className: 'sp-card sp-calendar' },
             h('div', { className: 'sp-calendar-head' },
               h('div', { className: 'sp-row' },
-                h(Button, { disabled: busy || monthBusy, 'aria-label': t('previousMonth'), onClick: () => setMonth(current => shiftMonthKey(current, -1)) }, '‹'),
+                h(Button, { disabled: busy || monthBusy, 'aria-label': t('previousMonth'), onClick: () => changeMonth(current => shiftMonthKey(current, -1)) }, '‹'),
                 h('strong', { className: 'sp-calendar-title' }, monthLabel),
-                h(Button, { disabled: busy || monthBusy, 'aria-label': t('nextMonth'), onClick: () => setMonth(current => shiftMonthKey(current, 1)) }, '›')),
+                h(Button, { disabled: busy || monthBusy, 'aria-label': t('nextMonth'), onClick: () => changeMonth(current => shiftMonthKey(current, 1)) }, '›')),
               h('div', { className: 'sp-row' },
-                h(Button, { disabled: busy || monthBusy, onClick: () => setMonth(monthKey()) }, t('today')),
+                h(Button, { disabled: busy || monthBusy, onClick: () => changeMonth(monthKey()) }, t('today')),
                 monthBusy && h('span', { className: 'sp-muted', role: 'status' }, t('loading')))),
             h('div', { className: 'sp-calendar-weekdays' }, ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(day => h('span', { key: day, className: 'sp-calendar-weekday' }, t(day)))),
             h('div', { className: 'sp-calendar-grid' },
               Array.from({ length: leadDays }, (_, index) => h('div', { key: 'lead-' + index, className: 'sp-calendar-day sp-calendar-day-empty', 'aria-hidden': true })),
               Array.from({ length: daysInMonth }, (_, index) => {
-                const day = index + 1, key = `${month}-${String(day).padStart(2, '0')}`, list = byDate.get(key) || [], shown = list.slice(0, 3), more = list.length - shown.length;
+                const day = index + 1, key = dayKey(day), list = byDate.get(key) || [], shown = list.slice(0, 3), more = list.length - shown.length;
                 return h('div', { key, className: 'sp-calendar-day' + (key === todayKey ? ' sp-calendar-today' : '') },
-                  h('div', { className: 'sp-calendar-day-head' }, h('span', null, String(day)), list.length ? h('span', { className: 'sp-calendar-count' }, String(list.length)) : null),
+                  h('div', { className: 'sp-calendar-day-head' }, list.length ? h(Button, { ...dayControl(key), className: 'sp-day-button', 'aria-label': t('dayEvents') + ' ' + key }, String(day)) : h('span', null, String(day)), list.length ? h('span', { className: 'sp-calendar-count' }, String(list.length)) : null),
                   h('div', { className: 'sp-calendar-events' },
-                    shown.map((occurrence, chipIndex) => h('span', { key: (occurrence.id || '') + ':' + chipIndex, className: 'sp-calendar-event' + (occurrence.all_day ? ' sp-calendar-event-allday' : ''), title: (occurrence.all_day ? t('allDay') : occurrenceTime(occurrence)) + ' · ' + occurrence.title },
-                      occurrence.all_day ? null : h('span', { className: 'sp-calendar-event-time' }, occurrenceTime(occurrence)),
+                    shown.map(({ occurrence, continues }, chipIndex) => h('span', { key: (occurrence.id || '') + ':' + chipIndex, className: 'sp-calendar-event' + (occurrence.all_day ? ' sp-calendar-event-allday' : ''), title: (occurrence.all_day ? t('allDay') : occurrenceTime(occurrence)) + ' · ' + occurrence.title },
+                      occurrence.all_day || continues ? null : h('span', { className: 'sp-calendar-event-time' }, occurrenceTime(occurrence)),
                       h('span', { className: 'sp-calendar-event-title' }, occurrence.title))),
-                    more > 0 ? h('span', { className: 'sp-calendar-more' }, '+ ' + more) : null));
+                    more > 0 ? h(Button, { ...dayControl(key), className: 'sp-calendar-more sp-day-button', 'aria-label': t('moreEvents') + ' ' + key }, '+ ' + more) : null));
               })),
-            monthOccurrences && monthOccurrences.length === 0 && !monthBusy && h('p', { className: 'sp-empty' }, t('noMonthEvents'))
+            selectedEvents && h('section', { className: 'sp-card sp-calendar-detail' },
+              h('h2', { ref: dayHeading, tabIndex: -1 }, t('dayEvents') + ' ' + selectedDay),
+              h('ul', { className: 'sp-list' }, selectedEvents.map(({ occurrence: item }, index) => h('li', { key: item.id + ':' + item.occurrence_start + ':' + index, className: 'sp-item' },
+                h('strong', null, item.title), h('p', { className: 'sp-muted' }, (item.all_day ? t('allDay') + ' · ' : '') + item.start + ' → ' + item.end + ' · ' + item.timezone),
+                item.description && h('p', { className: 'sp-text' }, item.description))))),
+            visibleMonth?.failure && h('div', { className: 'sp-notice sp-error' }, h('p', { role: 'alert' }, t('monthFailed') + ' ' + visibleMonth.failure), h(Button, { disabled: busy || monthBusy, onClick: loadMonth }, t('retryMonth'))),
+            monthOccurrences && byDate.size === 0 && !monthBusy && h('p', { className: 'sp-empty' }, t('noMonthEvents'))
           );
-          return h('section', { className: 'sp-page', 'aria-label': t(panel) }, h('style', null, css), h('div', { className: 'sp-wrap' },
-            h('h1', null, t(panel)), h('p', { className: 'sp-muted' }, t('intro')), h('p', { className: 'sp-muted' }, t('overviewHelp')),
+          const renderRow = item => h('li', { className: 'sp-item sp-stack' + (item.status === 'done' && !event ? ' sp-done' : ''), key: item.id },
+            h('div', { className: 'sp-item-head' },
+              !event && h('label', { className: 'sp-task-toggle', title: t(item.status === 'done' ? 'reopen' : 'complete') },
+                h('input', { type: 'checkbox', checked: item.status === 'done', disabled: busy || !!editor || !canEdit(item), 'aria-label': t(item.status === 'done' ? 'reopen' : 'complete'), onChange: () => mutate('status', { id: item.id, version: item.version, status: item.status === 'done' ? 'open' : 'done' }, 'updated') }),
+                h('span', null, t(item.status === 'done' ? 'done' : 'complete'))),
+              h('div', { className: 'sp-item-copy' },
+                h('h3', null, item.title),
+                h('p', { className: 'sp-muted' }, t(item.status) + ' · ' + (event ? item.start + ' → ' + item.end + ' · ' + item.timezone + (item.all_day ? ' · ' + t('allDay') : '') + (item.repeat ? ' · ' + t(item.repeat.frequency) : '') : (item.project || t('inbox')) + ' · ' + t(item.priority) + (item.due_at ? ' · ' + displayDue(item.due_at) : ''))),
+                item.description && h('p', { className: 'sp-text' }, item.description),
+                item.tags?.length > 0 && h('p', { className: 'sp-muted' }, item.tags.join(' · ')))),
+            h('div', { className: 'sp-row' },
+              h(Button, { disabled: busy || !!editor || !canEdit(item), title: !canEdit(item) ? t('versionMissing') : undefined, onClick: e => openEditor(item, e.currentTarget) }, t('edit')),
+              h(Button, { disabled: busy || !!editor || !canEdit(item), className: 'sp-danger', onClick: e => { deleteReturn.current = e.currentTarget; setDeleting(item); } }, t('remove'))),
+            deleting?.id === item.id && h('div', { className: 'sp-notice', role: 'group', 'aria-label': t('confirmDelete'), onKeyDown: e => { if (e.key === 'Escape' && !busy) closeDelete(); } }, h('p', null, t('deleteHelp')), h('strong', null, item.title), h('div', { className: 'sp-row' }, h(Button, { className: 'sp-danger', disabled: busy, onClick: () => mutate('delete', { id: item.id, version: item.version }, 'removed') }, t('confirmDelete')), h(Button, { disabled: busy, onClick: closeDelete }, t('cancel')))));
+          return h('section', { className: 'sp-page dwp-page', 'aria-label': t(panel) }, h('style', null, css), h('div', { className: 'sp-wrap dwp-content' },
+            h('header', { className: 'dwp-heading' },
+              h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { task: !event, size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(panel)), h('p', null, t('intro')))),
+              h('div', { className: 'dwp-actions' }, h(Button, { disabled: busy || loading, onClick: () => { setError(''); load(); if (event && view === 'calendar') setMonthRevision(n => n + 1); } }, t('refresh')),
+                h(Button, { className: 'sp-primary', disabled: busy || !!editor || loading, onClick: e => openEditor(null, e.currentTarget) }, t('add')))),
             error && h('div', { className: 'sp-notice sp-error', role: 'alert' }, error), notice && h('div', { className: 'sp-notice', role: 'status' }, notice), busy && h('p', { role: 'status' }, t('busy')),
-            h('div', { className: 'sp-row sp-toolbar' },
-              event ? h('div', { className: 'sp-view-switch', role: 'group', 'aria-label': t('calendarView') },
+            draftWarning && h('div', { className: 'sp-notice sp-error', role: 'alert' }, t('draftError')),
+            linked && h('section', { className: 'sp-card sp-stack' },
+              h('div', { className: 'sp-row sp-between' }, h('h2', { ref: linkedHeading, tabIndex: -1 }, t('directTask')), h(Button, { disabled: linked.loading, onClick: () => setLinked(null) }, t('closeLinked'))),
+              linked.loading ? h('p', { role: 'status' }, t('loading')) : linked.failure ? h('p', { role: 'alert' }, linked.failure) : h(React.Fragment, null,
+                h('strong', null, linked.item.title), h('p', { className: 'sp-muted' }, t(linked.item.status) + (linked.item.due_at ? ' · ' + displayDue(linked.item.due_at) : '')),
+                linked.item.description && h('p', { className: 'sp-text' }, linked.item.description),
+                h('div', null, h(Button, { disabled: busy || !!editor || !canEdit(linked.item), onClick: e => openEditor(linked.item, e.currentTarget) }, t('edit'))))),
+            !editor && drafts.length > 0 && h('section', { className: 'sp-card sp-stack', 'aria-label': t('drafts') }, h('h2', null, t('drafts')),
+              h('ul', { className: 'sp-list' }, drafts.map(draft => h('li', { className: 'sp-row sp-between sp-item', key: draft.item?.id ?? 'new' },
+                h('div', null, h('strong', null, draft.form.title.trim() || draft.item?.title || t('add')), draft.pending && h('small', null, t('unconfirmed'))),
+                h(Button, { disabled: busy, onClick: e => resumeDraft(draft, e.currentTarget) }, t('resumeDraft')))))),
+            h('div', { className: 'sp-row sp-toolbar' + (event && view === 'calendar' ? ' sp-toolbar-views' : '') },
+              event ? h('div', { className: 'sp-view-switch dwp-segments', role: 'group', 'aria-label': t('calendarView') },
                 h(Button, { type: 'button', 'aria-pressed': view === 'calendar', onClick: () => setView('calendar') }, t('calendarView')),
                 h(Button, { type: 'button', 'aria-pressed': view === 'list', onClick: () => setView('list') }, t('listView'))) : null,
               (!event || view === 'list') && h(Field, { label: t('search') }, h('input', { type: 'search', value: query, disabled: busy, onChange: e => setQuery(e.target.value) })),
-              (!event || view === 'list') && h(Field, { label: t('filter') }, h('select', { value: status, disabled: busy, onChange: e => setStatus(e.target.value) }, h('option', { value: '' }, t('all')), (event ? ['active', 'cancelled'] : ['open', 'done']).map(x => h('option', { key: x, value: x }, t(x))))),
-              h(Button, { disabled: busy || loading, onClick: () => { setError(''); load(); if (event && view === 'calendar') setMonthRevision(n => n + 1); } }, t('refresh')),
-              h(Button, { className: 'sp-primary', disabled: busy || !!editor, onClick: e => { editorReturn.current = e.currentTarget; setDeleting(null); setEditor({ item: null }); } }, t('add'))),
-            editor && h(Editor, { key: editor.item?.id || 'new', kind, item: editor.item, items, busy, onCancel: closeEditor, onSave: (item, version) => mutate('save', { item, ...(version != null ? { version } : {}) }, 'saved') }),
+              (!event || view === 'list') && h(Field, { label: t('filter') }, h('select', { value: status, disabled: busy, onChange: e => setStatus(e.target.value) }, h('option', { value: '' }, t('all')), (event ? ['active', 'cancelled'] : ['open', 'done']).map(x => h('option', { key: x, value: x }, t(x)))))),
+            editor && h(Editor, { key: JSON.stringify(editor.draft.item?.id ?? null), kind, draft: editor.draft, items, busy, latest: editor.latest, workTimezone:timezone,
+              onChange: form => keepEditorDraft({ ...editor.draft, form }),
+              onCancel: closeEditor, onClose: closeEditor,
+              onDiscard: () => { clearDraft(editor.draft.item?.id); closeEditor(); },
+              onRebase: () => keepEditorDraft({ ...editor.draft, item: editor.latest }),
+              onSave: (item, version) => saveDraft({ kind, item, ...(version != null ? { version } : {}), request_id: newSaveKey() }),
+              onRetry: () => saveDraft(editor.draft.pending) }),
             (!event || view === 'list') && h('div', { className: 'sp-card', 'aria-busy': loading },
               h('div', { className: 'sp-row sp-between' }, h('h2', null, t(panel)), h('span', { className: 'sp-muted' }, t('total') + ' ' + total)),
-              loading ? h('p', { role: 'status' }, t('loading')) : !items.length ? h('p', { className: 'sp-empty' }, t('empty')) : h('ul', { className: 'sp-list' }, items.map(item => h('li', { className: 'sp-item sp-stack' + (item.status === 'done' && !event ? ' sp-done' : ''), key: item.id },
-                h('div', { className: 'sp-item-head' },
-                  !event && h('label', { className: 'sp-task-toggle', title: t(item.status === 'done' ? 'reopen' : 'complete') },
-                    h('input', { type: 'checkbox', checked: item.status === 'done', disabled: busy || !!editor || !canEdit(item), 'aria-label': t(item.status === 'done' ? 'reopen' : 'complete'), onChange: () => mutate('status', { id: item.id, version: item.version, status: item.status === 'done' ? 'open' : 'done' }, 'updated') }),
-                    h('span', null, t(item.status === 'done' ? 'done' : 'complete'))),
-                  h('div', { className: 'sp-item-copy' },
-                    h('h3', null, item.title),
-                    h('p', { className: 'sp-muted' }, t(item.status) + ' · ' + (event ? item.start + ' → ' + item.end + ' · ' + item.timezone + (item.all_day ? ' · ' + t('allDay') : '') + (item.repeat ? ' · ' + t(item.repeat.frequency) : '') : (item.project || t('inbox')) + ' · ' + t(item.priority) + (item.due_at ? ' · ' + item.due_at : ''))),
-                    item.description && h('p', { className: 'sp-text' }, item.description),
-                    item.tags?.length > 0 && h('p', { className: 'sp-muted' }, item.tags.join(' · ')))),
-                h('div', { className: 'sp-row' },
-                  h(Button, { disabled: busy || !!editor || !canEdit(item), title: !canEdit(item) ? t('versionMissing') : undefined, onClick: e => { editorReturn.current = e.currentTarget; setDeleting(null); setEditor({ item }); } }, t('edit')),
-                  h(Button, { disabled: busy || !!editor || !canEdit(item), className: 'sp-danger', onClick: e => { deleteReturn.current = e.currentTarget; setDeleting(item); } }, t('remove'))),
-                deleting?.id === item.id && h('div', { className: 'sp-notice', role: 'group', 'aria-label': t('confirmDelete'), onKeyDown: e => { if (e.key === 'Escape' && !busy) closeDelete(); } }, h('p', null, t('deleteHelp')), h('strong', null, item.title), h('div', { className: 'sp-row' }, h(Button, { className: 'sp-danger', disabled: busy, onClick: () => mutate('delete', { id: item.id, version: item.version }, 'removed') }, t('confirmDelete')), h(Button, { disabled: busy, onClick: closeDelete }, t('cancel')))),
-              )))),
+              !event && h('p', { className: 'sp-muted' }, t('taskZone') + ' ' + timezone),
+              loading ? h('p', { role: 'status' }, t('loading')) : !items.length ? h('p', { className: 'sp-empty' }, t('empty')) : event ?
+                h('ul', { className: 'sp-list' }, items.map(renderRow)) : Object.entries(taskGroups).map(([name, group]) => group.length > 0 && h('section', { className: 'sp-task-group', key: name, 'aria-label': t(name) },
+                  h('h3', null, t(name) + ' · ' + group.length), h('ul', { className: 'sp-list' }, group.map(renderRow))))),
             event && view === 'calendar' && monthCard(),
             event && view === 'list' && h('details', { className: 'sp-card' }, h('summary', null, t('calendar')), h('p', { className: 'sp-muted' }, t('rangeHelp')), h('div', { className: 'sp-grid' }, ['from', 'to'].map(key => h(Field, { label: t(key), key }, h('input', { value: range[key], onChange: e => { setRange(current => ({ ...current, [key]: e.target.value })); setOccurrences(null); } })))), h(Button, { disabled: rangeBusy || busy, onClick: loadRange }, t('showRange')), rangeBusy && h('p', { role: 'status' }, t('loading')), occurrences && (!occurrences.length ? h('p', { className: 'sp-empty' }, t('noOccurrences')) : h('ul', { className: 'sp-list' }, occurrences.map((item, index) => h('li', { className: 'sp-item', key: item.id + ':' + item.start + ':' + index }, h('strong', null, item.title), h('p', { className: 'sp-muted' }, item.start + ' → ' + item.end + (item.all_day ? ' · ' + t('allDay') : ''))))))),
             h('details', { className: 'sp-card' }, h('summary', null, t('overview')), h('p', { className: 'sp-muted' }, t('overviewHelp')), h(Button, { disabled: reminderBusy || busy, onClick: loadReminders }, t('refresh')), reminderBusy && h('p', { role: 'status' }, t('loading')), reminders && (!reminders.length ? h('p', { className: 'sp-empty' }, t('noReminders')) : h('ul', { className: 'sp-list' }, reminders.map((item, index) => h('li', { className: 'sp-item', key: (item.id || index) + ':' + index }, h('strong', null, item.title || item.item?.title || item.id), h('p', { className: 'sp-muted' }, [item.run_at, item.start, item.offset_minutes != null ? item.offset_minutes + ' min' : ''].filter(Boolean).join(' · '))))))),
@@ -706,24 +1106,70 @@ function create_plans(require) {
     const { useState, useEffect, useRef, useCallback, useSyncExternalStore } = React;
     const h = React.createElement, NS = 'split-plans';
     const zh = {
+      dataTitle: "分区容量与数据备份",
+      dataActions: "备份与恢复",
+      dataExport: "导出本分区 JSON",
+      dataSelect: "选择备份并预览",
+      dataConfirm: "确认恢复到当前空分区",
+      dataDone: "已恢复备份。",
+      dataDownloaded: "已生成备份文件。",
+      dataUsageFailed: "无法读取用量。",
+      dataLarge: "文件超过备份大小上限。",
+      dataWarning: "容量达到八成，建议先保留备份。",
+      dataFull: "有用量已达上限。回执满时，所有新写入都会被拒绝。",
+      dataScope: "只可恢复到同模块、同分区的空存储，不覆盖、不合并。恢复已满的备份不会解除容量限制。",
+      dataPreview: "校验通过，拟恢复到",
+      dataOccupied: "当前分区不为空，禁止覆盖。",
+      dataUncertain: "结果未确认，可重试原确认或刷新核对。不会覆盖已有资料。",
+      dataContents: "含当前计划、暂停历史、打卡及回执（可能保留已删除内容）。不含浏览器草稿，请私密保管。",
+      data_notes: "现有笔记",
+      data_snapshots: "历史版本",
+      data_plans: "现有计划",
+      data_checkins: "打卡",
+      data_receipts: "防重复写入回执",
+      data_bytes: "存储用量",
+      navQueued: "有一条待打开的记录。请先处理或关闭当前编辑。", navMissing: "未在本分区找到目标。",
       'personal-plans': '个人计划', 'work-plans': '工作计划', intro: '计划书与逐日打卡。个人、工作分别持久化，互不混用。', limits: '未导入原项目数据；本插件不发送自动提醒，也不关联原工作项目。',
       create: '新建计划书', edit: '编辑计划书', save: '保存', cancel: '取消', refresh: '刷新', select: '选择计划书', empty: '暂无计划书，点击“新建计划书”开始。', loading: '加载中…', failed: '加载失败，请刷新重试。旧结果已隐藏，未保存的表单仍保留。',
       title: '标题', description: '摘要', content: '计划书正文（Markdown）', preview: '预览', source: '编辑正文', markdownHelp: '支持标题、列表、任务清单、引用、链接、表格、粗体/斜体、行内代码和代码块；不执行 HTML、脚本或加载外部图片。', noContent: '尚无正文，可编辑补充目标与执行步骤。',
       start_date: '开始日期', end_date: '结束日期（含当天，可空）', frequency: '执行周期', daily: '每天', weekly: '每周', weekdays: '执行星期', mon: '周一', tue: '周二', wed: '周三', thu: '周四', fri: '周五', sat: '周六', sun: '周日',
       status: '计划状态', active: '进行中', paused: '已暂停', completed: '已结束', freeze: '已有打卡后，不能修改日期或执行周期；可继续编辑正文与状态。日期范围为 2000–2099 年。',
       done_count: '已完成', skipped_count: '已跳过', scheduled_count: '累计应执行', completion_rate: '完成率', current_streak: '当前连续', longest_streak: '最长连续', statsHelp: '连续次数按计划执行日计算，不按自然日。今天尚未打卡会中断当前连续。',
-      today: '今天', zone: '时区', month: '打卡月历', previous: '上个月', next: '下个月', date: '打卡日期', note: '打卡备注', done: '已完成', skipped: '已跳过', pending: '未打卡', off: '非执行日', markDone: '记录完成', markSkip: '记录跳过', undo: '撤销此日打卡', checkinHelp: '点击月历中的执行日补卡；只允许今天及过去 365 天。补卡/撤销与编辑均校验计划版本。',
+      today: '今天', todayAction: '今日打卡', zone: '时区', month: '打卡月历', previous: '上个月', next: '下个月', date: '打卡日期', note: '打卡备注', done: '已完成', skipped: '已跳过', pending: '未打卡', off: '非执行日', markDone: '记录完成', markSkip: '记录跳过', undo: '撤销此日打卡', checkinHelp: '点击月历中的执行日补卡；只允许今天及过去 365 天。补卡/撤销与编辑均校验计划版本。',
       history: '本月打卡记录', noHistory: '本月暂无打卡。', remove: '删除计划书', confirmDelete: '确认永久删除', deleteHelp: '将永久删除此计划书及全部打卡记录，无法撤销。', saved: '操作已保存。', retry: '重试同一请求', uncertain: '请求结果不确定。请重试同一请求（不会重复创建），或取消重试并刷新确认。', abandon: '取消重试并刷新', busy: '正在保存…', unsaved: '请先保存或取消当前编辑。',
       discardHelp: '有未保存的修改，确定放弃？', discard: '放弃修改', keepEditing: '继续编辑', draftRestored: '已恢复上次未保存的草稿；保存或放弃后清除。', conflict: '版本冲突：已加载最新版本，请确认内容后再次保存。', noPlan: '此计划书已不存在，已关闭编辑。',
     };
     const en = {
+      dataTitle: "Space usage and backups",
+      dataActions: "Backup and restore",
+      dataExport: "Export this space as JSON",
+      dataSelect: "Choose a backup to preview",
+      dataConfirm: "Confirm restore into this empty space",
+      dataDone: "Backup restored.",
+      dataDownloaded: "Backup file created.",
+      dataUsageFailed: "Could not read usage.",
+      dataLarge: "File exceeds backup size limit.",
+      dataWarning: "At least 80% of one limit is used. Keep a backup.",
+      dataFull: "A limit was reached. A full receipt log blocks new writes.",
+      dataScope: "Restore only into an empty space of the same type and module. No overwrite or merge. Restoring a full backup does not free capacity.",
+      dataPreview: "Validated. Restore into",
+      dataOccupied: "This space is not empty and cannot be overwritten.",
+      dataUncertain: "Result unconfirmed. Retry this confirmation or refresh to check; no existing data will be overwritten.",
+      dataContents: "Includes current plans, suspension history, check-ins and receipts (which can retain deleted content). Excludes browser drafts. Store privately.",
+      data_notes: "Notes",
+      data_snapshots: "Revisions",
+      data_plans: "Plans",
+      data_checkins: "Check-ins",
+      data_receipts: "Write receipts",
+      data_bytes: "Storage",
+      navQueued: "A record is queued. Finish or close the current editor first.", navMissing: "Target not found in this space.",
       'personal-plans': 'Personal plans', 'work-plans': 'Work plans', intro: 'Plan books and daily check-ins, with separate durable personal and work spaces.', limits: 'Source-project data is not imported. No automatic notifications or source work-project links.',
       create: 'Create plan book', edit: 'Edit plan book', save: 'Save', cancel: 'Cancel', refresh: 'Refresh', select: 'Select plan book', empty: 'No plan books yet. Choose Create plan book to begin.', loading: 'Loading…', failed: 'Loading failed. Refresh to retry. Previous results are hidden; unsaved forms are retained.',
       title: 'Title', description: 'Summary', content: 'Plan document (Markdown)', preview: 'Preview', source: 'Edit source', markdownHelp: 'Headings, lists, task items, quotes, links, tables, bold and italic, inline code and code blocks. HTML and scripts are never executed; remote images are not loaded.', noContent: 'No document yet. Edit to add goals and steps.',
       start_date: 'Start date', end_date: 'End date (inclusive, optional)', frequency: 'Frequency', daily: 'Daily', weekly: 'Weekly', weekdays: 'Weekdays', mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun',
       status: 'Plan status', active: 'Active', paused: 'Paused', completed: 'Completed', freeze: 'Dates and recurrence are frozen after the first check-in. Document and status remain editable. Dates must be in 2000–2099.',
       done_count: 'Completed', skipped_count: 'Skipped', scheduled_count: 'Scheduled to date', completion_rate: 'Completion rate', current_streak: 'Current streak', longest_streak: 'Longest streak', statsHelp: 'Streaks count scheduled days, not calendar days. An unchecked scheduled today breaks the current streak.',
-      today: 'Today', zone: 'Time zone', month: 'Check-in calendar', previous: 'Previous month', next: 'Next month', date: 'Check-in date', note: 'Check-in note', done: 'Done', skipped: 'Skipped', pending: 'Not checked in', off: 'Not scheduled', markDone: 'Record done', markSkip: 'Record skipped', undo: 'Undo this check-in', checkinHelp: 'Select a scheduled day to log today or the preceding 365 days. Writes check the plan version.',
+      today: 'Today', todayAction: 'Today’s check-in', zone: 'Time zone', month: 'Check-in calendar', previous: 'Previous month', next: 'Next month', date: 'Check-in date', note: 'Check-in note', done: 'Done', skipped: 'Skipped', pending: 'Not checked in', off: 'Not scheduled', markDone: 'Record done', markSkip: 'Record skipped', undo: 'Undo this check-in', checkinHelp: 'Select a scheduled day to log today or the preceding 365 days. Writes check the plan version.',
       history: 'Check-ins this month', noHistory: 'No check-ins this month.', remove: 'Delete plan book', confirmDelete: 'Permanently delete', deleteHelp: 'Permanently delete this plan book and all its check-ins? This cannot be undone.', saved: 'Changes saved.', retry: 'Retry same request', uncertain: 'The request outcome is uncertain. Retry the same request safely, or cancel the retry and refresh to inspect state.', abandon: 'Cancel retry and refresh', busy: 'Saving…', unsaved: 'Save or cancel the current editor first.',
       discardHelp: 'Discard unsaved changes?', discard: 'Discard changes', keepEditing: 'Keep editing', draftRestored: 'Restored an unsaved draft. Saving or discarding clears it.', conflict: 'Version conflict: the latest version is loaded. Review and save again.', noPlan: 'This plan book no longer exists; the editor was closed.',
     };
@@ -733,11 +1179,8 @@ function create_plans(require) {
 .bp-page *{box-sizing:border-box}
 .bp-wrap{max-width:1120px;margin:auto}
 .bp-page h1{font-size:clamp(26px,2.4vw,32px);line-height:1.18;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
-.bp-wrap>h1::before{content:'';display:block;width:42px;height:3px;border-radius:99px;margin-bottom:16px;background:linear-gradient(90deg,var(--dsw-alias-state-business-primary),color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent))}
 .bp-page h2{font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0 0 12px;overflow-wrap:anywhere}
 .bp-page h3{font-size:15px;font-weight:600}
-.bp-wrap>h1+.bp-muted{font-size:14.5px;line-height:1.7;max-width:76ch;margin:0}
-.bp-wrap>h1+.bp-muted+.bp-muted{font-size:12.5px;line-height:1.65;max-width:82ch;margin:8px 0 0;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--dsw-alias-state-business-primary) 38%,transparent)}
 .bp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bp-between{justify-content:space-between}
 .bp-muted{color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.65;margin:0}
@@ -830,7 +1273,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
 @media (pointer:coarse){.bp-page input:not([type=checkbox]),.bp-page textarea,.bp-page select{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.bp-page *,.bp-page *::before,.bp-page *::after{transition:none!important;transform:none!important}}
 @media (hover:none){.bp-calendar .bp-day:not(.bp-done):not(.bp-skipped):hover:not(:disabled){background:var(--dsw-alias-bg-layer-1);border-color:var(--dsw-alias-border-l1)}}
-`;
+` + workspaceCss;
     function inline(text) {
       const source = String(text == null ? '' : text), out = [];
       const pattern = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\b__[^_\n]+__\b|~~[^~\n]+~~|!\[[^\]\n]*\]\((?:https?:|mailto:)[^\s)]+\)|\[[^\]\n]+\]\((?:https?:|mailto:)[^\s)]+\)|\*[^*\n]+\*|\b_[^_\n]+_\b)/g;
@@ -988,9 +1431,72 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
             ? h(React.Fragment, null, h('p', { className: 'bp-muted' }, t('discardHelp')), h(Button, { className: 'bp-danger', disabled: busy, onClick: () => { clearDraft(); onCancel(); } }, t('discard')), h(Button, { disabled: busy, onClick: () => setConfirming(false) }, t('keepEditing')))
             : h(React.Fragment, null, h('button', { type: 'submit', className: 'bp-primary', disabled: busy }, t('save')), h(Button, { disabled: busy, onClick: cancel }, t('cancel')))));
       }
+      function BackupPanel({ scope, revision, disabled, onRestored }) {
+        const t = useT(), [usage, setUsage] = useState(null), [usageError, setUsageError] = useState(false);
+        const [refresh, setRefresh] = useState(0), [pending, setPending] = useState(null), [busy, setBusy] = useState(false);
+        const [problem, setProblem] = useState(''), [notice, setNotice] = useState(''), operation = useRef(null);
+        useEffect(() => {
+          const controller = new AbortController(); setUsageError(false);
+          api(scope, 'usage', {}, controller.signal).then(value => { if (!controller.signal.aborted) setUsage(value); },
+            () => { if (!controller.signal.aborted) setUsageError(true); });
+          return () => controller.abort();
+        }, [scope, revision, refresh]);
+        useEffect(() => () => operation.current?.abort(), []);
+        const run = async (action, file) => {
+          if (disabled || operation.current) return;
+          const controller = new AbortController(); operation.current = controller;
+          setBusy(true); setProblem(''); setNotice('');
+          try {
+            if (action === 'backup_export') {
+              const backup = await api(scope, action, {}, controller.signal);
+              if (controller.signal.aborted) return;
+              const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }));
+              const link = document.createElement('a'); link.href = url;
+              link.download = `dsh-plans-${scope}-${backup.exported_at.slice(0, 10)}-v1.json`;
+              try { link.click(); } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+              setNotice(t('dataDownloaded'));
+            } else if (action === 'backup_preview') {
+              setPending(null);
+              if (file.size > 16 * 1024 * 1024 + 8192) throw new Error(t('dataLarge'));
+              const backup = JSON.parse(await file.text());
+              if (controller.signal.aborted) return;
+              const report = await api(scope, action, { backup }, controller.signal);
+              if (!controller.signal.aborted) setPending({ backup, report });
+            } else if (pending?.report.can_restore) {
+              await api(scope, action, { backup: pending.backup, confirmation_id: pending.report.confirmation_id }, controller.signal);
+              if (controller.signal.aborted) return;
+              setPending(null); setNotice(t('dataDone')); setRefresh(n => n + 1); onRestored();
+            }
+          } catch (error) {
+            if (!controller.signal.aborted) setProblem(action === 'backup_restore' && error.uncertain ? t('dataUncertain') : error.message);
+          } finally {
+            if (!controller.signal.aborted) setBusy(false);
+            if (operation.current === controller) operation.current = null;
+          }
+        };
+        const measure = (key, n) => key === 'bytes' ? (n / (1024 * 1024)).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' MiB' : n.toLocaleString();
+        const reportText = ({ counts, limits }) => Object.entries(counts).map(([key, count]) => `${t('data_' + key)}: ${measure(key, count)} / ${measure(key, limits[key])}`).join(' · ');
+        const fraction = usage ? Math.max(...Object.entries(usage.counts).map(([key, count]) => count / usage.limits[key])) : 0;
+        return h('section', { className: 'bp-card', 'aria-label': t('dataTitle') },
+          h('h2', null, t('dataTitle')),
+          usageError ? h('p', { role: 'status' }, t('dataUsageFailed'), ' ', h(Button, { onClick: () => setRefresh(n => n + 1) }, t('refresh'))) :
+            h('p', { className: 'bp-muted' }, usage ? reportText(usage) : t('loading')),
+          fraction >= .8 && h('p', { className: 'bp-notice', role: 'status' }, t(fraction >= 1 ? 'dataFull' : 'dataWarning')),
+          h('details', null, h('summary', null, t('dataActions')),
+            h('p', { className: 'bp-muted' }, t('dataContents')), h('p', { className: 'bp-muted' }, t('dataScope')),
+            h('div', { className: 'bp-row' }, h(Button, { disabled: disabled || busy, onClick: () => void run('backup_export') }, t('dataExport')),
+              h(Field, { label: t('dataSelect') }, h('input', { type: 'file', accept: '.json,application/json', disabled: disabled || busy,
+                onChange: e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void run('backup_preview', file); } }))),
+            busy && h('p', { role: 'status' }, t('loading')), problem && h('p', { role: 'alert' }, problem), notice && h('p', { role: 'status' }, notice),
+            pending && h('div', { className: 'bp-notice' }, h('p', { role: 'status' }, `${t('dataPreview')} ${t(scope + '-plans')}: ${reportText(pending.report)}`),
+              !pending.report.can_restore && h('p', null, t('dataOccupied')),
+              h('div', { className: 'bp-row' }, pending.report.can_restore && h(Button, { className: 'bp-primary', disabled: disabled || busy, onClick: () => void run('backup_restore') }, t('dataConfirm')),
+                h(Button, { disabled: busy, onClick: () => { setPending(null); setProblem(''); } }, t('cancel'))))));
+      }
       function Page({ scope }) {
         const t = useT(), [summary, setSummary] = useState(null), [calendar, setCalendar] = useState(null), [selectedId, setSelectedId] = useState(''), [month, setMonth] = useState('');
         const [loading, setLoading] = useState(true), [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState(''), [loadFailed, setLoadFailed] = useState(false);
+        const [navigationId, setNavigationId] = useState(null), [backupRevision, setBackupRevision] = useState(0);
         const [editor, setEditor] = useState(null), [checkin, setCheckin] = useState(null), [deleting, setDeleting] = useState(false), [retry, setRetry] = useState(null);
         const mounted = useRef(false), generation = useRef(0), reads = useRef(new Set()), lock = useRef(false), focusReturn = useRef(null), checkinRef = useRef(null), deleteRef = useRef(null), writeRequest = useRef(null);
         useEffect(() => { mounted.current = true; return () => { mounted.current = false; ++generation.current; for (const controller of reads.current) controller.abort(); writeRequest.current?.abort(); }; }, []);
@@ -1017,7 +1523,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
             await api(scope, action, payload, controller.signal);
             if (mounted.current) {
               if (action === 'save') { try { sessionStorage.removeItem('split-plans-draft:' + scope + ':' + (args.item?.id || 'new')); } catch (_) { /* draft cleanup is best effort */ } }
-              closeForms(); setNotice(t('saved')); await load(month);
+              closeForms(); setNotice(t('saved')); setBackupRevision(n => n + 1); await load(month);
             }
           } catch (err) {
             if (!mounted.current) return;
@@ -1038,32 +1544,56 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
           } finally { writeRequest.current = null; lock.current = false; if (mounted.current) { setBusy(false); setLoading(false); } }
         };
         const plan = summary?.plans.find(x => x.id === selectedId), stats = summary?.stats?.[selectedId] || {}, editing = !!editor || !!checkin || deleting, disabled = busy || !!retry || editing;
+        useEffect(() => {
+          if (typeof workspaceNavigation === 'undefined') return;
+          const panel = scope + '-plans';
+          const receive = () => {
+            const target = workspaceNavigation.take(panel);
+            if (typeof target?.id === 'string' && target.id.length && target.id.length <= 128) setNavigationId({ id: target.id, refreshed: false });
+          };
+          const unsubscribe = workspaceNavigation.subscribe(panel, receive);
+          receive();
+          return unsubscribe;
+        }, [scope]);
+        useEffect(() => {
+          if (!navigationId || !summary || loading || disabled || loadFailed) return;
+          if (summary.plans.some(p => p.id === navigationId.id)) {
+            setNavigationId(null); setSelectedId(navigationId.id); setError('');
+          } else if (!navigationId.refreshed) {
+            setNavigationId({ ...navigationId, refreshed: true }); void load(month);
+          } else { setNavigationId(null); setError(t('navMissing')); }
+        }, [navigationId, summary, loading, disabled, loadFailed, load, month]);
         const pickDay = (date, trigger) => { if (!plan) return; focusReturn.current = trigger; const existing = calendar.checkins.find(c => c.plan_id === plan.id && c.date === date); setCheckin({ date, note: existing?.note || '', existing: !!existing }); };
         useEffect(() => { if (checkin) checkinRef.current?.focus(); }, [checkin?.date]);
         useEffect(() => { if (deleting) deleteRef.current?.focus(); }, [deleting]);
+        const todayCheckin = plan && h(Button, { className: 'bp-primary', disabled: disabled || loading || plan.status !== 'active' || !summary.today_scheduled.includes(plan.id), onClick: async e => { const trigger = e.currentTarget, target = monthOf(summary.today), data = month === target ? { cal: calendar } : await load(target); if (!data || !mounted.current) return; const existing = data.cal.checkins.find(c => c.plan_id === plan.id && c.date === summary.today); focusReturn.current = trigger; setCheckin({ date: summary.today, note: existing?.note || '', existing: !!existing }); } }, t('todayAction') + ' · ' + t(summary.today_checkins[plan.id] || 'pending'));
         const earliest = summary ? new Date(Date.parse(summary.today + 'T00:00:00Z') - 365 * 86400000).toISOString().slice(0, 10) : '';
-        return h('section', { className: 'bp-page', 'aria-label': t(scope + '-plans') }, h('style', null, css), h('div', { className: 'bp-wrap', 'aria-busy': loading },
-          h('h1', null, t(scope + '-plans')), h('p', { className: 'bp-muted' }, t('intro')), h('p', { className: 'bp-muted' }, t('limits')),
+        return h('section', { className: 'bp-page dwp-page', 'aria-label': t(scope + '-plans') }, h('style', null, css), h('div', { className: 'bp-wrap dwp-content', 'aria-busy': loading },
+          h('header', { className: 'dwp-heading' },
+            h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-plans')), h('p', null, t('intro')))),
+            h('div', { className: 'dwp-actions' }, h(Button, { disabled: busy || loading || !!retry, onClick: () => { setError(''); setBackupRevision(n => n + 1); void load(month); } }, t('refresh')), h(Button, { className: 'bp-primary', disabled: disabled || loading || loadFailed, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: null }); } }, t('create')))),
           error && h('div', { className: 'bp-notice bp-error', role: 'alert' }, error), notice && h('div', { className: 'bp-notice', role: 'status' }, notice),
           retry && h('div', { className: 'bp-notice' }, h('p', null, t('uncertain')), h('div', { className: 'bp-row' }, h(Button, { disabled: busy, onClick: () => mutate(retry.action, retry.args, retry.requestId) }, t('retry')), h(Button, { disabled: busy, onClick: () => { setRetry(null); closeForms(); setError(''); load(month); } }, t('abandon')))),
-          h('div', { className: 'bp-row bp-between' }, h('p', { className: 'bp-muted' }, summary ? t('today') + ': ' + summary.today + ' · ' + t('zone') + ': ' + summary.timezone : ''), h('div', { className: 'bp-row' }, h(Button, { disabled: busy || loading || !!retry, onClick: () => { setError(''); load(month); } }, t('refresh')), h(Button, { className: 'bp-primary', disabled: disabled || loading || loadFailed, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: null }); } }, t('create')))),
+          summary && h('p', { className: 'dwp-caption' }, t('today') + ': ' + summary.today + ' · ' + t('zone') + ': ' + summary.timezone),
           busy && h('p', { role: 'status' }, t('busy')), loading && h('p', { role: 'status' }, t('loading')),
+          navigationId && disabled && h('p', { className: 'bp-notice', role: 'status' }, t('navQueued')),
+          h(BackupPanel, { scope, revision: backupRevision, disabled, onRestored: () => load(month) }),
           editor && h(Editor, { key: editor.item?.id || 'new', scope, item: editor.item, today: summary.today, busy: busy || !!retry, onCancel: closeForms, onSave: (item, version) => mutate('save', { item, ...(version ? { version } : {}) }) }),
           !loadFailed && summary && h(React.Fragment, null,
             summary.plans.length === 0 ? h('p', { className: 'bp-card' }, t('empty')) : h(Field, { label: t('select') }, h('select', { value: selectedId, disabled: disabled || loading, onChange: e => { setSelectedId(e.target.value); setError(''); setNotice(''); } }, summary.plans.map(p => h('option', { key: p.id, value: p.id }, p.title + ' · ' + t(p.status))))),
             plan && h(React.Fragment, null,
-              h('article', { className: 'bp-card' }, h('div', { className: 'bp-row bp-between' }, h('h2', null, plan.title), h('div', { className: 'bp-row' }, h(Button, { disabled, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: plan }); } }, t('edit')), h(Button, { className: 'bp-danger', disabled, onClick: e => { focusReturn.current = e.currentTarget; setDeleting(true); } }, t('remove')))),
+              h('article', { className: 'bp-card' }, h('div', { className: 'bp-row bp-between bp-plan-head' }, h('h2', null, plan.title), h('div', { className: 'bp-row' }, todayCheckin, h(Button, { disabled, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: plan }); } }, t('edit')), h(Button, { className: 'bp-danger', disabled, onClick: e => { focusReturn.current = e.currentTarget; setDeleting(true); } }, t('remove')))),
                 h('p', { className: 'bp-muted' }, t(plan.status) + ' · ' + plan.start_date + ' → ' + (plan.end_date || '∞') + ' · ' + t(plan.frequency) + (plan.frequency === 'weekly' ? ' (' + plan.weekdays.map(i => t(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][i])).join(', ') + ')' : '')), plan.description && h('p', { className: 'bp-reading' }, plan.description), plan.content ? h(Markdown, { text: plan.content }) : h('p', { className: 'bp-muted' }, t('noContent')),
                 deleting && h('div', { ref: deleteRef, tabIndex: -1, className: 'bp-notice', role: 'group', 'aria-label': t('confirmDelete'), onKeyDown: e => { if (e.key === 'Escape' && !busy && !retry) closeForms(); } }, h('p', null, t('deleteHelp')), h('strong', null, plan.title), h('div', { className: 'bp-row' }, h(Button, { className: 'bp-danger', disabled: busy || !!retry, onClick: () => mutate('delete', { id: plan.id, version: plan.version }) }, t('confirmDelete')), h(Button, { disabled: busy || !!retry, onClick: closeForms }, t('cancel'))))),
               h('div', { className: 'bp-stats' }, ['scheduled_count', 'done_count', 'skipped_count', 'completion_rate', 'current_streak', 'longest_streak'].map(key => h('div', { className: 'bp-stat', key }, h('strong', null, (stats[key] ?? 0) + (key === 'completion_rate' ? '%' : '')), h('span', { className: 'bp-muted' }, t(key))))), h('p', { className: 'bp-muted' }, t('statsHelp')),
               h('section', { className: 'bp-card' }, h('div', { className: 'bp-row bp-between' }, h('h2', null, t('month')), h('div', { className: 'bp-row' }, h(Button, { disabled: disabled || month <= '2000-01', 'aria-label': t('previous'), onClick: () => load(shiftMonth(month, -1)) }, '‹'), h('strong', null, month), h(Button, { disabled: disabled || month >= '2099-12', 'aria-label': t('next'), onClick: () => load(shiftMonth(month, 1)) }, '›'))), h('p', { className: 'bp-muted' }, t('checkinHelp')),
-                                h(Button, { className: 'bp-primary', disabled: disabled || loading || plan.status !== 'active' || !summary.today_scheduled.includes(plan.id), onClick: async e => { const trigger = e.currentTarget, target = monthOf(summary.today), data = month === target ? { cal: calendar } : await load(target); if (!data || !mounted.current) return; const existing = data.cal.checkins.find(c => c.plan_id === plan.id && c.date === summary.today); focusReturn.current = trigger; setCheckin({ date: summary.today, note: existing?.note || '', existing: !!existing }); } }, t('today') + ' · ' + t(summary.today_checkins[plan.id] || 'pending')),
                 h('div', { className: 'bp-calendar' }, ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(x => h('span', { className: 'bp-muted', key: x, style: { textAlign: 'center' } }, t(x))),
                   Array.from({ length: (new Date(month + '-01T00:00:00Z').getUTCDay() + 6) % 7 }, (_, i) => h('span', { key: 'blank' + i })),
                   Object.entries(calendar.days).map(([date, day]) => { const state = day.checkins[plan.id], scheduled = day.scheduled.includes(plan.id), allowed = scheduled && date <= summary.today && date >= earliest && (date !== summary.today || plan.status === 'active'); return h(Button, { key: date, className: 'bp-day' + (state ? ' bp-' + state : '') + (checkin?.date === date ? ' bp-picked' : ''), disabled: disabled || loading || !allowed, 'aria-label': date + ' ' + t(state || (scheduled ? 'pending' : 'off')), title: date + ' ' + t(state || (scheduled ? 'pending' : 'off')), onClick: e => pickDay(date, e.currentTarget) }, h('span', null, Number(date.slice(-2))), h('small', null, t(state || (scheduled ? 'pending' : 'off')))); }))),
               checkin && h('form', { className: 'bp-card', onSubmit: e => { e.preventDefault(); mutate('checkin', { id: plan.id, version: plan.version, date: checkin.date, status: 'done', note: checkin.note }); } }, h('h2', null, t('date') + ': ' + checkin.date), h('fieldset', { disabled: busy || !!retry }, h(Field, { label: t('note') }, h('textarea', { ref: checkinRef, value: checkin.note, maxLength: 1000, onChange: e => setCheckin(c => ({ ...c, note: e.target.value })) })), h('div', { className: 'bp-row', style: { marginTop: 12 } }, h('button', { type: 'submit', className: 'bp-primary' }, t('markDone')), h(Button, { onClick: () => mutate('checkin', { id: plan.id, version: plan.version, date: checkin.date, status: 'skipped', note: checkin.note }) }, t('markSkip')), checkin.existing && h(Button, { className: 'bp-danger', onClick: () => mutate('undo_checkin', { id: plan.id, version: plan.version, date: checkin.date }) }, t('undo')), h(Button, { onClick: closeForms }, t('cancel'))))),
               h('section', { className: 'bp-card' }, h('h2', null, t('history')), h('ul', { className: 'bp-history' }, calendar.checkins.filter(c => c.plan_id === plan.id).sort((a, b) => b.date.localeCompare(a.date)).map(c => h('li', { key: c.date }, h('strong', null, c.date + ' · ' + t(c.status)), c.note && h('p', null, c.note)))), !calendar.checkins.some(c => c.plan_id === plan.id) && h('p', { className: 'bp-muted' }, t('noHistory'))),
             )),
+          h('footer', { className: 'dwp-caption dwp-footer' }, t('limits')),
         ));
       }
       for (const [scope, order] of [['work', 45], ['personal', 46]]) {
@@ -1077,14 +1607,75 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
 function create_notes(require) {
     const React = require('react'), { useState, useEffect, useRef, useCallback, useSyncExternalStore } = React;
     const h = React.createElement, NS = 'split-notes';
+    const CARD_TAG = 'resume-card'; // Stable tag shared with the notes Agent tools.
+    const isCard = note => !!note?.tags?.includes(CARD_TAG);
+    const cardSections = ['cardProgress','cardNext','cardWaiting','cardLinks'];
+    const cardTemplate = t => cardSections.map(key => '## '+t(key)+'\n\n').join('\n');
+    const draftTitle = draft => draft.card ? (draft.id?'editCard':'createCard') : (draft.id?'edit':'create');
     const zh = {
+      dataTitle: "分区容量与数据备份",
+      dataActions: "备份与恢复",
+      dataExport: "导出本分区 JSON",
+      dataSelect: "选择备份并预览",
+      dataConfirm: "确认恢复到当前空分区",
+      dataDone: "已恢复备份。",
+      dataDownloaded: "已生成备份文件。",
+      dataUsageFailed: "无法读取用量。",
+      dataLarge: "文件超过备份大小上限。",
+      dataWarning: "容量达到八成，建议先保留备份。",
+      dataFull: "有用量已达上限。回执满时，所有新写入都会被拒绝。",
+      dataScope: "只可恢复到同模块、同分区的空存储，不覆盖、不合并。恢复已满的备份不会解除容量限制。",
+      dataPreview: "校验通过，拟恢复到",
+      dataOccupied: "当前分区不为空，禁止覆盖。",
+      dataUncertain: "结果未确认，可重试原确认或刷新核对。不会覆盖已有资料。",
+      dataContents: "含当前笔记、完整历史及回执（可能保留已删除内容）。不含浏览器草稿，请私密保管。",
+      data_notes: "现有笔记",
+      data_snapshots: "历史版本",
+      data_plans: "现有计划",
+      data_checkins: "打卡",
+      data_receipts: "防重复写入回执",
+      data_bytes: "存储用量",
+      navQueued: "有一条待打开的记录。请先处理或关闭当前编辑。", navMissing: "未在本分区找到目标。",
       'personal-notes': '个人笔记', 'work-notes': '工作笔记', intro: '留住想法，也留住来处。个人与工作笔记独立保存。', limits: '不自动导入旧数据，不关联原项目，也不自动生成长期记忆。',
-      create: '新建笔记', edit: '编辑', save: '保存笔记', cancel: '取消', close: '关闭', refresh: '刷新', title: '标题', content: '正文（Markdown）', tags: '标签（用逗号分隔）', pinned: '置顶', archived: '已归档', active: '未归档', all: '全部', filter: '笔记范围', search: '全文搜索', tag: '按标签筛选', searchHelp: '搜索标题、完整正文与标签；标签筛选为精确匹配。', empty: '没有符合条件的笔记。可以调整筛选，或新建一篇。', select: '选择一篇笔记阅读，或点击“新建笔记”。', loading: '加载中…', failed: '请求失败，请重试。', noContent: '暂无正文。', preview: '预览', source: '编辑正文', markdownHelp: '支持标题、列表、任务清单、引用、链接、表格、粗体/斜体、行内代码和代码块；不执行 HTML，不加载外部图片。',
+      cards: '续航卡', cardsBadge: '续航卡', allNotes: '全部笔记', createCard: '新建续航卡', editCard: '编辑续航卡', saveCard: '保存续航卡',
+      cardSaved: '续航卡已保存。', cardCount: '张续航卡', cardEmpty: '没有符合当前筛选的续航卡。可以调整筛选，或新建一张。',
+      'personal-card': '个人续航卡', 'work-card': '工作续航卡', cardTitle: '项目名称', cardTagLimit: '续航卡标记已保留；还可添加 19 个标签，每个最多 40 字。',
+      cardProgress: '做到哪了', cardNext: '回来先做什么', cardWaiting: '卡点 / 在等什么', cardLinks: '相关文件、链接或别重做的事',
+      cardHelp: '给下次的自己留个断点。写下具体的下一步；不知道的可以留空。', hiddenByFilters: '这条记录不在当前筛选结果中。',
+      create: '新建笔记', edit: '编辑', save: '保存笔记', cancel: '取消', close: '关闭', refresh: '刷新', title: '标题', content: '正文（Markdown）', tags: '标签（用逗号分隔）', pinned: '置顶', archived: '已归档', active: '未归档', all: '全部', filter: '笔记范围', catalog: '笔记类型', search: '全文搜索', applyFilters: '应用筛选', tag: '按标签筛选', searchHelp: '搜索标题、完整正文与标签；标签筛选为精确匹配。', empty: '没有符合条件的笔记。可以调整筛选，或新建一篇。', select: '选择一篇笔记阅读，或点击“新建笔记”。', loading: '加载中…', failed: '请求失败，请重试。', noContent: '暂无正文。', preview: '预览', source: '编辑正文', markdownHelp: '支持标题、列表、任务清单、引用、链接、表格、粗体/斜体、行内代码和代码块；不执行 HTML，不加载外部图片。',
       history: '历史版本', revision: '版本', current: '当前', restore: '恢复此版本', restoreHelp: '将此历史内容保存为新的当前版本，保留已有历史。', remove: '删除笔记', deleteHelp: '删除这篇笔记及其可浏览的历史版本，无法撤销。用于防止重复写入的内部幂等收据仍可能保留先前内容；这不是安全擦除。', confirm: '确认操作', saved: '操作已保存。', busy: '正在保存…', discard: '放弃修改', discardHelp: '有未保存的草稿，确定放弃？', keep: '继续编辑', draft: '已恢复本标签页的未保存草稿。', uncertain: '请求结果尚未确认。请重试同一请求，不会重复写入；或先刷新检查结果。', retry: '重试同一请求', abandon: '刷新核对（保留待确认请求）', conflict: '版本已变化，未覆盖新内容。你的草稿已保留；请先复制需要的内容，然后放弃草稿并重新打开最新笔记。', changed: '数据已更新，请刷新后重试。', count: '篇笔记', updated: '更新于', back: '关闭历史', tagLimit: '最多 20 个标签，每个最多 40 字。', pending: '有待确认的写入，请先处理重试。', storage: '浏览器草稿存储不可用；离开页面可能丢失未保存内容。'
     };
     const en = {
+      dataTitle: "Space usage and backups",
+      dataActions: "Backup and restore",
+      dataExport: "Export this space as JSON",
+      dataSelect: "Choose a backup to preview",
+      dataConfirm: "Confirm restore into this empty space",
+      dataDone: "Backup restored.",
+      dataDownloaded: "Backup file created.",
+      dataUsageFailed: "Could not read usage.",
+      dataLarge: "File exceeds backup size limit.",
+      dataWarning: "At least 80% of one limit is used. Keep a backup.",
+      dataFull: "A limit was reached. A full receipt log blocks new writes.",
+      dataScope: "Restore only into an empty space of the same type and module. No overwrite or merge. Restoring a full backup does not free capacity.",
+      dataPreview: "Validated. Restore into",
+      dataOccupied: "This space is not empty and cannot be overwritten.",
+      dataUncertain: "Result unconfirmed. Retry this confirmation or refresh to check; no existing data will be overwritten.",
+      dataContents: "Includes current notes, complete revisions and receipts (which can retain deleted content). Excludes browser drafts. Store privately.",
+      data_notes: "Notes",
+      data_snapshots: "Revisions",
+      data_plans: "Plans",
+      data_checkins: "Check-ins",
+      data_receipts: "Write receipts",
+      data_bytes: "Storage",
+      navQueued: "A record is queued. Finish or close the current editor first.", navMissing: "Target not found in this space.",
       'personal-notes': 'Personal notes', 'work-notes': 'Work notes', intro: 'Keep your ideas and their context. Personal and work notes are stored separately.', limits: 'No legacy import, source-project links or automatic long-term memory generation.',
-      create: 'Create note', edit: 'Edit', save: 'Save note', cancel: 'Cancel', close: 'Close', refresh: 'Refresh', title: 'Title', content: 'Body (Markdown)', tags: 'Tags (comma-separated)', pinned: 'Pinned', archived: 'Archived', active: 'Unarchived', all: 'All', filter: 'Note scope', search: 'Full-text search', tag: 'Filter by tag', searchHelp: 'Search titles, full bodies and tags. Tag filters match exactly.', empty: 'No matching notes. Change the filters or create a note.', select: 'Select a note to read, or create a new one.', loading: 'Loading…', failed: 'Request failed. Please retry.', noContent: 'No content yet.', preview: 'Preview', source: 'Edit source', markdownHelp: 'Headings, lists, task items, quotes, links, tables, bold and italic, inline code and code blocks. HTML is never executed and remote images are not loaded.',
+      cards: 'Resume cards', cardsBadge: 'Resume card', allNotes: 'All notes', createCard: 'Create resume card', editCard: 'Edit resume card', saveCard: 'Save resume card',
+      cardSaved: 'Resume card saved.', cardCount: 'resume cards', cardEmpty: 'No matching resume cards. Change the filters or create a card.',
+      'personal-card': 'Personal resume card', 'work-card': 'Work resume card', cardTitle: 'Project name', cardTagLimit: 'The resume card tag is reserved. You can add up to 19 other tags, 40 characters each.',
+      cardProgress: 'Progress', cardNext: 'Next action', cardWaiting: 'Blockers or waiting', cardLinks: 'Files, links or work not to redo',
+      cardHelp: 'Leave yourself a checkpoint. Name a concrete next step; leave unknown details blank.', hiddenByFilters: 'This item is outside the current filters.',
+      create: 'Create note', edit: 'Edit', save: 'Save note', cancel: 'Cancel', close: 'Close', refresh: 'Refresh', title: 'Title', content: 'Body (Markdown)', tags: 'Tags (comma-separated)', pinned: 'Pinned', archived: 'Archived', active: 'Unarchived', all: 'All', filter: 'Note scope', catalog: 'Note types', search: 'Full-text search', applyFilters: 'Apply filters', tag: 'Filter by tag', searchHelp: 'Search titles, full bodies and tags. Tag filters match exactly.', empty: 'No matching notes. Change the filters or create a note.', select: 'Select a note to read, or create a new one.', loading: 'Loading…', failed: 'Request failed. Please retry.', noContent: 'No content yet.', preview: 'Preview', source: 'Edit source', markdownHelp: 'Headings, lists, task items, quotes, links, tables, bold and italic, inline code and code blocks. HTML is never executed and remote images are not loaded.',
       history: 'Revision history', revision: 'Revision', current: 'Current', restore: 'Restore this revision', restoreHelp: 'Save this historical content as a new current revision. Existing history is retained.', remove: 'Delete note', deleteHelp: 'Delete this note and its browsable revision history? This cannot be undone. Internal idempotency receipts may retain prior content to prevent duplicate writes; this is not secure erasure.', confirm: 'Confirm operation', saved: 'Changes saved.', busy: 'Saving…', discard: 'Discard changes', discardHelp: 'Discard your unsaved draft?', keep: 'Keep editing', draft: 'Restored an unsaved draft from this tab.', uncertain: 'The write outcome is not confirmed. Retry the same request safely, or refresh to inspect the result.', retry: 'Retry same request', abandon: 'Refresh (keep pending request)', conflict: 'The revision changed. Newer content was not overwritten and your draft is retained. Copy any needed text, then discard the draft and reopen the latest note.', changed: 'The data changed. Refresh and retry.', count: 'notes', updated: 'Updated', back: 'Close history', tagLimit: 'Up to 20 tags, 40 characters each.', pending: 'Resolve the unconfirmed write first.', storage: 'Browser draft storage is unavailable. Leaving may lose unsaved changes.'
     };
     const css = `
@@ -1093,24 +1684,24 @@ function create_notes(require) {
 .sn-page *{box-sizing:border-box}
 .sn-wrap{max-width:1180px;margin:0 auto}
 .sn-page h1{font-size:clamp(26px,2.4vw,32px);line-height:1.18;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
-.sn-wrap>h1::before{content:'';display:block;width:42px;height:3px;border-radius:99px;margin-bottom:16px;background:linear-gradient(90deg,var(--dsw-alias-state-business-primary),color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent))}
 .sn-page h2{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0;overflow-wrap:anywhere}
 .sn-page h3{font-size:15.5px;line-height:1.35;font-weight:600;margin:0}
-.sn-wrap>h1+.sn-muted{font-size:14.5px;line-height:1.7;max-width:74ch;margin:0}
-.sn-wrap>h1+.sn-muted+.sn-muted{font-size:12.5px;line-height:1.65;max-width:82ch;margin:8px 0 0;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--dsw-alias-state-business-primary) 38%,transparent)}
 .sn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sn-between{justify-content:space-between}
 .sn-muted{font-size:13px;line-height:1.65;color:var(--dsw-alias-label-secondary);margin:0}
 .sn-card{border:1px solid var(--dsw-alias-border-l2);border-radius:16px;padding:20px;min-width:0;background:var(--dsw-alias-bg-layer-1);box-shadow:0 1px 2px rgb(16 24 40 / 5%),0 10px 24px -16px rgb(16 24 40 / 22%)}
-.sn-toolbar{margin:24px 0 14px}
+.sn-catalog{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin:0 0 12px}
+.sn-catalog .sn-count{margin:0}
+.sn-page .sn-card-mark{background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 12%,var(--dsw-alias-bg-layer-1));border-color:var(--dsw-alias-state-business-primary);font-weight:600}
+.sn-card-context{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
 .sn-page button,.sn-page input,.sn-page textarea,.sn-page select{font:inherit;color:inherit}
 .sn-page button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-layer-1);padding:6px 13px;min-height:34px;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s,color .16s,transform .08s}
 .sn-page button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l3)}
 .sn-page button:active:not(:disabled){transform:translateY(1px)}
 .sn-page button:disabled{opacity:.45;cursor:not-allowed}
 .sn-page button:focus-visible,.sn-page input:focus-visible,.sn-page textarea:focus-visible,.sn-page select:focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary));outline-offset:2px}
-.sn-page .sn-primary{background:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base);font-weight:600;box-shadow:0 10px 22px -16px color-mix(in srgb,var(--dsw-alias-brand-primary) 65%,transparent)}
-.sn-page .sn-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover);border-color:var(--dsw-alias-button-primary-hover);color:var(--dsw-alias-bg-base)}
+.sn-page .sn-primary{background:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-primary-foreground);font-weight:600;box-shadow:0 10px 22px -16px color-mix(in srgb,var(--dsw-alias-brand-primary) 65%,transparent)}
+.sn-page .sn-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover);border-color:var(--dsw-alias-button-primary-hover);color:var(--dsw-alias-label-primary-foreground)}
 .sn-page .sn-danger{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 32%,var(--dsw-alias-border-l2));background:var(--dsw-alias-bg-layer-1)}
 .sn-page .sn-danger:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover-danger);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 52%,var(--dsw-alias-border-l2))}
 .sn-error{color:var(--dsw-alias-state-error-primary)}
@@ -1186,7 +1777,7 @@ function create_notes(require) {
 .sn-spacer{margin-top:16px}
 .sn-page [role=status]{color:var(--dsw-alias-label-secondary);font-size:13px}
 @media(max-width:860px){.sn-filters{grid-template-columns:1fr 1fr}.sn-filters>:first-child{grid-column:1/-1}}
-@media(max-width:560px){.sn-page{padding-inline:16px}.sn-card{padding:16px}.sn-page input:not([type=checkbox]),.sn-page select,.sn-page textarea{font-size:16px}.sn-filters{grid-template-columns:1fr}.sn-toolbar{margin-top:20px}}
+@media(max-width:560px){.sn-page{padding-inline:16px}.sn-card{padding:16px}.sn-page input:not([type=checkbox]),.sn-page select,.sn-page textarea{font-size:16px}.sn-filters{grid-template-columns:1fr}}
 
 /* Card header alignment */
 .sn-page .sn-card>.sn-row{margin-bottom:10px}
@@ -1233,7 +1824,7 @@ function create_notes(require) {
   .sn-confirm-modal{height:auto;max-height:calc(100dvh - 32px);border-radius:16px;border:1px solid var(--dsw-alias-border-l2)}
   .sn-confirm-modal .sn-modal-bar{border-radius:16px 16px 0 0}
 }
-`;
+` + workspaceCss;
     function inline(text) {
       const source = String(text == null ? '' : text), out = [];
       const pattern = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\b__[^_\n]+__\b|~~[^~\n]+~~|!\[[^\]\n]*\]\((?:https?:|mailto:)[^\s)]+\)|\[[^\]\n]+\]\((?:https?:|mailto:)[^\s)]+\)|\*[^*\n]+\*|\b_[^_\n]+_\b)/g;
@@ -1351,31 +1942,120 @@ function create_notes(require) {
       function Button({children,...props}){return h('button',{type:'button',...props},children);}
       function Field({label,children}){return h('label',{className:'sn-field'},h('span',null,label),children);}
       function Icon({size=18}){return h('svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.6,'aria-hidden':true},h('path',{d:'M7 3h11a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm1 0v18m3-13h6m-6 4h6m-6 4h4'}));}
-      function Editor({draft,busy,error,pending,onChange,onSave,onCancel}){
+      function Recovery({pending,busy,onRetry,onRefresh,focusRetry}){
+        const t=useT(), retryRef=useRef(null);
+        useEffect(()=>{if(focusRetry&&pending&&!busy)retryRef.current?.focus();},[focusRetry,pending,busy]);
+        return pending&&h('div',{className:'sn-notice'},h('p',{role:'status'},t('uncertain')),h('div',{className:'sn-row'},
+          h('button',{ref:retryRef,type:'button',disabled:busy,onClick:()=>onRetry(pending.action,pending.args,true)},t('retry')),
+          onRefresh&&h(Button,{disabled:busy,onClick:onRefresh},t('abandon'))));
+      }
+      function Editor({draft,scope,busy,error,pending,recovery,navigationId,onChange,onSave,onCancel}){
         const t=useT(),[preview,setPreview]=useState(false),[discard,setDiscard]=useState(false),ref=useRef(null),discardRef=useRef(null),f=draft.form,locked=busy||pending;
         useEffect(()=>{ref.current?.focus();},[]);
         useEffect(()=>{if(discard)discardRef.current?.focus();},[discard]);
         const set=(k,v)=>onChange({...draft,form:{...f,[k]:v}});
-        return h('form',{className:'sn-editor',onSubmit:e=>{e.preventDefault();onSave();},onKeyDown:e=>{if(e.key==='Escape'){e.stopPropagation();if(!busy)setDiscard(true);}}},
-          h('div',{className:'sn-modal-bar'},h('h2',null,t(draft.id?'edit':'create')),h('button',{type:'button',className:'sn-modal-close',disabled:busy,'aria-label':t('close'),onClick:()=>setDiscard(true)},'×')),
+        return h('form',{className:'sn-editor',onSubmit:e=>{e.preventDefault();if(!locked&&!discard)onSave();},onKeyDown:e=>{if(e.key==='Escape'){e.stopPropagation();if(!busy)setDiscard(true);}}},
+          h('div',{className:'sn-modal-bar'},h('h2',null,t(draftTitle(draft))),h('button',{type:'button',className:'sn-modal-close',disabled:busy,'aria-label':t('close'),onClick:()=>setDiscard(true)},'×')),
           h('div',{className:'sn-editor-body'},
-            h('fieldset',{disabled:locked||discard},h(Field,{label:t('title')},h('input',{ref,value:f.title,required:true,maxLength:200,onChange:e=>set('title',e.target.value)})),h(Field,{label:t('tags')},h('input',{value:f.tagText,onChange:e=>set('tagText',e.target.value)})),h('small',{className:'sn-muted'},t('tagLimit')),
+             navigationId&&h('p',{className:'sn-notice',role:'status'},t('navQueued')),
+            draft.card&&h('div',{className:'sn-card-context'},h('span',{className:'sn-tag sn-card-mark'},t(scope+'-card')),h('p',{className:'sn-muted'},t('cardHelp'))),
+            h('fieldset',{disabled:locked||discard},h(Field,{label:t(draft.card?'cardTitle':'title')},h('input',{ref,value:f.title,required:true,maxLength:200,onChange:e=>set('title',e.target.value)})),h(Field,{label:t('tags')},h('input',{value:f.tagText,onChange:e=>set('tagText',e.target.value)})),h('small',{className:'sn-muted'},t(draft.card?'cardTagLimit':'tagLimit')),
               h('div',{className:'sn-row'},['pinned','archived'].map(k=>h('label',{className:'sn-check',key:k},h('input',{type:'checkbox',checked:f[k],onChange:e=>set(k,e.target.checked)}),t(k)))),
               h('div',{className:'sn-row sn-between'},h('strong',null,t('content')),h(Button,{onClick:()=>setPreview(x=>!x)},t(preview?'source':'preview'))),
               h('small',{className:'sn-muted'},t('markdownHelp')),
               preview?h(Markdown,{text:f.content}):h('textarea',{'aria-label':t('content'),value:f.content,maxLength:100000,onChange:e=>set('content',e.target.value)}))),
-          h('div',{className:'sn-editor-footer'},error&&h('div',{className:'sn-editor-status sn-error',role:'alert'},error),pending&&h('div',{className:'sn-editor-status',role:'status'},t('uncertain')),discard?h(React.Fragment,null,h('span',null,t('discardHelp')),h('button',{type:'button',ref:discardRef,disabled:busy,className:'sn-danger',onClick:onCancel},t('discard')),h(Button,{disabled:busy,onClick:()=>{setDiscard(false);requestAnimationFrame(()=>ref.current?.focus());}},t('keep'))):h(React.Fragment,null,h('button',{type:'submit',disabled:locked,className:'sn-primary'},t('save')),h(Button,{disabled:busy,onClick:()=>setDiscard(true)},t('cancel'))))
+          h('div',{className:'sn-editor-footer'},error&&h('div',{className:'sn-editor-status sn-error',role:'alert'},error),recovery,discard?h(React.Fragment,null,h('span',null,t('discardHelp')),h('button',{type:'button',ref:discardRef,disabled:busy,className:'sn-danger',onClick:onCancel},t('discard')),h(Button,{disabled:busy,onClick:()=>{setDiscard(false);requestAnimationFrame(()=>ref.current?.focus());}},t('keep'))):h(React.Fragment,null,h('button',{type:'submit',disabled:locked,className:'sn-primary'},t(draft.card?'saveCard':'save')),h(Button,{disabled:busy,onClick:()=>setDiscard(true)},t('cancel'))))
           );
       }
+      function BackupPanel({ scope, revision, disabled, onRestored }) {
+        const t = useT(), [usage, setUsage] = useState(null), [usageError, setUsageError] = useState(false);
+        const [refresh, setRefresh] = useState(0), [pending, setPending] = useState(null), [busy, setBusy] = useState(false);
+        const [problem, setProblem] = useState(''), [notice, setNotice] = useState(''), operation = useRef(null);
+        useEffect(() => {
+          const controller = new AbortController(); setUsageError(false);
+          api(scope, 'usage', {}, controller.signal).then(value => { if (!controller.signal.aborted) setUsage(value); },
+            () => { if (!controller.signal.aborted) setUsageError(true); });
+          return () => controller.abort();
+        }, [scope, revision, refresh]);
+        useEffect(() => () => operation.current?.abort(), []);
+        const run = async (action, file) => {
+          if (disabled || operation.current) return;
+          const controller = new AbortController(); operation.current = controller;
+          setBusy(true); setProblem(''); setNotice('');
+          try {
+            if (action === 'backup_export') {
+              const backup = await api(scope, action, {}, controller.signal);
+              if (controller.signal.aborted) return;
+              const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }));
+              const link = document.createElement('a'); link.href = url;
+              link.download = `dsh-notes-${scope}-${backup.exported_at.slice(0, 10)}-v1.json`;
+              try { link.click(); } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+              setNotice(t('dataDownloaded'));
+            } else if (action === 'backup_preview') {
+              setPending(null);
+              if (file.size > 32 * 1024 * 1024 + 8192) throw new Error(t('dataLarge'));
+              const backup = JSON.parse(await file.text());
+              if (controller.signal.aborted) return;
+              const report = await api(scope, action, { backup }, controller.signal);
+              if (!controller.signal.aborted) setPending({ backup, report });
+            } else if (pending?.report.can_restore) {
+              await api(scope, action, { backup: pending.backup, confirmation_id: pending.report.confirmation_id }, controller.signal);
+              if (controller.signal.aborted) return;
+              setPending(null); setNotice(t('dataDone')); setRefresh(n => n + 1); onRestored();
+            }
+          } catch (error) {
+            if (!controller.signal.aborted) setProblem(action === 'backup_restore' && error.uncertain ? t('dataUncertain') : error.message);
+          } finally {
+            if (!controller.signal.aborted) setBusy(false);
+            if (operation.current === controller) operation.current = null;
+          }
+        };
+        const measure = (key, n) => key === 'bytes' ? (n / (1024 * 1024)).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' MiB' : n.toLocaleString();
+        const reportText = ({ counts, limits }) => Object.entries(counts).map(([key, count]) => `${t('data_' + key)}: ${measure(key, count)} / ${measure(key, limits[key])}`).join(' · ');
+        const fraction = usage ? Math.max(...Object.entries(usage.counts).map(([key, count]) => count / usage.limits[key])) : 0;
+        return h('section', { className: 'sn-card', 'aria-label': t('dataTitle') },
+          h('h2', null, t('dataTitle')),
+          usageError ? h('p', { role: 'status' }, t('dataUsageFailed'), ' ', h(Button, { onClick: () => setRefresh(n => n + 1) }, t('refresh'))) :
+            h('p', { className: 'sn-muted' }, usage ? reportText(usage) : t('loading')),
+          fraction >= .8 && h('p', { className: 'sn-notice', role: 'status' }, t(fraction >= 1 ? 'dataFull' : 'dataWarning')),
+          h('details', null, h('summary', null, t('dataActions')),
+            h('p', { className: 'sn-muted' }, t('dataContents')), h('p', { className: 'sn-muted' }, t('dataScope')),
+            h('div', { className: 'sn-row' }, h(Button, { disabled: disabled || busy, onClick: () => void run('backup_export') }, t('dataExport')),
+              h(Field, { label: t('dataSelect') }, h('input', { type: 'file', accept: '.json,application/json', disabled: disabled || busy,
+                onChange: e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void run('backup_preview', file); } }))),
+            busy && h('p', { role: 'status' }, t('loading')), problem && h('p', { role: 'alert' }, problem), notice && h('p', { role: 'status' }, notice),
+            pending && h('div', { className: 'sn-notice' }, h('p', { role: 'status' }, `${t('dataPreview')} ${t(scope + '-notes')}: ${reportText(pending.report)}`),
+              !pending.report.can_restore && h('p', null, t('dataOccupied')),
+              h('div', { className: 'sn-row' }, pending.report.can_restore && h(Button, { className: 'sn-primary', disabled: disabled || busy, onClick: () => void run('backup_restore') }, t('dataConfirm')),
+                h(Button, { disabled: busy, onClick: () => { setPending(null); setProblem(''); } }, t('cancel'))))));
+      }
       function Page({scope}){
+        const [navigationId,setNavigationId]=useState(null),[backupRevision,setBackupRevision]=useState(0);
         const t=useT(),draftKey='split-notes-draft:'+scope,pendingKey='split-notes-pending:'+scope;
         const [notes,setNotes]=useState([]),[note,setNote]=useState(null),[versions,setVersions]=useState(null),[draft,setDraft]=useState(null),[pending,setPending]=useState(null),[confirm,setConfirm]=useState(null),[detailOpen,setDetailOpen]=useState(false);
-        const [query,setQuery]=useState(''),[tag,setTag]=useState(''),[filter,setFilter]=useState('active'),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+        const [query,setQuery]=useState(''),[cardsOnly,setCardsOnly]=useState(false),[tag,setTag]=useState(''),[filter,setFilter]=useState('active'),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
         const mounted=useRef(false),seq=useRef(0),reads=useRef(new Set()),lock=useRef(false),request=useRef(null),confirmRef=useRef(null),trigger=useRef(null),rowTrigger=useRef(null),listRef=useRef(null),closeRef=useRef(null);
         const store=(key,value)=>{try{value===null?sessionStorage.removeItem(key):sessionStorage.setItem(key,JSON.stringify(value));}catch(_){setNotice(t('storage'));}};
         const updateDraft=value=>{setDraft(value);store(draftKey,value);};
         const read=async(action,args)=>{const controller=new AbortController();reads.current.add(controller);try{return await api(scope,action,args,controller.signal);}finally{reads.current.delete(controller);}};
-        const load=async(selectedId=note?.id)=>{const ticket=++seq.current;setLoading(true);setError('');setVersions(null);setNote(null);try{const result=await read('list',{query,...(tag.trim()?{tag:tag.trim()}:{}),archived:filter==='all'?'all':filter==='archived'});if(!mounted.current||seq.current!==ticket)return;setNotes(result.notes);if(selectedId&&result.notes.some(n=>n.id===selectedId)){const current=await read('get',{id:selectedId});if(mounted.current&&seq.current===ticket)setNote(current);}}catch(e){if(mounted.current&&seq.current===ticket){setNotes([]);setError(e.message);}}finally{if(mounted.current&&seq.current===ticket)setLoading(false);}};
+        const load=async(selectedId=note?.id, cards=cardsOnly, savedNote=null)=>{
+          const ticket=++seq.current, tagQuery=tag.trim();
+          setLoading(true);setError('');setVersions(null);setNote(savedNote);
+          try{
+            const result=await read('list',{query,...(cards?{tag:CARD_TAG}:tagQuery?{tag:tagQuery}:{}),archived:filter==='all'?'all':filter==='archived'});
+            if(!mounted.current||seq.current!==ticket)return;
+            // The existing API supports one tag. In card view, refine those cards by exact user tag.
+            const visible=cards&&tagQuery?result.notes.filter(n=>n.tags.includes(tagQuery)):result.notes;
+            setNotes(visible);
+            if(savedNote){
+              if(!visible.some(n=>n.id===savedNote.id))setNotice(t(isCard(savedNote)?'cardSaved':'saved')+' '+t('hiddenByFilters'));
+            }else if(selectedId&&visible.some(n=>n.id===selectedId)){
+              const current=await read('get',{id:selectedId});
+              if(mounted.current&&seq.current===ticket)setNote(current);
+            }
+          }catch(e){if(mounted.current&&seq.current===ticket){setNotes([]);setError(e.message);}}
+          finally{if(mounted.current&&seq.current===ticket)setLoading(false);}
+        };
         useEffect(()=>{
           mounted.current=true;
           try{const d=JSON.parse(sessionStorage.getItem(draftKey)||'null');if(d&&d.form&&typeof d.form.title==='string'&&typeof d.form.content==='string'&&typeof d.form.tagText==='string'){setDraft(d);setNotice(t('draft'));}const p=JSON.parse(sessionStorage.getItem(pendingKey)||'null');if(p&&['save','restore','delete'].includes(p.action)&&p.args?.request_id)setPending(p);}catch(_){setNotice(t('storage'));}
@@ -1384,67 +2064,124 @@ function create_notes(require) {
         useEffect(()=>{if(!draft)return;const listener=e=>{e.preventDefault();e.returnValue='';};window.addEventListener('beforeunload',listener);return()=>window.removeEventListener('beforeunload',listener);},[!!draft]);
         useEffect(()=>{if(confirm)confirmRef.current?.focus();},[confirm]);
         useEffect(()=>{if(detailOpen&&note&&!draft&&!busy)closeRef.current?.focus();},[detailOpen,note?.id,!!draft,busy]);
-        const focusBack=()=>{for(const target of [rowTrigger.current,trigger.current,listRef.current]){if(target&&document.contains(target)){target.focus();return;}}};
-        const closeDetail=()=>{if(busy)return;setDetailOpen(false);setVersions(null);focusBack();};
-        const closeConfirm=()=>{if(busy)return;setConfirm(null);trigger.current?.focus();};
-        const trapTab=e=>{if(e.key!=='Tab')return;const root=e.currentTarget,nodes=[...root.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')].filter(node=>node.offsetParent!==null||node===document.activeElement);if(!nodes.length){e.preventDefault();return;}const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}};
-        const pick=async(id,e)=>{rowTrigger.current=e.currentTarget;trigger.current=e.currentTarget;const ticket=++seq.current;setDetailOpen(false);setLoading(true);setError('');setNotice('');setNote(null);setVersions(null);try{const n=await read('get',{id});if(mounted.current&&ticket===seq.current){setNote(n);setDetailOpen(true);}}catch(e){if(mounted.current&&ticket===seq.current)setError(e.message);}finally{if(mounted.current&&ticket===seq.current)setLoading(false);}};
+        const focusBack=()=>{for(const target of [rowTrigger.current,trigger.current,listRef.current]){if(target&&document.contains(target)&&!target.disabled){target.focus();return;}}};
+        const closeDetail=()=>{if(busy||confirm)return;setDetailOpen(false);setVersions(null);focusBack();};
+        const closeConfirm=()=>{if(busy)return;setConfirm(null);requestAnimationFrame(()=>{const button=trigger.current;if(button&&document.contains(button)&&!button.disabled)button.focus();else closeRef.current?.focus();});};
+        const trapTab=e=>{if(e.key!=='Tab')return;const root=e.currentTarget,nodes=[...root.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')].filter(node=>node.offsetParent!==null||node===document.activeElement);if(!nodes.length){e.preventDefault();return;}const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===root)){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}};
+        const pick=async(id,e)=>{rowTrigger.current=e?.currentTarget??null;trigger.current=e?.currentTarget??null;const ticket=++seq.current;setDetailOpen(false);setLoading(true);setError('');setNotice('');setNote(null);setVersions(null);try{const n=await read('get',{id});if(mounted.current&&ticket===seq.current){setNote(n);setDetailOpen(true);}}catch(error){if(mounted.current&&ticket===seq.current)setError(!e&&error.code==='NOT_FOUND'?t('navMissing'):error.message);}finally{if(mounted.current&&ticket===seq.current)setLoading(false);}};
+        useEffect(() => {
+          if (typeof workspaceNavigation === 'undefined') return;
+          const panel = scope + '-notes';
+          const receive = () => {
+            const target = workspaceNavigation.take(panel);
+            if (typeof target?.id === 'string' && target.id.length && target.id.length <= 128) setNavigationId(target.id);
+          };
+          const unsubscribe = workspaceNavigation.subscribe(panel, receive);
+          receive();
+          return unsubscribe;
+        }, [scope]);
+        useEffect(() => {
+          if (!navigationId || draft || confirm || busy || pending || loading) return;
+          setNavigationId(null); void pick(navigationId);
+        }, [navigationId, draft, confirm, busy, pending, loading]);
         const mutate=async(action,args,isRetry=false)=>{
-          if(lock.current)return;lock.current=true;setBusy(true);setError('');setNotice('');++seq.current;for(const c of reads.current)c.abort();
+          if(lock.current||(!isRetry&&pending))return;lock.current=true;setBusy(true);setError('');setNotice('');++seq.current;for(const c of reads.current)c.abort();
           const op={action,args:isRetry?args:{...args,request_id:crypto.randomUUID()}};setPending(op);store(pendingKey,op);
-          try{const controller=new AbortController();request.current=controller;const result=await api(scope,action,op.args,controller.signal);if(!mounted.current)return;setPending(null);store(pendingKey,null);if(action==='save'){updateDraft(null);}setConfirm(null);setVersions(null);setNotice(t('saved'));await load(result.item?.id|| (action==='delete'?null:note?.id));
+          try{const controller=new AbortController();request.current=controller;const result=await api(scope,action,op.args,controller.signal);if(!mounted.current)return;setPending(null);store(pendingKey,null);setBackupRevision(n=>n+1);if(action==='save'){updateDraft(null);}setConfirm(null);setVersions(null);setNotice(t(isCard(result.item)?'cardSaved':'saved'));
+            if(result.item)setDetailOpen(true);
+            await load(result.item?.id??(action==='delete'?null:note?.id),cardsOnly,result.item??null);
+            if(!mounted.current)return;
             if(action==='delete'){setDetailOpen(false);requestAnimationFrame(()=>focusBack());}
             else{setDetailOpen(true);requestAnimationFrame(()=>{(closeRef.current||listRef.current)?.focus();});}
           }
           catch(e){if(!mounted.current)return;if(!e.uncertain){setPending(null);store(pendingKey,null);}if(e.code==='VERSION_CONFLICT'&&action!=='save'){setConfirm(null);setVersions(null);await load(note?.id);if(mounted.current)setError(t('changed'));}else setError(e.code==='VERSION_CONFLICT'?t('conflict'):e.message);}
           finally{lock.current=false;request.current=null;if(mounted.current){setBusy(false);setLoading(false);}}
         };
-        const start=(n,e)=>{trigger.current=e.currentTarget;if(!n)rowTrigger.current=null;setNotice('');setVersions(null);setDetailOpen(!!n);updateDraft({id:n?.id,version:n?.version,form:{title:n?.title||'',content:n?.content||'',tagText:(n?.tags||[]).join(', '),pinned:n?.pinned||false,archived:n?.archived||false}});};
+        const start=(n,e,createCard=false)=>{
+          const card=n?isCard(n):createCard;
+          trigger.current=e.currentTarget;if(!n)rowTrigger.current=null;
+          setNotice('');setError('');setVersions(null);setDetailOpen(!!n);
+          updateDraft({id:n?.id,version:n?.version,card,form:{title:n?.title??'',content:n?.content??(card?cardTemplate(t):''),
+            tagText:(n?.tags||[]).filter(tag=>!card||tag!==CARD_TAG).join(', '),pinned:n?.pinned||false,archived:n?.archived||false}});
+        };
         const history=async()=>{const ticket=seq.current;setLoading(true);setError('');try{const data=await read('versions',{id:note.id});if(mounted.current&&ticket===seq.current)setVersions(data.versions);}catch(e){if(mounted.current&&ticket===seq.current)setError(e.message);}finally{if(mounted.current&&ticket===seq.current)setLoading(false);}};
         const blocked=busy||!!pending||!!draft||!!confirm,disabled=blocked||loading,modalOpen=!!draft||(!!detailOpen&&!!note)||!!confirm;
-        return h('section',{className:'sn-page'+(modalOpen?' sn-modal-open':''),'aria-label':t(scope+'-notes')},h('style',null,css),h('div',{className:'sn-wrap'},h('h1',null,t(scope+'-notes')),h('p',{className:'sn-muted'},t('intro')),h('p',{className:'sn-muted'},t('limits')),
+        const recovery=h(Recovery,{pending,busy,onRetry:mutate,focusRetry:true});
+        const showCards=next=>{
+          if(disabled||modalOpen||next===cardsOnly)return;
+          setCardsOnly(next);setNotes([]);setDetailOpen(false);setNotice('');void load(null,next);
+        };
+        const saveDraft=()=>{
+          const f=draft.form, tags=f.tagText.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+          const noteTags=draft.card?[CARD_TAG,...tags.filter(tag=>tag!==CARD_TAG)]:tags;
+          return mutate('save',{item:{...(draft.id?{id:draft.id}:{}),title:f.title,content:f.content,tags:noteTags,pinned:f.pinned,archived:f.archived},...(draft.version?{version:draft.version}:{})});
+        };
+        return h('section',{className:'sn-page dwp-page'+(modalOpen?' sn-modal-open':''),'aria-label':t(scope+'-notes')},h('style',null,css),h('div',{className:'sn-wrap dwp-content'},
+          h('header',{className:'dwp-heading'},
+            h('div',{className:'dwp-identity'},h('span',{className:'dwp-mark'},h(Icon,{size:22})),h('div',{className:'dwp-copy'},h('h1',null,t(scope+'-notes')),h('p',null,t('intro')))),
+            h('div',{className:'dwp-actions'},h(Button,{disabled:busy||loading||!!confirm,onClick:()=>{setBackupRevision(n=>n+1);void load();}},t('refresh')),h(Button,{className:cardsOnly?undefined:'sn-primary',disabled,onClick:e=>start(null,e)},t('create')),
+              h(Button,{className:cardsOnly?'sn-primary':undefined,disabled,onClick:e=>start(null,e,true)},t('createCard')))),
           error&&h('div',{className:'sn-notice sn-error',role:'alert'},error),notice&&h('div',{className:'sn-notice',role:'status'},notice),
-          pending&&h('div',{className:'sn-notice'},h('p',null,t('uncertain')),h('div',{className:'sn-row'},h(Button,{disabled:busy,onClick:()=>mutate(pending.action,pending.args,true)},t('retry')),h(Button,{disabled:busy,onClick:()=>load()},t('abandon')))),
-          h('div',{className:'sn-row sn-between sn-toolbar'},h('span',{className:'sn-muted'},notes.length+' '+t('count')),h('div',{className:'sn-row'},h(Button,{disabled:busy||loading||!!confirm,onClick:()=>load()},t('refresh')),h(Button,{className:'sn-primary',disabled,onClick:e=>start(null,e)},t('create')))),
-          h('form',{className:'sn-filters',onSubmit:e=>{e.preventDefault();load(null);}},h(Field,{label:t('search')},h('input',{type:'search',value:query,disabled:blocked,onChange:e=>setQuery(e.target.value)})),h(Field,{label:t('tag')},h('input',{value:tag,disabled:blocked,maxLength:40,onChange:e=>setTag(e.target.value)})),h(Field,{label:t('filter')},h('select',{value:filter,disabled:blocked,onChange:e=>setFilter(e.target.value)},['active','archived','all'].map(k=>h('option',{key:k,value:k},t(k))))),h('button',{type:'submit',disabled},t('search'))),h('p',{className:'sn-muted'},t('searchHelp')),
+          !modalOpen&&h(Recovery,{pending,busy,onRetry:mutate,onRefresh:()=>load()}),
+           navigationId&&!draft&&(confirm||busy||pending)&&h('p',{className:'sn-notice',role:'status'},t('navQueued')),
+          h(BackupPanel,{scope,revision:backupRevision,disabled:blocked||modalOpen,onRestored:()=>load(null)}),
+           h('div',{className:'sn-catalog'},h('div',{className:'dwp-segments',role:'group','aria-label':t('catalog')},
+            h(Button,{'aria-disabled':disabled,'aria-pressed':!cardsOnly,onClick:()=>showCards(false)},t('allNotes')),
+            h(Button,{'aria-disabled':disabled,'aria-pressed':cardsOnly,onClick:()=>showCards(true)},t('cards'))),
+            !loading&&!error&&h('p',{className:'sn-count dwp-caption',role:'status'},notes.length+' '+t(cardsOnly?'cardCount':'count'))),
+          h('form',{className:'sn-filters',onSubmit:e=>{e.preventDefault();load(null);}},h(Field,{label:t('search')},h('input',{type:'search',value:query,disabled:blocked,onChange:e=>setQuery(e.target.value)})),h(Field,{label:t('tag')},h('input',{value:tag,disabled:blocked,maxLength:40,onChange:e=>setTag(e.target.value)})),h(Field,{label:t('filter')},h('select',{value:filter,disabled:blocked,onChange:e=>setFilter(e.target.value)},['active','archived','all'].map(k=>h('option',{key:k,value:k},t(k))))),h('button',{type:'submit',disabled},t('applyFilters'))),h('p',{className:'sn-muted'},t('searchHelp')),
           (loading||busy)&&h('p',{role:'status'},t(busy?'busy':'loading')),
-          h('nav',{className:'sn-list',ref:listRef,tabIndex:-1,'aria-label':t(scope+'-notes')},!loading&&notes.length===0&&h('p',{className:'sn-muted'},t('empty')),notes.map(n=>h(Button,{className:'sn-note',key:n.id,disabled,'aria-pressed':note?.id===n.id,onClick:e=>pick(n.id,e)},h('strong',null,(n.pinned?'↑ ':'')+n.title),h('span',{className:'sn-muted sn-excerpt'},excerptText(n.excerpt)),h('small',{className:'sn-muted'},(n.tags||[]).join(' · '))))),
-          draft&&h('div',{className:'sn-modal-backdrop'},h('div',{className:'sn-modal sn-editor-modal',role:'dialog','aria-modal':true,'aria-label':t(draft.id?'edit':'create'),tabIndex:-1,onKeyDown:trapTab},
-            h(Editor,{key:draft.id||'new',draft,busy,error,pending,onChange:updateDraft,onCancel:()=>{const editing=!!draft.id;updateDraft(null);if(editing&&note){setDetailOpen(true);requestAnimationFrame(()=>closeRef.current?.focus());}else focusBack();},onSave:()=>{const f=draft.form;mutate('save',{item:{...(draft.id?{id:draft.id}:{}),title:f.title,content:f.content,tags:f.tagText.split(/[,，]/).map(x=>x.trim()).filter(Boolean),pinned:f.pinned,archived:f.archived},...(draft.version?{version:draft.version}:{})});}}))),
-          !draft&&note&&detailOpen&&h('div',{className:'sn-modal-backdrop',onClick:e=>{if(e.target===e.currentTarget)closeDetail();}},h('article',{className:'sn-card sn-modal',role:'dialog','aria-modal':true,'aria-label':note.title,tabIndex:-1,onKeyDown:e=>{if(e.key==='Escape'){e.stopPropagation();if(!busy)closeDetail();}else trapTab(e);}},
+          h('nav',{className:'sn-list',ref:listRef,tabIndex:-1,'aria-label':t(cardsOnly?'cards':scope+'-notes')},
+            !loading&&!error&&notes.length===0&&h('p',{className:'sn-muted'},t(cardsOnly?'cardEmpty':'empty')),
+            notes.map(n=>{
+              const tags=n.tags.filter(tag=>tag!==CARD_TAG);
+              return h(Button,{className:'sn-note',key:n.id,disabled,'aria-pressed':note?.id===n.id,onClick:e=>pick(n.id,e)},
+                h('strong',null,n.title),h('span',{className:'sn-muted sn-excerpt'},excerptText(n.excerpt)),
+                (n.pinned||isCard(n)||tags.length>0)&&h('span',{className:'sn-tags'},
+                  isCard(n)&&h('span',{className:'sn-tag sn-card-mark'},t('cardsBadge')),
+                  n.pinned&&h('span',{className:'sn-tag sn-pinned'},t('pinned')),
+                  tags.slice(0,3).map(tag=>h('span',{key:tag,className:'sn-tag'},tag)),
+                  tags.length>3&&h('span',{className:'sn-tag',title:tags.slice(3).join(' · ')},'+'+(tags.length-3))));
+            })),
+          h('footer',{className:'dwp-caption dwp-footer'},t('limits')),
+          draft&&h('div',{className:'sn-modal-backdrop'},h('div',{className:'sn-modal sn-editor-modal',role:'dialog','aria-modal':true,'aria-label':t(draftTitle(draft)),tabIndex:-1,onKeyDown:trapTab},
+            h(Editor,{key:draft.id||'new',draft,scope,busy,error,pending,recovery,navigationId,onChange:updateDraft,onCancel:()=>{const editing=!!draft.id;updateDraft(null);if(editing&&note){setDetailOpen(true);requestAnimationFrame(()=>closeRef.current?.focus());}else requestAnimationFrame(focusBack);},onSave:saveDraft}))),
+          !draft&&note&&detailOpen&&h('div',{className:'sn-modal-backdrop',onClick:e=>{if(e.target===e.currentTarget)closeDetail();}},h('article',{className:'sn-card sn-modal',role:'dialog','aria-modal':true,'aria-label':note.title,inert:!!confirm,tabIndex:-1,onKeyDown:e=>{if(e.key==='Escape'){e.stopPropagation();if(!busy)closeDetail();}else trapTab(e);}},
             h('div',{className:'sn-modal-bar'},h('h2',null,note.title),h('div',{className:'sn-row'},h(Button,{disabled,onClick:e=>start(note,e)},t('edit')),h(Button,{disabled,onClick:()=>versions?setVersions(null):history()},t(versions?'back':'history')),h(Button,{disabled,className:'sn-danger',onClick:e=>{trigger.current=e.currentTarget;setConfirm({action:'delete',args:{id:note.id,version:note.version}});}},t('remove')),h('button',{type:'button',ref:closeRef,className:'sn-modal-close',disabled:busy,'aria-label':t('close'),onClick:closeDetail},'×'))),
-            h('div',{className:'sn-modal-body'},error&&h('div',{className:'sn-notice sn-error',role:'alert'},error),notice&&h('div',{className:'sn-notice',role:'status'},notice),pending&&h('div',{className:'sn-notice',role:'status'},t('uncertain')),
-              h('p',{className:'sn-muted'},t('revision')+' '+note.version+' · '+t('updated')+' '+new Date(note.updated_at).toLocaleString()),h('div',{className:'sn-tags'},[...(note.pinned?[t('pinned')]:[]),...(note.archived?[t('archived')]:[]),...note.tags].map((x,i)=>h('span',{key:i,className:'sn-tag'},x))),note.content?h(Markdown,{text:note.content}):h('p',{className:'sn-muted'},t('noContent')),
-              versions&&h('section',{className:'sn-history'},h('h3',null,t('history')),versions.map(v=>h('details',{key:v.version},h('summary',null,t('revision')+' '+v.version+' · '+v.title+(v.version===note.version?' · '+t('current'):'')),h('div',{className:'sn-muted'},new Date(v.updated_at).toLocaleString()),h('p',{className:'sn-muted'},(v.tags||[]).join(' · ')),h(Markdown,{text:v.content}),v.version!==note.version&&h(Button,{disabled,onClick:e=>{trigger.current=e.currentTarget;setConfirm({action:'restore',args:{id:note.id,version:note.version,target_version:v.version}});}},t('restore')))))))),
+            h('div',{className:'sn-modal-body'},error&&h('div',{className:'sn-notice sn-error',role:'alert'},error),notice&&h('div',{className:'sn-notice',role:'status'},notice),!confirm&&recovery,
+              h('p',{className:'sn-muted'},t('revision')+' '+note.version+' · '+t('updated')+' '+new Date(note.updated_at).toLocaleString()),h('div',{className:'sn-tags'},isCard(note)&&h('span',{className:'sn-tag sn-card-mark'},t(scope+'-card')),[...(note.pinned?[t('pinned')]:[]),...(note.archived?[t('archived')]:[]),...note.tags.filter(tag=>tag!==CARD_TAG)].map((x,i)=>h('span',{key:i,className:'sn-tag'},x))),note.content?h(Markdown,{text:note.content}):h('p',{className:'sn-muted'},t('noContent')),
+              versions&&h('section',{className:'sn-history'},h('h3',null,t('history')),versions.map(v=>h('details',{key:v.version},h('summary',null,t('revision')+' '+v.version+' · '+v.title+(v.version===note.version?' · '+t('current'):'')),h('div',{className:'sn-muted'},new Date(v.updated_at).toLocaleString()),h('p',{className:'sn-muted'},(v.tags||[]).map(tag=>tag===CARD_TAG?t('cardsBadge'):tag).join(' · ')),h(Markdown,{text:v.content}),v.version!==note.version&&h(Button,{disabled,onClick:e=>{trigger.current=e.currentTarget;setConfirm({action:'restore',args:{id:note.id,version:note.version,target_version:v.version}});}},t('restore')))))))),
           confirm&&h('div',{className:'sn-modal-backdrop sn-confirm-backdrop',onClick:e=>{if(e.target===e.currentTarget)closeConfirm();}},h('div',{className:'sn-modal sn-confirm-modal',ref:confirmRef,tabIndex:-1,role:'dialog','aria-modal':true,'aria-label':t('confirm'),onKeyDown:e=>{if(e.key==='Escape'){e.stopPropagation();closeConfirm();}else trapTab(e);}},
             h('div',{className:'sn-modal-bar'},h('h3',null,t(confirm.action==='delete'?'remove':'restore')),h('button',{type:'button',className:'sn-modal-close',disabled:busy,'aria-label':t('close'),onClick:closeConfirm},'×')),
-            h('div',{className:'sn-modal-body'},error&&h('div',{className:'sn-notice sn-error',role:'alert'},error),pending&&h('div',{className:'sn-notice',role:'status'},t('uncertain')),h('strong',null,note?.title),confirm.action==='restore'&&h('p',null,t('revision')+' '+confirm.args.target_version),h('p',null,t(confirm.action==='delete'?'deleteHelp':'restoreHelp')),h('div',{className:'sn-row'},h(Button,{disabled:busy||!!pending,className:confirm.action==='delete'?'sn-danger':'sn-primary',onClick:()=>mutate(confirm.action,confirm.args)},t('confirm')),h(Button,{disabled:busy||!!pending,onClick:closeConfirm},t('cancel'))))))
+            h('div',{className:'sn-modal-body'},error&&h('div',{className:'sn-notice sn-error',role:'alert'},error),recovery,h('strong',null,note?.title),confirm.action==='restore'&&h('p',null,t('revision')+' '+confirm.args.target_version),h('p',null,t(confirm.action==='delete'?'deleteHelp':'restoreHelp')),h('div',{className:'sn-row'},h(Button,{disabled:busy||!!pending,className:confirm.action==='delete'?'sn-danger':'sn-primary',onClick:()=>mutate(confirm.action,confirm.args)},t('confirm')),h(Button,{disabled:busy||!!pending,onClick:closeConfirm},t('cancel'))))))
         ));
       }
       for(const [scope,order] of [['work',47],['personal',48]]){const id=scope+'-notes';ctx.slots.inject('main',()=>ctx.slots.register({name:'main',key:id,locale:NS},()=>h(Page,{scope,key:scope})));ctx.slots.inject('sidebar.panellist',()=>ctx.slots.register({name:'sidebar.panellist',id,order,locale:NS,label:()=>t(id)},props=>h(Icon,props)));}
     }};
 }
 
-function create_ledger(require) {
+function create_ledger(require, Subscriptions) {
     const React = require('react');
     const h = React.createElement;
     const NS = 'personal-ledger-ui';
     const LIMIT = 30;
+    const tabs = ['overview', 'entries', 'analysis', 'budgets', 'planning', ...(Subscriptions ? ['subscriptions'] : []), 'settings'];
     const MAX_CENTS = 100_000_000_000_000;
     const dictionaries = {
       zh: {
         ledger: '账本', title: '个人账本', subtitle: '收支、预算与规划，统一保存在 DSH Host。',
-        overview: '概览', entries: '交易明细', analysis: '统计', budgets: '预算', planning: '规划', settings: '分类与数据',
+        overview: '概览', entries: '交易明细', analysis: '统计', budgets: '预算', planning: '规划', subscriptions: '订阅', settings: '分类与数据',
         month: '月份', monthRange: '月', quarter: '季度', q1: '第一季度', q2: '第二季度', q3: '第三季度', q4: '第四季度', year: '年', granularity: '统计周期', range: '日期范围',
         refresh: '刷新', loading: '正在加载…', saving: '正在保存…', loadFailed: '加载失败', retry: '重试',
-        income: '收入', expense: '支出', balance: '本期结余', allBalance: '累计结余', count: '记录数',
+        income: '收入', expense: '支出', balance: '本期结余', periodEndBalance: '截至期末结余', allBalance: '全部账目净额', allDates: '不限日期', count: '记录数',
+        entrySaved: '已保存账目', viewEntry: '查看这笔', savedEntryDetails: '已保存账目详情',
         add: '新增', edit: '编辑', remove: '删除', save: '保存', cancel: '取消', close: '关闭', saved: '已保存到 Host。', deleted: '已删除。',
         newEntry: '新增账目', amount: '金额（元）', type: '收支方向', category: '分类', date: '日期', description: '备注',
         search: '搜索备注或分类', allTypes: '全部收支', allCategories: '全部分类', applyFilter: '筛选',
         previous: '上一页', next: '下一页', page: '页码', total: '总计', empty: '没有符合条件的记录。', noData: '暂无数据',
         periodTotals: '本期收支', categoryStats: '分类统计', trend: '收支趋势', cumulative: '累计结余',
-        budgetTitle: '分类预算', newBudget: '新增预算', budgetAmounts: '分类预算金额（元）', budgetHelp: '未设置的分类按 0 计算；保存将更新整个月份的预算。',
-        spent: '已支出', remaining: '剩余', budgetTotal: '预算总额', budgetProgress: '预算执行', budgetWarning: '支出已达到预算的 80%。', budgetExceeded: '支出已达到或超过预算。',
+        budgetTitle: '分类预算', newBudget: '新增预算', editMonthBudget: '编辑所选月份预算', budgetLimit: '预算', budgetAmounts: '分类预算金额（元）', budgetHelp: '未设置的分类按 0 计算；保存将更新整个月份的预算。',
+        spent: '已支出', remaining: '剩余', overBudget: '超支', unbudgeted: '未设预算', noPeriodBudgets: '所选期间没有预算。', budgetTotal: '预算总额', budgetProgress: '预算执行', budgetWarning: '支出已达到预算的 80%。', budgetExceeded: '支出已达到或超过预算。',
         goals: '储蓄目标', debts: '分期与借贷', reimbursements: '报销', settlements: '结算记录',
         newGoal: '新增储蓄目标', newDebt: '新增分期／借贷', newReimbursement: '新增报销',
         name: '名称', note: '说明', target: '目标金额（元）', startMonth: '起始月份', deadline: '截止日期',
@@ -1468,17 +2205,18 @@ function create_ledger(require) {
       },
       en: {
         ledger: 'Ledger', title: 'Personal ledger', subtitle: 'Income, budgets, and plans stored together on the DSH Host.',
-        overview: 'Overview', entries: 'Transactions', analysis: 'Analytics', budgets: 'Budgets', planning: 'Planning', settings: 'Categories and data',
+        overview: 'Overview', entries: 'Transactions', analysis: 'Analytics', budgets: 'Budgets', planning: 'Planning', subscriptions: 'Subscriptions', settings: 'Categories and data',
         month: 'Month', monthRange: 'Month', quarter: 'Quarter', q1: 'Q1', q2: 'Q2', q3: 'Q3', q4: 'Q4', year: 'Year', granularity: 'Period', range: 'Date range',
         refresh: 'Refresh', loading: 'Loading…', saving: 'Saving…', loadFailed: 'Could not load data', retry: 'Retry',
-        income: 'Income', expense: 'Expenses', balance: 'Period balance', allBalance: 'Cumulative balance', count: 'Transactions',
+        income: 'Income', expense: 'Expenses', balance: 'Period net', periodEndBalance: 'Net through period end', allBalance: 'All transactions net', allDates: 'All dates', count: 'Transactions',
+        entrySaved: 'Transaction saved', viewEntry: 'View transaction', savedEntryDetails: 'Saved transaction details',
         add: 'Add', edit: 'Edit', remove: 'Delete', save: 'Save', cancel: 'Cancel', close: 'Close', saved: 'Saved to Host.', deleted: 'Deleted.',
         newEntry: 'Add transaction', amount: 'Amount (CNY)', type: 'Transaction type', category: 'Category', date: 'Date', description: 'Description',
         search: 'Search description or category', allTypes: 'All types', allCategories: 'All categories', applyFilter: 'Filter',
         previous: 'Previous', next: 'Next', page: 'Page', total: 'Total', empty: 'No matching records.', noData: 'No data yet',
         periodTotals: 'Period totals', categoryStats: 'By category', trend: 'Income and expense trend', cumulative: 'Cumulative balance',
-        budgetTitle: 'Category budgets', newBudget: 'Add budget', budgetAmounts: 'Category amounts (CNY)', budgetHelp: 'Unset categories count as zero. Saving replaces the budget for the entire month.',
-        spent: 'Spent', remaining: 'Remaining', budgetTotal: 'Total budget', budgetProgress: 'Budget usage', budgetWarning: 'Expenses have reached 80% of the budget.', budgetExceeded: 'Expenses have reached or exceeded the budget.',
+        budgetTitle: 'Category budgets', newBudget: 'Add budget', editMonthBudget: 'Edit selected month’s budget', budgetLimit: 'Budget', budgetAmounts: 'Category amounts (CNY)', budgetHelp: 'Unset categories count as zero. Saving replaces the budget for the entire month.',
+        spent: 'Spent', remaining: 'Remaining', overBudget: 'Over budget', unbudgeted: 'No budget set', noPeriodBudgets: 'No budgets in the selected period.', budgetTotal: 'Total budget', budgetProgress: 'Budget usage', budgetWarning: 'Expenses have reached 80% of the budget.', budgetExceeded: 'Expenses have reached or exceeded the budget.',
         goals: 'Savings goals', debts: 'Installments and loans', reimbursements: 'Reimbursements', settlements: 'Settlements',
         newGoal: 'Add savings goal', newDebt: 'Add installment or loan', newReimbursement: 'Add reimbursement',
         name: 'Title', note: 'Notes', target: 'Target amount (CNY)', startMonth: 'Starting month', deadline: 'Deadline',
@@ -1518,6 +2256,28 @@ function create_ledger(require) {
       const last = first + (period === 'year' ? 11 : period === 'quarter' ? 2 : 0);
       const days = new Date(Date.UTC(year, last, 0)).getUTCDate();
       return { start: `${month.slice(0, 4)}-${String(first).padStart(2, '0')}-01`, end: `${month.slice(0, 4)}-${String(last).padStart(2, '0')}-${days}` };
+    }
+    function balanceCards(summary) {
+      const dateRange = `${summary.start} – ${summary.end}`;
+      return [
+        { key: 'income', cents: summary.income_cents, caption: dateRange },
+        { key: 'expense', cents: summary.expense_cents, caption: dateRange },
+        { key: 'balance', cents: summary.balance_cents, caption: dateRange },
+        { key: 'periodEndBalance', cents: summary.series.at(-1).cumulative_cents, caption: summary.end },
+        { key: 'allBalance', cents: summary.all_balance_cents, captionKey: 'allDates' },
+      ];
+    }
+    function budgetCategoryRows(amounts = {}, spending = {}, locale) {
+      const rows = new Map(Object.entries(amounts).map(([name, limit]) => [name, { name, limit, spent: 0 }]));
+      for (const [name, spent] of Object.entries(spending)) {
+        const row = rows.get(name) ?? { name, limit: 0 };
+        rows.set(name, { ...row, spent });
+      }
+      return [...rows.values()]
+        .filter(({ limit, spent }) => limit > 0 || spent > 0)
+        .map((row) => ({ ...row, remaining: row.limit - row.spent }))
+        .sort((a, b) => Number(b.remaining < 0) - Number(a.remaining < 0) ||
+          (a.remaining < 0 ? a.remaining - b.remaining : 0) || a.name.localeCompare(b.name, locale));
     }
     async function call(action, args, t, signal) {
       const response = await fetch('/api/personal-ledger', {
@@ -1568,15 +2328,11 @@ function create_ledger(require) {
 .pl-root *{box-sizing:border-box}
 .pl-shell{max-width:1180px;margin:auto}
 .pl-root h1{font-size:clamp(26px,2.4vw,32px);line-height:1.18;font-weight:600;letter-spacing:-.02em;margin:0}
-.pl-header>div>h1::before{content:'';display:block;width:42px;height:3px;border-radius:99px;margin-bottom:16px;background:linear-gradient(90deg,var(--dsw-alias-state-business-primary),color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent))}
 .pl-root h2{font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0 0 14px}
 .pl-root h3{font-size:15px;font-weight:600;margin:0}
 .pl-root p{margin:6px 0 12px}
-.pl-root>p,.pl-header p{font-size:14px;line-height:1.7;max-width:78ch}
 .pl-muted,.pl-root small{color:var(--dsw-alias-label-secondary);font-size:12.5px;line-height:1.6}
 .pl-muted{margin:0}
-.pl-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
-.pl-header p{margin:8px 0 0;color:var(--dsw-alias-label-secondary)}
 .pl-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pl-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pl-root button,.pl-root input,.pl-root select,.pl-root textarea{font:inherit;color:var(--dsw-alias-label-primary);border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-layer-1);padding:7px 12px;max-width:100%;transition:background .16s,border-color .16s,box-shadow .16s,color .16s,transform .08s}
@@ -1657,14 +2413,15 @@ function create_ledger(require) {
 .pl-modal>header{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--dsw-alias-border-l1)}
 .pl-modal>header h2{margin:0;font-size:18px}
 .pl-modal>header button{flex:none}
+.pl-entry-preview{margin:0}
+.pl-entry-preview dd{margin:0;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
 .pl-chart{width:100%;height:auto;display:block;margin:6px 0;overflow:visible}
 .pl-chart text{fill:var(--dsw-alias-label-secondary);font-size:13px}
 .pl-chart line{stroke:var(--dsw-alias-border-l1)}
 .pl-chart rect{rx:3px;transition:opacity .14s}
 .pl-chart rect:hover{opacity:.82}
 .pl-root [role=status]{color:var(--dsw-alias-label-secondary);font-size:13px}
-@media(max-width:820px){.pl-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-grid{grid-template-columns:1fr}.pl-header{align-items:flex-start}.pl-row{flex-wrap:wrap}.pl-row-copy{flex-basis:55%}.pl-form-grid{grid-template-columns:1fr}.pl-root{padding-inline:16px}.pl-toolbar{gap:8px}.pl-toolbar .pl-field{flex:1 1 140px}.pl-tabs button{padding:6px 10px}}
-@media(max-width:680px){.pl-chart{min-width:520px}.pl-card{overflow-x:auto}}
+@media(max-width:820px){.pl-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-grid{grid-template-columns:1fr}.pl-row{flex-wrap:wrap}.pl-row-copy{flex-basis:55%}.pl-form-grid{grid-template-columns:1fr}.pl-root{padding-inline:16px}.pl-toolbar{gap:8px}.pl-toolbar .pl-field{flex:1 1 140px}.pl-tabs button{padding:6px 10px}}
 @media(max-width:560px){.pl-totals{grid-template-columns:1fr 1fr;gap:8px}.pl-total{padding:13px 14px}.pl-total strong{font-size:21px}.pl-card{padding:14px}.pl-tabs{width:100%}.pl-tabs button{flex:1}.pl-root input,.pl-root select,.pl-root textarea{font-size:16px}}
 
 /* Card header alignment */
@@ -1673,12 +2430,33 @@ function create_ledger(require) {
 @media (pointer:coarse){.pl-root input:not([type=checkbox]),.pl-root select,.pl-root textarea{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.pl-root *,.pl-root *::before,.pl-root *::after{transition:none!important;transform:none!important}}
 @media (hover:none){.pl-row:hover{background:transparent}.pl-root tbody tr:hover td{background:transparent}}
-`;
+` + workspaceCss;
     function Panel({ locale, t }) {
       const localeSnapshot = React.useSyncExternalStore((fn) => locale.subscribe(fn), () => locale.getSnapshot());
       const money = (value) => new Intl.NumberFormat(localeSnapshot.active, { style: 'currency', currency: 'CNY' }).format((value || 0) / 100);
       const initialMonth = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit' }).format(new Date());
       const [tab, setTab] = React.useState('overview');
+      const subscriptionsActive = tab === 'subscriptions';
+      const [subscriptionsVisited, setSubscriptionsVisited] = React.useState(false);
+      const [subscriptionIntent, setSubscriptionIntent] = React.useState(null);
+      const showTab = next => {
+        if (next === 'subscriptions') setSubscriptionsVisited(true);
+        setTab(next);
+      };
+      React.useEffect(() => {
+        if (typeof workspaceNavigation === 'undefined' || !Subscriptions) return;
+        const panel = 'personal-ledger';
+        const receive = () => {
+          const intent = workspaceNavigation.take(panel);
+          if (intent?.area !== 'subscriptions' || !['personal', 'work'].includes(intent.scope)) return;
+          setSubscriptionIntent(intent);
+          setSubscriptionsVisited(true);
+          setTab('subscriptions');
+        };
+        const stop = workspaceNavigation.subscribe(panel, receive);
+        receive();
+        return stop;
+      }, []);
       const [month, setMonth] = React.useState(initialMonth);
       const [period, setPeriod] = React.useState('month');
       const [yearInput, setYearInput] = React.useState(initialMonth.slice(0,4));
@@ -1686,8 +2464,18 @@ function create_ledger(require) {
       const [data, setData] = React.useState(null);
       const [loading, setLoading] = React.useState(true);
       const [loadError, setLoadError] = React.useState('');
-      const [notice, setNotice] = React.useState('');
+      const [notice, setNotice] = React.useState(null);
+      const [entryPreview, setEntryPreview] = React.useState(null);
+      const viewSavedEntryButton = React.useRef(null);
+      const focusedNotice = React.useRef(null);
+      const savedEntryStatusId = React.useId();
       const [busy, setBusy] = React.useState(false);
+      React.useEffect(() => {
+        if (!busy && notice?.entry && focusedNotice.current !== notice && viewSavedEntryButton.current) {
+          focusedNotice.current = notice;
+          viewSavedEntryButton.current.focus();
+        }
+      }, [busy, notice]);
       const busyRef = React.useRef(false);
       const mounted = React.useRef(true);
       const downloads = React.useRef(new Map());
@@ -1705,7 +2493,6 @@ function create_ledger(require) {
       const [optionsForm, setOptionsForm] = React.useState(null);
       const optionsKey = React.useRef(null);
       const optionsDirty = React.useRef(false);
-      const [budgetOffset, setBudgetOffset] = React.useState(0);
       const range = rangeOf(month, period);
       const monthValue = Number(month.slice(5,7)), quarterValue = Math.floor((monthValue-1)/3)+1;
       const applyYear = (value) => { setYearInput(value); if (!/^\d{4}$/.test(value)) return; const year = Number(value); if (year < 1 || year > 9999) return; setMonth(`${value}-${month.slice(5,7)}`); };
@@ -1718,12 +2505,12 @@ function create_ledger(require) {
         const controller = new AbortController();
         if (!range) { setLoadError(t('invalidMonth')); setLoading(false); return () => controller.abort(); }
         setLoading(true); setLoadError('');
-        Promise.all([call('options', {}, t, controller.signal), call('summary', range, t, controller.signal), call('planning', {}, t, controller.signal), call('query', { kind: 'budgets', offset: budgetOffset, limit: LIMIT }, t, controller.signal)])
-          .then(([options, summary, planning, budgets]) => { if (!controller.signal.aborted) setData({ options, summary, planning, budgets: budgets.items || [], budgetTotal: budgets.total || 0 }); })
+        Promise.all([call('options', {}, t, controller.signal), call('summary', range, t, controller.signal), call('planning', {}, t, controller.signal)])
+          .then(([options, summary, planning]) => { if (!controller.signal.aborted) setData({ options, summary, planning }); })
           .catch((error) => { if (!controller.signal.aborted) setLoadError(error.message); })
           .finally(() => { if (!controller.signal.aborted) setLoading(false); });
         return () => controller.abort();
-      }, [month, period, revision, budgetOffset]);
+      }, [month, period, revision]);
       React.useEffect(() => {
         if (!range || !data) return;
         const controller = new AbortController();
@@ -1749,10 +2536,14 @@ function create_ledger(require) {
       const refresh = () => setRevision((value) => value + 1);
       async function mutate(action, args, success, after) {
         if (busyRef.current) return;
-        busyRef.current = true; setBusy(true); setFormError(''); setNotice('');
+        busyRef.current = true; setBusy(true); setFormError(''); setNotice(null);
         try {
           const value = await call(action, args, t);
-          if (mounted.current) { if (after) after(value); setNotice(t(success)); refresh(); }
+          if (mounted.current) {
+            if (after) after(value);
+            setNotice({ key: success, entry: success === 'entrySaved' ? value : null });
+            refresh();
+          }
           return true;
         } catch (error) {
           if (mounted.current) setFormError(`${t('requestFailed')}: ${error.message}. ${t('operationFailed')}`);
@@ -1765,7 +2556,7 @@ function create_ledger(require) {
         const value = record || {};
         let form;
         if (kind === 'entries') form = { type: value.type || 'expense', category: value.category || data.options.expense_categories[0], amount: record ? amountText(value.amount_cents) : '', date: value.date || data.options.today, description: value.description || '' };
-        else if (kind === 'budgets') form = { month: value.month || month, amounts: Object.fromEntries([...new Set([...data.options.expense_categories, ...Object.keys(value.amounts || {})])].map((name) => [name, amountText((value.amounts || {})[name] || 0)])) };
+        else if (kind === 'budgets') form = { month: value.month || (period === 'month' ? month : ''), amounts: Object.fromEntries([...new Set([...data.options.expense_categories, ...Object.keys(value.amounts || {})])].map((name) => [name, amountText((value.amounts || {})[name] || 0)])) };
         else if (kind === 'settlements') form = { amount: amountText(value.amount_cents || owner.next_amount_cents || owner.remaining_cents || 0), date: value.date || data.options.today, sync_entry: record ? value.sync_entry : true };
         else form = { title: value.title || '', note: value.note || '', amount: record ? amountText(value.target_cents || value.total_cents) : '', start_month: value.start_month || month, deadline: value.deadline || '', kind: value.kind || 'installment', direction: value.direction || 'out', periods: value.periods || 1, start_date: value.start_date || '', date: value.date || data.options.today, closed: !!value.closed, source: value.source || '' };
         setEditor({ kind, record, owner, form, key: crypto.randomUUID() });
@@ -1791,7 +2582,7 @@ function create_ledger(require) {
             if (kind === 'reimbursements') Object.assign(value, { total_cents: toCents(f.amount, t), source: f.source, date: f.date, closed: f.closed });
           }
           if (kind === 'settlements') await mutate('settle', { data: { ...value, ...(record ? { version: record.version } : {}) }, ...(record ? { id: record.id } : {}), idempotency_key: key }, 'saved', () => setEditor(null));
-          else await mutate('save', { kind, data: value, ...(record ? { id: record.id, version: record.version } : {}), idempotency_key: key }, 'saved', () => { setEditor(null); if (kind === 'entries') { setMonth(f.date.slice(0, 7)); setOffset(0); } if (kind === 'budgets') setMonth(f.month); });
+          else await mutate('save', { kind, data: value, ...(record ? { id: record.id, version: record.version } : {}), idempotency_key: key }, kind === 'entries' ? 'entrySaved' : 'saved', () => { setEditor(null); if (kind === 'budgets') setMonth(f.month); });
         } catch (error) { setFormError(error.message); }
       }
       function askDelete(kind, record) { setFormError(''); setConfirmDelete({ kind, record, key: crypto.randomUUID() }); }
@@ -1801,7 +2592,7 @@ function create_ledger(require) {
       }
       async function previewImport(payload) {
         if (busyRef.current) return;
-        setFormError(''); setNotice(''); setImportState(null); setBusy(true); busyRef.current = true;
+        setFormError(''); setNotice(null); setImportState(null); setBusy(true); busyRef.current = true;
         try { const report = await call('import_preview', { payload }, t); if (mounted.current) setImportState({ payload, report, key: crypto.randomUUID() }); }
         catch (error) { if (mounted.current) setFormError(error.message); }
         finally { busyRef.current = false; if (mounted.current) setBusy(false); }
@@ -1832,13 +2623,18 @@ function create_ledger(require) {
           const payload = await call('export', {}, t);
           const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
           const anchor = document.createElement('a'); anchor.href = url; anchor.download = `dsh-ledger-${data.options.today}.json`; anchor.click(); downloads.current.set(url, setTimeout(() => { URL.revokeObjectURL(url); downloads.current.delete(url); }, 1000));
-          if (mounted.current) setNotice(t('exported'));
+          if (mounted.current) setNotice({ key: 'exported' });
         } catch (error) { if (mounted.current) setFormError(error.message); }
         finally { busyRef.current = false; if (mounted.current) setBusy(false); }
       }
       const summary = data && data.summary;
       function totals() {
-        return h('section', { className: 'pl-totals', 'aria-label': t('periodTotals') }, [['income', 'income_cents'], ['expense', 'expense_cents'], ['balance', 'balance_cents'], ['allBalance', 'all_balance_cents']].map(([label, key]) => h('article', { key, className: 'pl-total' }, h('span', { className: 'pl-muted' }, t(label)), h('strong', { className: label === 'income' ? 'pl-income' : label === 'expense' ? 'pl-expense' : '' }, money(summary[key])), h('small', null, `${summary.start || range.start} – ${summary.end || range.end}`))));
+        const cards = balanceCards(summary);
+        const all = cards.pop();
+        return h(React.Fragment, null,
+          h('section', { className: 'pl-totals', 'aria-label': t('periodTotals') }, cards.map(({ key, cents, caption }) => h('article', { key, className: 'pl-total' },
+            h('span', { className: 'pl-muted' }, t(key)), h('strong', { className: key === 'income' ? 'pl-income' : key === 'expense' ? 'pl-expense' : '' }, money(cents)), h('small', null, caption)))),
+          h('p', { className: 'pl-muted' }, `${t(all.key)}（${t(all.captionKey)}）：`, h('strong', { className: 'pl-money' }, money(all.cents))));
       }
       function categories() {
         return h('section', { className: 'pl-card' }, h('h2', null, t('categoryStats')), (summary.categories || []).length ? h('div', { className: 'pl-list' }, summary.categories.map((row) => h('div', { className: 'pl-row', key: `${row.type}:${row.category}` }, h('div', { className: 'pl-row-copy' }, h('strong', null, row.category), h('small', null, t(row.type))), h('strong', { className: 'pl-money' }, money(row.amount_cents))))) : empty());
@@ -1848,14 +2644,15 @@ function create_ledger(require) {
         const max = Math.max(100, ...points.flatMap((row) => [row.income_cents || 0, row.expense_cents || 0]));
         const step = 560 / Math.max(1, points.length), base = 170;
         return h('section', { className: 'pl-card' }, h('h2', null, t('trend')), !points.length ? empty() : h(React.Fragment, null,
-          h('svg', { className: 'pl-chart', viewBox: '0 0 620 215', role: 'img', 'aria-label': t('trend') },
+          h('div', { className: 'pl-chart-scroll', tabIndex: 0, role: 'region', 'aria-label': t('trend') },
+            h('svg', { className: 'pl-chart', viewBox: '0 0 620 215', role: 'img', 'aria-label': t('trend') },
             [0, 1, 2].map((i) => h('g', { key: i }, h('line', { x1: 48, x2: 610, y1: 20 + i * 75, y2: 20 + i * 75 }), h('text', { x: 44, y: 24 + i * 75, textAnchor: 'end' }, Math.round(max * (1 - i / 2) / 100)))),
-            points.map((row, index) => h('g', { key: row.month || index }, ['income_cents', 'expense_cents'].map((key, k) => h('rect', { key, x: 50 + index * step + k * step * .34, y: base - (row[key] || 0) / max * 150, width: Math.max(1, step * .3), height: (row[key] || 0) / max * 150, fill: k ? 'var(--dsw-alias-state-warn-primary)' : 'var(--dsw-alias-state-success-primary)' }, h('title', null, `${row.month} ${t(k ? 'expense' : 'income')}: ${money(row[key])}`))), (points.length <= 12 || index % 5 === 0) ? h('text', { x: 50 + index * step, y: 195 }, (row.month || '').slice(5)) : null))),
-          h('div', { className: 'pl-actions' }, h('span', { className: 'pl-income' }, t('income')), h('span', { className: 'pl-expense' }, t('expense')))));
+            points.map((row, index) => h('g', { key: row.month || index }, ['income_cents', 'expense_cents'].map((key, k) => h('rect', { key, x: 50 + index * step + k * step * .34, y: base - (row[key] || 0) / max * 150, width: Math.max(1, step * .3), height: (row[key] || 0) / max * 150, fill: k ? 'var(--dsw-alias-state-warn-primary)' : 'var(--dsw-alias-state-success-primary)' }, h('title', null, `${row.month} ${t(k ? 'expense' : 'income')}: ${money(row[key])}`))), (points.length <= 12 || index % 5 === 0) ? h('text', { x: 50 + index * step, y: 195 }, (row.month || '').slice(5)) : null)))),
+          h('div', { className: 'pl-actions pl-legend' }, h('span', { className: 'pl-income' }, t('income')), h('span', { className: 'pl-expense' }, t('expense')))));
       }
       function entryList() {
         const categories = [...new Set([...data.options.income_categories, ...data.options.expense_categories])];
-        return h('section', { className: 'pl-card' }, h('div', { className: 'pl-line' }, h('h2', null, t('entries')), button('newEntry', () => open('entries'), { className: 'pl-primary' })),
+        return h('section', { className: 'pl-card' }, h('h2', null, t('entries')),
           h('form', { className: 'pl-toolbar', onSubmit: (event) => { event.preventDefault(); setOffset(0); setFilters({ ...draftFilters }); } },
             select('type', draftFilters.type, (value) => setDraftFilters((f) => ({ ...f, type: value })), [['', t('allTypes')], ['income', t('income')], ['expense', t('expense')]]),
             select('category', draftFilters.category, (value) => setDraftFilters((f) => ({ ...f, category: value })), [['', t('allCategories')], ...categories.map((name) => [name, name])]),
@@ -1865,17 +2662,22 @@ function create_ledger(require) {
           h('footer', { className: 'pl-line' }, h('small', null, `${t('total')}: ${entries.total} · ${t('page')}: ${Math.floor(offset / LIMIT) + 1}`), h('div', { className: 'pl-actions' }, button('previous', () => setOffset(Math.max(0, offset - LIMIT)), { disabled: busy || queryLoading || offset === 0 }), button('next', () => setOffset(offset + LIMIT), { disabled: busy || queryLoading || offset + LIMIT >= entries.total }))));
       }
       function budgetList() {
-        return h('section', { className: 'pl-card' }, h('div', { className: 'pl-line' }, h('h2', null, t('budgetTitle')), button('newBudget', () => open('budgets', data.budgets.find((b) => b.month === month) || (summary.budgets || []).find((b) => b.month === month) || null), { className: 'pl-primary' })),
-          data.budgets.length ? data.budgets.slice().sort((a, b) => b.month.localeCompare(a.month)).map((budget) => {
-            const status = (summary.budgets || []).find((b) => b.id === budget.id);
-            const total = Object.values(budget.amounts || {}).reduce((sum, n) => sum + n, 0);
+        const budgets = [...(summary.budgets || [])].reverse();
+        const currentBudget = period === 'month' ? budgets.find((budget) => budget.month === month) : null;
+        return h('section', { className: 'pl-card' }, h('div', { className: 'pl-line' }, h('h2', null, t('budgetTitle')), button(currentBudget ? 'editMonthBudget' : 'newBudget', () => open('budgets', currentBudget || null), { className: 'pl-primary' })),
+          budgets.length ? budgets.map((budget) => {
+            const { total_cents: total, spent_cents: spent, remaining_cents: remaining } = budget;
+            const rows = budgetCategoryRows(budget.amounts, budget.spent_by_category, localeSnapshot.active);
+            const remainingText = (amount) => `${t(amount < 0 ? 'overBudget' : 'remaining')}: ${money(Math.abs(amount))}`;
             return h('article', { className: 'pl-card', key: budget.id }, h('div', { className: 'pl-line' }, h('h3', null, budget.month), h('div', { className: 'pl-actions' }, button('edit', () => open('budgets', budget)), button('remove', () => askDelete('budgets', budget), { className: 'pl-danger' }))),
               h('p', null, `${t('budgetTotal')}: ${money(total)}`),
-              status ? h('div', null, h('progress', { value: Math.max(0, status.spent_cents || 0), max: Math.max(1, total), 'aria-label': t('budgetProgress') }), h('small', null, `${t('spent')}: ${money(status.spent_cents)} · ${t('remaining')}: ${money(status.remaining_cents)}`)) : null,
-              status && data.options.budget_alerts && total > 0 && status.spent_cents >= total * .8 ? h('p', { className: 'pl-expense', role: 'status' }, t(status.spent_cents >= total ? 'budgetExceeded' : 'budgetWarning')) : null,
-              h('div', { className: 'pl-list' }, Object.entries(budget.amounts || {}).map(([name, value]) => h('div', { className: 'pl-row', key: name }, h('span', null, name), h('span', { className: 'pl-money' }, money(value))))));
-          }) : empty(),
-          h('footer', { className: 'pl-line' }, h('small', null, `${t('total')}: ${data.budgetTotal} · ${t('page')}: ${Math.floor(budgetOffset / LIMIT) + 1}`), h('div', { className: 'pl-actions' }, button('previous', () => setBudgetOffset(Math.max(0, budgetOffset - LIMIT)), { disabled: busy || budgetOffset === 0 }), button('next', () => setBudgetOffset(budgetOffset + LIMIT), { disabled: busy || budgetOffset + LIMIT >= data.budgetTotal }))));
+              total > 0 ? h('progress', { value: Math.min(spent, total), max: total, 'aria-label': t('budgetProgress') }) : null,
+              h('small', null, `${t('spent')}: ${money(spent)} · ${remainingText(remaining)}`),
+              data.options.budget_alerts && total > 0 && spent >= total * .8 ? h('p', { className: 'pl-expense', role: 'status' }, t(spent >= total ? 'budgetExceeded' : 'budgetWarning')) : null,
+              h('div', { className: 'pl-list' }, rows.map((row) => h('div', { className: 'pl-row', key: row.name },
+                h('div', { className: 'pl-row-copy' }, h('strong', null, row.name), h('small', null, `${t('spent')}: ${money(row.spent)} · ${row.limit > 0 ? `${t('budgetLimit')}: ${money(row.limit)}` : t('unbudgeted')}`)),
+                h('strong', { className: `pl-money${row.remaining < 0 ? ' pl-expense' : ''}` }, remainingText(row.remaining))))));
+          }) : h('div', { className: 'pl-empty' }, t('noPeriodBudgets')));
       }
       function planList() {
         return h('div', { className: 'pl-grid' }, ['goals', 'debts', 'reimbursements'].map((kind) => h('section', { className: 'pl-card', key: kind }, h('div', { className: 'pl-line' }, h('h2', null, t(kind)), button(({ goals: 'newGoal', debts: 'newDebt', reimbursements: 'newReimbursement' })[kind], () => open(kind))),
@@ -1918,25 +2720,36 @@ function create_ledger(require) {
           kind === 'reimbursements' ? h(React.Fragment, null, input('source', 'source', { maxLength: 200 }), input('date', 'date', { type: 'date', required: true })) : null,
           kind !== 'goals' ? check('closed', 'closed') : null);
       }
-      return h('main', { className: 'pl-root' }, h('style', null, css), h('div', { className: 'pl-shell' },
-        h('header', { className: 'pl-header' }, h('div', null, h('h1', null, t('title')), h('p', { className: 'pl-muted' }, t('subtitle'))), button('refresh', refresh, { disabled: busy || loading })),
-        h('nav', { className: 'pl-tabs', role: 'tablist', 'aria-label': t('ledger') }, ['overview', 'entries', 'analysis', 'budgets', 'planning', 'settings'].map((key) => h('button', { type: 'button', key, role: 'tab', 'aria-selected': tab === key, tabIndex: tab === key ? 0 : -1, disabled: busy, onKeyDown: (event) => { const keys = ['overview', 'entries', 'analysis', 'budgets', 'planning', 'settings']; let index = keys.indexOf(key); if (event.key === 'ArrowRight') index = (index + 1) % keys.length; else if (event.key === 'ArrowLeft') index = (index + keys.length - 1) % keys.length; else if (event.key === 'Home') index = 0; else if (event.key === 'End') index = keys.length - 1; else return; event.preventDefault(); setTab(keys[index]); event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[index].focus(); }, onClick: () => setTab(key) }, t(key)))),
-        notice ? h('div', { className: 'pl-notice pl-success', role: 'status' }, notice) : null,
-        formError && !editor && !confirmDelete ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, formError) : null,
-        loadError ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, `${t('loadFailed')}: ${loadError} `, button('retry', refresh)) : null,
+      return h('main', { className: 'pl-root dwp-page' }, h('style', null, css), h('div', { className: 'pl-shell dwp-content' },
+        h('header', { className: 'dwp-heading' },
+          h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(WalletIcon)), h('div', { className: 'dwp-copy' }, h('h1', null, t('title')), h('p', null, t('subtitle')))),
+          !subscriptionsActive && h('div', { className: 'dwp-actions' }, button('refresh', refresh, { disabled: busy || loading }), data && !loading && !loadError && button('newEntry', () => open('entries'), { className: 'pl-primary', disabled: busy }))),
+        h('nav', { className: 'pl-tabs dwp-segments', role: 'tablist', 'aria-label': t('ledger') }, tabs.map((key) => h('button', { type: 'button', key, role: 'tab', 'aria-selected': tab === key, tabIndex: tab === key ? 0 : -1, disabled: busy, onKeyDown: (event) => { let index = tabs.indexOf(key); if (event.key === 'ArrowRight') index = (index + 1) % tabs.length; else if (event.key === 'ArrowLeft') index = (index + tabs.length - 1) % tabs.length; else if (event.key === 'Home') index = 0; else if (event.key === 'End') index = tabs.length - 1; else return; event.preventDefault(); showTab(tabs[index]); event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[index].focus(); }, onClick: () => showTab(key) }, t(key)))),
+        !subscriptionsActive && notice ? h('div', { className: 'pl-notice pl-success pl-line' },
+          h('span', { id: savedEntryStatusId, role: 'status' }, t(notice.key), notice.entry ? `: ${notice.entry.category} · ${money(notice.entry.amount_cents)} · ${notice.entry.date}` : null),
+          notice.entry ? button('viewEntry', () => setEntryPreview(notice.entry), { ref: viewSavedEntryButton, 'aria-describedby': savedEntryStatusId }) : null) : null,
+        !subscriptionsActive && formError && !editor && !confirmDelete ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, formError) : null,
+        !subscriptionsActive && loadError ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, `${t('loadFailed')}: ${loadError} `, button('retry', refresh)) : null,
         ['overview', 'entries', 'analysis', 'budgets'].includes(tab) ? h('div', { className: 'pl-toolbar' },
           period === 'month' ? field('month', month, setMonth, { type: 'month' }) : field('year', yearInput, applyYear, { type: 'number', min: 1, max: 9999, step: 1, inputMode: 'numeric', onBlur: commitYear }),
           period === 'quarter' ? select('quarter', String(quarterValue), setQuarter, [['1', t('q1')], ['2', t('q2')], ['3', t('q3')], ['4', t('q4')]]) : null,
           select('granularity', period, setPeriod, [['month', t('monthRange')], ['quarter', t('quarter')], ['year', t('year')]]),
           range ? h('small', { className: 'pl-period-range', 'aria-live': 'polite' }, `${periodTitle} · ${range.start} – ${range.end}`) : null
         ) : null,
-        loading ? h('p', { role: 'status', 'aria-live': 'polite' }, t('loading')) : null,
-        data && !loading && !loadError ? h('div', { role: 'tabpanel', 'aria-label': t(tab) },
-          tab === 'overview' ? h(React.Fragment, null, totals(), h('div', { className: 'pl-line' }, h('p', { className: 'pl-muted' }, `${t('count')}: ${summary.count || 0}`), button('newEntry', () => open('entries'), { className: 'pl-primary' })), h('div', { className: 'pl-grid' }, trend(), categories())) : null,
+        subscriptionsVisited && h('section', { role: 'tabpanel', 'aria-label': t('subscriptions'), hidden: !subscriptionsActive },
+          h(Subscriptions, { locale, active: subscriptionsActive, intent: subscriptionIntent })),
+        !subscriptionsActive && loading ? h('p', { role: 'status', 'aria-live': 'polite' }, t('loading')) : null,
+        !subscriptionsActive && data && !loading && !loadError ? h('div', { role: 'tabpanel', 'aria-label': t(tab) },
+          tab === 'overview' ? h(React.Fragment, null, totals(), h('p', { className: 'pl-muted' }, `${t('count')}: ${summary.count || 0}`), h('div', { className: 'pl-grid' }, trend(), categories())) : null,
           tab === 'entries' ? entryList() : null,
-          tab === 'analysis' ? h(React.Fragment, null, totals(), trend(), categories(), h('section', { className: 'pl-card pl-table-wrap' }, h('h2', null, t('cumulative')), h('table', null, h('thead', null, h('tr', null, ['month', 'income', 'expense', 'balance', 'cumulative'].map((key) => h('th', { key, scope: 'col' }, t(key))))), h('tbody', null, (summary.series || []).map((row) => h('tr', { key: row.month }, h('td', null, row.month), ...['income_cents', 'expense_cents', 'balance_cents', 'cumulative_cents'].map((key) => h('td', { key }, money(row[key]))))))))) : null,
+          tab === 'analysis' ? h(React.Fragment, null, totals(), trend(), categories(), h('section', { className: 'pl-card' }, h('h2', null, t('cumulative')), h('div', { className: 'pl-table-wrap', tabIndex: 0, role: 'region', 'aria-label': t('cumulative') }, h('table', null, h('thead', null, h('tr', null, ['month', 'income', 'expense', 'balance', 'cumulative'].map((key) => h('th', { key, scope: 'col' }, t(key))))), h('tbody', null, (summary.series || []).map((row) => h('tr', { key: row.month }, h('td', null, row.month), ...['income_cents', 'expense_cents', 'balance_cents', 'cumulative_cents'].map((key) => h('td', { key }, money(row[key])))))))))) : null,
           tab === 'budgets' ? budgetList() : null, tab === 'planning' ? planList() : null, tab === 'settings' ? settings() : null) : null,
-        h('footer', { className: 'pl-footer' }, t('hostStorage'))),
+        !subscriptionsActive && h('footer', { className: 'pl-footer' }, t('hostStorage'))),
+        entryPreview ? h(Modal, { title: t('savedEntryDetails'), onClose: () => setEntryPreview(null), busy, t },
+          h('dl', { className: 'pl-entry-preview' }, [
+            ['type', t(entryPreview.type)], ['category', entryPreview.category], ['amount', money(entryPreview.amount_cents)],
+            ['date', entryPreview.date], ['description', entryPreview.description || '—'],
+          ].map(([key, value]) => h('div', { className: 'pl-row', key }, h('dt', null, t(key)), h('dd', null, value))))) : null,
         editor ? h(Modal, { title: `${t(editor.record ? 'edit' : 'add')} · ${t(editor.kind)}`, onClose: closeEditor, busy, t },
           discard ? h('div', { className: 'pl-form' }, h('p', null, t('unsaved')), h('div', { className: 'pl-actions' }, button('confirmDiscard', () => { setEditor(null); setDiscard(false); setFormError(''); }, { className: 'pl-danger' }), button('cancel', () => setDiscard(false)))) :
             h('form', { className: 'pl-form', onSubmit: submit }, editorFields(), formError ? h('div', { className: 'pl-error', role: 'alert' }, formError) : null, h('div', { className: 'pl-actions' }, h('button', { type: 'submit', className: 'pl-primary', disabled: busy }, t(busy ? 'saving' : 'save')), button('cancel', closeEditor)))) : null,
@@ -1954,6 +2767,506 @@ function create_ledger(require) {
         return () => { for (const dispose of cleanups.reverse()) dispose(); };
       },
     };
+}
+
+function create_desk(require) {
+    const React = require('react');
+    const { createElement: h, useCallback, useEffect, useRef, useState, useSyncExternalStore } = React;
+    const NS = 'workspace-desk';
+    const dictionaries = {
+      zh: {
+        'work-desk': '工作办公台', 'personal-desk': '个人办公台',
+        intro: '整理纪要、跟进等待项。数据只记入当前分区。',
+        renewalMoved: '续期台账已移至侧栏「账本」→「订阅」。', subscriptionScope: '订阅分区', personal: '个人订阅', work: '工作订阅',
+        subscriptionHelp: '个人与工作订阅分开保存，不计入账本收支、预算或账本备份。',
+        footer: '没有后台推送，不自动续费或取消，也不接入外部系统。',
+        areas: '事务台功能', meeting: '纪要拆解', waiting: '等别人', renewal: '续期台账',
+        title: '标题', person: '负责人／联系人', note: '备注', status: '状态', save: '保存', edit: '编辑', cancel: '取消',
+        refresh: '刷新', retry: '用同一请求重试', loading: '加载中…', saving: '处理中…', failed: '请求失败。',
+        saved: '已保存。', unknown: '无法确认是否已经写入。请重试同一请求，避免重复记录。',
+        storageBlocked: '此标签页无法恢复待确认请求。请留在本页重试。',
+        versionConflict: '记录已变更。你的输入还在；复制需要的内容后，取消编辑并重新打开最新记录。',
+        addWaiting: '新增等待项', editWaiting: '编辑等待项', waitingHelp: '记录正在等谁回复或交付；到跟进日再看，不必把它混进执行待办。',
+        waitingFilter: '筛选等待项', due: '该跟进', open: '等待中', done: '已结束', all: '全部', follow_up_on: '跟进日期', emptyWaiting: '这里没有符合筛选的等待项。',
+        addRenewal: '新增续期记录', editRenewal: '编辑续期记录', renewalHelp: '同时记到期日和最晚取消日。临近日期按仍需处理的期限查看。',
+        renewalFilter: '筛选续期记录', upcoming: '即将到期', active: '跟踪中', inactive: '已停用', expires_on: '到期日',
+        cancel_by: '最晚取消日', deadline: '处理期限', left: '剩余天数', days: '查看未来天数', amount: '金额（人民币元，可选）', money: '金额（元）', auto_renew: '标记为自动续费',
+        today: '今天', autoRenewSet: '已标记自动续费', emptyRenewal: '这里没有符合筛选的续期记录。',
+        meetingHelp: '粘贴一份纪要。模型只生成可供核对的预览；你勾选并确认后，才写入当前分区。',
+        meetingTitle: '纪要标题', source: '纪要原文', modelConsent: '我同意将本次标题和原文发送给以下模型生成预览：',
+         modelLabel: '分析模型', modelDefault: '跟随 DSH 默认', modelLoading: '正在读取 DSH 模型…', modelRetry: '刷新模型列表',
+         modelMissing: '所选模型已不在列表中，请刷新或重新选择。不会自动换模型。', modelPartial: '部分供应商未返回模型列表，可刷新重试。',
+         modelHint: '仅列出 DSH 已配置的模型。换模型可重新拆解未确认的纪要；已确认的纪要不会重写。发送前请先移除不想交给模型的内容。',
+         modelUnknown: '旧预览未记录模型', previewReused: '已打开已有预览，本次未调用模型。', previewDiscarded: '拆解期间已有预览被确认，已保留该版本，未覆盖。',
+        preview: '生成拆解预览', recent: '最近的拆解草稿', noRecent: '尚无拆解草稿。', reopen: '打开预览',
+        previewReady: '预览已生成，请核对项目和原文依据。', previewHeading: '核对拆解预览', noItems: '这份纪要没有提取出条目。',
+        evidence: '原文依据', due_on: '提及日期', noDueTime: '仅有日期的行动项会把日期写入待办说明，不会自动设置截止时间。',
+        decision: '决议', task: '待办', risk: '风险', question: '待确认', waitingItem: '等待项',
+        selected: '已选条数', confirmWrite: '确认写入所选项目', applied: '该草稿已处理，不会重复写入。',
+        lockedSelection: '这份草稿已有确认过的选择。可以继续未完成的写入，但不能更改所选条目。',
+        resumeWrite: '继续写入已确认条目', draftPending: '已确认，待完成', rejected: '无法核对原文依据而略过的条目',
+        results: '写入结果', item: '条目', linked: '记录编号', papertrail: '这里也包括 Agent 在当前分区生成的预览。',
+        writeDestinations: '决议、风险和待确认项归档到笔记；行动项进入待办；等待项进入「等别人」。',
+        noteDestination: '笔记', taskDestination: '待办', waitingDestination: '等别人',
+        todayIntro: '只汇总当前分区：日程、到期任务、计划打卡、等候和订阅。', events: '今日日程', tasks: '逾期与今日待办', plans: '今日打卡', subscriptions: '到期待处理订阅',
+        allDay: '全天', overdue: '已逾期', checkDone: '已打卡', checkSkipped: '已跳过', checkPending: '待打卡',
+        openRecord: '打开记录', openDay: '打开当天日程', openSection: '打开列表', openSubscription: '打开本分区订阅', noTodayRows: '暂无事项。', sectionUnavailable: '暂时无法加载此部分。',
+        resultCount: '已写入条目', showingFirst: '此处只显示前几条，打开列表查看全部：',
+        navigationFailed: '无法打开对应页面，请从侧栏打开。', targetMissing: '未找到这条记录，可能已被删除。', targetAfterDraft: '已保留你正在编辑的内容；保存或取消后将定位刚打开的记录。',
+        writtenStatus: '已写入', skippedStatus: '已跳过', failedStatus: '写入失败',
+      },
+      en: {
+        'work-desk': 'Work desk', 'personal-desk': 'Personal desk',
+        intro: 'Review meeting notes and track replies. Records stay in this space.',
+        renewalMoved: 'Renewals have moved to Ledger → Subscriptions in the sidebar.', subscriptionScope: 'Subscription space', personal: 'Personal subscriptions', work: 'Work subscriptions',
+        subscriptionHelp: 'Personal and work subscriptions are stored separately and are not included in ledger totals, budgets, or backups.',
+        footer: 'No background push, automatic renewals, cancellations or external system integrations.',
+        areas: 'Desk sections', meeting: 'Meeting breakdown', waiting: 'Waiting on others', renewal: 'Renewals',
+        title: 'Title', person: 'Owner or contact', note: 'Note', status: 'Status', save: 'Save', edit: 'Edit', cancel: 'Cancel',
+        refresh: 'Refresh', retry: 'Retry the same request', loading: 'Loading…', saving: 'Working…', failed: 'Request failed.',
+        saved: 'Saved.', unknown: 'The write result is unconfirmed. Retry the same request to avoid duplicate records.',
+        storageBlocked: 'This tab cannot recover the pending request after a reload. Stay on this page to retry.',
+        versionConflict: 'The record changed. Your input is still here. Copy what you need, cancel the edit and reopen the latest record.',
+        addWaiting: 'New waiting item', editWaiting: 'Edit waiting item', waitingHelp: 'Track who owes a reply or deliverable without mixing those items into your own task list.',
+        waitingFilter: 'Filter waiting items', due: 'Due to follow up', open: 'Waiting', done: 'Closed', all: 'All', follow_up_on: 'Follow-up date', emptyWaiting: 'No waiting items match this filter.',
+        addRenewal: 'New renewal', editRenewal: 'Edit renewal', renewalHelp: 'Track both expiry and the last day to cancel. Review records by the date that needs action.',
+        renewalFilter: 'Filter renewals', upcoming: 'Upcoming', active: 'Tracking', inactive: 'Inactive', expires_on: 'Expiry date',
+        cancel_by: 'Last day to cancel', deadline: 'Action deadline', left: 'Days left', days: 'Look ahead (days)', amount: 'Amount in CNY (optional)', money: 'Amount (CNY)', auto_renew: 'Mark as auto-renewing',
+        today: 'Today', autoRenewSet: 'Marked as auto-renewing', emptyRenewal: 'No renewals match this filter.',
+        meetingHelp: 'Paste meeting notes. The model returns a reviewable preview; only items you select and confirm are written to this space.',
+        meetingTitle: 'Meeting title', source: 'Source notes', modelConsent: 'I agree to send this title and transcript to the following model for the preview:',
+         modelLabel: 'Analysis model', modelDefault: 'Follow DSH default', modelLoading: 'Loading DSH models…', modelRetry: 'Refresh models',
+         modelMissing: 'The selected model is no longer listed. Refresh or pick another model. No automatic fallback.', modelPartial: 'Some providers did not return their models. Refresh to try again.',
+         modelHint: 'Choose a model configured in DSH. Changing models can replace an unconfirmed preview, but never rewrites confirmed minutes. Remove anything you do not want to send first.',
+         modelUnknown: 'Model not recorded for this older preview', previewReused: 'Opened an existing preview without calling a model.', previewDiscarded: 'The earlier preview was confirmed during analysis and was not replaced.',
+        preview: 'Generate preview', recent: 'Recent meeting drafts', noRecent: 'No meeting drafts yet.', reopen: 'Open preview',
+        previewReady: 'Preview ready. Review each item and its evidence.', previewHeading: 'Review extracted items', noItems: 'No items were extracted from these notes.',
+        evidence: 'Source evidence', due_on: 'Date mentioned', noDueTime: 'A date-only action is saved in the task description, not as a timed deadline.',
+        decision: 'Decision', task: 'Task', risk: 'Risk', question: 'Open question', waitingItem: 'Waiting item',
+        selected: 'Selected', confirmWrite: 'Confirm and write selected items', applied: 'This draft was already processed and will not be written again.',
+        lockedSelection: 'This draft already has a confirmed selection. You can finish writing those items, but you cannot change the selection.',
+        resumeWrite: 'Continue writing confirmed items', draftPending: 'Confirmed, incomplete', rejected: 'Items skipped because their evidence could not be verified',
+        results: 'Write results', item: 'Item', linked: 'Record ID', papertrail: 'This also lists previews generated by the agent in this space.',
+         writeDestinations: 'Decisions, risks and questions go to Notes; actions go to Tasks; waiting items go to Waiting on others.',
+         noteDestination: 'Notes', taskDestination: 'Tasks', waitingDestination: 'Waiting on others',
+         todayIntro: 'Calendar, due tasks, check-ins, follow-ups and subscriptions in this space only.', events: 'Today’s calendar', tasks: 'Overdue and due today', plans: 'Today’s check-ins', subscriptions: 'Subscription deadlines',
+         allDay: 'All day', overdue: 'Overdue', checkDone: 'Checked in', checkSkipped: 'Skipped', checkPending: 'Not checked in',
+         openRecord: 'Open record', openDay: 'Open calendar day', openSection: 'Open list', openSubscription: 'Open subscriptions for this space', noTodayRows: 'Nothing here right now.', sectionUnavailable: 'This section could not be loaded.',
+         resultCount: 'Items written', showingFirst: 'Only the first items are shown here. Open the list for all items:',
+         navigationFailed: 'Could not open this page. Try opening it from the sidebar.', targetMissing: 'This record was not found. It may have been deleted.', targetAfterDraft: 'Your editor is unchanged. Save or cancel it to reveal the requested record.',
+        writtenStatus: 'Written', skippedStatus: 'Skipped', failedStatus: 'Write failed',
+      },
+    };
+    const css = `
+/* Workspace desk. Shared headings and segmented buttons come from workspace.css. */
+.wd-page{height:100%;min-width:0;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:calc(var(--dsh-frame-top-clearance,0px) + 22px) clamp(14px,3.2vw,44px) 48px;color:var(--dsw-alias-label-primary);font:inherit;font-size:14px;line-height:1.55}
+.wd-content{margin-inline:auto;display:grid;gap:14px;min-width:0;container:wd-pane / inline-size}
+.wd-content>.dwp-heading{margin-bottom:0}.wd-content p{margin:0;overflow-wrap:anywhere}
+.wd-content h2,.wd-content h3{margin:0;line-height:1.3;overflow-wrap:anywhere}.wd-content h2{font-size:19px}.wd-content h3{font-size:15px}
+.wd-card{border:1px solid var(--dwp-line);border-radius:14px;padding:16px;background:var(--dwp-surface);min-width:0}
+.wd-stack{display:grid;gap:12px;min-width:0}.wd-stack[hidden]{display:none}.wd-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-width:0}.wd-spread{justify-content:space-between}.wd-muted{color:var(--dwp-muted)}.wd-labeled{display:grid;gap:4px;min-width:0}
+.wd-content :is(input,textarea,select,button){font:inherit;color:inherit;box-sizing:border-box}.wd-content button{padding:6px 12px;min-height:34px;border:1px solid var(--dwp-line);border-radius:8px;background:var(--dwp-surface);cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.wd-content button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}.wd-content button:disabled{opacity:.6;cursor:not-allowed}.wd-content :focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-focus-ring-color,var(--dwp-accent));outline-offset:2px}
+.wd-content .wd-primary{background:var(--dwp-accent);border-color:var(--dwp-accent);color:var(--dsw-alias-label-primary-foreground)}.wd-content .wd-primary:hover:not(:disabled){background:color-mix(in srgb,var(--dwp-accent) 90%,var(--dwp-surface))}
+.wd-content :is(input:not([type=checkbox]),textarea,select){width:100%;min-width:0;min-height:38px;border:1px solid var(--dwp-line);border-radius:8px;padding:6px 9px;background:var(--dwp-surface)}.wd-content textarea{resize:vertical}.wd-content .wd-source{min-height:132px;line-height:1.6}
+.wd-content input[type=checkbox]{accent-color:var(--dwp-accent);inline-size:16px;block-size:16px;flex:none;margin:2px 0 0}.wd-check{display:flex;align-items:flex-start;gap:8px;cursor:pointer;min-width:0}
+.wd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.wd-full{grid-column:1/-1}
+.wd-recent{overflow-wrap:anywhere}.wd-recent summary{cursor:pointer;font-weight:600}.wd-inline{border:0;margin:0;padding:0;min-width:0}
+.wd-list{display:grid;gap:8px;list-style:none;padding:0;margin:0}.wd-list>li{border:1px solid var(--dwp-line);border-radius:10px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}.wd-list>li:has(input:checked){border-color:var(--dwp-accent);background:color-mix(in srgb,var(--dwp-accent) 5%,var(--dwp-surface))}
+.wd-evidence{border-inline-start:2px solid var(--dwp-line);margin:6px 0 0 24px;padding-inline-start:9px;white-space:pre-wrap;color:var(--dwp-muted)}.wd-readtext{white-space:pre-wrap}.wd-chip{border:1px solid var(--dwp-line);border-radius:999px;padding:1px 8px;color:var(--dwp-muted);font-size:12px}.wd-row-text{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.wd-meta{color:var(--dwp-muted);font-size:12px}.wd-error{border-inline-start:3px solid var(--dsw-alias-state-error-primary);padding-inline-start:9px}.wd-note{border-inline-start:3px solid var(--dwp-accent);padding-inline-start:9px}
+.wd-itemActions button{min-width:4em}.wd-count{font-variant-numeric:tabular-nums}.wd-topnav{justify-self:start}
+@container wd-pane (max-width:500px){.wd-grid{grid-template-columns:minmax(0,1fr)}.wd-card{padding:12px}.wd-evidence{margin-inline-start:0}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}}
+@media(max-width:500px){.wd-page{padding-inline:12px}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}}
+` + workspaceCss;
+    const emptyWaiting = { title: '', person: '', follow_up_on: '', note: '', status: 'open' };
+    const emptyRenewal = { title: '', expires_on: '', cancel_by: '', auto_renew: false, amount: '', note: '', status: 'active' };
+    const kindKey = kind => kind === 'waiting' ? 'waitingItem' : kind;
+    const statusKey = status => ({ applied: 'writtenStatus', written: 'writtenStatus', created: 'writtenStatus', saved: 'writtenStatus', skipped: 'skippedStatus', failed: 'failedStatus' })[status];
+
+    function Icon({ size = 18 }) {
+      return h('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
+        h('rect', { x: 4, y: 3, width: 16, height: 18, rx: 3 }), h('path', { d: 'M8 8h8M8 12h8m-8 4h4m2 0 1 1 2-2' }));
+    }
+    function Button({ children, ...props }) { return h('button', { type: 'button', ...props }, children); }
+    function Field({ label, full, children }) { return h('label', { className: 'wd-labeled' + (full ? ' wd-full' : '') }, h('span', null, label), children); }
+    function Check({ label, ...props }) { return h('label', { className: 'wd-check' }, h('input', { type: 'checkbox', ...props }), h('span', null, label)); }
+    function Alert({ children }) { return children ? h('p', { role: 'alert', className: 'wd-error' }, children) : null; }
+    function Segments({ t, label, choices, selected, onChange, top }) {
+      return h('div', { className: 'dwp-segments' + (top ? ' wd-topnav' : ''), role: 'group', 'aria-label': t(label) }, choices.map(key => h(Button, { key, 'aria-pressed': key === selected, onClick: () => onChange(key) }, t(key))));
+    }
+    async function api(scope, action, args, signal) {
+      try {
+        const response = await fetch('/api/workspace-desk/' + scope + '/' + action, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-DSH-Desk-UI': '1' }, body: JSON.stringify(args), signal });
+        const result = await response.json();
+        if (!response.ok || !result?.ok) {
+          const error = new Error(result?.error?.message || '');
+          error.code = result?.error?.code;
+          error.uncertain = response.status >= 500 || !error.code || ['STORAGE_ERROR', 'REQUEST_FAILED', 'PARTIAL_FAILURE', 'WRITE_INCOMPLETE', 'APPLY_INCOMPLETE'].includes(error.code);
+          throw error;
+        }
+        if (result.value === undefined) throw new Error();
+        return result.value;
+      } catch (error) {
+        if (error.uncertain === undefined) error.uncertain = true;
+        throw error;
+      }
+    }
+    function useOperation(scope) {
+      const operation = useRef(null), [busy, setBusy] = useState(false);
+      useEffect(() => () => { operation.current?.abort(); operation.current = null; }, []);
+      return { busy, locked: () => !!operation.current, async run(action, args) {
+        if (operation.current) return null;
+        const controller = new AbortController();
+        operation.current = controller; setBusy(true);
+        try {
+          const value = await api(scope, action, args, controller.signal);
+          return controller.signal.aborted ? null : { value };
+        } catch (error) { return controller.signal.aborted ? null : { error }; }
+        finally { if (operation.current === controller) { operation.current = null; setBusy(false); } }
+      } };
+    }
+    function useList(scope, action, active, options, revision) {
+      const [state, setState] = useState({ loading: true }), fingerprint = JSON.stringify(options);
+      useEffect(() => {
+        if (!active) return;
+        const controller = new AbortController();
+        setState({ loading: true });
+        api(scope, action, JSON.parse(fingerprint), controller.signal).then(
+          value => { if (!controller.signal.aborted) setState({ value, fingerprint, revision }); },
+          error => { if (!controller.signal.aborted) setState({ error }); },
+        );
+        return () => controller.abort();
+      }, [scope, action, active, fingerprint, revision]);
+      return state;
+    }
+
+    function storedRecord(key) {
+      try {
+        const data = JSON.parse(sessionStorage.getItem(key) || 'null');
+        return typeof data?.request_id === 'string' && typeof data.item?.title === 'string' ? data : null;
+      } catch { return null; }
+    }
+    function recordFields(blank, record) {
+      return Object.fromEntries(Object.keys(blank).map(key => [key, record?.[key] ?? blank[key]]));
+    }
+    function Records({ t, scope, active, kind, showScope = false, target = null }) {
+      const scopeLabel = showScope ? t(scope) : null;
+      const waiting = kind === 'waiting', blank = waiting ? emptyWaiting : emptyRenewal;
+      const storageKey = 'workspace-desk:record:' + scope + ':' + kind;
+      const [recovered] = useState(() => storedRecord(storageKey));
+      const [view, setView] = useState(waiting ? 'due' : 'upcoming'), [days, setDays] = useState(30), [revision, reload] = useState(0);
+      const [form, setForm] = useState(() => recovered ? { record: recovered.item.id ? { id: recovered.item.id, version: recovered.version } : null, fields: recordFields(blank, recovered.item) } : null);
+      const [pending, setPending] = useState(recovered), [warning, setWarning] = useState(false), [notice, setNotice] = useState(''), [error, setError] = useState('');
+      const listRevision = React.useMemo(() => ({ revision, target }), [revision, target]);
+      const list = useList(scope, kind + '_list', active, !waiting && view === 'upcoming' ? { view, days } : { view }, listRevision);
+      const op = useOperation(scope), formTitle = useRef(null), targetRef = useRef(null), focusedTarget = useRef(null);
+      const targetReady = !!target?.id && list.revision === listRevision && list.fingerprint === '{"view":"all"}' && view === 'all';
+      useEffect(() => { if (active && target?.id) setView('all'); }, [active, target]);
+      useEffect(() => {
+        if (active && !form && targetReady && targetRef.current && focusedTarget.current !== target) {
+          focusedTarget.current = target;
+          targetRef.current.focus();
+        }
+      }, [active, form, targetReady, list.value, target]);
+      const locked = op.busy || !!pending;
+      const retain = args => {
+        setPending(args);
+        try {
+          if (args) sessionStorage.setItem(storageKey, JSON.stringify(args));
+          else sessionStorage.removeItem(storageKey);
+          setWarning(false);
+        } catch { setWarning(!!args); }
+      };
+      const start = record => {
+        setForm({ record, fields: recordFields(blank, record) }); setNotice(''); setError('');
+      };
+      useEffect(() => { if (active && form) formTitle.current?.focus(); }, [active, !!form]);
+      const setField = (key, value) => setForm(old => ({ ...old, fields: { ...old.fields, [key]: value } }));
+      const save = async args => {
+        if (op.locked()) return;
+        retain(args); setError(''); setNotice('');
+        const result = await op.run(kind + '_save', args);
+        if (!result) return;
+        if (result.error) {
+          if (!result.error.uncertain) retain(null);
+          setError(result.error.code === 'VERSION_CONFLICT' ? t('versionConflict') : (result.error.message || t('failed')));
+          return;
+        }
+        const saved = result.value.item;
+        if (saved) {
+          if (waiting && saved.status === 'done') setView('all');
+          else if (waiting && view === 'due' && (!saved.follow_up_on || !list.value?.today || saved.follow_up_on > list.value.today)) setView('open');
+          else if (!waiting && saved.status === 'inactive') setView('all');
+          else if (!waiting && view === 'upcoming') setView('active');
+        }
+        retain(null); setForm(null); setNotice(t('saved')); reload(n => n + 1);
+      };
+      const submit = event => {
+        event.preventDefault();
+        if (locked || !form || !form.fields.title.trim()) return;
+        const { record, fields } = form;
+        const item = Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== '').map(([key, value]) => [key, typeof value === 'string' ? value.trim() : value]).filter(([, value]) => value !== ''));
+        if (record) item.id = record.id;
+        void save({ item, ...(record ? { version: record.version } : {}), request_id: crypto.randomUUID() });
+      };
+      const text = (key, props = {}, full = false) => h(Field, { label: t(key), full }, h('input', { ...props, value: form.fields[key], onChange: event => setField(key, event.target.value) }));
+      return h('section', { hidden: !active, className: 'wd-stack', 'aria-label': t(kind) },
+        h('div', { className: 'wd-card wd-stack' }, h('div', { className: 'wd-row wd-spread' }, h('h2', null, scopeLabel || t(kind)),
+          h('div', { className: 'wd-row' }, h(Button, { onClick: () => reload(n => n + 1), disabled: list.loading }, t('refresh')), h(Button, { className: 'wd-primary', disabled: !!form, onClick: () => start(null) }, t(waiting ? 'addWaiting' : 'addRenewal')))),
+          h('p', { className: 'wd-muted' }, t(waiting ? 'waitingHelp' : 'renewalHelp')),
+          h('div', { className: 'wd-row' }, h(Segments, { t, label: waiting ? 'waitingFilter' : 'renewalFilter', choices: waiting ? ['due', 'open', 'all'] : ['upcoming', 'active', 'all'], selected: view, onChange: setView }),
+            !waiting && view === 'upcoming' && h(Field, { label: t('days') }, h('select', { value: days, onChange: e => setDays(Number(e.target.value)) }, [7, 30, 90].map(day => h('option', { key: day, value: day }, day)))))),
+        form && h('form', { className: 'wd-card wd-stack', onSubmit: submit }, h('h3', null, t(waiting ? (form.record ? 'editWaiting' : 'addWaiting') : (form.record ? 'editRenewal' : 'addRenewal'))),
+          h('fieldset', { className: 'wd-inline wd-grid', disabled: locked },
+            text('title', { ref: formTitle, required: true, maxLength: 200 }, true),
+            ...(waiting ? [text('person', { maxLength: 120 }), text('follow_up_on', { type: 'date', min: '0001-01-01', max: '9999-12-31' })] : [text('expires_on', { type: 'date', required: true, min: '0001-01-01', max: '9999-12-31' }), text('cancel_by', { type: 'date', min: '0001-01-01', max: '9999-12-31' }), text('amount', { inputMode: 'decimal', pattern: '(0|[1-9][0-9]{0,8})([.][0-9]{1,2})?', maxLength: 12 }), h(Check, { checked: form.fields.auto_renew, onChange: e => setField('auto_renew', e.target.checked), label: t('auto_renew') })]),
+            h(Field, { label: t('status') }, h('select', { value: form.fields.status, onChange: e => setField('status', e.target.value) }, (waiting ? ['open', 'done'] : ['active', 'inactive']).map(status => h('option', { key: status, value: status }, t(status))))),
+            h(Field, { label: t('note'), full: true }, h('textarea', { maxLength: 4000, rows: 3, value: form.fields.note, onChange: e => setField('note', e.target.value) }))),
+          h(Alert, null, error), warning && h(Alert, null, t('storageBlocked')), pending && !op.busy && h('div', { className: 'wd-note wd-stack' }, h('p', { role: 'status' }, t('unknown')), h('div', null, h(Button, { onClick: () => void save(pending) }, t('retry')))),
+          h('div', { className: 'wd-row' }, h('button', { className: 'wd-primary', type: 'submit', disabled: locked || !form.fields.title.trim() }, t(op.busy ? 'saving' : 'save')), h(Button, { disabled: locked, onClick: () => { setForm(null); setError(''); } }, t('cancel')))),
+        notice && h('p', { className: 'wd-note', role: 'status' }, notice),
+        h('div', { className: 'wd-card wd-stack', 'aria-busy': !!list.loading },
+          list.value?.today && h('p', { className: 'wd-meta' }, t('today') + ' · ' + list.value.today),
+          active && target?.id && form && focusedTarget.current !== target && h('p', { role: 'status', className: 'wd-note' }, t('targetAfterDraft')),
+          targetReady && !list.value?.items.some(row => row.id === target.id) && h(Alert, null, t('targetMissing')),
+          list.loading ? h('p', { role: 'status', className: 'wd-muted' }, t('loading')) : list.error ? h(Alert, null, list.error.message || t('failed')) : list.value?.items?.length ?
+            h('ul', { className: 'wd-list' }, list.value.items.map(record => h('li', { key: record.id, ...(record.id === target?.id ? { ref: targetRef, tabIndex: -1, 'aria-current': 'true' } : {}) }, h('div', { className: 'wd-row wd-spread' },
+              h('div', { className: 'wd-row-text' }, h('h3', null, record.title),
+                h('p', { className: 'wd-meta' },
+                  (waiting ? [[t(record.status)], record.person && [t('person'), record.person], record.follow_up_on && [t('follow_up_on'), record.follow_up_on]] : [[t(record.status)], [t('expires_on'), record.expires_on], record.cancel_by && [t('cancel_by'), record.cancel_by], record.deadline && [t('deadline'), record.deadline], Number.isInteger(record.days_left) && [t('left'), record.days_left], record.auto_renew && [t('autoRenewSet')], record.amount != null && [t('money'), record.amount]]).filter(Boolean).map(bits => bits.join('：')).join(' · ')),
+                record.note && h('p', { className: 'wd-readtext' }, record.note)),
+              h('div', { className: 'wd-itemActions' }, h(Button, { disabled: !!form, onClick: () => start(record), 'aria-label': t('edit') + ' · ' + record.title }, t('edit'))))))) :
+            h('p', { className: 'wd-muted' }, t(waiting ? 'emptyWaiting' : 'emptyRenewal'))));
+    }
+
+    function storedMeeting(scope) {
+      try {
+        const data = JSON.parse(sessionStorage.getItem('workspace-desk:meeting:' + scope) || 'null');
+        const id = typeof data?.id === 'string' ? data.id : '';
+        const p = data?.pending;
+        const pending = id && p?.id === id && typeof p.request_id === 'string' && Array.isArray(p.selected_ids) && p.selected_ids.every(x => typeof x === 'string') ? p : null;
+        return { id, pending };
+      } catch { return { id: '', pending: null }; }
+    }
+    const modelKey = (provider, model) => JSON.stringify([provider, model]);
+    const storedModel = scope => { try { return localStorage.getItem('workspace-desk:model:' + scope) || ''; } catch { return ''; } };
+    const modelLabel = (name, id) => name && name !== id ? `${name} (${id})` : id;
+    function modelName(directory, route) {
+      if (!route) return '';
+      const group = directory?.providers.find(g => g.id === route.provider);
+      return modelLabel(group?.name, route.provider) + ' / ' + modelLabel(group?.models.find(m => m.id === route.model)?.name, route.model);
+    }
+    function Meeting({ t, scope, active, go }) {
+      const [resume] = useState(() => storedMeeting(scope));
+      const [title, setTitle] = useState(''), [source, setSource] = useState(''), [consent, setConsent] = useState('');
+      const [model, setModel] = useState(() => storedModel(scope)), [modelRevision, reloadModels] = useState(0);
+      const [draft, setDraft] = useState(null), [picked, setPicked] = useState([]), [pending, setPending] = useState(resume.pending), [report, setReport] = useState(null);
+      const [warning, setWarning] = useState(false), [notice, setNotice] = useState(''), [error, setError] = useState(''), [revision, reload] = useState(0);
+      const resumed = useRef(false), focus = useRef(null), resultHeading = useRef(null), focusResult = useRef(false), op = useOperation(scope);
+      const recent = useList(scope, 'meeting_list', active, {}, revision);
+      const catalog = useList(scope, 'meeting_models', active, {}, modelRevision);
+      const directory = catalog.value;
+      const explicitRoute = model && directory?.providers.flatMap(g => g.models.map(m => ({provider:g.id,model:m.id}))).find(r => modelKey(r.provider,r.model) === model);
+      const effectiveRoute = model ? explicitRoute : directory?.default;
+      const approvalKey = effectiveRoute ? JSON.stringify([model,effectiveRoute.provider,effectiveRoute.model]) : '';
+      const chooseModel = value => {
+        setModel(value); setConsent('');
+        try { localStorage.setItem('workspace-desk:model:' + scope,value); } catch { /* selection remains available for this visit */ }
+      };
+      const refreshModels = () => { setConsent(''); reloadModels(n => n + 1); };
+      const clear = () => { setError(''); setNotice(''); setReport(null); };
+      const persist = (id, op) => {
+        try { sessionStorage.setItem('workspace-desk:meeting:' + scope, JSON.stringify({ id, pending: op })); setWarning(false); }
+        catch { setWarning(!!op); }
+      };
+      const open = async (id, retry = pending, preserveError = false) => {
+        if (!id || op.locked() || (pending && pending.id !== id)) return false;
+        if (!preserveError) clear();
+        const result = await op.run('meeting_get', { id });
+        if (!result) return false;
+        if (result.error) { setError(result.error.message || t('failed')); return true; }
+        setDraft(result.value); setPicked(retry?.selected_ids || result.value.locked_ids || []);
+        setReport(result.value.results?.length ? result.value.results : null); persist(result.value.id, retry);
+        return true;
+      };
+      useEffect(() => {
+        if (active && !resumed.current && resume.id) void open(resume.id, resume.pending).then(handled => { if (handled) resumed.current = true; });
+      }, [active]);
+      useEffect(() => { if (active && draft?.id) focus.current?.focus(); }, [active, draft?.id]);
+      useEffect(() => {
+        if (active && focusResult.current && resultHeading.current) {
+          focusResult.current = false;
+          resultHeading.current.focus();
+        }
+      }, [active, report]);
+      const preview = async event => {
+        event.preventDefault();
+        if (op.locked() || pending || !approvalKey || consent !== approvalKey || !title.trim() || !source.trim()) return;
+        clear(); setConsent(''); setDraft(null); setPicked([]); persist('', null);
+        const result = await op.run('meeting_preview', { title: title.trim(), source, consent:true, ...(model ? {model:effectiveRoute} : {expected_default:effectiveRoute}) });
+        if (!result) return;
+        if (result.error) {
+          if (['MODEL_CHANGED','MODEL_UNAVAILABLE'].includes(result.error.code)) refreshModels();
+          setError(result.error.message || t('failed')); return;
+        }
+        setDraft(result.value); setPicked(result.value.locked_ids || []);
+        if (result.value.id) persist(result.value.id, null);
+        setNotice(t(result.value.discarded ? 'previewDiscarded' : result.value.reused ? 'previewReused' : 'previewReady')); reload(n => n + 1);
+      };
+      const apply = async args => {
+        if (op.locked()) return;
+        clear(); setPending(args); persist(args.id, args);
+        const result = await op.run('meeting_apply', args);
+        if (!result) return;
+        if (result.error) {
+          // A failed multi-record commit can be partial; retain the exact selection and idempotency key.
+          const code = result.error.code;
+          const definite = !result.error.uncertain && ['NOT_FOUND', 'VALIDATION', 'CAPACITY', 'SELECTION_LOCKED', 'IDEMPOTENCY_CONFLICT'].includes(code);
+          if (definite) { setPending(null); persist(args.id, null); }
+          setError(result.error.message || t('failed'));
+          if (definite && ['VALIDATION', 'SELECTION_LOCKED', 'IDEMPOTENCY_CONFLICT'].includes(code)) await open(args.id, null, true);
+          return;
+        }
+        setPending(null); persist(args.id, null); focusResult.current = true; setReport(result.value.applied || []);
+        setDraft(old => old && { ...old, applied: true, locked_ids: args.selected_ids }); reload(n => n + 1);
+      };
+      const busy = op.busy || !!pending;
+      const confirmed = draft?.locked_ids?.length > 0;
+      const selected = new Set(confirmed ? draft.locked_ids : picked);
+      return h('section', { hidden: !active, className: 'wd-stack', 'aria-label': t('meeting') },
+        h('form', { className: 'wd-card wd-stack', onSubmit: preview }, h('h2', null, t('meeting')), h('p', { className: 'wd-muted' }, t('meetingHelp')),
+          h('fieldset', { className: 'wd-inline wd-stack', disabled: busy },
+            h(Field, { label: t('meetingTitle') }, h('input', { required: true, maxLength: 200, value: title, onChange: e => { setTitle(e.target.value); setConsent(''); } })),
+            h(Field, { label: t('source') }, h('textarea', { required: true, className: 'wd-source', rows: 6, maxLength: 50000, value: source, onChange: e => { setSource(e.target.value); setConsent(''); } })),
+            h(Field, { label:t('modelLabel') }, h('select', {value:model,disabled:!directory,onChange:e=>chooseModel(e.target.value)},
+              h('option',{value:''},t('modelDefault')+(directory?.default ? ' · '+modelName(directory,directory.default) : '')),
+              model && !explicitRoute && h('option',{value:model,disabled:true},t('modelMissing')),
+              directory?.providers.filter(g=>g.models.length).map(g=>h('optgroup',{key:g.id,label:modelLabel(g.name,g.id)},g.models.map(m=>h('option',{key:m.id,value:modelKey(g.id,m.id)},modelLabel(m.name,m.id))))))),
+            h('div',{className:'wd-row'},h(Button,{disabled:catalog.loading,onClick:refreshModels},t('modelRetry')),
+              catalog.loading && h('span',{role:'status',className:'wd-muted'},t('modelLoading')),
+              directory?.providers.some(g=>g.unavailable) && h('span',{className:'wd-muted'},t('modelPartial'))),
+            h(Alert,null,catalog.error?.message || (directory && model && !explicitRoute ? t('modelMissing') : '')),
+            h('p',{className:'wd-muted'},t('modelHint')),
+            h(Check, { label:t('modelConsent')+' '+(effectiveRoute ? modelName(directory,effectiveRoute) : '—'), disabled:!approvalKey, checked:!!approvalKey && consent===approvalKey, onChange:e=>setConsent(e.target.checked ? approvalKey : '') }),
+            h('div', null, h('button', { type:'submit', className:'wd-primary', disabled:!approvalKey || consent!==approvalKey || !title.trim() || !source.trim() }, t('preview'))))),
+        h('details', { className: 'wd-card wd-recent' }, h('summary', null, t('recent')),
+          h('div', { className: 'wd-stack' }, h('p', { className: 'wd-muted' }, t('papertrail')),
+            h('div', null, h(Button, { disabled: recent.loading, onClick: () => reload(n => n + 1) }, t('refresh'))),
+            recent.loading ? h('p', { role: 'status' }, t('loading')) : recent.error ? h(Alert, null, recent.error.message || t('failed')) : recent.value?.items?.length ?
+              h('ul', { className: 'wd-list' }, recent.value.items.map(entry => h('li', { key: entry.id, className: 'wd-row wd-spread' },
+                h('div', { className: 'wd-row-text' }, h('strong', null, entry.title), entry.applied ? h('p', { className: 'wd-meta' }, t('applied')) : entry.locked_ids?.length ? h('p', { className: 'wd-meta' }, t('draftPending')) : null),
+                h(Button, { disabled: busy, onClick: () => void open(entry.id), 'aria-label': t('reopen') + ' · ' + entry.title }, t('reopen'))))) : h('p', null, t('noRecent')))),
+        h(Alert, null, error), op.busy && h('p', { role: 'status', className: 'wd-muted' }, t('saving')), notice && h('p', { role: 'status', className: 'wd-note' }, notice),
+        warning && h(Alert, null, t('storageBlocked')),
+        pending && !op.busy && h('div', { className: 'wd-card wd-stack' }, h('p', { role: 'status', className: 'wd-note' }, t('unknown')),
+          h('div', null, h(Button, { className: 'wd-primary', onClick: () => void apply(pending) }, t('retry')))),
+        draft && h('div', { className: 'wd-card wd-stack' }, h('h2', { ref: focus, tabIndex: -1 }, t('previewHeading') + ' · ' + draft.title),
+          h('p',{className:'wd-meta'},t('modelLabel')+'：'+(draft.analysis_model ? modelName(directory,draft.analysis_model) : t('modelUnknown'))),
+          draft.applied ? h('p', { role: 'status', className: 'wd-note' }, t('applied')) : confirmed ? h('p', { className: 'wd-note' }, t('lockedSelection')) : h('p', { className: 'wd-muted' }, t('writeDestinations') + ' ' + t('noDueTime')),
+          draft.rejected > 0 && h('p', { className: 'wd-meta' }, t('rejected') + '：' + draft.rejected),
+          draft.items.length ? h('ul', { className: 'wd-list' }, draft.items.map(row => h('li', { key: row.id },
+            h(Check, { checked: selected.has(row.id), disabled: busy || draft.applied || confirmed, onChange: e => { const checked = e.target.checked; setPicked(ids => checked ? [...ids, row.id] : ids.filter(id => id !== row.id)); }, label:
+              h('span', null, h('span', { className: 'wd-chip' }, t(kindKey(row.kind))), ' ', h('strong', null, row.title),
+                (row.person || row.due_on) && h('span', { className: 'wd-meta' }, ' · ', [row.person && t('person') + '：' + row.person, row.due_on && t('due_on') + '：' + row.due_on].filter(Boolean).join(' · '))) }),
+            row.evidence && h('blockquote', { className: 'wd-evidence' }, h('strong', null, t('evidence') + '：'), row.evidence)))) : h('p', { className: 'wd-muted' }, t('noItems')),
+          draft.id && !draft.applied && h('div', { className: 'wd-row wd-spread' }, h('p', { className: 'wd-count', role: 'status' }, t('selected') + '：' + selected.size),
+            h(Button, { className: 'wd-primary', disabled: busy || !selected.size, onClick: () => void apply({ id: draft.id, selected_ids: draft.items.filter(item => selected.has(item.id)).map(item => item.id), request_id: crypto.randomUUID() }) }, t(confirmed ? 'resumeWrite' : 'confirmWrite')))),
+        report && h('div', { className: 'wd-card wd-stack' }, h('h3', { ref: resultHeading, tabIndex: -1 }, `${t('results')} · ${t('resultCount')}: ${report.length}`),
+          h('ul', { className: 'wd-list' }, report.map(row => {
+            const title = draft?.items.find(item => item.id === row.id)?.title || t(kindKey(row.kind));
+            const destination = row.kind === 'task' ? ['taskDestination', scope + '-tasks', { id: row.target_id }]
+              : row.kind === 'waiting' ? ['waitingDestination', scope + '-desk', { area: 'waiting', id: row.target_id }]
+              : ['noteDestination', scope + '-notes', { id: row.target_id }];
+            return h('li', { key: row.id, className: 'wd-row wd-spread' },
+              h('div', { className: 'wd-row-text' }, h('strong', null, title), ' · ', statusKey(row.status) ? t(statusKey(row.status)) : row.status),
+              row.target_id && h(Button, { onClick: () => go(destination[1], destination[2]), 'aria-label': `${t('openRecord')} · ${title}` }, `${t('openRecord')} · ${t(destination[0])}`));
+          }))));
+    }
+    function todayDestination(scope, section, date, id) {
+      if (section === 'events') return [scope + '-calendar', { date, id }];
+      if (section === 'tasks') return [scope + '-tasks', { id }];
+      if (section === 'plans') return [scope + '-plans', { id }];
+      if (section === 'waiting') return [scope + '-desk', { area: 'waiting', id }];
+      return ['personal-ledger', { area: 'subscriptions', scope, id }];
+    }
+    function Today({ t, locale, scope, active, go }) {
+      const [revision, reload] = useState(0);
+      const list = useList(scope, 'today', active, {}, revision);
+      const snapshot = list.value;
+      const timestamp = (value) => new Intl.DateTimeFormat(locale, { timeZone: snapshot.timezone, dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
+      const rowDetail = (section, row) => {
+        if (section === 'plans') return t(row.checkin === 'done' ? 'checkDone' : row.checkin === 'skipped' ? 'checkSkipped' : 'checkPending');
+        if (section === 'events') return row.all_day ? t('allDay') : timestamp(row.occurrence_start);
+        const date = row.due_at ? timestamp(row.due_at) : row.follow_up_on || row.deadline;
+        return [row.overdue && t('overdue'), date].filter(Boolean).join(' · ');
+      };
+      return h('section', { hidden: !active, className: 'wd-stack', 'aria-label': t('today') },
+        h('div', { className: 'wd-card wd-stack' }, h('div', { className: 'wd-row wd-spread' }, h('h2', null, `${t('today')}${snapshot ? ` · ${snapshot.today}` : ''}`), h(Button, { onClick: () => reload(n => n + 1), disabled: list.loading }, t('refresh'))),
+          h('p', { className: 'wd-muted' }, `${t('todayIntro')}${snapshot ? ` · ${snapshot.timezone}` : ''}`),
+          list.loading && h('p', { role: 'status' }, t('loading')), list.error && h(Alert, null, list.error.message || t('failed'))),
+        snapshot && ['events', 'tasks', 'plans', 'waiting', 'subscriptions'].map(section => {
+          const data = snapshot.sections[section];
+          return h('div', { className: 'wd-card wd-stack', key: section },
+            h('div', { className: 'wd-row wd-spread' }, h('h3', null, `${t(section)}${data.unavailable ? '' : ` (${data.count})`}`), h(Button, { onClick: () => go(...todayDestination(scope, section, snapshot.today)), 'aria-label': `${t('openSection')} · ${t(section)}` }, t('openSection'))),
+            data.unavailable ? h(Alert, null, t('sectionUnavailable')) : data.items.length ? h('ul', { className: 'wd-list' }, data.items.map((row, index) => h('li', { key: `${row.id}:${index}`, className: 'wd-row wd-spread' },
+              h('div', { className: 'wd-row-text' }, h('strong', null, row.title), h('p', { className: 'wd-meta' }, rowDetail(section, row))),
+              h(Button, { onClick: () => go(...todayDestination(scope, section, row.calendar_date || snapshot.today, row.id)), 'aria-label': `${t(section === 'events' ? 'openDay' : 'openRecord')} · ${row.title}` }, t(section === 'events' ? 'openDay' : 'openRecord'))))) : h('p', { className: 'wd-muted' }, t('noTodayRows')),
+            !data.unavailable && data.items.length < data.count && h('p', { className: 'wd-muted' }, `${t('showingFirst')} ${data.items.length} / ${data.count}`));
+        }));
+    }
+    function Subscriptions({ locale, active, intent }) {
+      const t = locale.bind(NS);
+      const [scope, setScope] = useState(() => intent?.scope || 'personal');
+      useEffect(() => { if (intent?.scope) setScope(intent.scope); }, [intent]);
+      return h('div', { hidden: !active, className: 'wd-content wd-stack' },
+        active && h('style', null, css),
+        h('p', { className: 'wd-muted' }, t('subscriptionHelp')),
+        h(Segments, { t, label: 'subscriptionScope', choices: ['personal', 'work'], selected: scope, onChange: setScope, top: true }),
+        ['personal', 'work'].map(space => h(Records, { key: space, t, scope: space, active: active && scope === space, kind: 'renewal', showScope: true, target: intent?.scope === space ? intent : null })));
+    }
+    return { Subscriptions, inject: ['slots', 'locale', 'layout'], apply(ctx) {
+      for (const [locale, entries] of Object.entries(dictionaries)) ctx.effect(() => ctx.locale.register(NS, locale, entries));
+      const translate = ctx.locale.bind(NS);
+      function Page({ scope }) {
+        const locale = useSyncExternalStore(useCallback(fn => ctx.locale.subscribe(fn), []), useCallback(() => ctx.locale.getSnapshot(), []));
+        const t = translate, [area, setArea] = useState('today');
+        const [waitingTarget, setWaitingTarget] = useState(null), [navError, setNavError] = useState(false);
+        useEffect(() => {
+          if (typeof workspaceNavigation === 'undefined') return;
+          const panel = scope + '-desk';
+          const receive = () => {
+            const intent = workspaceNavigation.take(panel);
+            if (intent?.area === 'waiting') { setWaitingTarget(intent.id ? intent : null); setArea('waiting'); }
+          };
+          const stop = workspaceNavigation.subscribe(panel, receive);
+          receive();
+          return stop;
+        }, [scope]);
+        const go = (panel, intent) => {
+          setNavError(false);
+          try {
+            if (typeof workspaceNavigation === 'undefined') throw new Error();
+            workspaceNavigation.open(ctx.layout, panel, intent);
+          } catch { setNavError(true); }
+        };
+        return h('section', { className: 'dwp-page wd-page', 'aria-label': t(scope + '-desk') }, h('style', null, css),
+          h('div', { className: 'dwp-content wd-content' },
+            h('header', { className: 'dwp-heading' }, h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })),
+              h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-desk')), h('p', null, t('intro')))),
+              h('div', { className: 'dwp-actions' }, h(Button, { onClick: () => go('personal-ledger', { area: 'subscriptions', scope }) }, t('openSubscription')))),
+            h(Segments, { t, label: 'areas', choices: ['today', 'meeting', 'waiting'], selected: area, onChange: setArea, top: true }),
+            navError && h(Alert, null, t('navigationFailed')),
+            h(Today, { t, locale: locale.active, scope, active: area === 'today', go }),
+            h(Meeting, { t, scope, active: area === 'meeting', go }),
+            h(Records, { key: 'waiting', t, scope, active: area === 'waiting', kind: 'waiting', target: waitingTarget }),
+            h('footer', { className: 'dwp-caption dwp-footer' }, t('footer'))));
+      }
+      for (const [scope, order] of [['work', 52], ['personal', 53]]) {
+        const id = scope + '-desk';
+        ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: id, locale: NS }, () => h(Page, { scope, key: scope })));
+        ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id, order, locale: NS, label: () => translate(id) }, props => h(Icon, props)));
+      }
+    } };
 }
 
 function create_modes(require) {
@@ -2110,10 +3423,11 @@ function create_modes(require) {
     };
 }
 
-    const views = [create_mail(require), create_planner(require), create_plans(require), create_notes(require), create_ledger(require)];
+    const desk = create_desk(require);
     const modes = create_modes(require);
-    return { inject: ['slots', 'locale'], apply(ctx) {
-      for (const view of views) ctx.effect(() => view.apply(ctx));
+    const plugins = [desk, create_mail(require), create_planner(require), create_plans(require), create_notes(require), create_ledger(require, desk.Subscriptions)];
+    return { inject: ['slots', 'locale', 'layout'], apply(ctx) {
+      for (const plugin of plugins) ctx.effect(() => plugin.apply(ctx));
       ctx.inject(modes.inject, scoped => scoped.effect(() => modes.apply(scoped)));
     } };
   },

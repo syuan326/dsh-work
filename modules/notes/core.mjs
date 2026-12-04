@@ -1,9 +1,12 @@
 import { createHash, randomUUID } from 'node:crypto';
 
 export const SCOPES = Object.freeze(['personal', 'work']);
-export const ACTIONS = Object.freeze(['list', 'get', 'versions', 'save', 'delete', 'restore']);
+export const ACTIONS = Object.freeze(['list', 'get', 'versions', 'usage', 'save', 'delete', 'restore']);
+export const UI_ACTIONS = Object.freeze([...ACTIONS, 'backup_export', 'backup_preview', 'backup_restore']);
 export const LIMITS = Object.freeze({ notes: 500, snapshots: 10000, receipts: 2000, bytes: 32 * 1024 * 1024, content: 100000, title: 200, tags: 20, tag: 40 });
+export const BACKUP_BODY_BYTES = LIMITS.bytes + 8192;
 const clone = value => structuredClone(value);
+const EMPTY = () => ({ notes: [], snapshots: [], receipts: [] });
 const fail = (code, message) => { throw Object.assign(new Error(message), { notesCode: code }); };
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 function exact(value, keys) {
@@ -36,19 +39,95 @@ function canonical(value) {
   return object(value) ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])])) : value;
 }
 const fields = {
-  list: ['query', 'tag', 'pinned', 'archived'], get: ['id'], versions: ['id'],
+  list: ['query', 'tag', 'pinned', 'archived'], get: ['id'], versions: ['id'], usage: [],
+  backup_export: [], backup_preview: ['backup'], backup_restore: ['backup', 'confirmation_id'],
   save: ['item', 'version', 'request_id'], delete: ['id', 'version', 'request_id'],
   restore: ['id', 'version', 'target_version', 'request_id'],
 };
 
+function usage(state) {
+  const counts = { notes: state.notes.length, snapshots: state.snapshots.length, receipts: state.receipts.length, bytes: Buffer.byteLength(JSON.stringify(state), 'utf8') };
+  const { notes, snapshots, receipts, bytes } = LIMITS;
+  return { counts, limits: { notes, snapshots, receipts, bytes } };
+}
+function backupIso(stamp) {
+  if (typeof stamp !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(stamp) || !Number.isFinite(Date.parse(stamp)) || new Date(stamp).toISOString() !== stamp) fail('BACKUP_INVALID', '笔记备份包含无效时间');
+}
+function validateNote(note) {
+  if (!object(note)) fail('BACKUP_INVALID', '笔记记录无效');
+  const { id, version, created_at, updated_at, ...item } = note;
+  idOf(id); backupIso(created_at); backupIso(updated_at);
+  if (!Number.isSafeInteger(version) || version < 1 || JSON.stringify(canonical(item)) !== JSON.stringify(canonical(cleanItem(item)))) fail('BACKUP_INVALID', '笔记版本或内容无效');
+}
+function validateBackup(backup, scope) {
+  exact(backup, ['format', 'version', 'module', 'scope', 'exported_at', 'state']);
+  if (backup.format !== 'dsh-workspace-backup' || backup.version !== 1 || backup.module !== 'notes' || backup.scope !== scope) fail('BACKUP_SCOPE', '请选择同一分区、同一模块的 v1 笔记备份');
+  backupIso(backup.exported_at);
+  const state = backup.state;
+  exact(state, ['notes', 'snapshots', 'receipts']);
+  if (!['notes', 'snapshots', 'receipts'].every(key => Array.isArray(state[key]))) fail('BACKUP_INVALID', '备份数据不完整');
+  const report = usage(state);
+  if (Object.keys(report.counts).some(key => report.counts[key] > report.limits[key])) fail('CAPACITY', '备份超过此版本的容量上限');
+  const notes = new Map(), history = new Map(), receipts = new Set();
+  for (const note of state.notes) {
+    validateNote(note);
+    if (notes.has(note.id)) fail('BACKUP_INVALID', '备份笔记编号重复');
+    notes.set(note.id, note);
+  }
+  for (const snapshot of state.snapshots) {
+    validateNote(snapshot);
+    const current = notes.get(snapshot.id), key = JSON.stringify([snapshot.id, snapshot.version]);
+    if (!current || snapshot.version > current.version || history.has(key)) fail('BACKUP_INVALID', '历史版本所属笔记不存在、版本无效或重复');
+    history.set(key, snapshot);
+  }
+  for (const note of state.notes) {
+    const latest = history.get(JSON.stringify([note.id, note.version]));
+    if (!latest || JSON.stringify(canonical(latest)) !== JSON.stringify(canonical(note))) fail('BACKUP_INVALID', '笔记当前版本与历史快照不一致');
+  }
+  for (const r of state.receipts) {
+    exact(r, ['key', 'fingerprint', 'value']);
+    if (typeof r.key !== 'string' || !/^[A-Za-z0-9._:-]{1,128}$/.test(r.key) || receipts.has(r.key) || typeof r.fingerprint !== 'string' || !/^[a-f0-9]{64}$/.test(r.fingerprint) || !object(r.value)) fail('BACKUP_INVALID', '防重复写入回执无效');
+    receipts.add(r.key);
+    if (Object.hasOwn(r.value, 'item')) {
+      exact(r.value, ['item']); validateNote(r.value.item);
+    } else {
+      exact(r.value, ['deleted', 'id']); idOf(r.value.id);
+      if (r.value.deleted !== true) fail('BACKUP_INVALID', '删除回执无效');
+    }
+  }
+  return report;
+}
 /** All state, snapshots and receipts commit together in one durable table record. */
 export function createNotesCore({ stores, now = () => new Date() }) {
   let queue = Promise.resolve();
+  const backupPreviews = new Map(); // One short-lived browser preview per module and space.
   async function run(scope, action, args) {
-    if (!SCOPES.includes(scope) || !ACTIONS.includes(action)) fail('VALIDATION', '空间或操作无效');
+    if (!SCOPES.includes(scope) || !UI_ACTIONS.includes(action)) fail('VALIDATION', '空间或操作无效');
     exact(args, fields[action]);
     const table = stores[scope];
-    const state = clone(table.get('current') || { notes: [], snapshots: [], receipts: [] });
+    const state = clone(table.get('current') || EMPTY());
+    if (action === 'usage') return usage(state);
+    if (action === 'backup_export') return { format: 'dsh-workspace-backup', version: 1, module: 'notes', scope, exported_at: new Date(now()).toISOString(), state };
+    if (action === 'backup_preview' || action === 'backup_restore') {
+      const report = validateBackup(args.backup, scope);
+      const fingerprint = createHash('sha256').update(JSON.stringify(args.backup)).digest('hex');
+      const empty = state.notes.length === 0 && state.snapshots.length === 0 && state.receipts.length === 0;
+      if (action === 'backup_preview') {
+        const confirmation_id = empty ? randomUUID() : null;
+        if (empty) backupPreviews.set(scope, { confirmation_id, fingerprint, expires: Date.now() + 10 * 60_000 });
+        return { ...report, scope, confirmation_id, can_restore: empty };
+      }
+      const preview = backupPreviews.get(scope);
+      if (!preview || preview.confirmation_id !== args.confirmation_id || preview.fingerprint !== fingerprint || preview.expires <= Date.now()) {
+        fail('BACKUP_CHANGED', '备份或预览已变化或过期，请重新预览');
+      }
+      if (!empty) {
+        if (JSON.stringify(canonical(state)) === JSON.stringify(canonical(args.backup.state))) return { restored: true, unchanged: true, scope };
+        fail('BACKUP_NOT_EMPTY', '当前分区已有笔记、历史版本或回执，不允许覆盖或合并');
+      }
+      await table.put('current', args.backup.state);
+      return { restored: true, scope };
+    }
     const write = ['save', 'delete', 'restore'].includes(action);
     let fingerprint;
     if (write) {

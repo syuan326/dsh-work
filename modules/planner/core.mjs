@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 class DomainError extends Error { constructor(code, message) { super(message); this.code = code; } }
 const fail = (message, code = 'VALIDATION') => { throw new DomainError(code, message); };
@@ -85,9 +85,32 @@ function expand(e, from, to) {
   }
   return out;
 }
-export function createPlannerCore({stores,now=()=>new Date()}) {
+const saveMarker = '_planner_save_receipt';
+const hash = text => createHash('sha256').update(text).digest('hex');
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
+  return value;
+}
+function publicRecord(row) {
+  if (!row) return row;
+  const { [saveMarker]: _receipt, ...item } = row;
+  return item;
+}
+export function createPlannerCore({stores,timezone='Asia/Shanghai',now=()=>new Date()}) {
+  string(timezone,'timezone'); zoneCheck(timezone);
   const clock=()=>{const v=now();return new Date(v).toISOString();};
-  const entries=async table=>{const raw=await table.entries();return [...raw].map(([id,v])=>({...v,id}));};
+  const entries=async table=>{const raw=await table.entries();return [...raw].map(([id,v])=>({...publicRecord(v),id}));};
+  // A reservation is written before put, and the same receipt key is committed
+  // atomically with the record. A crashed request can then be acknowledged on
+  // replay, without duplicating its record or retaining stale private content.
+  async function completeReceipt(receipts, row) {
+    const key = row?.[saveMarker];
+    if (!key) return;
+    const prior = await receipts?.get(key);
+    if (!prior || prior.id !== row.id || prior.version !== row.version) fail('无法核对原保存回执，请刷新后重试', 'INTERNAL');
+    if (!prior.committed) await receipts.put(key, {...prior, committed:true});
+  }
   let pending = Promise.resolve(), closing = false;
   const execute = async (scope,action,args={}) => { try {
     if(!['personal','work'].includes(scope)||!stores[scope]) fail('未知空间');
@@ -109,36 +132,86 @@ export function createPlannerCore({stores,now=()=>new Date()}) {
       if(args.query) {if(typeof args.query!=='string') fail('query 必须为字符串'); const q=args.query.toLocaleLowerCase(); items=items.filter(x=>JSON.stringify(x).toLocaleLowerCase().includes(q));}
       if(args.status&&args.status!=='all') items=items.filter(x=>x.status===args.status);
       if(args.from||args.to) {const [from,to]=range(args.from,args.to);items=items.filter(x=>kind==='events'?expand(x,from,to).length:x.due_at&&Date.parse(x.due_at)>=from&&Date.parse(x.due_at)<to);}
-      items.sort((a,b)=>b.created_at.localeCompare(a.created_at)||a.id.localeCompare(b.id)); return {ok:true,value:{items,total:items.length}};
+      items.sort((a,b)=>b.created_at.localeCompare(a.created_at)||a.id.localeCompare(b.id)); return {ok:true,value:{items,total:items.length,timezone}};
     }
-    if(!['save','delete','status'].includes(action)) fail('未知操作');
+    if(!['get','save','delete','status'].includes(action)) fail('未知操作');
     const id=action==='save'?args.item?.id:args.id;
     if(action!=='save' && (typeof id!=='string'||!id)) fail('此操作必须提供 ID');
     if(id!==undefined&&(typeof id!=='string'||!id)) fail('ID 无效');
+    const version=args.version??(action==='save'?args.item?.version:undefined);
+    const receipts=tables.receipts;
+    let receiptKey, fingerprint, receipt;
+    if (action==='save' && args.request_id!==undefined) {
+      if (typeof args.request_id!=='string' || !/^[A-Za-z0-9_.:-]{1,128}$/.test(args.request_id)) fail('保存请求标识格式无效');
+      if (!receipts) fail('无法使用耐久保存回执，尚未执行写入', 'INTERNAL');
+      receiptKey=hash(args.request_id);
+      fingerprint=hash(JSON.stringify(canonical({kind, version, item: args.item})));
+      receipt=await receipts.get(receiptKey);
+      if (receipt && receipt.fingerprint!==fingerprint) fail('请求标识已用于其他保存操作', 'IDEMPOTENCY_CONFLICT');
+      if (receipt) {
+        const saved=await table.get(receipt.id);
+        if (receipt.committed || saved?.[saveMarker]===receiptKey) {
+          const item=saved?.version===receipt.version ? publicRecord(saved) : null;
+          return {ok:true,value:{item, saved:{id:receipt.id,version:receipt.version}, replayed:true}};
+        }
+      }
+    }
     const previous=id?await table.get(id):null;
     if(id&&!previous) fail('记录不存在','NOT_FOUND');
-    const version=args.version??(action==='save'?args.item?.version:undefined);
+    if(action==='get') return {ok:true,value:{item:publicRecord(previous),timezone}};
     if(previous&&version!==previous.version) fail('记录已更新，请刷新后重试','CONFLICT');
     if(action==='delete') {
       if(kind==='tasks'&&(await entries(table)).some(child=>child.parent_id===id)) fail('该任务仍有子任务，请先解除父子关联或删除子任务','HAS_CHILDREN');
+      await completeReceipt(receipts, previous);
       await table.delete(id);return {ok:true,value:{deleted:true}};
     }
     // save is a full replacement: omitted domain fields reset to schema defaults.
     // Client timestamps/version are metadata only; persistence always overwrites them.
-    const item=validate(kind,action==='status'?{...previous,status:args.status}:args.item);
+    const input=action==='status'?{...publicRecord(previous),status:args.status}:args.item;
+    const item=validate(kind,kind==='events'&&input&&typeof input==='object'&&!Array.isArray(input)?{timezone,...input}:input);
     if(kind==='tasks'&&item.parent_id) {
       const visited=new Set(id?[id]:[]); let parentId=item.parent_id;
       while(parentId) {if(visited.has(parentId)) fail('子任务不能形成循环');visited.add(parentId);const parent=await table.get(parentId);if(!parent) fail('父任务不存在于当前空间');parentId=parent.parent_id;}
     }
-    const time=clock(); const result={...item,id:id??randomUUID(),version:previous?previous.version+1:1,created_at:previous?.created_at??time,updated_at:time};
-    await table.put(result.id,result); return {ok:true,value:{item:result}};
+    const time=clock(); const result={...item,id:id??receipt?.id??randomUUID(),version:previous?previous.version+1:1,created_at:previous?.created_at??time,updated_at:time};
+    await completeReceipt(receipts, previous);
+    if (receiptKey) {
+      if (receipt) {
+        if (receipt.id!==result.id || receipt.version!==result.version || (!previous && await table.get(result.id))) fail('原保存目标已变更，请刷新后重试', 'CONFLICT');
+      } else {
+        await receipts.put(receiptKey, {kind,fingerprint,id:result.id,version:result.version,committed:false});
+      }
+    }
+    await table.put(result.id,receiptKey?{...result,[saveMarker]:receiptKey}:result);
+    return {ok:true,value:{item:result}};
   } catch(e) {return {ok:false,error:{code:e instanceof DomainError?e.code:'INTERNAL',message:e instanceof DomainError?e.message:'存储或业务处理失败'}};} };
+  // Only called by the desk service after browser confirmation. This action is
+  // deliberately not part of the Planner HTTP or Agent API.
+  async function importMeetingTask(scope, id, item) {
+    const table=stores[scope]?.tasks;
+    if(!table||typeof id!=='string'||!/^meeting-[a-f0-9]{64}$/.test(id)) fail('纪要待办标识无效');
+    const previous=await table.get(id);
+    if(previous) {
+      if(previous.source_type!=='workspace-meeting'||previous.source_id!==id) fail('纪要待办标识发生冲突','CONFLICT');
+      return {item:publicRecord(previous)};
+    }
+    const time=clock(), result={...validate('tasks',{...item,id,source_type:'workspace-meeting',source_id:id}),version:1,created_at:time,updated_at:time};
+    await table.put(id,result);
+    return {item:result};
+  }
+  function enqueue(fn) {
+    const result=pending.then(fn);
+    pending=result.then(()=>undefined,()=>undefined);
+    return result;
+  }
   return {call(scope, action, args = {}) {
     if (closing) return Promise.resolve({ok:false,error:{code:'CLOSING',message:'日程服务正在关闭，请稍后重试'}});
     let input;
     try { input = structuredClone(args); } catch { return Promise.resolve({ok:false,error:{code:'VALIDATION',message:'参数必须为可序列化数据'}}); }
-    const result = pending.then(() => execute(scope, action, input));
-    pending = result.then(() => undefined, () => undefined);
-    return result;
+    return enqueue(()=>execute(scope,action,input));
+  }, importMeetingTask(scope,id,item) {
+    if(closing) return Promise.reject(new Error('日程服务正在关闭'));
+    const input=structuredClone(item);
+    return enqueue(()=>importMeetingTask(scope,id,input));
   }, async idle() { await pending; }, async close() { closing = true; await pending; }};
 }

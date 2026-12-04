@@ -5,24 +5,70 @@ window.__ModuleLoader__.load({
     const { useState, useEffect, useRef, useCallback, useSyncExternalStore } = React;
     const h = React.createElement, NS = 'split-plans';
     const zh = {
+      dataTitle: "分区容量与数据备份",
+      dataActions: "备份与恢复",
+      dataExport: "导出本分区 JSON",
+      dataSelect: "选择备份并预览",
+      dataConfirm: "确认恢复到当前空分区",
+      dataDone: "已恢复备份。",
+      dataDownloaded: "已生成备份文件。",
+      dataUsageFailed: "无法读取用量。",
+      dataLarge: "文件超过备份大小上限。",
+      dataWarning: "容量达到八成，建议先保留备份。",
+      dataFull: "有用量已达上限。回执满时，所有新写入都会被拒绝。",
+      dataScope: "只可恢复到同模块、同分区的空存储，不覆盖、不合并。恢复已满的备份不会解除容量限制。",
+      dataPreview: "校验通过，拟恢复到",
+      dataOccupied: "当前分区不为空，禁止覆盖。",
+      dataUncertain: "结果未确认，可重试原确认或刷新核对。不会覆盖已有资料。",
+      dataContents: "含当前计划、暂停历史、打卡及回执（可能保留已删除内容）。不含浏览器草稿，请私密保管。",
+      data_notes: "现有笔记",
+      data_snapshots: "历史版本",
+      data_plans: "现有计划",
+      data_checkins: "打卡",
+      data_receipts: "防重复写入回执",
+      data_bytes: "存储用量",
+      navQueued: "有一条待打开的记录。请先处理或关闭当前编辑。", navMissing: "未在本分区找到目标。",
       'personal-plans': '个人计划', 'work-plans': '工作计划', intro: '计划书与逐日打卡。个人、工作分别持久化，互不混用。', limits: '未导入原项目数据；本插件不发送自动提醒，也不关联原工作项目。',
       create: '新建计划书', edit: '编辑计划书', save: '保存', cancel: '取消', refresh: '刷新', select: '选择计划书', empty: '暂无计划书，点击“新建计划书”开始。', loading: '加载中…', failed: '加载失败，请刷新重试。旧结果已隐藏，未保存的表单仍保留。',
       title: '标题', description: '摘要', content: '计划书正文（Markdown）', preview: '预览', source: '编辑正文', markdownHelp: '支持标题、列表、任务清单、引用、链接、表格、粗体/斜体、行内代码和代码块；不执行 HTML、脚本或加载外部图片。', noContent: '尚无正文，可编辑补充目标与执行步骤。',
       start_date: '开始日期', end_date: '结束日期（含当天，可空）', frequency: '执行周期', daily: '每天', weekly: '每周', weekdays: '执行星期', mon: '周一', tue: '周二', wed: '周三', thu: '周四', fri: '周五', sat: '周六', sun: '周日',
       status: '计划状态', active: '进行中', paused: '已暂停', completed: '已结束', freeze: '已有打卡后，不能修改日期或执行周期；可继续编辑正文与状态。日期范围为 2000–2099 年。',
       done_count: '已完成', skipped_count: '已跳过', scheduled_count: '累计应执行', completion_rate: '完成率', current_streak: '当前连续', longest_streak: '最长连续', statsHelp: '连续次数按计划执行日计算，不按自然日。今天尚未打卡会中断当前连续。',
-      today: '今天', zone: '时区', month: '打卡月历', previous: '上个月', next: '下个月', date: '打卡日期', note: '打卡备注', done: '已完成', skipped: '已跳过', pending: '未打卡', off: '非执行日', markDone: '记录完成', markSkip: '记录跳过', undo: '撤销此日打卡', checkinHelp: '点击月历中的执行日补卡；只允许今天及过去 365 天。补卡/撤销与编辑均校验计划版本。',
+      today: '今天', todayAction: '今日打卡', zone: '时区', month: '打卡月历', previous: '上个月', next: '下个月', date: '打卡日期', note: '打卡备注', done: '已完成', skipped: '已跳过', pending: '未打卡', off: '非执行日', markDone: '记录完成', markSkip: '记录跳过', undo: '撤销此日打卡', checkinHelp: '点击月历中的执行日补卡；只允许今天及过去 365 天。补卡/撤销与编辑均校验计划版本。',
       history: '本月打卡记录', noHistory: '本月暂无打卡。', remove: '删除计划书', confirmDelete: '确认永久删除', deleteHelp: '将永久删除此计划书及全部打卡记录，无法撤销。', saved: '操作已保存。', retry: '重试同一请求', uncertain: '请求结果不确定。请重试同一请求（不会重复创建），或取消重试并刷新确认。', abandon: '取消重试并刷新', busy: '正在保存…', unsaved: '请先保存或取消当前编辑。',
       discardHelp: '有未保存的修改，确定放弃？', discard: '放弃修改', keepEditing: '继续编辑', draftRestored: '已恢复上次未保存的草稿；保存或放弃后清除。', conflict: '版本冲突：已加载最新版本，请确认内容后再次保存。', noPlan: '此计划书已不存在，已关闭编辑。',
     };
     const en = {
+      dataTitle: "Space usage and backups",
+      dataActions: "Backup and restore",
+      dataExport: "Export this space as JSON",
+      dataSelect: "Choose a backup to preview",
+      dataConfirm: "Confirm restore into this empty space",
+      dataDone: "Backup restored.",
+      dataDownloaded: "Backup file created.",
+      dataUsageFailed: "Could not read usage.",
+      dataLarge: "File exceeds backup size limit.",
+      dataWarning: "At least 80% of one limit is used. Keep a backup.",
+      dataFull: "A limit was reached. A full receipt log blocks new writes.",
+      dataScope: "Restore only into an empty space of the same type and module. No overwrite or merge. Restoring a full backup does not free capacity.",
+      dataPreview: "Validated. Restore into",
+      dataOccupied: "This space is not empty and cannot be overwritten.",
+      dataUncertain: "Result unconfirmed. Retry this confirmation or refresh to check; no existing data will be overwritten.",
+      dataContents: "Includes current plans, suspension history, check-ins and receipts (which can retain deleted content). Excludes browser drafts. Store privately.",
+      data_notes: "Notes",
+      data_snapshots: "Revisions",
+      data_plans: "Plans",
+      data_checkins: "Check-ins",
+      data_receipts: "Write receipts",
+      data_bytes: "Storage",
+      navQueued: "A record is queued. Finish or close the current editor first.", navMissing: "Target not found in this space.",
       'personal-plans': 'Personal plans', 'work-plans': 'Work plans', intro: 'Plan books and daily check-ins, with separate durable personal and work spaces.', limits: 'Source-project data is not imported. No automatic notifications or source work-project links.',
       create: 'Create plan book', edit: 'Edit plan book', save: 'Save', cancel: 'Cancel', refresh: 'Refresh', select: 'Select plan book', empty: 'No plan books yet. Choose Create plan book to begin.', loading: 'Loading…', failed: 'Loading failed. Refresh to retry. Previous results are hidden; unsaved forms are retained.',
       title: 'Title', description: 'Summary', content: 'Plan document (Markdown)', preview: 'Preview', source: 'Edit source', markdownHelp: 'Headings, lists, task items, quotes, links, tables, bold and italic, inline code and code blocks. HTML and scripts are never executed; remote images are not loaded.', noContent: 'No document yet. Edit to add goals and steps.',
       start_date: 'Start date', end_date: 'End date (inclusive, optional)', frequency: 'Frequency', daily: 'Daily', weekly: 'Weekly', weekdays: 'Weekdays', mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun',
       status: 'Plan status', active: 'Active', paused: 'Paused', completed: 'Completed', freeze: 'Dates and recurrence are frozen after the first check-in. Document and status remain editable. Dates must be in 2000–2099.',
       done_count: 'Completed', skipped_count: 'Skipped', scheduled_count: 'Scheduled to date', completion_rate: 'Completion rate', current_streak: 'Current streak', longest_streak: 'Longest streak', statsHelp: 'Streaks count scheduled days, not calendar days. An unchecked scheduled today breaks the current streak.',
-      today: 'Today', zone: 'Time zone', month: 'Check-in calendar', previous: 'Previous month', next: 'Next month', date: 'Check-in date', note: 'Check-in note', done: 'Done', skipped: 'Skipped', pending: 'Not checked in', off: 'Not scheduled', markDone: 'Record done', markSkip: 'Record skipped', undo: 'Undo this check-in', checkinHelp: 'Select a scheduled day to log today or the preceding 365 days. Writes check the plan version.',
+      today: 'Today', todayAction: 'Today’s check-in', zone: 'Time zone', month: 'Check-in calendar', previous: 'Previous month', next: 'Next month', date: 'Check-in date', note: 'Check-in note', done: 'Done', skipped: 'Skipped', pending: 'Not checked in', off: 'Not scheduled', markDone: 'Record done', markSkip: 'Record skipped', undo: 'Undo this check-in', checkinHelp: 'Select a scheduled day to log today or the preceding 365 days. Writes check the plan version.',
       history: 'Check-ins this month', noHistory: 'No check-ins this month.', remove: 'Delete plan book', confirmDelete: 'Permanently delete', deleteHelp: 'Permanently delete this plan book and all its check-ins? This cannot be undone.', saved: 'Changes saved.', retry: 'Retry same request', uncertain: 'The request outcome is uncertain. Retry the same request safely, or cancel the retry and refresh to inspect state.', abandon: 'Cancel retry and refresh', busy: 'Saving…', unsaved: 'Save or cancel the current editor first.',
       discardHelp: 'Discard unsaved changes?', discard: 'Discard changes', keepEditing: 'Keep editing', draftRestored: 'Restored an unsaved draft. Saving or discarding clears it.', conflict: 'Version conflict: the latest version is loaded. Review and save again.', noPlan: 'This plan book no longer exists; the editor was closed.',
     };
@@ -32,11 +78,8 @@ window.__ModuleLoader__.load({
 .bp-page *{box-sizing:border-box}
 .bp-wrap{max-width:1120px;margin:auto}
 .bp-page h1{font-size:clamp(26px,2.4vw,32px);line-height:1.18;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
-.bp-wrap>h1::before{content:'';display:block;width:42px;height:3px;border-radius:99px;margin-bottom:16px;background:linear-gradient(90deg,var(--dsw-alias-state-business-primary),color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent))}
 .bp-page h2{font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0 0 12px;overflow-wrap:anywhere}
 .bp-page h3{font-size:15px;font-weight:600}
-.bp-wrap>h1+.bp-muted{font-size:14.5px;line-height:1.7;max-width:76ch;margin:0}
-.bp-wrap>h1+.bp-muted+.bp-muted{font-size:12.5px;line-height:1.65;max-width:82ch;margin:8px 0 0;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--dsw-alias-state-business-primary) 38%,transparent)}
 .bp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bp-between{justify-content:space-between}
 .bp-muted{color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.65;margin:0}
@@ -287,9 +330,72 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
             ? h(React.Fragment, null, h('p', { className: 'bp-muted' }, t('discardHelp')), h(Button, { className: 'bp-danger', disabled: busy, onClick: () => { clearDraft(); onCancel(); } }, t('discard')), h(Button, { disabled: busy, onClick: () => setConfirming(false) }, t('keepEditing')))
             : h(React.Fragment, null, h('button', { type: 'submit', className: 'bp-primary', disabled: busy }, t('save')), h(Button, { disabled: busy, onClick: cancel }, t('cancel')))));
       }
+      function BackupPanel({ scope, revision, disabled, onRestored }) {
+        const t = useT(), [usage, setUsage] = useState(null), [usageError, setUsageError] = useState(false);
+        const [refresh, setRefresh] = useState(0), [pending, setPending] = useState(null), [busy, setBusy] = useState(false);
+        const [problem, setProblem] = useState(''), [notice, setNotice] = useState(''), operation = useRef(null);
+        useEffect(() => {
+          const controller = new AbortController(); setUsageError(false);
+          api(scope, 'usage', {}, controller.signal).then(value => { if (!controller.signal.aborted) setUsage(value); },
+            () => { if (!controller.signal.aborted) setUsageError(true); });
+          return () => controller.abort();
+        }, [scope, revision, refresh]);
+        useEffect(() => () => operation.current?.abort(), []);
+        const run = async (action, file) => {
+          if (disabled || operation.current) return;
+          const controller = new AbortController(); operation.current = controller;
+          setBusy(true); setProblem(''); setNotice('');
+          try {
+            if (action === 'backup_export') {
+              const backup = await api(scope, action, {}, controller.signal);
+              if (controller.signal.aborted) return;
+              const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }));
+              const link = document.createElement('a'); link.href = url;
+              link.download = `dsh-plans-${scope}-${backup.exported_at.slice(0, 10)}-v1.json`;
+              try { link.click(); } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+              setNotice(t('dataDownloaded'));
+            } else if (action === 'backup_preview') {
+              setPending(null);
+              if (file.size > 16 * 1024 * 1024 + 8192) throw new Error(t('dataLarge'));
+              const backup = JSON.parse(await file.text());
+              if (controller.signal.aborted) return;
+              const report = await api(scope, action, { backup }, controller.signal);
+              if (!controller.signal.aborted) setPending({ backup, report });
+            } else if (pending?.report.can_restore) {
+              await api(scope, action, { backup: pending.backup, confirmation_id: pending.report.confirmation_id }, controller.signal);
+              if (controller.signal.aborted) return;
+              setPending(null); setNotice(t('dataDone')); setRefresh(n => n + 1); onRestored();
+            }
+          } catch (error) {
+            if (!controller.signal.aborted) setProblem(action === 'backup_restore' && error.uncertain ? t('dataUncertain') : error.message);
+          } finally {
+            if (!controller.signal.aborted) setBusy(false);
+            if (operation.current === controller) operation.current = null;
+          }
+        };
+        const measure = (key, n) => key === 'bytes' ? (n / (1024 * 1024)).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' MiB' : n.toLocaleString();
+        const reportText = ({ counts, limits }) => Object.entries(counts).map(([key, count]) => `${t('data_' + key)}: ${measure(key, count)} / ${measure(key, limits[key])}`).join(' · ');
+        const fraction = usage ? Math.max(...Object.entries(usage.counts).map(([key, count]) => count / usage.limits[key])) : 0;
+        return h('section', { className: 'bp-card', 'aria-label': t('dataTitle') },
+          h('h2', null, t('dataTitle')),
+          usageError ? h('p', { role: 'status' }, t('dataUsageFailed'), ' ', h(Button, { onClick: () => setRefresh(n => n + 1) }, t('refresh'))) :
+            h('p', { className: 'bp-muted' }, usage ? reportText(usage) : t('loading')),
+          fraction >= .8 && h('p', { className: 'bp-notice', role: 'status' }, t(fraction >= 1 ? 'dataFull' : 'dataWarning')),
+          h('details', null, h('summary', null, t('dataActions')),
+            h('p', { className: 'bp-muted' }, t('dataContents')), h('p', { className: 'bp-muted' }, t('dataScope')),
+            h('div', { className: 'bp-row' }, h(Button, { disabled: disabled || busy, onClick: () => void run('backup_export') }, t('dataExport')),
+              h(Field, { label: t('dataSelect') }, h('input', { type: 'file', accept: '.json,application/json', disabled: disabled || busy,
+                onChange: e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void run('backup_preview', file); } }))),
+            busy && h('p', { role: 'status' }, t('loading')), problem && h('p', { role: 'alert' }, problem), notice && h('p', { role: 'status' }, notice),
+            pending && h('div', { className: 'bp-notice' }, h('p', { role: 'status' }, `${t('dataPreview')} ${t(scope + '-plans')}: ${reportText(pending.report)}`),
+              !pending.report.can_restore && h('p', null, t('dataOccupied')),
+              h('div', { className: 'bp-row' }, pending.report.can_restore && h(Button, { className: 'bp-primary', disabled: disabled || busy, onClick: () => void run('backup_restore') }, t('dataConfirm')),
+                h(Button, { disabled: busy, onClick: () => { setPending(null); setProblem(''); } }, t('cancel'))))));
+      }
       function Page({ scope }) {
         const t = useT(), [summary, setSummary] = useState(null), [calendar, setCalendar] = useState(null), [selectedId, setSelectedId] = useState(''), [month, setMonth] = useState('');
         const [loading, setLoading] = useState(true), [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState(''), [loadFailed, setLoadFailed] = useState(false);
+        const [navigationId, setNavigationId] = useState(null), [backupRevision, setBackupRevision] = useState(0);
         const [editor, setEditor] = useState(null), [checkin, setCheckin] = useState(null), [deleting, setDeleting] = useState(false), [retry, setRetry] = useState(null);
         const mounted = useRef(false), generation = useRef(0), reads = useRef(new Set()), lock = useRef(false), focusReturn = useRef(null), checkinRef = useRef(null), deleteRef = useRef(null), writeRequest = useRef(null);
         useEffect(() => { mounted.current = true; return () => { mounted.current = false; ++generation.current; for (const controller of reads.current) controller.abort(); writeRequest.current?.abort(); }; }, []);
@@ -316,7 +422,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
             await api(scope, action, payload, controller.signal);
             if (mounted.current) {
               if (action === 'save') { try { sessionStorage.removeItem('split-plans-draft:' + scope + ':' + (args.item?.id || 'new')); } catch (_) { /* draft cleanup is best effort */ } }
-              closeForms(); setNotice(t('saved')); await load(month);
+              closeForms(); setNotice(t('saved')); setBackupRevision(n => n + 1); await load(month);
             }
           } catch (err) {
             if (!mounted.current) return;
@@ -337,32 +443,56 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
           } finally { writeRequest.current = null; lock.current = false; if (mounted.current) { setBusy(false); setLoading(false); } }
         };
         const plan = summary?.plans.find(x => x.id === selectedId), stats = summary?.stats?.[selectedId] || {}, editing = !!editor || !!checkin || deleting, disabled = busy || !!retry || editing;
+        useEffect(() => {
+          if (typeof workspaceNavigation === 'undefined') return;
+          const panel = scope + '-plans';
+          const receive = () => {
+            const target = workspaceNavigation.take(panel);
+            if (typeof target?.id === 'string' && target.id.length && target.id.length <= 128) setNavigationId({ id: target.id, refreshed: false });
+          };
+          const unsubscribe = workspaceNavigation.subscribe(panel, receive);
+          receive();
+          return unsubscribe;
+        }, [scope]);
+        useEffect(() => {
+          if (!navigationId || !summary || loading || disabled || loadFailed) return;
+          if (summary.plans.some(p => p.id === navigationId.id)) {
+            setNavigationId(null); setSelectedId(navigationId.id); setError('');
+          } else if (!navigationId.refreshed) {
+            setNavigationId({ ...navigationId, refreshed: true }); void load(month);
+          } else { setNavigationId(null); setError(t('navMissing')); }
+        }, [navigationId, summary, loading, disabled, loadFailed, load, month]);
         const pickDay = (date, trigger) => { if (!plan) return; focusReturn.current = trigger; const existing = calendar.checkins.find(c => c.plan_id === plan.id && c.date === date); setCheckin({ date, note: existing?.note || '', existing: !!existing }); };
         useEffect(() => { if (checkin) checkinRef.current?.focus(); }, [checkin?.date]);
         useEffect(() => { if (deleting) deleteRef.current?.focus(); }, [deleting]);
+        const todayCheckin = plan && h(Button, { className: 'bp-primary', disabled: disabled || loading || plan.status !== 'active' || !summary.today_scheduled.includes(plan.id), onClick: async e => { const trigger = e.currentTarget, target = monthOf(summary.today), data = month === target ? { cal: calendar } : await load(target); if (!data || !mounted.current) return; const existing = data.cal.checkins.find(c => c.plan_id === plan.id && c.date === summary.today); focusReturn.current = trigger; setCheckin({ date: summary.today, note: existing?.note || '', existing: !!existing }); } }, t('todayAction') + ' · ' + t(summary.today_checkins[plan.id] || 'pending'));
         const earliest = summary ? new Date(Date.parse(summary.today + 'T00:00:00Z') - 365 * 86400000).toISOString().slice(0, 10) : '';
-        return h('section', { className: 'bp-page', 'aria-label': t(scope + '-plans') }, h('style', null, css), h('div', { className: 'bp-wrap', 'aria-busy': loading },
-          h('h1', null, t(scope + '-plans')), h('p', { className: 'bp-muted' }, t('intro')), h('p', { className: 'bp-muted' }, t('limits')),
+        return h('section', { className: 'bp-page dwp-page', 'aria-label': t(scope + '-plans') }, h('style', null, css), h('div', { className: 'bp-wrap dwp-content', 'aria-busy': loading },
+          h('header', { className: 'dwp-heading' },
+            h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-plans')), h('p', null, t('intro')))),
+            h('div', { className: 'dwp-actions' }, h(Button, { disabled: busy || loading || !!retry, onClick: () => { setError(''); setBackupRevision(n => n + 1); void load(month); } }, t('refresh')), h(Button, { className: 'bp-primary', disabled: disabled || loading || loadFailed, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: null }); } }, t('create')))),
           error && h('div', { className: 'bp-notice bp-error', role: 'alert' }, error), notice && h('div', { className: 'bp-notice', role: 'status' }, notice),
           retry && h('div', { className: 'bp-notice' }, h('p', null, t('uncertain')), h('div', { className: 'bp-row' }, h(Button, { disabled: busy, onClick: () => mutate(retry.action, retry.args, retry.requestId) }, t('retry')), h(Button, { disabled: busy, onClick: () => { setRetry(null); closeForms(); setError(''); load(month); } }, t('abandon')))),
-          h('div', { className: 'bp-row bp-between' }, h('p', { className: 'bp-muted' }, summary ? t('today') + ': ' + summary.today + ' · ' + t('zone') + ': ' + summary.timezone : ''), h('div', { className: 'bp-row' }, h(Button, { disabled: busy || loading || !!retry, onClick: () => { setError(''); load(month); } }, t('refresh')), h(Button, { className: 'bp-primary', disabled: disabled || loading || loadFailed, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: null }); } }, t('create')))),
+          summary && h('p', { className: 'dwp-caption' }, t('today') + ': ' + summary.today + ' · ' + t('zone') + ': ' + summary.timezone),
           busy && h('p', { role: 'status' }, t('busy')), loading && h('p', { role: 'status' }, t('loading')),
+          navigationId && disabled && h('p', { className: 'bp-notice', role: 'status' }, t('navQueued')),
+          h(BackupPanel, { scope, revision: backupRevision, disabled, onRestored: () => load(month) }),
           editor && h(Editor, { key: editor.item?.id || 'new', scope, item: editor.item, today: summary.today, busy: busy || !!retry, onCancel: closeForms, onSave: (item, version) => mutate('save', { item, ...(version ? { version } : {}) }) }),
           !loadFailed && summary && h(React.Fragment, null,
             summary.plans.length === 0 ? h('p', { className: 'bp-card' }, t('empty')) : h(Field, { label: t('select') }, h('select', { value: selectedId, disabled: disabled || loading, onChange: e => { setSelectedId(e.target.value); setError(''); setNotice(''); } }, summary.plans.map(p => h('option', { key: p.id, value: p.id }, p.title + ' · ' + t(p.status))))),
             plan && h(React.Fragment, null,
-              h('article', { className: 'bp-card' }, h('div', { className: 'bp-row bp-between' }, h('h2', null, plan.title), h('div', { className: 'bp-row' }, h(Button, { disabled, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: plan }); } }, t('edit')), h(Button, { className: 'bp-danger', disabled, onClick: e => { focusReturn.current = e.currentTarget; setDeleting(true); } }, t('remove')))),
+              h('article', { className: 'bp-card' }, h('div', { className: 'bp-row bp-between bp-plan-head' }, h('h2', null, plan.title), h('div', { className: 'bp-row' }, todayCheckin, h(Button, { disabled, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: plan }); } }, t('edit')), h(Button, { className: 'bp-danger', disabled, onClick: e => { focusReturn.current = e.currentTarget; setDeleting(true); } }, t('remove')))),
                 h('p', { className: 'bp-muted' }, t(plan.status) + ' · ' + plan.start_date + ' → ' + (plan.end_date || '∞') + ' · ' + t(plan.frequency) + (plan.frequency === 'weekly' ? ' (' + plan.weekdays.map(i => t(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][i])).join(', ') + ')' : '')), plan.description && h('p', { className: 'bp-reading' }, plan.description), plan.content ? h(Markdown, { text: plan.content }) : h('p', { className: 'bp-muted' }, t('noContent')),
                 deleting && h('div', { ref: deleteRef, tabIndex: -1, className: 'bp-notice', role: 'group', 'aria-label': t('confirmDelete'), onKeyDown: e => { if (e.key === 'Escape' && !busy && !retry) closeForms(); } }, h('p', null, t('deleteHelp')), h('strong', null, plan.title), h('div', { className: 'bp-row' }, h(Button, { className: 'bp-danger', disabled: busy || !!retry, onClick: () => mutate('delete', { id: plan.id, version: plan.version }) }, t('confirmDelete')), h(Button, { disabled: busy || !!retry, onClick: closeForms }, t('cancel'))))),
               h('div', { className: 'bp-stats' }, ['scheduled_count', 'done_count', 'skipped_count', 'completion_rate', 'current_streak', 'longest_streak'].map(key => h('div', { className: 'bp-stat', key }, h('strong', null, (stats[key] ?? 0) + (key === 'completion_rate' ? '%' : '')), h('span', { className: 'bp-muted' }, t(key))))), h('p', { className: 'bp-muted' }, t('statsHelp')),
               h('section', { className: 'bp-card' }, h('div', { className: 'bp-row bp-between' }, h('h2', null, t('month')), h('div', { className: 'bp-row' }, h(Button, { disabled: disabled || month <= '2000-01', 'aria-label': t('previous'), onClick: () => load(shiftMonth(month, -1)) }, '‹'), h('strong', null, month), h(Button, { disabled: disabled || month >= '2099-12', 'aria-label': t('next'), onClick: () => load(shiftMonth(month, 1)) }, '›'))), h('p', { className: 'bp-muted' }, t('checkinHelp')),
-                                h(Button, { className: 'bp-primary', disabled: disabled || loading || plan.status !== 'active' || !summary.today_scheduled.includes(plan.id), onClick: async e => { const trigger = e.currentTarget, target = monthOf(summary.today), data = month === target ? { cal: calendar } : await load(target); if (!data || !mounted.current) return; const existing = data.cal.checkins.find(c => c.plan_id === plan.id && c.date === summary.today); focusReturn.current = trigger; setCheckin({ date: summary.today, note: existing?.note || '', existing: !!existing }); } }, t('today') + ' · ' + t(summary.today_checkins[plan.id] || 'pending')),
                 h('div', { className: 'bp-calendar' }, ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(x => h('span', { className: 'bp-muted', key: x, style: { textAlign: 'center' } }, t(x))),
                   Array.from({ length: (new Date(month + '-01T00:00:00Z').getUTCDay() + 6) % 7 }, (_, i) => h('span', { key: 'blank' + i })),
                   Object.entries(calendar.days).map(([date, day]) => { const state = day.checkins[plan.id], scheduled = day.scheduled.includes(plan.id), allowed = scheduled && date <= summary.today && date >= earliest && (date !== summary.today || plan.status === 'active'); return h(Button, { key: date, className: 'bp-day' + (state ? ' bp-' + state : '') + (checkin?.date === date ? ' bp-picked' : ''), disabled: disabled || loading || !allowed, 'aria-label': date + ' ' + t(state || (scheduled ? 'pending' : 'off')), title: date + ' ' + t(state || (scheduled ? 'pending' : 'off')), onClick: e => pickDay(date, e.currentTarget) }, h('span', null, Number(date.slice(-2))), h('small', null, t(state || (scheduled ? 'pending' : 'off')))); }))),
               checkin && h('form', { className: 'bp-card', onSubmit: e => { e.preventDefault(); mutate('checkin', { id: plan.id, version: plan.version, date: checkin.date, status: 'done', note: checkin.note }); } }, h('h2', null, t('date') + ': ' + checkin.date), h('fieldset', { disabled: busy || !!retry }, h(Field, { label: t('note') }, h('textarea', { ref: checkinRef, value: checkin.note, maxLength: 1000, onChange: e => setCheckin(c => ({ ...c, note: e.target.value })) })), h('div', { className: 'bp-row', style: { marginTop: 12 } }, h('button', { type: 'submit', className: 'bp-primary' }, t('markDone')), h(Button, { onClick: () => mutate('checkin', { id: plan.id, version: plan.version, date: checkin.date, status: 'skipped', note: checkin.note }) }, t('markSkip')), checkin.existing && h(Button, { className: 'bp-danger', onClick: () => mutate('undo_checkin', { id: plan.id, version: plan.version, date: checkin.date }) }, t('undo')), h(Button, { onClick: closeForms }, t('cancel'))))),
               h('section', { className: 'bp-card' }, h('h2', null, t('history')), h('ul', { className: 'bp-history' }, calendar.checkins.filter(c => c.plan_id === plan.id).sort((a, b) => b.date.localeCompare(a.date)).map(c => h('li', { key: c.date }, h('strong', null, c.date + ' · ' + t(c.status)), c.note && h('p', null, c.note)))), !calendar.checkins.some(c => c.plan_id === plan.id) && h('p', { className: 'bp-muted' }, t('noHistory'))),
             )),
+          h('footer', { className: 'dwp-caption dwp-footer' }, t('limits')),
         ));
       }
       for (const [scope, order] of [['work', 45], ['personal', 46]]) {

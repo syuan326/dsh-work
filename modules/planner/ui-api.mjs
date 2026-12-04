@@ -1,5 +1,5 @@
 export function createUiHandler({ connection, core }) {
-  const actions = new Set(['list', 'save', 'delete', 'status', 'calendar', 'reminders']);
+  const actions = new Set(['list', 'get', 'save', 'delete', 'status', 'calendar', 'reminders']);
   return async (req, res) => {
     const reply = (status, body) => {
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
@@ -21,7 +21,7 @@ export function createUiHandler({ connection, core }) {
       const args = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
       if (!args || typeof args !== 'object' || Array.isArray(args)) throw new Error('Invalid arguments');
       const result = await core.call(match[1], match[2], args);
-      reply(result.ok ? 200 : 400, result);
+      reply(result.ok ? 200 : ['INTERNAL', 'CLOSING'].includes(result.error?.code) ? 503 : 400, result);
     } catch {
       reply(400, { ok: false, error: { code: 'REQUEST_FAILED', message: '请求无效或存储失败，请刷新后重试' } });
     }

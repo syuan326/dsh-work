@@ -36,11 +36,19 @@ function fixture(config = Config({})) {
   return { ctx, domains, tools, routes, get saved() { return saved; }, get edits() { return edits; }, async dispose() { for (const dispose of cleanup.reverse()) await dispose(); } };
 }
 
-test('one Host entry opens every original domain and registers all 33 narrow tools', async () => {
+test('one Host entry opens the original domains and the scoped desk domains', async () => {
   const f = fixture(); await apply(f.ctx, Config({}));
-  assert.equal(f.domains.length, 9);
-  assert.equal(f.tools.size, 33);
-  assert.equal(f.routes.size, 5);
+  assert.equal(f.domains.length, 11);
+  assert.equal(f.tools.size, 51);
+  assert.equal(f.routes.size, 6);
+  assert.ok(f.routes.has('/api/workspace-desk'));
+  for (const scope of ['work', 'personal']) {
+    assert.ok(f.domains.some(d => d.name === `workspace_desk_${scope}`));
+    const tool = f.tools.get(`desk_${scope}_today`);
+    assert.equal(tool.options.when({ agent: { ctx: { preset: `${scope}-mode` } } }), true);
+    assert.equal(tool.options.when({ agent: { ctx: { preset: 'standard' } } }), false);
+    assert.equal(f.tools.has(`desk_${scope}_meeting_apply`), false);
+  }
   assert.ok(f.domains.some(d => d.name === 'personal_ledger'));
   for (const scope of ['personal', 'work']) for (const kind of ['mail', 'planner', 'plans', 'notes']) assert.ok(f.domains.some(d => d.name === `split_${kind}_${scope}`));
   assert.equal(f.tools.get('personal_mail_read').options.when({ agent: { ctx: { preset: 'standard' } } }), false);
