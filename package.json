@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-personal-workspace",
-  "version": "1.3.2",
+  "version": "1.3.5",
   "private": true,
   "description": "Work and personal workspace tools, sidebar views, and Agent modes for DeepSeek Harness",
   "type": "module",
@@ -22,10 +22,6 @@
     "icon.svg",
     "README.md"
   ],
-  "scripts": {
-    "test": "node --test modules/*/test/*.test.mjs test/*.test.mjs",
-    "build:client": "node scripts/build-client.mjs"
-  },
   "dependencies": {
     "imapflow": "^1.0.0",
     "mailparser": "^3.7.0",
@@ -34,7 +30,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": "0.2.2-rc.3"
+    "dsh": "0.2.2-rc.3 || 0.2.2-rc.5"
   },
   "dsh": {
     "bundle": {
@@ -50,5 +46,9 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
+  },
+  "scripts": {
+    "test": "node --test modules/*/test/*.test.mjs test/*.test.mjs",
+    "build:client": "node scripts/build-client.mjs"
   }
 }

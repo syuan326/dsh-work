@@ -1,4 +1,7 @@
-export const UI_ACTIONS = new Set(['options', 'query', 'summary', 'planning', 'export', 'import_preview', 'import_apply', 'save_options', 'save', 'delete', 'settle', 'create']);
+export const UI_ACTIONS = new Set([
+  'options', 'query', 'summary', 'planning', 'export', 'import_preview', 'import_apply', 'save_options', 'save', 'delete', 'settle', 'create',
+  'reconcile', 'save_balance_snapshot', 'apply_balance_adjustment',
+]);
 const MAX_BODY = 22 * 1024 * 1024;
 export function createUiHandler({ connection, call }) {
   return async (req, res) => {

@@ -6,6 +6,7 @@ import { apply as notes } from './modules/notes/index.mjs';
 import { apply as ledger } from './modules/ledger/index.js';
 import { apply as desk } from './modules/desk/index.mjs';
 import { registerMailTools, Config as MailConfig } from './modules/mail/tools.mjs';
+import { backupDirectory, startBackup } from './modules/backup/index.mjs';
 
 const { default: Schema } = await dsh('@deepseek-ai/schemastery');
 export const name = 'personal-workspace';
@@ -14,6 +15,10 @@ export const Config = Schema.object({
   timezone: Schema.string().default('Asia/Shanghai'),
   personalMail: MailConfig.default({}),
   workMail: MailConfig.default({}),
+  backup: Schema.object({
+    enabled: Schema.boolean().default(false),
+    directory: Schema.string(),
+  }).default({}),
 });
 
 export async function apply(ctx, config) {
@@ -29,4 +34,18 @@ export async function apply(ctx, config) {
   await desk(ctx, { timezone:config.timezone, planner:ctx.splitPlanner, notes:ctx.splitNotes, plans:ctx.splitPlans });
   registerMailTools(ctx, config.personalMail, 'personal');
   registerMailTools(ctx, config.workMail, 'work');
+  if (config.backup.enabled) {
+    try {
+      const directory = backupDirectory(config.backup.directory, ctx.get?.('profileContext'));
+      ctx.effect(() => startBackup({
+        directory,
+        storageDomain: ctx.storageDomain,
+        onSaved: day => console.info(`[personal-workspace] Saved daily backup for ${day}`),
+        onError: error => console.warn('[personal-workspace] Daily backup failed; will retry:', error.code || error.message),
+      }));
+    } catch (error) {
+      // A backup configuration mistake must not take down the workspace.
+      console.warn('[personal-workspace] Daily backup could not start:', error.message);
+    }
+  }
 }

@@ -3,6 +3,8 @@
       name: '@local/dsh-personal-workspace'
       config:
         timezone: Asia/Shanghai
+        backup:
+          enabled: true
         personalMail:
           presets: [personal-mode]
         workMail:
