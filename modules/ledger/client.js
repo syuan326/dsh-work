@@ -33,6 +33,18 @@ window.__ModuleLoader__.load({
         budgetTitle: '分类预算', newBudget: '新增预算', editMonthBudget: '编辑所选月份预算', budgetLimit: '预算', budgetAmounts: '分类预算金额（元）', budgetHelp: '未设置的分类按 0 计算；保存将更新整个月份的预算。',
         spent: '已支出', remaining: '剩余', overBudget: '超支', unbudgeted: '未设预算', noPeriodBudgets: '所选期间没有预算。', budgetTotal: '预算总额', budgetProgress: '预算执行', budgetWarning: '支出已达到预算的 80%。', budgetExceeded: '支出已达到或超过预算。',
         goals: '储蓄目标', debts: '分期与借贷', reimbursements: '报销', settlements: '结算记录',
+        savingsPool: '储蓄资金池', currentBookBalance: '当前账面余额', reservedSavings: '已储蓄总额', availableSpending: '活动可用', allocatedSavings: '已分配给目标', unallocatedSavings: '待分配', manageSavings: '管理储蓄',
+        savingsHelp: '截至今天的账面余额 ＝ 已储蓄总额 ＋ 活动可用。不随统计周期变化。划拨和分配不计入收支，也不会自动动用储蓄。',
+        savingsUnavailable: '当前账本后端尚不支持储蓄划拨。更新并重启 DSH Host 后再试。',
+        savingsDeficit: '账本已有余额缺口，暂不能存入储蓄。你可以取回待分配储蓄，或核对账目并补足余额。',
+        savingsNoAvailable: '没有可存入的金额。请先补足活动可用。', savingsAllAllocated: '储蓄已全部分配。取回前，请先从下方目标撤回分配。', savingsNoReserve: '资金池还没有储蓄。请先存入储蓄，再给目标分配。', savingsNoUnallocated: '没有待分配余额。请先存入储蓄，或从其他目标撤回分配。',
+        savingsCurrentLimit: '资金情况可能已变化，请核对最新上限后再提交。', plannedStartMonth: '计划起始月份（不影响储蓄进度）', goalReached: '目标已达成', goalOverfunded: '超出目标',
+        savingsDepositLimit: '部分资金需留给已登记的未来支出；当前最多可存入',
+        depositSavings: '存入储蓄', withdrawSavings: '取回可用', allocateSavings: '分配金额', releaseSavings: '撤回分配', goalAllocated: '已分配',
+        depositSavingsHelp: '从活动可用划入储蓄，账面余额不变。', withdrawSavingsHelp: '把尚未分配的储蓄转回活动可用。已分配的金额须先从目标撤回。',
+        allocateSavingsHelp: '从待分配的储蓄中划给这个目标，储蓄总额不变。', releaseSavingsHelp: '将金额退回待分配储蓄，不会直接回到活动可用。',
+        savingsMoveMax: '当前上限', savingsOverLimit: '金额超过当前上限', savingsMoved: '储蓄划拨已保存。', savings_movements: '储蓄划拨与分配',
+        targetAmount: '目标金额', fundedGoalDelete: '请先撤回该目标的全部分配，再删除。', savingsProgress: '储蓄目标进度',
         newGoal: '新增储蓄目标', newDebt: '新增分期／借贷', newReimbursement: '新增报销',
         name: '名称', note: '说明', target: '目标金额（元）', startMonth: '起始月份', deadline: '截止日期',
         debtKind: '借贷类型', installment: '分期', loan: '借贷', direction: '借贷方向', out: '借出（别人欠我）', in: '借入（我欠别人）',
@@ -78,6 +90,18 @@ window.__ModuleLoader__.load({
         budgetTitle: 'Category budgets', newBudget: 'Add budget', editMonthBudget: 'Edit selected month’s budget', budgetLimit: 'Budget', budgetAmounts: 'Category amounts (CNY)', budgetHelp: 'Unset categories count as zero. Saving replaces the budget for the entire month.',
         spent: 'Spent', remaining: 'Remaining', overBudget: 'Over budget', unbudgeted: 'No budget set', noPeriodBudgets: 'No budgets in the selected period.', budgetTotal: 'Total budget', budgetProgress: 'Budget usage', budgetWarning: 'Expenses have reached 80% of the budget.', budgetExceeded: 'Expenses have reached or exceeded the budget.',
         goals: 'Savings goals', debts: 'Installments and loans', reimbursements: 'Reimbursements', settlements: 'Settlements',
+        savingsPool: 'Savings pool', currentBookBalance: 'Current book balance', reservedSavings: 'Total savings', availableSpending: 'Available to spend', allocatedSavings: 'Allocated to goals', unallocatedSavings: 'Unallocated', manageSavings: 'Manage savings',
+        savingsHelp: 'Book balance through today = total savings + available to spend, regardless of the reporting period. Transfers and allocations do not count as income or expenses. Savings are never used automatically.',
+        savingsUnavailable: 'This version of the ledger host does not support savings transfers. Update and restart the DSH Host.',
+        savingsDeficit: 'The ledger already has a balance shortfall. You cannot add to savings until it is covered. You can move back unallocated savings or review and correct the balance.',
+        savingsNoAvailable: 'No money is available to save. Top up the balance available to spend first.', savingsAllAllocated: 'All savings are allocated. Release an allocation from a goal below before moving money back to spending.', savingsNoReserve: 'There are no funds in the pool yet. Move money to savings before allocating it.', savingsNoUnallocated: 'Nothing is unallocated. Move more money to savings or release an allocation from another goal first.',
+        savingsCurrentLimit: 'Available amounts may have changed. Check the latest limit before submitting again.', plannedStartMonth: 'Planned starting month (does not affect progress)', goalReached: 'Goal reached', goalOverfunded: 'Above target',
+        savingsDepositLimit: 'Some funds are needed for future expenses already in the ledger. You can currently save up to',
+        depositSavings: 'Move to savings', withdrawSavings: 'Move back to spending', allocateSavings: 'Allocate amount', releaseSavings: 'Release allocation', goalAllocated: 'Allocated',
+        depositSavingsHelp: 'Move money from available to spend into savings without changing the book balance.', withdrawSavingsHelp: 'Move unallocated savings back to available to spend. Release any goal allocation first.',
+        allocateSavingsHelp: 'Allocate unallocated savings to this goal without changing total savings.', releaseSavingsHelp: 'Return this amount to unallocated savings, not to available to spend.',
+        savingsMoveMax: 'Current limit', savingsOverLimit: 'Amount exceeds the current limit', savingsMoved: 'Savings transfer saved.', savings_movements: 'Savings transfers and allocations',
+        targetAmount: 'Target amount', fundedGoalDelete: 'Release the entire allocation before deleting this goal.', savingsProgress: 'Savings goal progress',
         newGoal: 'Add savings goal', newDebt: 'Add installment or loan', newReimbursement: 'Add reimbursement',
         name: 'Title', note: 'Notes', target: 'Target amount (CNY)', startMonth: 'Starting month', deadline: 'Deadline',
         debtKind: 'Debt type', installment: 'Installment', loan: 'Loan', direction: 'Loan direction', out: 'Lent (others owe me)', in: 'Borrowed (I owe others)',
@@ -167,6 +191,15 @@ window.__ModuleLoader__.load({
     function signedAmountText(cents) {
       return `${cents < 0 ? '-' : ''}${amountText(Math.abs(cents))}`;
     }
+    const savingsActions = {
+      deposit: ['depositSavings', 'depositSavingsHelp'], withdraw: ['withdrawSavings', 'withdrawSavingsHelp'],
+      allocate: ['allocateSavings', 'allocateSavingsHelp'], release: ['releaseSavings', 'releaseSavingsHelp'],
+    };
+    function savingsLimit(savings, action, goal) {
+      if (!savings) return 0;
+      const cents = action === 'deposit' ? savings.depositable_cents : action === 'release' ? goal?.saved_cents : savings.unallocated_cents;
+      return Math.max(0, Math.min(MAX_CENTS, cents ?? 0));
+    }
     function checkedReconciliation(value, date, t) {
       if (value?.date !== date || !Number.isSafeInteger(value.book_balance_cents) || !Array.isArray(value.adjustments)) throw new Error(t('invalidResponse'));
       const snapshot = value.snapshot;
@@ -231,7 +264,7 @@ window.__ModuleLoader__.load({
         const previous = document.activeElement;
         const element = root.current;
         const focusable = () => [...element.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]')];
-        (focusable()[0] || element).focus();
+        (element.querySelector('[data-modal-initial]') || focusable()[0] || element).focus();
         function keydown(event) {
           if (event.key === 'Escape' && !latest.current.busy) { event.preventDefault(); latest.current.onClose(); }
           if (event.key === 'Tab') {
@@ -550,6 +583,8 @@ window.__ModuleLoader__.load({
 @media(max-width:820px){.pl-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-grid{grid-template-columns:1fr}.pl-row{flex-wrap:wrap}.pl-row-copy{flex-basis:55%}.pl-form-grid{grid-template-columns:1fr}.pl-root{padding-inline:16px}.pl-toolbar{gap:8px}.pl-toolbar .pl-field{flex:1 1 140px}.pl-tabs button{padding:6px 10px}}
 @media(max-width:560px){.pl-totals{grid-template-columns:1fr 1fr;gap:8px}.pl-total{padding:13px 14px}.pl-total strong{font-size:21px}.pl-card{padding:14px}.pl-tabs{width:100%}.pl-tabs button{flex:1}.pl-root input,.pl-root select,.pl-root textarea{font-size:16px}}
 
+.pl-savings-goal h3,.pl-savings-goal p{overflow-wrap:anywhere}
+.pl-root .pl-savings [role=status].pl-error{color:var(--dsw-alias-state-error-primary)}
 /* Card header alignment */
 .pl-line>h2{margin-bottom:0}
 
@@ -565,6 +600,7 @@ window.__ModuleLoader__.load({
       const subscriptionsActive = tab === 'subscriptions';
       const reconciliationActive = tab === 'reconciliation';
       const reconcileTab = React.useRef(null);
+      const planningTab = React.useRef(null);
       const reconciliationDrafts = React.useRef(new Map());
       const [subscriptionsVisited, setSubscriptionsVisited] = React.useState(false);
       const [subscriptionIntent, setSubscriptionIntent] = React.useState(null);
@@ -615,6 +651,13 @@ window.__ModuleLoader__.load({
       const [queryLoading, setQueryLoading] = React.useState(false);
       const [queryError, setQueryError] = React.useState('');
       const [editor, setEditor] = React.useState(null);
+      const [savingsEditor, setSavingsEditor] = React.useState(null);
+      const savingsRequest = React.useRef(null);
+      const savingsLimitId = React.useId();
+      const savingsErrorId = React.useId();
+      React.useEffect(() => {
+        if (!busy && notice?.key === 'savingsMoved') planningTab.current?.focus();
+      }, [busy, notice]);
       const [confirmDelete, setConfirmDelete] = React.useState(null);
       const [discard, setDiscard] = React.useState(false);
       const [formError, setFormError] = React.useState('');
@@ -669,21 +712,64 @@ window.__ModuleLoader__.load({
         setBusy(true);
         return () => { busyRef.current = false; if (mounted.current) setBusy(false); };
       }
-      async function mutate(action, args, success, after) {
+      async function mutate(action, args, success, after, onError) {
         if (busyRef.current) return;
         busyRef.current = true; setBusy(true); setFormError(''); setNotice(null);
         try {
           const value = await call(action, args, t);
           if (mounted.current) {
             if (after) after(value);
-            setNotice({ key: success, entry: success === 'entrySaved' ? value : null });
+            setNotice({ key: success, entry: success === 'entrySaved' ? value : null,
+              savingsMove: success === 'savingsMoved' ? { type: args.type, amount: args.amount_cents, goal: activeSavingsGoal?.title } : null });
             refresh();
           }
           return true;
         } catch (error) {
-          if (mounted.current) setFormError(`${t('requestFailed')}: ${error.message}. ${t('operationFailed')}`);
+          const handled = onError ? await onError(error) : false;
+          if (mounted.current && !handled) setFormError(`${t('requestFailed')}: ${error.message}. ${t('operationFailed')}`);
           return false;
         } finally { busyRef.current = false; if (mounted.current) setBusy(false); }
+      }
+      const savings = data?.planning.savings;
+      const activeSavingsGoal = savingsEditor?.goalId ? data.planning.goals.find(goal => goal.id === savingsEditor.goalId) : null;
+      const activeSavingsLimit = savingsEditor ? savingsLimit(savings, savingsEditor.type, activeSavingsGoal) : 0;
+      const retryingSavings = !!savingsEditor && savingsRequest.current === savingsEditor.key;
+      function openSavings(type, goal) {
+        if (busyRef.current || !savingsLimit(savings, type, goal)) return;
+        setFormError('');
+        setSavingsEditor({ type, goalId: goal?.id, amount: '', key: crypto.randomUUID() });
+      }
+      function changeSavingsAmount(amount) {
+        setFormError('');
+        setSavingsEditor(old => ({ ...old, amount, key: old.amount.trim() === amount.trim() ? old.key : crypto.randomUUID() }));
+      }
+      function closeSavings() {
+        if (busyRef.current) return;
+        setSavingsEditor(null);
+        setFormError('');
+      }
+      async function submitSavings(event) {
+        event.preventDefault();
+        if (busyRef.current || !savingsEditor) return;
+        try {
+          const { type, goalId, amount, key } = savingsEditor;
+          const amount_cents = toCents(amount, t);
+          if (!retryingSavings && amount_cents > activeSavingsLimit) throw new Error(`${t('savingsOverLimit')}: ${money(activeSavingsLimit)}`);
+          savingsRequest.current = key;
+          await mutate('savings_move', { type, amount_cents, ...(goalId ? { goal_id: goalId } : {}), idempotency_key: key }, 'savingsMoved', () => {
+            savingsRequest.current = null;
+            setSavingsEditor(null);
+          }, async error => {
+            if (!['CONFLICT', 'INSUFFICIENT_AVAILABLE'].includes(error.code)) return false;
+            savingsRequest.current = null;
+            try {
+              const planning = await call('planning', {}, t);
+              if (mounted.current) setData(current => ({ ...current, planning }));
+            } catch { /* Keep the Host rejection visible even if refreshing is unavailable. */ }
+            if (mounted.current) setFormError(`${t('requestFailed')}: ${error.message} ${t('savingsCurrentLimit')}`);
+            return true;
+          });
+        } catch (error) { setFormError(error.message); }
       }
       function open(kind, record = null, owner = null) {
         if (!data || busy) return;
@@ -822,17 +908,62 @@ window.__ModuleLoader__.load({
                 h('strong', { className: `pl-money${row.remaining < 0 ? ' pl-expense' : ''}` }, remainingText(row.remaining))))));
           }) : h('div', { className: 'pl-empty' }, t('noPeriodBudgets')));
       }
+      function savingsPool(manage = false) {
+        if (!savings) return manage ? h('p', { className: 'pl-notice', role: 'status' }, t('savingsUnavailable')) : null;
+        const { book_balance_cents, reserved_cents, available_cents, allocated_cents, unallocated_cents, depositable_cents } = savings;
+        const metrics = [['currentBookBalance', book_balance_cents], ['reservedSavings', reserved_cents], ['availableSpending', available_cents]];
+        return h('section', { className: 'pl-card pl-savings' },
+          h('div', { className: 'pl-line' }, h('h2', null, t('savingsPool')), !manage ? button('manageSavings', () => {
+            showTab('planning');
+            planningTab.current?.focus();
+          }) : null),
+          h('p', { className: 'pl-muted' }, t('savingsHelp')),
+          h('dl', { className: 'pl-recon-metrics' }, metrics.map(([key, cents]) => h('div', { key, className: 'pl-recon-metric' },
+            h('dt', null, t(key)), h('dd', { className: `pl-money${cents < 0 ? ' pl-error' : ''}` }, money(cents))))),
+          available_cents < 0 ? h('p', { className: 'pl-error', role: 'status' }, t('savingsDeficit')) : null,
+          manage ? h(React.Fragment, null,
+            h('dl', { className: 'pl-entry-preview' }, [['allocatedSavings', allocated_cents], ['unallocatedSavings', unallocated_cents]].map(([key, cents]) =>
+              h('div', { key, className: 'pl-row' }, h('dt', null, t(key)), h('dd', { className: 'pl-money' }, money(cents))))),
+            depositable_cents < available_cents ? h('p', { className: 'pl-muted' }, `${t('savingsDepositLimit')} ${money(depositable_cents)}`) : null,
+            h('div', { className: 'pl-actions' },
+              button('depositSavings', () => openSavings('deposit'), { className: 'pl-primary', disabled: busy || !savingsLimit(savings, 'deposit') }),
+              button('withdrawSavings', () => openSavings('withdraw'), { disabled: busy || !savingsLimit(savings, 'withdraw') })),
+            available_cents === 0 && !savingsLimit(savings, 'deposit') ? h('p', { className: 'pl-muted' }, t('savingsNoAvailable')) : null,
+            reserved_cents > 0 && unallocated_cents === 0 ? h('p', { className: 'pl-muted' }, t('savingsAllAllocated')) : null) : null);
+      }
+      function goalSectionHint(kind) {
+        if (savings && savings.unallocated_cents === 0 && kind === 'goals' && data.planning.goals.length) return t(savings.reserved_cents ? 'savingsNoUnallocated' : 'savingsNoReserve');
+        return '';
+      }
+      function goalProgress(row) {
+        if (!savings) return null;
+        return h(React.Fragment, null,
+          h('p', null, `${t('goalAllocated')}: ${money(row.saved_cents)} · ${t('remaining')}: ${money(row.remaining_cents)}`,
+            row.done ? ` · ${t('goalReached')}${row.saved_cents > row.target_cents ? ` (${t('goalOverfunded')} ${money(row.saved_cents - row.target_cents)})` : ''}` : null),
+          h('progress', { value: Math.min(row.saved_cents, row.target_cents), max: row.target_cents, 'aria-label': `${row.title} · ${t('savingsProgress')}` }));
+      }
       function planList() {
-        return h('div', { className: 'pl-grid' }, ['goals', 'debts', 'reimbursements'].map((kind) => h('section', { className: 'pl-card', key: kind }, h('div', { className: 'pl-line' }, h('h2', null, t(kind)), button(({ goals: 'newGoal', debts: 'newDebt', reimbursements: 'newReimbursement' })[kind], () => open(kind))),
-          (data.planning[kind] || []).length ? data.planning[kind].map((row) => h('article', { className: 'pl-card', key: row.id }, h('h3', null, row.title), row.note ? h('p', { className: 'pl-muted' }, row.note) : null,
-            h('p', null, `${t(kind === 'goals' ? 'target' : 'totalAmount')}: ${money(row.target_cents || row.total_cents)}`),
-            h('p', null, `${t(kind === 'goals' ? 'savedAmount' : 'paid')}: ${money(kind === 'goals' ? row.saved_cents : row.paid_cents)} · ${t('remaining')}: ${money(row.remaining_cents)}`),
-            row.deadline ? h('small', null, `${t('deadline')}: ${row.deadline}`) : null, row.closed ? h('p', { className: 'pl-muted' }, t('closed')) : null,
-            h('div', { className: 'pl-actions' }, button('edit', () => open(kind, row)), kind !== 'goals' ? button('settle', () => open('settlements', null, row), { disabled: busy || row.closed || row.remaining_cents <= 0 }) : null, button('remove', () => askDelete(kind, row), { className: 'pl-danger' })))) : empty())),
+        return h(React.Fragment, null, savingsPool(true), h('div', { className: 'pl-grid' }, ['goals', 'debts', 'reimbursements'].map((kind) => h('section', { className: 'pl-card', key: kind }, h('div', { className: 'pl-line' }, h('h2', null, t(kind)), button(({ goals: 'newGoal', debts: 'newDebt', reimbursements: 'newReimbursement' })[kind], () => open(kind))),
+          goalSectionHint(kind) ? h('p', { className: 'pl-muted' }, goalSectionHint(kind)) : null,
+          (data.planning[kind] || []).length ? data.planning[kind].map((row) => {
+            const isGoal = kind === 'goals';
+            const funded = isGoal && !!savings && row.saved_cents > 0;
+            return h('article', { className: isGoal ? 'pl-card pl-savings-goal' : 'pl-card', key: row.id }, h('h3', null, row.title), row.note ? h('p', { className: 'pl-muted' }, row.note) : null,
+              h('p', null, `${t(isGoal ? 'targetAmount' : 'totalAmount')}: ${money(isGoal ? row.target_cents : row.total_cents)}`),
+              isGoal ? goalProgress(row) : h('p', null, `${t('paid')}: ${money(row.paid_cents)} · ${t('remaining')}: ${money(row.remaining_cents)}`),
+              row.deadline ? h('p', { className: 'pl-muted' }, `${t('deadline')}: ${row.deadline}`) : null, row.closed ? h('p', { className: 'pl-muted' }, t('closed')) : null,
+              h('div', { className: 'pl-actions' },
+                isGoal && savings ? button('allocateSavings', () => openSavings('allocate', row), { className: 'pl-primary', disabled: busy || !savingsLimit(savings, 'allocate', row) }) : null,
+                funded ? button('releaseSavings', () => openSavings('release', row)) : null,
+                button('edit', () => open(kind, row)),
+                !isGoal ? button('settle', () => open('settlements', null, row), { disabled: busy || row.closed || row.remaining_cents <= 0 }) : null,
+                button('remove', () => askDelete(kind, row), { className: 'pl-danger', disabled: busy || funded })),
+              funded ? h('small', null, t('fundedGoalDelete')) : null);
+          }) : empty())),
           h('section', { className: 'pl-card' }, h('h2', null, t('settlements')), (data.planning.settlements || []).length ? data.planning.settlements.map((row) => {
             const owner = (data.planning[row.owner_kind] || []).find((item) => item.id === row.owner_id);
             return h('article', { className: 'pl-row', key: row.id }, h('div', { className: 'pl-row-copy' }, h('strong', null, owner ? owner.title : row.owner_id), h('small', null, row.date)), h('strong', null, money(row.amount_cents)), h('div', { className: 'pl-actions' }, owner ? button('edit', () => open('settlements', row, owner)) : null, button('remove', () => askDelete('settlements', row), { className: 'pl-danger' })));
-          }) : empty()));
+          }) : empty())));
       }
       function settings() {
         return h('div', { className: 'pl-grid' }, h('section', { className: 'pl-card' }, h('h2', null, t('settings')), h('p', { className: 'pl-muted' }, t('optionsHelp')), h('p', { className: 'pl-muted' }, t('reloadHelp')), button('reloadOptions', () => { optionsDirty.current = false; setOptionsForm(null); refresh(); }),
@@ -843,7 +974,7 @@ window.__ModuleLoader__.load({
           } }, ['income', 'expense'].map((kind) => h('label', { className: 'pl-field', key: kind }, h('span', null, t(kind === 'income' ? 'incomeCategories' : 'expenseCategories')), h('textarea', { value: optionsForm[kind], disabled: busy, onChange: (event) => { const value = event.target.value; optionsDirty.current = true; optionsKey.current = crypto.randomUUID(); setOptionsForm((f) => ({ ...f, [kind]: value })); } }))),
             h('label', { className: 'pl-check' }, h('input', { type: 'checkbox', checked: optionsForm.alerts, disabled: busy, onChange: (event) => { const checked = event.target.checked; optionsDirty.current = true; optionsKey.current = crypto.randomUUID(); setOptionsForm((f) => ({ ...f, alerts: checked })); } }), t('budgetAlerts')), h('button', { type: 'submit', disabled: busy, className: 'pl-primary' }, t(busy ? 'saving' : 'save'))) : null),
           h('section', { className: 'pl-card' }, h('h2', null, t('importFile')), h('p', { className: 'pl-muted' }, t('dataHelp')), h('div', { className: 'pl-actions' }, button('export', exportData), button('legacyImport', importLegacy)), h('label', { className: 'pl-field pl-import-input' }, h('span', null, t('importFile')), h('input', { type: 'file', accept: '.json,application/json', disabled: busy, onChange: importFile })),
-            importState ? h('section', null, h('h3', null, t('importPreview')), h('p', { className: importState.report.can_apply ? 'pl-success' : 'pl-error' }, t(importState.report.can_apply ? 'canImport' : 'cannotImport')), ['counts', 'monthly', 'conflicts'].map((key) => h('div', { key }, h('h3', null, t(key)), h('pre', { className: 'pl-report' }, JSON.stringify(key === 'counts' ? Object.fromEntries(Object.entries(importState.report.counts || {}).map(([kind, count]) => [['balance_snapshots', 'balance_adjustments'].includes(kind) ? t(kind) : kind, count])) : importState.report[key] || [], null, 2)))),
+            importState ? h('section', null, h('h3', null, t('importPreview')), h('p', { className: importState.report.can_apply ? 'pl-success' : 'pl-error' }, t(importState.report.can_apply ? 'canImport' : 'cannotImport')), ['counts', 'monthly', 'conflicts'].map((key) => h('div', { key }, h('h3', null, t(key)), h('pre', { className: 'pl-report' }, JSON.stringify(key === 'counts' ? Object.fromEntries(Object.entries(importState.report.counts || {}).map(([kind, count]) => [['balance_snapshots', 'balance_adjustments', 'savings_movements'].includes(kind) ? t(kind) : kind, count])) : importState.report[key] || [], null, 2)))),
               h('div', { className: 'pl-actions' }, button('importApply', () => mutate('import_apply', { payload: importState.payload, fingerprint: importState.report.fingerprint, idempotency_key: importState.key }, 'imported', () => { setImportState(null); optionsDirty.current = false; }), { disabled: busy || !importState.report.can_apply, className: 'pl-primary' }), button('cancel', () => setImportState(null)))) : null));
       }
       function editorFields() {
@@ -858,7 +989,7 @@ window.__ModuleLoader__.load({
         if (kind === 'budgets') return h(React.Fragment, null, input('month', 'month', { type: 'month', required: true }), h('p', { className: 'pl-muted' }, t('budgetHelp')), h('div', { className: 'pl-form-grid' }, Object.entries(f.amounts).map(([name, value]) => h('label', { className: 'pl-field', key: name }, h('span', null, name), h('input', { inputMode: 'decimal', value, disabled: busy, onChange: (event) => change('amounts', { ...f.amounts, [name]: event.target.value }) })))));
         if (kind === 'settlements') return h(React.Fragment, null, h('p', null, `${t('owner')}: ${editor.owner.title}`), h('p', { className: 'pl-muted' }, t('settleHelp')), input('amount', 'amount', { inputMode: 'decimal', required: true }), input('date', 'date', { type: 'date', required: true }), check('syncEntry', 'sync_entry'));
         return h(React.Fragment, null, input('name', 'title', { maxLength: 200, required: true }), input('note', 'note', { maxLength: 2000 }), input(kind === 'goals' ? 'target' : 'totalAmount', 'amount', { inputMode: 'decimal', required: true }),
-          kind === 'goals' ? h('div', { className: 'pl-form-grid' }, input('startMonth', 'start_month', { type: 'month' }), input('deadline', 'deadline', { type: 'date' })) : null,
+          kind === 'goals' ? h('div', { className: 'pl-form-grid' }, input('plannedStartMonth', 'start_month', { type: 'month' }), input('deadline', 'deadline', { type: 'date' })) : null,
           kind === 'debts' ? h(React.Fragment, null, select('debtKind', f.kind, (value) => change('kind', value), [['installment', t('installment')], ['loan', t('loan')]]), f.kind === 'loan' ? select('direction', f.direction, (value) => change('direction', value), [['out', t('out')], ['in', t('in')]]) : null, h('div', { className: 'pl-form-grid' }, f.kind === 'installment' ? input('periods', 'periods', { type: 'number', min: 1, max: 360, step: 1, required: true }) : null, input('startDate', 'start_date', { type: 'date' }))) : null,
           kind === 'reimbursements' ? h(React.Fragment, null, input('source', 'source', { maxLength: 200 }), input('date', 'date', { type: 'date', required: true })) : null,
           kind !== 'goals' ? check('closed', 'closed') : null);
@@ -867,12 +998,14 @@ window.__ModuleLoader__.load({
         h('header', { className: 'dwp-heading' },
           h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(WalletIcon)), h('div', { className: 'dwp-copy' }, h('h1', null, t('title')), h('p', null, t('subtitle')))),
           !subscriptionsActive && !reconciliationActive && h('div', { className: 'dwp-actions' }, button('refresh', refresh, { disabled: busy || loading }), data && !loading && !loadError && button('newEntry', () => open('entries'), { className: 'pl-primary', disabled: busy }))),
-        h('nav', { className: 'pl-tabs dwp-segments', role: 'tablist', 'aria-label': t('ledger') }, tabs.map((key) => h('button', { type: 'button', key, role: 'tab', ref: key === 'reconciliation' ? reconcileTab : undefined, 'aria-selected': tab === key, tabIndex: tab === key ? 0 : -1, disabled: busy, onKeyDown: (event) => { let index = tabs.indexOf(key); if (event.key === 'ArrowRight') index = (index + 1) % tabs.length; else if (event.key === 'ArrowLeft') index = (index + tabs.length - 1) % tabs.length; else if (event.key === 'Home') index = 0; else if (event.key === 'End') index = tabs.length - 1; else return; event.preventDefault(); showTab(tabs[index]); event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[index].focus(); }, onClick: () => showTab(key) }, t(key)))),
+        h('nav', { className: 'pl-tabs dwp-segments', role: 'tablist', 'aria-label': t('ledger') }, tabs.map((key) => h('button', { type: 'button', key, role: 'tab', ref: key === 'reconciliation' ? reconcileTab : key === 'planning' ? planningTab : undefined, 'aria-selected': tab === key, tabIndex: tab === key ? 0 : -1, disabled: busy, onKeyDown: (event) => { let index = tabs.indexOf(key); if (event.key === 'ArrowRight') index = (index + 1) % tabs.length; else if (event.key === 'ArrowLeft') index = (index + tabs.length - 1) % tabs.length; else if (event.key === 'Home') index = 0; else if (event.key === 'End') index = tabs.length - 1; else return; event.preventDefault(); showTab(tabs[index]); event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[index].focus(); }, onClick: () => showTab(key) }, t(key)))),
         !subscriptionsActive && !reconciliationActive && notice ? h('div', { className: 'pl-notice pl-success pl-line' },
-          h('span', { id: savedEntryStatusId, role: 'status' }, t(notice.key), notice.entry ? `: ${notice.entry.category} · ${money(notice.entry.amount_cents)} · ${notice.entry.date}` : null),
+          h('span', { id: savedEntryStatusId, role: 'status' }, t(notice.key), notice.entry ? `: ${notice.entry.category} · ${money(notice.entry.amount_cents)} · ${notice.entry.date}` : null,
+            notice.savingsMove ? ` ${t(savingsActions[notice.savingsMove.type][0])} · ${money(notice.savingsMove.amount)}${notice.savingsMove.goal ? ` · ${notice.savingsMove.goal}` : ''}` : null),
           notice.entry ? button('viewEntry', () => setEntryPreview(notice.entry), { ref: viewSavedEntryButton, 'aria-describedby': savedEntryStatusId }) : null) : null,
-        !subscriptionsActive && !reconciliationActive && formError && !editor && !confirmDelete ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, formError) : null,
+        !subscriptionsActive && !reconciliationActive && formError && !editor && !savingsEditor && !confirmDelete ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, formError) : null,
         !subscriptionsActive && (!reconciliationActive || !data) && loadError ? h('div', { className: 'pl-notice pl-error', role: 'alert' }, `${t('loadFailed')}: ${loadError} `, button('retry', refresh)) : null,
+        tab === 'overview' && data && !loading && !loadError ? savingsPool() : null,
         ['overview', 'entries', 'analysis', 'budgets'].includes(tab) ? h('div', { className: 'pl-toolbar' },
           period === 'month' ? field('month', month, setMonth, { type: 'month' }) : field('year', yearInput, applyYear, { type: 'number', min: 1, max: 9999, step: 1, inputMode: 'numeric', onBlur: commitYear }),
           period === 'quarter' ? select('quarter', String(quarterValue), setQuarter, [['1', t('q1')], ['2', t('q2')], ['3', t('q3')], ['4', t('q4')]]) : null,
@@ -896,6 +1029,16 @@ window.__ModuleLoader__.load({
             ['type', t(entryPreview.type)], ['category', entryPreview.category], ['amount', money(entryPreview.amount_cents)],
             ['date', entryPreview.date], ['description', entryPreview.description || '—'],
           ].map(([key, value]) => h('div', { className: 'pl-row', key }, h('dt', null, t(key)), h('dd', null, value))))) : null,
+        savingsEditor ? h(Modal, { title: t(savingsActions[savingsEditor.type][0]), onClose: closeSavings, busy, t },
+          h('form', { className: 'pl-form', onSubmit: submitSavings },
+            activeSavingsGoal ? h('p', null, `${t('goals')}: ${activeSavingsGoal.title}`) : null,
+            h('p', { className: 'pl-muted' }, t(savingsActions[savingsEditor.type][1])),
+            h('p', { id: savingsLimitId, className: 'pl-muted' }, `${t('savingsMoveMax')}: ${money(activeSavingsLimit)}`),
+            field('amount', savingsEditor.amount, changeSavingsAmount, { inputMode: 'decimal', required: true, 'data-modal-initial': true,
+              'aria-describedby': formError ? `${savingsLimitId} ${savingsErrorId}` : savingsLimitId }),
+            formError ? h('div', { id: savingsErrorId, className: 'pl-error', role: 'alert' }, formError) : null,
+            h('div', { className: 'pl-actions' }, h('button', { type: 'submit', className: 'pl-primary', disabled: busy || (!activeSavingsLimit && !retryingSavings) },
+              t(busy ? 'saving' : savingsActions[savingsEditor.type][0])), button('cancel', closeSavings)))) : null,
         editor ? h(Modal, { title: `${t(editor.record ? 'edit' : 'add')} · ${t(editor.kind)}`, onClose: closeEditor, busy, t },
           discard ? h('div', { className: 'pl-form' }, h('p', null, t('unsaved')), h('div', { className: 'pl-actions' }, button('confirmDiscard', () => { setEditor(null); setDiscard(false); setFormError(''); }, { className: 'pl-danger' }), button('cancel', () => setDiscard(false)))) :
             h('form', { className: 'pl-form', onSubmit: submit }, editorFields(), formError ? h('div', { className: 'pl-error', role: 'alert' }, formError) : null, h('div', { className: 'pl-actions' }, h('button', { type: 'submit', className: 'pl-primary', disabled: busy }, t(busy ? 'saving' : 'save')), button('cancel', closeEditor)))) : null,

@@ -13,7 +13,7 @@ export const TOOL_SPECS = [
   { name: 'ledger_options', action: 'options', description: '只读：读取个人人民币账本收支分类、今天及默认时区。所有 *_cents 金额单位为分。', properties: {} },
   { name: 'ledger_query', action: 'query', description: '只读：分页查询个人账目；支持日期、方向、分类、关键词或单笔ID。', properties: filters },
   { name: 'ledger_summary', action: 'summary', description: '只读：查询日期区间收支、结余、分类和预算执行，默认本月；通过日期范围查询月、季或年。', properties: { start: date, end: date } },
-  { name: 'ledger_planning', action: 'planning', description: '只读：查询个人储蓄目标、借贷分期、报销及结算进度。', properties: {} },
+  { name: 'ledger_planning', action: 'planning', description: '只读：查询当前账面余额、手动储蓄、活动可用金额、储蓄目标分配，以及借贷分期、报销及结算进度。所有 *_cents 金额单位为分。', properties: {} },
   {
     name: 'create_ledger_entry', action: 'create',
     description: '仅在用户明确要求记账时新增一笔人民币账目。先查询 ledger_options 选择分类；金额、方向或分类不明确时先询问。不可修改或删除记录、调整预算或规划。',

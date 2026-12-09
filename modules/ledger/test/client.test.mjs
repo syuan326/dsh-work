@@ -7,7 +7,7 @@ import { createInitialState, createLedgerCore } from '../core.mjs';
 const client = readFileSync(new URL('../client.js', import.meta.url), 'utf8');
 const viewHelpers = client.match(/^    (function previousPeriodEnd\([\s\S]*?^    function budgetCategoryRows\([\s\S]*?^    })$/m);
 assert.ok(viewHelpers, 'pure ledger view helpers are available');
-const { balanceCards, balanceBridge, budgetCategoryRows } = runInNewContext(`${viewHelpers[1]}\n({ balanceCards, balanceBridge, budgetCategoryRows })`);
+const { balanceCards, balanceBridge, budgetCategoryRows, savingsLimit } = runInNewContext(`const MAX_CENTS = 100_000_000_000_000;\n${viewHelpers[1]}\n({ balanceCards, balanceBridge, budgetCategoryRows, savingsLimit })`);
 
 function setup() {
   let state = createInitialState();
@@ -71,6 +71,7 @@ test('a balance snapshot does not change reports until an adjustment is confirme
 
 test('period budget rows show actual spend including spending without a category budget', async () => {
   const { core, entry } = setup();
+  await entry('2026-10-31', 20_000, '工资', 'income');
   await entry('2026-11-03', 6_800);
   await entry('2026-11-04', 600, '其他');
   await entry('2026-11-05', 1_000);
@@ -92,7 +93,7 @@ test('period budget rows show actual spend including spending without a category
 });
 
 test('saved transaction details come from the confirmed reply without changing list filters', () => {
-  assert.match(client, /setNotice\(\{ key: success, entry: success === 'entrySaved' \? value : null \}\)/);
+  assert.match(client, /setNotice\(\{ key: success, entry: success === 'entrySaved' \? value : null\b/);
   const entrySave = client.split('\n').find((line) => line.includes("kind === 'entries' ? 'entrySaved'"));
   assert.ok(entrySave);
   const callback = entrySave.slice(entrySave.indexOf('() =>'));
@@ -100,4 +101,15 @@ test('saved transaction details come from the confirmed reply without changing l
   assert.match(client, /button\('viewEntry', \(\) => setEntryPreview\(notice\.entry\), \{ ref: viewSavedEntryButton/);
   assert.match(client, /viewSavedEntryButton\.current\.focus\(\)/);
   assert.match(client, /entryPreview \? h\(Modal,/);
+});
+
+test('savings controls use the Host limits, not period totals or the goal target', () => {
+  const savings = { available_cents: 5000, depositable_cents: 1700, reserved_cents: 4000, unallocated_cents: 650 };
+  const goal = { target_cents: 2000, saved_cents: 3350 };
+  assert.equal(savingsLimit(savings, 'deposit'), 1700);
+  assert.equal(savingsLimit(savings, 'withdraw'), 650);
+  assert.equal(savingsLimit(savings, 'allocate', goal), 650);
+  assert.equal(savingsLimit(savings, 'release', goal), 3350);
+  assert.equal(savingsLimit(null, 'release', goal), 0);
+  assert.equal(savingsLimit(savings, 'release', null), 0);
 });

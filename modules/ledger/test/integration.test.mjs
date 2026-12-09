@@ -64,6 +64,7 @@ test('LLM writes persist across reopening and UI reads exactly the same ledger',
   const first = createLedgerCore({ store, now });
   const tools = createToolDefinitions((action, args) => first.call(action, args));
   const write = tools.find(t => t.name === 'create_ledger_entry');
+  await write.execute({ type: 'income', category: '工资', amount: '40', date: '2026-10-31', idempotency_key: 'opening-credit' });
   const args = { type: 'expense', category: '餐饮', amount: '36.50', description: '午餐', idempotency_key: 'user-lunch-1' };
   const created = await write.execute(args);
   assert.equal(created.amount_cents, 3650);
@@ -80,7 +81,7 @@ test('LLM writes persist across reopening and UI reads exactly the same ledger',
   const uiFailure = await request(handler, { action: 'create', args: { type: 'expense', category: '不存在', amount_cents: 3650, idempotency_key: 'bad-class-ui' } });
   assert.equal(uiFailure.value.ok, false);
   assert.match(uiFailure.value.error.message, /分类/);
-  assert.equal((await reopened.call('query')).total, 1);
+  assert.equal((await reopened.call('query', { type: 'expense' })).total, 1);
 });
 
 test('HTTP failures remain explicit and version conflicts return 409', async () => {
@@ -89,4 +90,34 @@ test('HTTP failures remain explicit and version conflicts return 409', async () 
   assert.equal(response.status, 409);
   assert.equal(response.value.ok, false);
   assert.equal(response.value.error.message, '版本已变化');
+});
+
+test('savings writes require an admitted browser and AI cannot bypass the activity funds guard', async () => {
+  let durable = createInitialState();
+  const store = { get: () => durable, set: async value => { durable = value; } };
+  const core = createLedgerCore({ store, now: () => new Date('2026-11-19T04:00:00Z') });
+  const call = (action, args) => core.call(action, args);
+  const deposit = { action: 'savings_move', args: { type: 'deposit', amount_cents: 250, idempotency_key: 'deposit' } };
+  const invalid = createUiHandler({ connection: { ...connection, admit: () => ({ rejection: 401 }) }, call });
+  assert.equal((await request(invalid, deposit)).status, 401);
+  const forbidden = createUiHandler({ connection: { ...connection, admit: () => ({ peer: { id: 'api' } }) }, call });
+  assert.equal((await request(forbidden, deposit)).status, 403);
+  const handler = createUiHandler({ connection, call });
+  assert.equal((await request(handler, deposit, { headers: { 'content-type': 'application/json' } })).status, 403);
+  assert.equal(durable.savings_movements.length, 0);
+  const tools = createToolDefinitions(call);
+  const ai = tools.find(t => t.name === 'create_ledger_entry');
+  const planning = tools.find(t => t.name === 'ledger_planning');
+  assert.ok(!tools.some(t => t.name.includes('savings')));
+  await ai.execute({ type: 'income', category: '工资', amount: '3.00', idempotency_key: 'income' });
+  assert.equal((await request(handler, deposit)).status, 200);
+  assert.equal((await planning.execute({})).savings.available_cents, 50);
+  const expense = { type: 'expense', category: '餐饮', amount: '1.00', idempotency_key: 'overspending' };
+  await assert.rejects(ai.execute(expense), { code: 'INSUFFICIENT_AVAILABLE' });
+  const { amount: _, ...args } = expense;
+  const failure = await request(handler, { action: 'create', args: { ...args, amount_cents: 100 } });
+  assert.equal(failure.status, 409);
+  assert.equal(failure.value.error.code, 'INSUFFICIENT_AVAILABLE');
+  assert.equal(durable.entries.length, 1);
+  assert.equal(durable.savings_movements.length, 1);
 });

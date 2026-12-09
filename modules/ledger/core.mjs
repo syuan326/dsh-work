@@ -2,7 +2,10 @@ import { createHash, randomUUID } from 'node:crypto';
 
 const KINDS = ['entries', 'budgets', 'goals', 'debts', 'reimbursements', 'settlements'];
 const RECON_KINDS = ['balance_snapshots', 'balance_adjustments'];
-const RECORD_KINDS = [...KINDS, ...RECON_KINDS];
+const SAVINGS_KIND = 'savings_movements';
+const AVAILABILITY_ERROR = 'INSUFFICIENT_AVAILABLE';
+const OPTIONAL_KINDS = [...RECON_KINDS, SAVINGS_KIND];
+const RECORD_KINDS = [...KINDS, ...OPTIONAL_KINDS];
 const INTERNAL = ['origin', 'legacy', 'settlement_id', 'base_paid_cents', 'base_paid_periods'];
 const MAX = 100_000_000_000_000;
 const clone = (v) => structuredClone(v);
@@ -13,13 +16,13 @@ function exact(v, fields) { object(v); for (const k of Object.keys(v)) assert(fi
 function text(v, max, empty = true) { assert(typeof v === 'string' && v.length <= max && (empty || v.length > 0), '文本长度或类型不正确'); return v; }
 function integer(v, max = MAX, min = 0) { assert(Number.isSafeInteger(v) && v >= min && v <= max, '整数金额或数值超出范围'); return v; }
 function sum(values) { let n = 0; for (const v of values) { n += v; assert(Number.isSafeInteger(n), '汇总金额超过安全整数范围', 'AMOUNT_OVERFLOW'); } return n; }
-// Combine already-validated totals without overflowing an intermediate Number.
-function exactCents(values) {
-  const total = values.reduce((n, value) => n + BigInt(value), 0n);
+function safeCents(total) {
   const result = Number(total);
   assert(Number.isSafeInteger(result), '汇总金额超过安全整数范围', 'AMOUNT_OVERFLOW');
   return result;
 }
+// Combine already-validated totals without overflowing an intermediate Number.
+function exactCents(values) { return safeCents(values.reduce((n, value) => n + BigInt(value), 0n)); }
 function date(v) { assert(typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v), '日期须为 YYYY-MM-DD'); const d = new Date(`${v}T00:00:00Z`); assert(v.slice(0, 4) !== '0000' && Number.isFinite(+d) && d.toISOString().slice(0, 10) === v, '日期不存在'); return v; }
 function month(v) { assert(typeof v === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(v), '月份须为 YYYY-MM'); date(v + '-01'); return v; }
 function moment(v) { assert(typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:\d{2})$/.test(v) && Number.isFinite(Date.parse(v)), '时间必须是包含时区的 ISO 日期时间'); date(v.slice(0,10)); assert(Number(v.slice(11,13))<24&&Number(v.slice(14,16))<60&&(!v.slice(16).startsWith(':')||Number(v.slice(17,19))<60),'时刻不存在'); return v; }
@@ -39,7 +42,7 @@ function options(data) {
   out.budget_alerts = bool(data.budget_alerts ?? false); return out;
 }
 export function createInitialState() {
-  return { schema_version: 1, options_initialized: false, options: { income_categories: ['工资', '奖金', '投资收益', '兼职', '其他收入'], expense_categories: ['餐饮', '住房', '交通', '购物', '娱乐', 'AI', '医疗', '教育', '其他'], budget_alerts: false, version: 1 }, entries: [], budgets: [], goals: [], debts: [], reimbursements: [], settlements: [], balance_snapshots: [], balance_adjustments: [], receipts: {} };
+  return { schema_version: 1, options_initialized: false, options: { income_categories: ['工资', '奖金', '投资收益', '兼职', '其他收入'], expense_categories: ['餐饮', '住房', '交通', '购物', '娱乐', 'AI', '医疗', '教育', '其他'], budget_alerts: false, version: 1 }, entries: [], budgets: [], goals: [], debts: [], reimbursements: [], settlements: [], balance_snapshots: [], balance_adjustments: [], savings_movements: [], receipts: {} };
 }
 const records = (s, kind) => s[kind] ?? [];
 function validateReconciliationData(kind, data) {
@@ -57,8 +60,20 @@ function validateReconciliationData(kind, data) {
   return { date: date(data.date), amount_cents, reason, snapshot_id: text(data.snapshot_id, 64, false),
     snapshot_version: integer(data.snapshot_version, Number.MAX_SAFE_INTEGER, 1), actual_cents, book_balance_before_cents };
 }
+function validateSavingsMovement(data) {
+  exact(data, ['type', 'amount_cents', 'goal_id']);
+  const type = choice(data.type, ['deposit', 'withdraw', 'allocate', 'release']);
+  const amount_cents = integer(data.amount_cents, MAX, 1);
+  if (type === 'allocate' || type === 'release') {
+    assert(typeof data.goal_id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(data.goal_id), '需要有效的储蓄目标 ID');
+    return { type, amount_cents, goal_id: data.goal_id };
+  }
+  assert(!Object.hasOwn(data, 'goal_id'), '存入和取回不接受储蓄目标 ID');
+  return { type, amount_cents };
+}
 function validateData(kind, input, internal = false) {
   if (RECON_KINDS.includes(kind)) return validateReconciliationData(kind, input);
+  if (kind === SAVINGS_KIND) return validateSavingsMovement(input);
   const fields = { entries: ['type','category','description','amount_cents','date'], budgets: ['month','amounts'], goals: ['title','note','reminder_at','target_cents','start_month','deadline'], debts: ['title','note','reminder_at','kind','direction','total_cents','periods','start_date','closed'], reimbursements: ['title','note','reminder_at','source','total_cents','date','closed'], settlements: ['owner_kind','owner_id','amount_cents','date','sync_entry'] };
   assert(KINDS.includes(kind), '账本资源不存在', 'NOT_FOUND'); exact(input, [...fields[kind], ...(internal ? INTERNAL : [])]);
   const d = input, out = {};
@@ -86,6 +101,68 @@ function validateData(kind, input, internal = false) {
 const dataOf = (r) => Object.fromEntries(Object.entries(r).filter(([k]) => !['id','resource','version','created_at','updated_at','workspace_id'].includes(k)));
 const entryAmount = (r) => r.type === 'income' ? r.amount_cents : -r.amount_cents;
 const cashFlows = (s) => [...s.entries.map(r => [r.date, entryAmount(r)]), ...records(s, 'balance_adjustments').map(r => [r.date, r.amount_cents])];
+function savingsTotals(state) {
+  let reserved = 0n, allocated = 0n;
+  const goalTotals = new Map();
+  for (const r of records(state, SAVINGS_KIND)) {
+    const cents = BigInt(r.amount_cents);
+    if (r.type === 'deposit') reserved += cents;
+    if (r.type === 'withdraw') reserved -= cents;
+    if (r.type === 'allocate' || r.type === 'release') {
+      const delta = r.type === 'allocate' ? cents : -cents;
+      goalTotals.set(r.goal_id, (goalTotals.get(r.goal_id) ?? 0n) + delta);
+      allocated += delta;
+    }
+  }
+  const ids = new Set(state.goals.map(g => g.id));
+  for (const [goal, total] of goalTotals) {
+    assert(total >= 0n, '目标已分配储蓄不能为负数');
+    // A fully released goal may be deleted without losing its immutable history.
+    assert(total === 0n || ids.has(goal), '已分配储蓄的目标不存在');
+  }
+  assert(allocated <= reserved, '分配给目标的金额不能超过已储蓄金额');
+  return {
+    reserved_cents: safeCents(reserved), allocated_cents: safeCents(allocated), unallocated_cents: safeCents(reserved - allocated),
+    byGoal: new Map([...goalTotals].map(([goal, cents]) => [goal, safeCents(cents)])),
+  };
+}
+function availabilityTimeline(state, today, reserved) {
+  // Use end-of-day projections, grouped by Shanghai ledger date. Existing past
+  // entries establish today's starting point and are not independently tested.
+  const changes = new Map([[today, -BigInt(reserved)]]);
+  for (const [date, cents] of cashFlows(state)) {
+    const day = date <= today ? today : date;
+    changes.set(day, (changes.get(day) ?? 0n) + BigInt(cents));
+  }
+  let available = 0n;
+  return new Map([...changes.keys()].sort().map(day => {
+    available += changes.get(day);
+    return [day, available];
+  }));
+}
+function availabilityConflict(before, after) {
+  let oldAvailable = 0n, available = 0n;
+  for (const day of [...new Set([...before.keys(), ...after.keys()])].sort()) {
+    oldAvailable = before.get(day) ?? oldAvailable;
+    available = after.get(day) ?? available;
+    // Grandfather a deficit only to the extent it already existed on this day.
+    if (available < 0n && available < oldAvailable) {
+      const missing = -available;
+      const yuan = `${missing / 100n}.${String(missing % 100n).padStart(2, '0')}`;
+      return `${day} 的活动可用金额不足（缺口 ¥${yuan}）。请减少本次金额、增加账面余额或取回未分配储蓄；若待分配不足，请先撤回目标分配。`;
+    }
+  }
+  return null;
+}
+function savingsView(state, today, balances = savingsTotals(state)) {
+  const { byGoal, ...totals } = balances;
+  const timeline = availabilityTimeline(state, today, totals.reserved_cents);
+  const available = timeline.get(today);
+  let depositable = available;
+  for (const amount of timeline.values()) if (amount < depositable) depositable = amount;
+  return { ...totals, book_balance_cents: safeCents(available + BigInt(totals.reserved_cents)),
+    available_cents: safeCents(available), depositable_cents: safeCents(depositable > 0n ? depositable : 0n) };
+}
 function validateBalances(state, snapshots) {
   const adjustments = records(state, 'balance_adjustments');
   // Any contiguous range's separate adjustment total must fit a Number.
@@ -105,10 +182,7 @@ function references(state) {
   sum(state.entries.filter(e=>e.type==='income').map(e=>e.amount_cents));
   sum(state.entries.filter(e=>e.type==='expense').map(e=>e.amount_cents));
   for (const budget of state.budgets) sum(Object.values(budget.amounts));
-  for (const goal of state.goals) {
-    const saved = sum(state.entries.filter(e=>!goal.start_month||e.date.slice(0,7)>=goal.start_month).map(e=>e.type==='income'?e.amount_cents:-e.amount_cents));
-    sum([goal.target_cents, -saved]);
-  }
+  savingsTotals(state);
   const budgets=new Set(), ids=new Set(), snapshots=new Map();
   for (const kind of RECORD_KINDS) for (const r of records(state, kind)) {
     assert(!ids.has(r.id), '重复记录 ID'); ids.add(r.id);
@@ -136,13 +210,13 @@ export function validateState(snapshot) {
   function jsonValue(value,ancestors=new Set(),depth=0){assert(depth<=100,'回执嵌套过深');if(value===null||typeof value==='string'||typeof value==='boolean')return;if(typeof value==='number'){assert(Number.isSafeInteger(value),'回执包含无效数字');return;}assert(value&&typeof value==='object'&&(Array.isArray(value)||Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null),'回执必须是 JSON 数据');assert(!ancestors.has(value),'回执包含循环引用');ancestors.add(value);for(const item of Object.values(value))jsonValue(item,ancestors,depth+1);ancestors.delete(value);}
   for(const [key,receipt] of Object.entries(snapshot.receipts)){assert(key.length>0&&key.length<=200&&/^[A-Za-z0-9_.:-]+$/.test(key),'回执键格式不正确');exact(receipt,['fingerprint','result']);assert(typeof receipt.fingerprint==='string'&&/^[a-f0-9]{64}$/.test(receipt.fingerprint)&&Object.hasOwn(receipt,'result'),'回执格式不正确');jsonValue(receipt.result);}
   for (const kind of RECORD_KINDS) {
-    // Schema v1 documents predate reconciliation; only these two keys may be absent.
-    if (RECON_KINDS.includes(kind) && !Object.hasOwn(snapshot, kind)) continue;
+    // Schema v1 documents may predate reconciliation and/or manual savings.
+    if (OPTIONAL_KINDS.includes(kind) && !Object.hasOwn(snapshot, kind)) continue;
     assert(Array.isArray(snapshot[kind]), '账本记录必须为数组');
     for (const r of snapshot[kind]) {
       object(r); assert(typeof r.id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(r.id), '非法 ID');
       assert(r.resource === `ledger_${kind}`, '记录资源类型不一致');
-      integer(r.version, kind === 'balance_adjustments' ? 1 : Number.MAX_SAFE_INTEGER, 1);
+      integer(r.version, kind === 'balance_adjustments' || kind === SAVINGS_KIND ? 1 : Number.MAX_SAFE_INTEGER, 1);
       moment(r.created_at); moment(r.updated_at);
       assert(r.workspace_id === 'personal', '账本仅在个人空间提供');
       assert(equal(validateData(kind, dataOf(r), true), dataOf(r)), '持久化业务记录缺少字段或未经归一化');
@@ -225,13 +299,14 @@ export function createLedgerCore({store,now=()=>new Date()}) {
       assert(typeof r.id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(r.id), '非法 ID');
       assert(!ids.has(r.id), '备份内存在重复 ID'); ids.add(r.id);
       const data = validateData(r.kind, r.data, true);
+      if (r.kind === SAVINGS_KIND && Object.hasOwn(r, 'version')) integer(r.version, 1, 1);
       const revision = r.kind === 'balance_snapshots' ? integer(r.version ?? 1, Number.MAX_SAFE_INTEGER, 1) : 1;
       return { id: r.id, resource: `ledger_${r.kind}`, version: revision, workspace_id: 'personal',
         created_at: moment(r.created_at || iso()), updated_at: moment(r.updated_at || r.created_at || iso()), ...data };
     });
     return { rows, opts };
   }
-  function inspect(s, payload) {
+  function inspect(s, payload, day) {
     const { rows, opts } = normalize(payload), merged = clone(s);
     const counts = Object.fromEntries(RECORD_KINDS.map(k => [k, 0])), conflicts = [], monthly = Object.create(null);
     const byId = new Map(RECORD_KINDS.flatMap(k => records(s, k).map(r => [r.id, r])));
@@ -257,19 +332,34 @@ export function createLedgerCore({store,now=()=>new Date()}) {
           seen.add(r[field]);
         }
       }
-      if (!conflicts.length) references(merged);
+      if (!conflicts.length) {
+        references(merged);
+        const before = availabilityTimeline(s, day, savingsTotals(s).reserved_cents);
+        const after = availabilityTimeline(merged, day, savingsTotals(merged).reserved_cents);
+        const reason = availabilityConflict(before, after);
+        if (reason) conflicts.push({ kind: SAVINGS_KIND, code: AVAILABILITY_ERROR, reason });
+      }
     }
     return { rows, opts, report: { counts, new: added, unchanged, conflicts, monthly: { ...monthly }, can_apply: !conflicts.length, fingerprint: digest(payload) } };
   }
   async function execute(action, args) {
     object(args);
-    const s = read();
-    const mutations = ['save_options', 'save', 'delete', 'settle', 'create', 'import_apply', 'save_balance_snapshot', 'apply_balance_adjustment'];
+    const s = read(), day = today();
+    const mutations = ['save_options', 'save', 'delete', 'settle', 'create', 'import_apply', 'save_balance_snapshot', 'apply_balance_adjustment', 'savings_move'];
     if (!mutations.includes(action)) {
-    if(action==='options')return {...s.options,today:today(),timezone:'Asia/Shanghai'};
+    if(action==='options')return {...s.options,today:day,timezone:'Asia/Shanghai'};
     if(action==='query'){const kind=args.kind||'entries';assert(KINDS.includes(kind),'资源不存在');if(args.start)date(args.start);if(args.end)date(args.end);integer(args.offset??0,Number.MAX_SAFE_INTEGER);integer(args.limit??50,200,1);if(args.type)choice(args.type,['income','expense']);const query=String(args.query||'').toLowerCase();const rows=s[kind].filter(r=>(!args.start||r.date>=args.start)&&(!args.end||r.date<=args.end)&&(!args.type||r.type===args.type)&&(!args.category||r.category===args.category)&&(!args.entry_id||r.id===args.entry_id)&&(!query||`${r.description||''} ${r.category||''}`.toLowerCase().includes(query))).sort((a,b)=>String(b.date||b.month||'').localeCompare(String(a.date||a.month||''))||b.created_at.localeCompare(a.created_at)||b.id.localeCompare(a.id));const offset=args.offset??0,limit=args.limit??50;return {items:rows.slice(offset,offset+limit),total:rows.length,offset,next_offset:offset+limit<rows.length?offset+limit:null,income_cents:sum(rows.filter(r=>r.type==='income').map(r=>r.amount_cents)),expense_cents:sum(rows.filter(r=>r.type==='expense').map(r=>r.amount_cents))};}
-    if(action==='summary')return report(s,args.start,args.end,today());
-    if(action==='planning'){const result={goals:[],debts:[],reimbursements:[],settlements:s.settlements};for(const k of ['debts','reimbursements'])result[k]=s[k].map(r=>({...r,...progress(s,r)}));result.goals=s.goals.map(g=>{const saved=sum(s.entries.filter(e=>!g.start_month||e.date.slice(0,7)>=g.start_month).map(e=>e.type==='income'?e.amount_cents:-e.amount_cents)),remaining=Math.max(0,sum([g.target_cents,-saved])),recent=[...new Set(s.entries.filter(e=>e.date.slice(0,7)<=today().slice(0,7)).map(e=>e.date.slice(0,7)))].sort().slice(-3),net=sum(s.entries.filter(e=>recent.includes(e.date.slice(0,7))).map(e=>e.type==='income'?e.amount_cents:-e.amount_cents)),average=recent.length?Math.floor(net/recent.length):0,months=average>0?Math.ceil(remaining/average):null;return {...g,saved_cents:saved,remaining_cents:remaining,done:saved>=g.target_cents,recent_monthly_surplus_cents:average,forecast_month:months!==null&&months<1200?shift(today().slice(0,7),months):null};});return result;}
+    if(action==='summary')return report(s,args.start,args.end,day);
+    if (action === 'planning') {
+      const balances = savingsTotals(s);
+      const goals = s.goals.map(g => {
+        const saved = balances.byGoal.get(g.id) ?? 0;
+        return { ...g, saved_cents: saved, remaining_cents: Math.max(0, g.target_cents - saved), done: saved >= g.target_cents };
+      });
+      const result = { savings: savingsView(s, day, balances), goals, settlements: s.settlements };
+      for (const kind of ['debts', 'reimbursements']) result[kind] = s[kind].map(r => ({ ...r, ...progress(s, r) }));
+      return result;
+    }
     if (action === 'reconcile') { exact(args, ['date']); return reconcile(s, reconciliationDate(args.date)); }
     if (action === 'export') {
       const { version, ...opts } = s.options;
@@ -280,11 +370,27 @@ export function createLedgerCore({store,now=()=>new Date()}) {
         }))),
       };
     }
-    if(action==='import_preview')return inspect(s,args.payload).report;
+    if(action==='import_preview')return inspect(s,args.payload,day).report;
     fail('未知账本操作','UNKNOWN_ACTION');
   }
   const key=text(args.idempotency_key,200,false);assert(/^[A-Za-z0-9_.:-]+$/.test(key),'幂等键格式不正确');const signature=digest([action,args]);const prior=Object.hasOwn(s.receipts,key)?s.receipts[key]:undefined;if(prior){assert(prior.fingerprint===signature,'请求标识已被不同操作使用','CONFLICT');return clone(prior.result);}
+  const balancesBefore = savingsTotals(s);
+  const before = ['save_options', 'save_balance_snapshot', 'import_apply'].includes(action) ? null : availabilityTimeline(s, day, balancesBefore.reserved_cents);
   let result;
+  if (action === 'savings_move') {
+    const { idempotency_key: _key, ...input } = args;
+    const data = validateSavingsMovement(input);
+    if (data.type === 'allocate' || data.type === 'release') find(s, 'goals', data.goal_id);
+    if (data.type === 'allocate' || data.type === 'withdraw') {
+      assert(data.amount_cents <= balancesBefore.unallocated_cents, '未分配储蓄不足', 'CONFLICT');
+    }
+    if (data.type === 'release') {
+      assert(data.amount_cents <= (balancesBefore.byGoal.get(data.goal_id) ?? 0), '释放金额不能超过该目标已分配金额', 'CONFLICT');
+    }
+    const movement = record(SAVINGS_KIND, data);
+    (s[SAVINGS_KIND] ??= []).push(movement);
+    result = { movement };
+  }
   if (action === 'save_balance_snapshot') {
     exact(args, ['date', 'actual_cents', 'note', 'expected_version', 'idempotency_key']);
     const data = validateReconciliationData('balance_snapshots', { date: reconciliationDate(args.date), actual_cents: args.actual_cents, note: args.note });
@@ -310,11 +416,20 @@ export function createLedgerCore({store,now=()=>new Date()}) {
     result = reconcile(s, day);
   }
   if(action==='save_options'){const d={...(args.data||{})};const v=args.version??d.version;delete d.version;version(s.options,v);s.options={...options(d),version:s.options.version+1};s.options_initialized=true;result=s.options;}
-  if(action==='save'||action==='create'){const kind=action==='create'?'entries':args.kind;assert(KINDS.includes(kind),'账本资源不存在','NOT_FOUND');assert(kind!=='settlements','请通过结算接口操作');const d=clone(action==='create'?Object.fromEntries(Object.entries(args).filter(([k])=>k!=='idempotency_key')):args.data||{});const v=args.version??d.version;delete d.version;if(action==='create'&&!d.date)d.date=today();const value=validateData(kind,d),old=args.id?find(s,kind,args.id):null;if(old)version(old,v);if(kind==='entries'){assert(!old?.settlement_id,'关联账目请通过原还款或回款记录修改','CONFLICT');if(!old||old.type!==value.type||old.category!==value.category)assert(s.options[value.type+'_categories'].includes(value.category),'请先在账本设置中添加分类');}if(kind==='budgets')assert(!s.budgets.some(r=>r.month===value.month&&r.id!==old?.id),'此月份已有预算','CONFLICT');if(old&&['debts','reimbursements'].includes(kind)){const p=progress(s,old);assert(value.total_cents>=p.paid_cents,'总金额不能小于已结算金额');if(kind==='debts'&&p.paid_cents){assert(value.kind===old.kind&&value.direction===old.direction,'已有结算不能更改类型或方向','CONFLICT');assert(value.periods>=p.paid_periods,'总期数不能少于已还期数');}}if(old){for(const k of INTERNAL)if(Object.hasOwn(old,k))value[k]=old[k];result=change(old,value);}else{result=record(kind,{...value,origin:action==='create'?'ai':'manual'});s[kind].push(result);}}
-  if(action==='delete'){const r=find(s,args.kind,args.id);version(r,args.version);assert(!(args.kind==='entries'&&r.settlement_id),'关联账目请通过结算记录撤销','CONFLICT');if(args.kind==='settlements'){s.entries=s.entries.filter(e=>e.settlement_id!==r.id);const owner=find(s,r.owner_kind,r.owner_id);change(owner,dataOf(owner));}if(['debts','reimbursements'].includes(args.kind)){const payments=s.settlements.filter(p=>p.owner_id===r.id);for(const p of payments){for(const e of s.entries.filter(e=>e.settlement_id===p.id)){const d=dataOf(e);delete d.settlement_id;change(e,d);}}s.settlements=s.settlements.filter(p=>p.owner_id!==r.id);}s[args.kind]=s[args.kind].filter(e=>e.id!==r.id);result={deleted:r.id};}
+  if(action==='save'||action==='create'){const kind=action==='create'?'entries':args.kind;assert(KINDS.includes(kind),'账本资源不存在','NOT_FOUND');assert(kind!=='settlements','请通过结算接口操作');const d=clone(action==='create'?Object.fromEntries(Object.entries(args).filter(([k])=>k!=='idempotency_key')):args.data||{});const v=args.version??d.version;delete d.version;if(action==='create'&&!d.date)d.date=day;const value=validateData(kind,d),old=args.id?find(s,kind,args.id):null;if(old)version(old,v);if(kind==='entries'){assert(!old?.settlement_id,'关联账目请通过原还款或回款记录修改','CONFLICT');if(!old||old.type!==value.type||old.category!==value.category)assert(s.options[value.type+'_categories'].includes(value.category),'请先在账本设置中添加分类');}if(kind==='budgets')assert(!s.budgets.some(r=>r.month===value.month&&r.id!==old?.id),'此月份已有预算','CONFLICT');if(old&&['debts','reimbursements'].includes(kind)){const p=progress(s,old);assert(value.total_cents>=p.paid_cents,'总金额不能小于已结算金额');if(kind==='debts'&&p.paid_cents){assert(value.kind===old.kind&&value.direction===old.direction,'已有结算不能更改类型或方向','CONFLICT');assert(value.periods>=p.paid_periods,'总期数不能少于已还期数');}}if(old){for(const k of INTERNAL)if(Object.hasOwn(old,k))value[k]=old[k];result=change(old,value);}else{result=record(kind,{...value,origin:action==='create'?'ai':'manual'});s[kind].push(result);}}
+  if(action==='delete'){const r=find(s,args.kind,args.id);version(r,args.version);if(args.kind==='goals')assert(!(balancesBefore.byGoal.get(r.id) ?? 0),'请先释放目标的全部已分配储蓄，再删除目标','CONFLICT');assert(!(args.kind==='entries'&&r.settlement_id),'关联账目请通过结算记录撤销','CONFLICT');if(args.kind==='settlements'){s.entries=s.entries.filter(e=>e.settlement_id!==r.id);const owner=find(s,r.owner_kind,r.owner_id);change(owner,dataOf(owner));}if(['debts','reimbursements'].includes(args.kind)){const payments=s.settlements.filter(p=>p.owner_id===r.id);for(const p of payments){for(const e of s.entries.filter(e=>e.settlement_id===p.id)){const d=dataOf(e);delete d.settlement_id;change(e,d);}}s.settlements=s.settlements.filter(p=>p.owner_id!==r.id);}s[args.kind]=s[args.kind].filter(e=>e.id!==r.id);result={deleted:r.id};}
   if(action==='settle'){const d=clone(args.data||args);const v=args.version??d.version,ov=args.owner_version??d.owner_version;delete d.version;delete d.owner_version;if(!args.data){delete d.id;delete d.idempotency_key;}const value=validateData('settlements',d),old=args.id?find(s,'settlements',args.id):null;if(old){version(old,v);assert(old.owner_kind===value.owner_kind&&old.owner_id===value.owner_id,'不能更换结算所属项目');}const owner=find(s,value.owner_kind,value.owner_id);version(owner,ov);const p=progress(s,owner,old?.id);assert(!p.done,'此项目已经结清或关闭','CONFLICT');assert(value.amount_cents<=p.remaining_cents,'结算金额不能超过剩余金额');if(owner.resource==='ledger_debts'&&owner.kind==='installment')assert(value.amount_cents===(old?old.amount_cents:p.next_amount_cents),'分期金额须等于本期应还金额，最后一期补齐尾差');const payment=old?change(old,value):record('settlements',value);if(!old)s.settlements.push(payment);const linked=s.entries.find(e=>e.settlement_id===payment.id);if(!payment.sync_entry)s.entries=s.entries.filter(e=>e.settlement_id!==payment.id);else {const income=value.owner_kind==='reimbursements'||(owner.kind==='loan'&&owner.direction==='out'),type=income?'income':'expense',choices=s.options[type+'_categories'],preferred=income?'其他收入':'其他',e={type,category:choices.includes(preferred)?preferred:choices.at(-1),description:(income?'收到回款 · ':'偿还款项 · ')+owner.title,amount_cents:payment.amount_cents,date:payment.date,settlement_id:payment.id,origin:'settlement'};if(linked)change(linked,e);else s.entries.push(record('entries',e));}change(owner,dataOf(owner));result={settlement:payment,owner_version:owner.version};}
-  if(action==='import_apply'){assert(digest(args.payload)===args.fingerprint,'导入内容已变化，请重新预览','CONFLICT');const {rows,opts,report:r}=inspect(s,args.payload);assert(r.can_apply,'导入存在冲突，未写入任何数据','CONFLICT');for(const row of rows){const kind=row.resource.slice(7);if(!records(s,kind).some(e=>e.id===row.id))(s[kind] ??= []).push(row);}const base=opts&&!s.options_initialized?opts:Object.fromEntries(Object.entries(s.options).filter(([k])=>k!=='version'));for(const row of rows.filter(r=>r.resource==='ledger_entries')){const list=base[row.type+'_categories'];if(!list.includes(row.category))list.push(row.category);}s.options={...options(base),version:s.options.version+1};s.options_initialized=true;result=r;}
-  assert(result!==undefined,'未知账本写操作');Object.defineProperty(s.receipts,key,{value:{fingerprint:signature,result:clone(result)},enumerable:true,writable:true,configurable:true});validateState(s);try{await store.set(clone(s));}catch(error){throw Object.assign(new Error(`账本保存失败：${error?.message||String(error)}`),{code:'STORAGE_ERROR',cause:error});}return clone(result);
+  if(action==='import_apply'){assert(digest(args.payload)===args.fingerprint,'导入内容已变化，请重新预览','CONFLICT');const {rows,opts,report:r}=inspect(s,args.payload,day);assert(r.can_apply,r.conflicts[0]?.reason ?? '导入存在冲突，未写入任何数据',r.conflicts[0]?.code ?? 'CONFLICT');for(const row of rows){const kind=row.resource.slice(7);if(!records(s,kind).some(e=>e.id===row.id))(s[kind] ??= []).push(row);}const base=opts&&!s.options_initialized?opts:Object.fromEntries(Object.entries(s.options).filter(([k])=>k!=='version'));for(const row of rows.filter(r=>r.resource==='ledger_entries')){const list=base[row.type+'_categories'];if(!list.includes(row.category))list.push(row.category);}s.options={...options(base),version:s.options.version+1};s.options_initialized=true;result=r;}
+  assert(result!==undefined,'未知账本写操作');
+  // One guard covers every direct or derived entry/adjustment write. Import
+  // applies the same guard to the merged ledger in inspect(), not to each row.
+  if (before) {
+    const balancesAfter = savingsTotals(s);
+    const conflict = availabilityConflict(before, availabilityTimeline(s, day, balancesAfter.reserved_cents));
+    assert(!conflict, conflict, AVAILABILITY_ERROR);
+    if (action === 'savings_move') result.savings = savingsView(s, day, balancesAfter);
+  }
+  Object.defineProperty(s.receipts,key,{value:{fingerprint:signature,result:clone(result)},enumerable:true,writable:true,configurable:true});validateState(s);try{await store.set(clone(s));}catch(error){throw Object.assign(new Error(`账本保存失败：${error?.message||String(error)}`),{code:'STORAGE_ERROR',cause:error});}return clone(result);
   }
   return {call(action,args={}){let copied;try{copied=clone(args);}catch(error){return Promise.reject(Object.assign(new Error('参数必须为可复制 JSON 数据'),{code:'VALIDATION_ERROR',cause:error}));}const task=queue.then(()=>execute(action,copied)).catch(error=>{if(error?.code)throw error;throw Object.assign(new Error(error?.message||String(error)),{code:'INTERNAL_ERROR',cause:error});});queue=task.catch(()=>{});return task;}};
 }
