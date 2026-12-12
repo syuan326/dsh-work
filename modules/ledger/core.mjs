@@ -342,11 +342,51 @@ export function createLedgerCore({store,now=()=>new Date()}) {
     }
     return { rows, opts, report: { counts, new: added, unchanged, conflicts, monthly: { ...monthly }, can_apply: !conflicts.length, fingerprint: digest(payload) } };
   }
+  // Both calls operate on read()'s private copy. Only a matching confirmation
+  // gets past the common availability guard to the receipt and storage write.
+  function simulateDelete(s, args, day, balances, before) {
+    const { kind, id } = args, row = find(s, kind, id);
+    version(row, args.version);
+    if (kind === 'goals' && balances.byGoal.get(id)) {
+      throw Object.assign(new Error('请先释放目标的全部已分配储蓄，再删除目标'), { code: 'CONFLICT', reason: 'FUNDED_GOAL' });
+    }
+    if (kind === 'entries' && row.settlement_id) {
+      throw Object.assign(new Error('关联账目请通过结算记录撤销'), { code: 'CONFLICT', reason: 'LINKED_ENTRY' });
+    }
+    const unlink = kind === 'debts' || kind === 'reimbursements';
+    const owner = kind === 'settlements' ? find(s, row.owner_kind, row.owner_id) : null;
+    const settlements = unlink ? s.settlements.filter(p => p.owner_kind === kind && p.owner_id === id) : owner ? [row] : [];
+    const ids = new Set(settlements.map(p => p.id));
+    const entries = kind === 'entries' ? [row] : s.entries.filter(e => ids.has(e.settlement_id));
+    const delta = unlink ? 0 : exactCents(entries.map(e => -entryAmount(e)));
+    const current = safeCents(before.get(day) + BigInt(balances.reserved_cents));
+    const impact = {
+      target: row, today: day, settlements_deleted: settlements.length, entries_deleted: unlink ? 0 : entries.length,
+      entries_retained: unlink ? entries.length : 0, owner_title: owner?.title ?? null,
+      balance_before_cents: current, balance_after_cents: exactCents([current, unlink ? 0 : exactCents(entries.filter(e => e.date <= day).map(e => -entryAmount(e)))]),
+      all_dates_delta_cents: delta,
+    };
+    const fingerprint = digest([kind, row, owner, settlements, entries, impact]);
+    if (owner) {
+      s.entries = s.entries.filter(e => !ids.has(e.settlement_id));
+      change(owner, dataOf(owner));
+    } else if (unlink) {
+      for (const entry of entries) {
+        const data = dataOf(entry);
+        delete data.settlement_id;
+        change(entry, data);
+      }
+      s.settlements = s.settlements.filter(p => !ids.has(p.id));
+    }
+    s[kind] = s[kind].filter(r => r.id !== id);
+    return { ...impact, fingerprint };
+  }
   async function execute(action, args) {
     object(args);
     const s = read(), day = today();
     const mutations = ['save_options', 'save', 'delete', 'settle', 'create', 'import_apply', 'save_balance_snapshot', 'apply_balance_adjustment', 'savings_move'];
-    if (!mutations.includes(action)) {
+    const preview = action === 'delete_preview';
+    if (!preview && !mutations.includes(action)) {
     if(action==='options')return {...s.options,today:day,timezone:'Asia/Shanghai'};
     if(action==='query'){const kind=args.kind||'entries';assert(KINDS.includes(kind),'资源不存在');if(args.start)date(args.start);if(args.end)date(args.end);integer(args.offset??0,Number.MAX_SAFE_INTEGER);integer(args.limit??50,200,1);if(args.type)choice(args.type,['income','expense']);const query=String(args.query||'').toLowerCase();const rows=s[kind].filter(r=>(!args.start||r.date>=args.start)&&(!args.end||r.date<=args.end)&&(!args.type||r.type===args.type)&&(!args.category||r.category===args.category)&&(!args.entry_id||r.id===args.entry_id)&&(!query||`${r.description||''} ${r.category||''}`.toLowerCase().includes(query))).sort((a,b)=>String(b.date||b.month||'').localeCompare(String(a.date||a.month||''))||b.created_at.localeCompare(a.created_at)||b.id.localeCompare(a.id));const offset=args.offset??0,limit=args.limit??50;return {items:rows.slice(offset,offset+limit),total:rows.length,offset,next_offset:offset+limit<rows.length?offset+limit:null,income_cents:sum(rows.filter(r=>r.type==='income').map(r=>r.amount_cents)),expense_cents:sum(rows.filter(r=>r.type==='expense').map(r=>r.amount_cents))};}
     if(action==='summary')return report(s,args.start,args.end,day);
@@ -373,7 +413,18 @@ export function createLedgerCore({store,now=()=>new Date()}) {
     if(action==='import_preview')return inspect(s,args.payload,day).report;
     fail('未知账本操作','UNKNOWN_ACTION');
   }
-  const key=text(args.idempotency_key,200,false);assert(/^[A-Za-z0-9_.:-]+$/.test(key),'幂等键格式不正确');const signature=digest([action,args]);const prior=Object.hasOwn(s.receipts,key)?s.receipts[key]:undefined;if(prior){assert(prior.fingerprint===signature,'请求标识已被不同操作使用','CONFLICT');return clone(prior.result);}
+  let key, signature;
+  if (preview) exact(args, ['kind', 'id', 'version']);
+  else {
+    key = text(args.idempotency_key, 200, false);
+    assert(/^[A-Za-z0-9_.:-]+$/.test(key), '幂等键格式不正确');
+    signature = digest([action, args]);
+    if (Object.hasOwn(s.receipts, key)) {
+      const prior = s.receipts[key];
+      assert(prior.fingerprint === signature, '请求标识已被不同操作使用', 'CONFLICT');
+      return clone(prior.result);
+    }
+  }
   const balancesBefore = savingsTotals(s);
   const before = ['save_options', 'save_balance_snapshot', 'import_apply'].includes(action) ? null : availabilityTimeline(s, day, balancesBefore.reserved_cents);
   let result;
@@ -417,7 +468,14 @@ export function createLedgerCore({store,now=()=>new Date()}) {
   }
   if(action==='save_options'){const d={...(args.data||{})};const v=args.version??d.version;delete d.version;version(s.options,v);s.options={...options(d),version:s.options.version+1};s.options_initialized=true;result=s.options;}
   if(action==='save'||action==='create'){const kind=action==='create'?'entries':args.kind;assert(KINDS.includes(kind),'账本资源不存在','NOT_FOUND');assert(kind!=='settlements','请通过结算接口操作');const d=clone(action==='create'?Object.fromEntries(Object.entries(args).filter(([k])=>k!=='idempotency_key')):args.data||{});const v=args.version??d.version;delete d.version;if(action==='create'&&!d.date)d.date=day;const value=validateData(kind,d),old=args.id?find(s,kind,args.id):null;if(old)version(old,v);if(kind==='entries'){assert(!old?.settlement_id,'关联账目请通过原还款或回款记录修改','CONFLICT');if(!old||old.type!==value.type||old.category!==value.category)assert(s.options[value.type+'_categories'].includes(value.category),'请先在账本设置中添加分类');}if(kind==='budgets')assert(!s.budgets.some(r=>r.month===value.month&&r.id!==old?.id),'此月份已有预算','CONFLICT');if(old&&['debts','reimbursements'].includes(kind)){const p=progress(s,old);assert(value.total_cents>=p.paid_cents,'总金额不能小于已结算金额');if(kind==='debts'&&p.paid_cents){assert(value.kind===old.kind&&value.direction===old.direction,'已有结算不能更改类型或方向','CONFLICT');assert(value.periods>=p.paid_periods,'总期数不能少于已还期数');}}if(old){for(const k of INTERNAL)if(Object.hasOwn(old,k))value[k]=old[k];result=change(old,value);}else{result=record(kind,{...value,origin:action==='create'?'ai':'manual'});s[kind].push(result);}}
-  if(action==='delete'){const r=find(s,args.kind,args.id);version(r,args.version);if(args.kind==='goals')assert(!(balancesBefore.byGoal.get(r.id) ?? 0),'请先释放目标的全部已分配储蓄，再删除目标','CONFLICT');assert(!(args.kind==='entries'&&r.settlement_id),'关联账目请通过结算记录撤销','CONFLICT');if(args.kind==='settlements'){s.entries=s.entries.filter(e=>e.settlement_id!==r.id);const owner=find(s,r.owner_kind,r.owner_id);change(owner,dataOf(owner));}if(['debts','reimbursements'].includes(args.kind)){const payments=s.settlements.filter(p=>p.owner_id===r.id);for(const p of payments){for(const e of s.entries.filter(e=>e.settlement_id===p.id)){const d=dataOf(e);delete d.settlement_id;change(e,d);}}s.settlements=s.settlements.filter(p=>p.owner_id!==r.id);}s[args.kind]=s[args.kind].filter(e=>e.id!==r.id);result={deleted:r.id};}
+  if (preview || action === 'delete') {
+    const impact = simulateDelete(s, args, day, balancesBefore, before);
+    if (preview) result = impact;
+    else {
+      assert(impact.fingerprint === args.fingerprint, '删除影响已变化，请刷新后重新预览', 'CONFLICT');
+      result = { deleted: args.id };
+    }
+  }
   if(action==='settle'){const d=clone(args.data||args);const v=args.version??d.version,ov=args.owner_version??d.owner_version;delete d.version;delete d.owner_version;if(!args.data){delete d.id;delete d.idempotency_key;}const value=validateData('settlements',d),old=args.id?find(s,'settlements',args.id):null;if(old){version(old,v);assert(old.owner_kind===value.owner_kind&&old.owner_id===value.owner_id,'不能更换结算所属项目');}const owner=find(s,value.owner_kind,value.owner_id);version(owner,ov);const p=progress(s,owner,old?.id);assert(!p.done,'此项目已经结清或关闭','CONFLICT');assert(value.amount_cents<=p.remaining_cents,'结算金额不能超过剩余金额');if(owner.resource==='ledger_debts'&&owner.kind==='installment')assert(value.amount_cents===(old?old.amount_cents:p.next_amount_cents),'分期金额须等于本期应还金额，最后一期补齐尾差');const payment=old?change(old,value):record('settlements',value);if(!old)s.settlements.push(payment);const linked=s.entries.find(e=>e.settlement_id===payment.id);if(!payment.sync_entry)s.entries=s.entries.filter(e=>e.settlement_id!==payment.id);else {const income=value.owner_kind==='reimbursements'||(owner.kind==='loan'&&owner.direction==='out'),type=income?'income':'expense',choices=s.options[type+'_categories'],preferred=income?'其他收入':'其他',e={type,category:choices.includes(preferred)?preferred:choices.at(-1),description:(income?'收到回款 · ':'偿还款项 · ')+owner.title,amount_cents:payment.amount_cents,date:payment.date,settlement_id:payment.id,origin:'settlement'};if(linked)change(linked,e);else s.entries.push(record('entries',e));}change(owner,dataOf(owner));result={settlement:payment,owner_version:owner.version};}
   if(action==='import_apply'){assert(digest(args.payload)===args.fingerprint,'导入内容已变化，请重新预览','CONFLICT');const {rows,opts,report:r}=inspect(s,args.payload,day);assert(r.can_apply,r.conflicts[0]?.reason ?? '导入存在冲突，未写入任何数据',r.conflicts[0]?.code ?? 'CONFLICT');for(const row of rows){const kind=row.resource.slice(7);if(!records(s,kind).some(e=>e.id===row.id))(s[kind] ??= []).push(row);}const base=opts&&!s.options_initialized?opts:Object.fromEntries(Object.entries(s.options).filter(([k])=>k!=='version'));for(const row of rows.filter(r=>r.resource==='ledger_entries')){const list=base[row.type+'_categories'];if(!list.includes(row.category))list.push(row.category);}s.options={...options(base),version:s.options.version+1};s.options_initialized=true;result=r;}
   assert(result!==undefined,'未知账本写操作');
@@ -429,6 +487,7 @@ export function createLedgerCore({store,now=()=>new Date()}) {
     assert(!conflict, conflict, AVAILABILITY_ERROR);
     if (action === 'savings_move') result.savings = savingsView(s, day, balancesAfter);
   }
+  if (preview) { validateState(s); return result; }
   Object.defineProperty(s.receipts,key,{value:{fingerprint:signature,result:clone(result)},enumerable:true,writable:true,configurable:true});validateState(s);try{await store.set(clone(s));}catch(error){throw Object.assign(new Error(`账本保存失败：${error?.message||String(error)}`),{code:'STORAGE_ERROR',cause:error});}return clone(result);
   }
   return {call(action,args={}){let copied;try{copied=clone(args);}catch(error){return Promise.reject(Object.assign(new Error('参数必须为可复制 JSON 数据'),{code:'VALIDATION_ERROR',cause:error}));}const task=queue.then(()=>execute(action,copied)).catch(error=>{if(error?.code)throw error;throw Object.assign(new Error(error?.message||String(error)),{code:'INTERNAL_ERROR',cause:error});});queue=task.catch(()=>{});return task;}};

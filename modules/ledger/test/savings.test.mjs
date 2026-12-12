@@ -14,7 +14,10 @@ function fixture(initial = createInitialState()) {
   const store = { get: () => state, set: async newState => { if (rejectWrite) throw new Error('disk'); state = newState; } };
   const core = createLedgerCore({ store, now: () => new Date(time) });
   const call = (action, args) => core.call(action, args);
-  const write = (action, args) => call(action, { idempotency_key: `key-${++sequence}`, ...args });
+  const write = async (action, args) => {
+    const confirmation = action === 'delete' ? { fingerprint: (await call('delete_preview', args)).fingerprint } : {};
+    return call(action, { idempotency_key: `key-${++sequence}`, ...args, ...confirmation });
+  };
   return {
     call, write, state: () => state, changeTime: value => { time = value; }, failWrites: value => { rejectWrite = value; },
     entry: (type, cents, date) => write('create', tx(type, cents, date)),

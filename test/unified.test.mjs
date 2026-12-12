@@ -39,7 +39,13 @@ function fixture(config = Config({})) {
 test('one Host entry opens the original domains and the scoped desk domains', async () => {
   const f = fixture(); await apply(f.ctx, Config({}));
   assert.equal(f.domains.length, 11);
-  assert.equal(f.tools.size, 51);
+  assert.equal(f.tools.size, 53);
+  for (const scope of ['work','personal']) {
+    const search = f.tools.get(`desk_${scope}_search`);
+    for (const preset of ['work-mode','personal-mode','standard']) {
+      assert.equal(search.options.when({ agent: { ctx: { preset } } }), preset === `${scope}-mode`);
+    }
+  }
   assert.equal(f.routes.size, 6);
   assert.ok(f.routes.has('/api/workspace-desk'));
   for (const scope of ['work', 'personal']) {
@@ -111,4 +117,46 @@ test('combined Client registers the existing views and mounts the picker with it
   assert.deepEqual([...pending[0].names], ['slots', 'locale', 'remote.agentPresets', 'sessions', 'conversation']);
   pending[0].setup({ ...ctx, conversation: { blocks: {} } });
   assert.equal(registrations.filter(meta => meta.id === 'workspace-mode-picker' && meta.name === 'conversation.input.dock').length, 1);
+});
+
+test('dashboard writes reach scoped HTTP handlers with version checks and preserve follow-up details', async t => {
+  const f = fixture();
+  const peer = {};
+  Object.assign(f.ctx.connection, { browserPeer: peer, admit: () => ({peer}) });
+  await apply(f.ctx, Config({}));
+  t.after(() => f.dispose());
+  const { workspaceDesk:desk, splitPlanner:planner, splitPlans:plans } = f.ctx;
+  const day = (await desk.call('personal','today')).value.today;
+  const saved = await planner.call('personal','save',{kind:'tasks', item:{title:'sample', due_on:day}});
+  assert.ok(saved.ok,JSON.stringify(saved));
+  const plan = await plans.call('personal','save',{request_id:'newplan',item:{title:'sample',frequency:'daily',start_date:day,status:'active'}});
+  assert.ok(plan.ok,JSON.stringify(plan));
+  const waiting = await desk.call('personal','waiting_save',{request_id:'newwait',item:{title:'sample',person:'Tim',note:'keep this',follow_up_on:day}});
+  assert.ok(waiting.ok,JSON.stringify(waiting));
+  const {sections} = (await desk.call('personal','today')).value;
+  const fetch = async (url, options) => {
+    const route = [...f.routes.values()].find(route => url.startsWith(route.path + '/'));
+    assert.ok(route, url);
+    const req = { url, method:options.method, headers:Object.fromEntries(Object.entries(options.headers).map(([k,v])=>[k.toLowerCase(),v])),
+      async *[Symbol.asyncIterator]() { yield Buffer.from(options.body); } };
+    let status, data;
+    await route.handler(req,{writeHead(code){status=code;},end(body){data=JSON.parse(body);}});
+    return {status,ok:status===200,json:async()=>data};
+  };
+  const source=fs.readFileSync(new URL('../modules/desk/client.js',import.meta.url),'utf8');
+  const write=vm.runInNewContext(source.slice(source.indexOf('async function api('),source.indexOf('function useOperation(')) +
+    source.slice(source.indexOf('async function writeToday('),source.indexOf('function Today(')) + '\nwriteToday',{fetch,crypto});
+  for(const key of ['tasks','plans','waiting']) {
+    const row=sections[key].items[0];
+    assert.ok(row?.version, key);
+    const result=await write('personal',key,row,day,'done');
+    assert.ok(result.saved,JSON.stringify(result));
+    assert.ok(!(await write('personal',key,row,day,'done')).saved,'stale version must not overwrite');
+  }
+  const refreshed=(await desk.call('personal','today')).value.sections;
+  assert.equal(refreshed.tasks.count,0); assert.equal(refreshed.plans.completed,1); assert.equal(refreshed.waiting.count,0);
+  const resolved=(await desk.call('personal','waiting_list',{view:'all'})).value.items[0];
+  assert.equal(resolved.note,'keep this'); assert.equal(resolved.person,'Tim');
+  const matches=(await desk.call('work','search',{query:'sample'})).value.sections;
+  assert.ok(Object.values(matches).every(section=>section.count===0));
 });

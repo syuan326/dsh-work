@@ -99,6 +99,7 @@ test('only confirmed selected items are written; retry and new key cannot duplic
   const tasks=(await f.planner.call('work','list',{kind:'tasks'})).value.items;
   assert.equal(tasks.length,1);
   assert.equal(tasks[0].due_at,null);
+  assert.equal(tasks[0].due_on,'2026-12-08');
   assert.match(tasks[0].description,/原文日期：2026-12-08/);
   assert.equal((await call(desk,'work','waiting_list',{view:'due'})).items[0].person,'小吴');
   assert.deepEqual((await call(desk,'personal','waiting_list')).items,[]);

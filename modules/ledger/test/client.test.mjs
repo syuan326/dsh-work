@@ -113,3 +113,29 @@ test('savings controls use the Host limits, not period totals or the goal target
   assert.equal(savingsLimit(null, 'release', goal), 0);
   assert.equal(savingsLimit(savings, 'release', null), 0);
 });
+
+
+const deleteAndEntry = client.slice(client.indexOf('    function deleteErrorKey('), client.indexOf('    async function call('));
+const { deleteErrorKey, consumeQueuedEntry } = runInNewContext(`${deleteAndEntry}\n({ deleteErrorKey, consumeQueuedEntry })`);
+
+test('business conflicts show specific corrective actions rather than a stale record message', () => {
+  assert.equal(deleteErrorKey({ code: 'CONFLICT', reason: 'FUNDED_GOAL' }), 'fundedGoalDelete');
+  assert.equal(deleteErrorKey({ code: 'CONFLICT', reason: 'LINKED_ENTRY' }), 'linkedEntry');
+  assert.equal(deleteErrorKey({ code: 'CONFLICT' }), 'deleteStale');
+  assert.equal(deleteErrorKey({ code: 'INSUFFICIENT_AVAILABLE' }), 'deleteBlocked');
+});
+
+test('quick entry survives an open editor, pending discard and a failed open, then opens exactly once', () => {
+  let queued = true;
+  const opened = [];
+  const consume = (blocked, open = kind => opened.push(kind)) => consumeQueuedEntry({ queued, ready: true, ...blocked }, open, () => { queued = false; });
+  for (const name of ['editor', 'savingsEditor', 'confirmDelete', 'entryPreview', 'discard']) consume({ [name]: {} });
+  consume({ ready: false });
+  consume({}, () => false);
+  assert.equal(queued, true);
+  assert.deepEqual(opened, []);
+  consume({});
+  consume({});
+  assert.deepEqual(opened, ['entries']);
+  assert.equal(queued, false);
+});

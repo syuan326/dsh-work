@@ -1,5 +1,5 @@
 export const UI_ACTIONS = new Set([
-  'options', 'query', 'summary', 'planning', 'export', 'import_preview', 'import_apply', 'save_options', 'save', 'delete', 'settle', 'create',
+  'options', 'query', 'summary', 'planning', 'export', 'import_preview', 'import_apply', 'save_options', 'save', 'delete_preview', 'delete', 'settle', 'create',
   'reconcile', 'save_balance_snapshot', 'apply_balance_adjustment', 'savings_move',
 ]);
 const MAX_BODY = 22 * 1024 * 1024;
@@ -26,7 +26,8 @@ export function createUiHandler({ connection, call }) {
       reply(200, { ok: true, value });
     } catch (error) {
       const code = String(error.code ?? 'INVALID_REQUEST');
-      reply(code === 'CONFLICT' || code === 'INSUFFICIENT_AVAILABLE' ? 409 : 400, { ok: false, error: { code, message: String(error.message ?? '账本操作失败') } });
+      const reason = ['FUNDED_GOAL', 'LINKED_ENTRY'].includes(error.reason) ? error.reason : undefined;
+      reply(code === 'CONFLICT' || code === 'INSUFFICIENT_AVAILABLE' ? 409 : 400, { ok: false, error: { code, reason, message: String(error.message ?? '账本操作失败') } });
     }
   };
 }

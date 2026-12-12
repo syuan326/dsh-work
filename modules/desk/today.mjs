@@ -29,11 +29,17 @@ function rows(items) {
 }
 const identity = ({ id, title }) => ({ id, title });
 
-export async function collectToday({ scope, state, context, clock, timezone, planner, plans }) {
+export async function collectToday({ scope, state, context, clock, timezone, planner, plans, days = 7 }) {
   const { today } = context;
   const { from, to } = dayBounds(clock, today);
   const collect = async (section, load) => {
-    try { return [section, rows(await load())]; }
+    try {
+      const items = await load();
+      const result = rows(items);
+      if (section === 'tasks') result.overdue = items.filter(task => task.overdue).length;
+      if (section === 'plans') result.completed = items.filter(plan => plan.checkin === 'done').length;
+      return [section, result];
+    }
     catch { return [section, { unavailable: true }]; }
   };
   const value = async (service, action, args) => {
@@ -50,19 +56,30 @@ export async function collectToday({ scope, state, context, clock, timezone, pla
       }
       return { ...identity(event), occurrence_start: event.occurrence_start, occurrence_end: event.occurrence_end, all_day: !!event.all_day, calendar_date };
     })),
-    collect('tasks', async () => (await value(planner, 'list', { kind: 'tasks', status: 'open' })).items
-      .filter(task => task.due_at && Date.parse(task.due_at) < Date.parse(to))
-      .sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at))
-      .map(task => ({ ...identity(task), due_at: task.due_at, overdue: Date.parse(task.due_at) < Date.parse(from) }))),
+    collect('tasks', async () => {
+      const priority = { high: 0, normal: 1, low: 2 };
+      const tasks = (await value(planner, 'list', { kind: 'tasks', status: 'open' })).items;
+      // Resolve local days once, not in every comparator call on a large backlog.
+      return tasks.filter(task => task.due_on ? task.due_on <= today : task.due_at && Date.parse(task.due_at) < Date.parse(to))
+        .map(task => {
+          const instant = task.due_at ? Date.parse(task.due_at) : Number.MAX_SAFE_INTEGER;
+          const date = task.due_on || dateInZone(clock, instant);
+          return { task, date, instant, overdue: date < today, rank: priority[task.priority] ?? 1 };
+        })
+        .sort((a, b) => Number(a.overdue) - Number(b.overdue) || a.rank - b.rank || a.date.localeCompare(b.date) || a.instant - b.instant)
+        .map(({ task, overdue }) => ({ ...identity(task), version: task.version, priority: task.priority ?? 'normal',
+          due_on: task.due_on ?? null, due_at: task.due_at ?? null, overdue }));
+    }),
     collect('plans', async () => {
       const snapshot = await value(plans, 'summary', {});
       const scheduled = new Set(snapshot.today === today ? snapshot.today_scheduled : []);
       return snapshot.plans.filter(plan => plan.status === 'active' && scheduled.has(plan.id))
-        .map(plan => ({ ...identity(plan), checkin: snapshot.today_checkins[plan.id] ?? null }));
+        .map(plan => ({ ...identity(plan), version: plan.version, checkin: snapshot.today_checkins[plan.id] ?? null }))
+        .sort((a, b) => Number(!!a.checkin) - Number(!!b.checkin));
     }),
     collect('waiting', async () => applyTracking('waiting_list', { view: 'due' }, state, context).items
-      .map(row => ({ ...identity(row), follow_up_on: row.follow_up_on, overdue: row.follow_up_on < today }))),
-    collect('subscriptions', async () => applyTracking('renewal_list', { view: 'upcoming', days: 0 }, state, context).items
+      .map(row => ({ ...identity(row), version: row.version, follow_up_on: row.follow_up_on, overdue: row.follow_up_on < today }))),
+    collect('subscriptions', async () => applyTracking('renewal_list', { view: 'upcoming', days }, state, context).items
       .map(row => ({ ...identity(row), deadline: row.deadline, overdue: row.deadline < today }))),
   ]);
   return { today, timezone, sections: Object.fromEntries(sections) };

@@ -5,7 +5,7 @@ import { sameModel } from './meeting-models.mjs';
 import { collectToday } from './today.mjs';
 
 export const SCOPES = ['personal', 'work'];
-export const ACTIONS = [...trackingActions, 'today', 'meeting_models', 'meeting_list', 'meeting_get', 'meeting_preview', 'meeting_apply'];
+export const ACTIONS = [...trackingActions, 'today', 'search', 'meeting_models', 'meeting_list', 'meeting_get', 'meeting_preview', 'meeting_apply'];
 export const WRITES = new Set(['waiting_save', 'renewal_save', 'meeting_apply']);
 const MAX_RECEIPTS = 1500, MAX_MEETINGS = 250, MAX_STATE_BYTES = 12 * 1024 * 1024;
 const ERRORS = new Set(['VALIDATION','NOT_FOUND','VERSION_CONFLICT','CAPACITY','CLOSING','CONSENT_REQUIRED','MODEL_RESULT','MODEL_FAILED','MODEL_CHANGED','MODEL_UNAVAILABLE','MODEL_CATALOG_FAILED','BUSY','IDEMPOTENCY_CONFLICT','SELECTION_LOCKED','APPLY_INCOMPLETE']);
@@ -17,7 +17,7 @@ const requestId = value => {
 const publicMeeting = ({ id, title, items, created_at, locked_ids, applied, rejected, analysis_model }) => ({ id, title, items, created_at, locked_ids, applied: !!locked_ids && applied.length === locked_ids.length, results: applied, rejected, analysis_model: analysis_model ?? null });
 const emptyState = () => ({ waiting: [], renewals: [], meetings: [], receipts: [] });
 
-export function createDesk({ stores, extract, models, addTask, saveNote, planner, plans, timezone = 'Asia/Shanghai', now = () => new Date(), id = randomUUID }) {
+export function createDesk({ stores, extract, models, addTask, saveNote, planner, plans, notes, timezone = 'Asia/Shanghai', now = () => new Date(), id = randomUUID }) {
   const clock = new Intl.DateTimeFormat('en-CA', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit' });
   const queues = new Map(), previews = new Map(), calls = new Set(), stop = new AbortController();
   let closing = false;
@@ -111,7 +111,7 @@ export function createDesk({ stores, extract, models, addTask, saveNote, planner
         const note = [`来自纪要：${meeting.title}`, item.person && `相关人：${item.person}`, item.due_on && `原文日期：${item.due_on}`, `原文：${item.evidence}`].filter(Boolean).join('\n');
         if (item.kind === 'task') {
           const key = `meeting-${digest(`${meeting.id}/${item.id}`)}`;
-          const result = await addTask(scope, key, { title: item.title, description: note, tags: ['meeting-minutes'], project: meeting.title });
+          const result = await addTask(scope, key, { title: item.title, description: note, tags: ['meeting-minutes'], project: meeting.title, ...(item.due_on ? { due_on: item.due_on } : {}) });
           meeting.applied.push(saved(item, result.item.id));
         } else {
           const result = applyTracking('waiting_save', { item: { title: item.title, person: item.person, follow_up_on: item.due_on, note } }, state, context);
@@ -123,6 +123,34 @@ export function createDesk({ stores, extract, models, addTask, saveNote, planner
       fail('APPLY_INCOMPLETE', error?.code === 'APPLY_INCOMPLETE' ? error.message : '部分所选项目可能已保存。请原样重试已确认的选择，不会重复创建已记录项。');
     }
     return { applied: meeting.applied };
+  }
+  async function search(scope, state, args) {
+    fields(args, ['query']);
+    const query = text(args.query, 120, '搜索关键词').toLowerCase();
+    const matches = row => [row.title, row.description, row.project, row.note, row.person, row.content, ...(row.tags || [])]
+      .some(value => typeof value === 'string' && value.toLowerCase().includes(query));
+    const read = async (service, action, params) => {
+      const result = await service.call(scope, action, params);
+      if (!result.ok) throw new Error();
+      return result.value;
+    };
+    const section = async (name, load) => {
+      try {
+        const found = await load();
+        const items = found.slice(0, 10).map(({id, title}) => ({id, title}));
+        return [name, { count: found.length, items }];
+      } catch { return [name, { unavailable: true }]; }
+    };
+    // Project titles only. Never query another partition, mailbox or financial data.
+    const sections = await Promise.all([
+      ...['tasks', 'events'].map(kind => section(kind, async () =>
+        (await read(planner, 'list', { kind })).items.filter(matches))),
+      section('notes', async () => (await read(notes, 'list', { query, archived: 'all' })).notes),
+      section('plans', async () => (await read(plans, 'summary', {})).plans.filter(matches)),
+      section('waiting', () => state.waiting.filter(matches)),
+      section('subscriptions', () => state.renewals.filter(matches)),
+    ]);
+    return { sections: Object.fromEntries(sections) };
   }
   async function run(scope, action, args) {
     const state = await stateOf(scope);
@@ -140,7 +168,13 @@ export function createDesk({ stores, extract, models, addTask, saveNote, planner
       return publicMeeting(meeting);
     }
     const context = time();
-    if (action === 'today') { fields(args, []); return collectToday({ scope, state, context, clock, timezone, planner, plans }); }
+    if (action === 'search') return search(scope, state, args);
+    if (action === 'today') {
+      fields(args, ['days']);
+      const days = args.days === undefined ? 7 : args.days;
+      if (![0, 1, 3, 7, 30].includes(days)) fail('VALIDATION', '订阅窗口限 0、1、3、7 或 30 天。');
+      return collectToday({ scope, state, context, clock, timezone, planner, plans, days });
+    }
     if (action === 'meeting_apply') return applyMeeting(scope,state,args,context);
     if (!WRITES.has(action)) return applyTracking(action,args,state,context);
     const { request_id, ...input } = args;

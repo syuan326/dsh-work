@@ -7,17 +7,15 @@ window.__ModuleLoader__.load({
     const dictionaries = {
       zh: {
         'work-desk': '工作办公台', 'personal-desk': '个人办公台',
-        intro: '整理纪要、跟进等待项。数据只记入当前分区。',
         renewalMoved: '续期台账已移至侧栏「账本」→「订阅」。', subscriptionScope: '订阅分区', personal: '个人订阅', work: '工作订阅',
-        subscriptionHelp: '个人与工作订阅分开保存，不计入账本收支、预算或账本备份。',
-        footer: '没有后台推送，不自动续费或取消，也不接入外部系统。',
+        subscriptionHelp: '个人与工作订阅分开保存。订阅仅供跟踪，不会发送通知、自动续费或取消，也不计入账本收支、预算或账本导出的备份。',
         areas: '事务台功能', meeting: '纪要拆解', waiting: '等别人', renewal: '续期台账',
         title: '标题', person: '负责人／联系人', note: '备注', status: '状态', save: '保存', edit: '编辑', cancel: '取消',
         refresh: '刷新', retry: '用同一请求重试', loading: '加载中…', saving: '处理中…', failed: '请求失败。',
         saved: '已保存。', unknown: '无法确认是否已经写入。请重试同一请求，避免重复记录。',
         storageBlocked: '此标签页无法恢复待确认请求。请留在本页重试。',
         versionConflict: '记录已变更。你的输入还在；复制需要的内容后，取消编辑并重新打开最新记录。',
-        addWaiting: '新增等待项', editWaiting: '编辑等待项', waitingHelp: '记录正在等谁回复或交付；到跟进日再看，不必把它混进执行待办。',
+        addWaiting: '新增等待项', editWaiting: '编辑等待项', waitingHelp: '跟进日期仅供查看，不会发送通知。',
         waitingFilter: '筛选等待项', due: '该跟进', open: '等待中', done: '已结束', all: '全部', follow_up_on: '跟进日期', emptyWaiting: '这里没有符合筛选的等待项。',
         addRenewal: '新增续期记录', editRenewal: '编辑续期记录', renewalHelp: '同时记到期日和最晚取消日。临近日期按仍需处理的期限查看。',
         renewalFilter: '筛选续期记录', upcoming: '即将到期', active: '跟踪中', inactive: '已停用', expires_on: '到期日',
@@ -31,7 +29,7 @@ window.__ModuleLoader__.load({
          modelUnknown: '旧预览未记录模型', previewReused: '已打开已有预览，本次未调用模型。', previewDiscarded: '拆解期间已有预览被确认，已保留该版本，未覆盖。',
         preview: '生成拆解预览', recent: '最近的拆解草稿', noRecent: '尚无拆解草稿。', reopen: '打开预览',
         previewReady: '预览已生成，请核对项目和原文依据。', previewHeading: '核对拆解预览', noItems: '这份纪要没有提取出条目。',
-        evidence: '原文依据', due_on: '提及日期', noDueTime: '仅有日期的行动项会把日期写入待办说明，不会自动设置截止时间。',
+        evidence: '原文依据', due_on: '提及日期', noDueTime: '有明确截止日期的行动项会按日期加入待办，不设置具体时刻。',
         decision: '决议', task: '待办', risk: '风险', question: '待确认', waitingItem: '等待项',
         selected: '已选条数', confirmWrite: '确认写入所选项目', applied: '该草稿已处理，不会重复写入。',
         lockedSelection: '这份草稿已有确认过的选择。可以继续未完成的写入，但不能更改所选条目。',
@@ -39,7 +37,11 @@ window.__ModuleLoader__.load({
         results: '写入结果', item: '条目', linked: '记录编号', papertrail: '这里也包括 Agent 在当前分区生成的预览。',
         writeDestinations: '决议、风险和待确认项归档到笔记；行动项进入待办；等待项进入「等别人」。',
         noteDestination: '笔记', taskDestination: '待办', waitingDestination: '等别人',
-        todayIntro: '只汇总当前分区：日程、到期任务、计划打卡、等候和订阅。', events: '今日日程', tasks: '逾期与今日待办', plans: '今日打卡', subscriptions: '到期待处理订阅',
+        timezone: '时区', events: '今日日程', tasks: '今日待办', plans: '今日打卡', subscriptions: '订阅', search: '搜索', searchLabel: '搜索本分区待办、日程、笔记、计划、等别人和订阅', searchHint: '每类最多显示 10 条，含归档笔记，不含邮件和账目。', noResults: '没有匹配结果。',
+        planLabel: '计划', windowLabel: '订阅提前展示天数', windowHelp: '含逾期，0 表示只看今天及以前。', preferenceError: '偏好仅本次有效。',
+        quickAdd: '快速新增', addEvent: '日程', addEntry: '记账', completeNow: '完成', resolved: '已回复', recordChanged: '记录已变更，请核对最新状态。', dayChanged: '日期已变化，已请求刷新，请核对后再打卡。', markToday: '打卡', skipToday: '跳过',
+        urgent: '高优先级', updatedAt: '更新于', actionSaved: '已更新', verifyWrite: '未能确认操作结果，请刷新核对。',
+        overdueTasks: '历史逾期', seeAll: '查看全部', moreRows: '未显示', noAlerts: '仅在此展示，不发送通知。',
         allDay: '全天', overdue: '已逾期', checkDone: '已打卡', checkSkipped: '已跳过', checkPending: '待打卡',
         openRecord: '打开记录', openDay: '打开当天日程', openSection: '打开列表', openSubscription: '打开本分区订阅', noTodayRows: '暂无事项。', sectionUnavailable: '暂时无法加载此部分。',
         resultCount: '已写入条目', showingFirst: '此处只显示前几条，打开列表查看全部：',
@@ -48,17 +50,15 @@ window.__ModuleLoader__.load({
       },
       en: {
         'work-desk': 'Work desk', 'personal-desk': 'Personal desk',
-        intro: 'Review meeting notes and track replies. Records stay in this space.',
         renewalMoved: 'Renewals have moved to Ledger → Subscriptions in the sidebar.', subscriptionScope: 'Subscription space', personal: 'Personal subscriptions', work: 'Work subscriptions',
-        subscriptionHelp: 'Personal and work subscriptions are stored separately and are not included in ledger totals, budgets, or backups.',
-        footer: 'No background push, automatic renewals, cancellations or external system integrations.',
+        subscriptionHelp: 'Personal and work subscriptions are separate. Tracking only: no notifications, renewals, or cancellations. Subscriptions are not included in ledger totals, budgets, or ledger backup exports.',
         areas: 'Desk sections', meeting: 'Meeting breakdown', waiting: 'Waiting on others', renewal: 'Renewals',
         title: 'Title', person: 'Owner or contact', note: 'Note', status: 'Status', save: 'Save', edit: 'Edit', cancel: 'Cancel',
         refresh: 'Refresh', retry: 'Retry the same request', loading: 'Loading…', saving: 'Working…', failed: 'Request failed.',
         saved: 'Saved.', unknown: 'The write result is unconfirmed. Retry the same request to avoid duplicate records.',
         storageBlocked: 'This tab cannot recover the pending request after a reload. Stay on this page to retry.',
         versionConflict: 'The record changed. Your input is still here. Copy what you need, cancel the edit and reopen the latest record.',
-        addWaiting: 'New waiting item', editWaiting: 'Edit waiting item', waitingHelp: 'Track who owes a reply or deliverable without mixing those items into your own task list.',
+        addWaiting: 'New waiting item', editWaiting: 'Edit waiting item', waitingHelp: 'Follow-up dates are for reference only; no notifications are sent.',
         waitingFilter: 'Filter waiting items', due: 'Due to follow up', open: 'Waiting', done: 'Closed', all: 'All', follow_up_on: 'Follow-up date', emptyWaiting: 'No waiting items match this filter.',
         addRenewal: 'New renewal', editRenewal: 'Edit renewal', renewalHelp: 'Track both expiry and the last day to cancel. Review records by the date that needs action.',
         renewalFilter: 'Filter renewals', upcoming: 'Upcoming', active: 'Tracking', inactive: 'Inactive', expires_on: 'Expiry date',
@@ -72,7 +72,7 @@ window.__ModuleLoader__.load({
          modelUnknown: 'Model not recorded for this older preview', previewReused: 'Opened an existing preview without calling a model.', previewDiscarded: 'The earlier preview was confirmed during analysis and was not replaced.',
         preview: 'Generate preview', recent: 'Recent meeting drafts', noRecent: 'No meeting drafts yet.', reopen: 'Open preview',
         previewReady: 'Preview ready. Review each item and its evidence.', previewHeading: 'Review extracted items', noItems: 'No items were extracted from these notes.',
-        evidence: 'Source evidence', due_on: 'Date mentioned', noDueTime: 'A date-only action is saved in the task description, not as a timed deadline.',
+        evidence: 'Source evidence', due_on: 'Date mentioned', noDueTime: 'Explicit deadlines are saved as dates without a time.',
         decision: 'Decision', task: 'Task', risk: 'Risk', question: 'Open question', waitingItem: 'Waiting item',
         selected: 'Selected', confirmWrite: 'Confirm and write selected items', applied: 'This draft was already processed and will not be written again.',
         lockedSelection: 'This draft already has a confirmed selection. You can finish writing those items, but you cannot change the selection.',
@@ -80,7 +80,11 @@ window.__ModuleLoader__.load({
         results: 'Write results', item: 'Item', linked: 'Record ID', papertrail: 'This also lists previews generated by the agent in this space.',
          writeDestinations: 'Decisions, risks and questions go to Notes; actions go to Tasks; waiting items go to Waiting on others.',
          noteDestination: 'Notes', taskDestination: 'Tasks', waitingDestination: 'Waiting on others',
-         todayIntro: 'Calendar, due tasks, check-ins, follow-ups and subscriptions in this space only.', events: 'Today’s calendar', tasks: 'Overdue and due today', plans: 'Today’s check-ins', subscriptions: 'Subscription deadlines',
+         timezone: 'Time zone', events: 'Today’s calendar', tasks: 'Due today', plans: 'Today’s check-ins', subscriptions: 'Subscriptions', search: 'Search', searchLabel: 'Search tasks, events, notes, plans, follow-ups and subscriptions in this space', searchHint: 'Up to 10 per group, including archived notes. No mail or transactions.', noResults: 'No matches.',
+         planLabel: 'Plans', windowLabel: 'Look ahead (days)', windowHelp: 'Includes overdue. Choose 0 for due today or earlier.', preferenceError: 'Preference saved for this view only.',
+         quickAdd: 'Quick add', addEvent: 'Event', addEntry: 'Transaction', completeNow: 'Complete', resolved: 'Replied', recordChanged: 'Record changed. Review its latest status.', dayChanged: 'The date changed. Check the refreshed day before checking in.', markToday: 'Check in', skipToday: 'Skip',
+         urgent: 'High priority', updatedAt: 'Updated', actionSaved: 'Updated', verifyWrite: 'Could not confirm the change. Refresh to check.',
+         overdueTasks: 'Past due', seeAll: 'View all', moreRows: 'Not shown', noAlerts: 'Shown here only; no notifications.',
          allDay: 'All day', overdue: 'Overdue', checkDone: 'Checked in', checkSkipped: 'Skipped', checkPending: 'Not checked in',
          openRecord: 'Open record', openDay: 'Open calendar day', openSection: 'Open list', openSubscription: 'Open subscriptions for this space', noTodayRows: 'Nothing here right now.', sectionUnavailable: 'This section could not be loaded.',
          resultCount: 'Items written', showingFirst: 'Only the first items are shown here. Open the list for all items:',
@@ -105,6 +109,7 @@ window.__ModuleLoader__.load({
 .wd-recent{overflow-wrap:anywhere}.wd-recent summary{cursor:pointer;font-weight:600}.wd-inline{border:0;margin:0;padding:0;min-width:0}
 .wd-list{display:grid;gap:8px;list-style:none;padding:0;margin:0}.wd-list>li{border:1px solid var(--dwp-line);border-radius:10px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}.wd-list>li:has(input:checked){border-color:var(--dwp-accent);background:color-mix(in srgb,var(--dwp-accent) 5%,var(--dwp-surface))}
 .wd-evidence{border-inline-start:2px solid var(--dwp-line);margin:6px 0 0 24px;padding-inline-start:9px;white-space:pre-wrap;color:var(--dwp-muted)}.wd-readtext{white-space:pre-wrap}.wd-chip{border:1px solid var(--dwp-line);border-radius:999px;padding:1px 8px;color:var(--dwp-muted);font-size:12px}.wd-row-text{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.wd-meta{color:var(--dwp-muted);font-size:12px}.wd-error{border-inline-start:3px solid var(--dsw-alias-state-error-primary);padding-inline-start:9px}.wd-note{border-inline-start:3px solid var(--dwp-accent);padding-inline-start:9px}
+.wd-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:8px}.wd-summary button{display:grid;gap:4px;text-align:start;padding:10px;background:color-mix(in srgb,var(--dwp-accent) 4%,var(--dwp-surface))}.wd-summary strong{font-variant-numeric:tabular-nums;font-size:20px}.wd-urgent{font-size:12px;color:var(--dwp-accent);margin-inline-end:8px}.wd-past summary{cursor:pointer;padding-block:6px}.wd-past[open] summary{margin-block-end:6px}
 .wd-itemActions button{min-width:4em}.wd-count{font-variant-numeric:tabular-nums}.wd-topnav{justify-self:start}
 @container wd-pane (max-width:500px){.wd-grid{grid-template-columns:minmax(0,1fr)}.wd-card{padding:12px}.wd-evidence{margin-inline-start:0}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}}
 @media(max-width:500px){.wd-page{padding-inline:12px}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}}
@@ -161,10 +166,11 @@ window.__ModuleLoader__.load({
       useEffect(() => {
         if (!active) return;
         const controller = new AbortController();
-        setState({ loading: true });
+        const previous = state => action === 'today' && state.scope === scope ? state : {};
+        setState(old => ({ ...previous(old), loading: true, error: null }));
         api(scope, action, JSON.parse(fingerprint), controller.signal).then(
-          value => { if (!controller.signal.aborted) setState({ value, fingerprint, revision }); },
-          error => { if (!controller.signal.aborted) setState({ error }); },
+          value => { if (!controller.signal.aborted) setState({ value, fingerprint, revision, scope, updated: Date.now() }); },
+          error => { if (!controller.signal.aborted) setState(old => ({ ...previous(old), loading: false, error })); },
         );
         return () => controller.abort();
       }, [scope, action, active, fingerprint, revision]);
@@ -211,6 +217,12 @@ window.__ModuleLoader__.load({
       const start = record => {
         setForm({ record, fields: recordFields(blank, record) }); setNotice(''); setError('');
       };
+      useEffect(() => {
+        if (active && target?.create && !form && !locked && focusedTarget.current !== target) {
+          focusedTarget.current = target;
+          start(null);
+        }
+      }, [active, target, !!form, locked]);
       useEffect(() => { if (active && form) formTitle.current?.focus(); }, [active, !!form]);
       const setField = (key, value) => setForm(old => ({ ...old, fields: { ...old.fields, [key]: value } }));
       const save = async args => {
@@ -415,35 +427,158 @@ window.__ModuleLoader__.load({
     }
     function todayDestination(scope, section, date, id) {
       if (section === 'events') return [scope + '-calendar', { date, id }];
-      if (section === 'tasks') return [scope + '-tasks', { id }];
+      if (section === 'tasks') return [scope + '-tasks', id ? { id } : { group: 'dueToday' }];
       if (section === 'plans') return [scope + '-plans', { id }];
       if (section === 'waiting') return [scope + '-desk', { area: 'waiting', id }];
       return ['personal-ledger', { area: 'subscriptions', scope, id }];
     }
+    function SpaceSearch({ scope, t, go, active }) {
+      const [term, setTerm] = useState(''), [query, setQuery] = useState(''), [revision, retry] = useState(0);
+      const list = useList(scope, 'search', active && !!query, { query }, revision);
+      const result = query && list.scope === scope && list.fingerprint === JSON.stringify({ query }) ? list.value : null;
+      const labels = { tasks: 'taskDestination', events: 'addEvent', notes: 'noteDestination', plans: 'planLabel', waiting: 'waitingDestination', subscriptions: 'subscriptions' };
+      const open = (section, id) => {
+        if (section === 'notes') go(scope + '-notes', { id });
+        else if (section === 'events') go(scope + '-calendar', { id, record: true });
+        else go(...todayDestination(scope, section, null, id));
+      };
+      return h('div', { className: 'wd-stack' },
+        h('form', { className: 'wd-row', role: 'search', onSubmit: e => { e.preventDefault(); setQuery(term.trim()); retry(n => n + 1); } },
+          h('div', { className: 'wd-row-text' }, h('input', { type: 'search', maxLength: 120, value: term, placeholder: t('searchLabel'), 'aria-label': t('searchLabel'),
+            onChange: e => { setTerm(e.target.value); setQuery(''); } })),
+          h(Button, { type: 'submit', disabled: !term.trim() }, t('search'))),
+        query && h('p', { className: 'wd-meta' }, t('searchHint')),
+        query && list.loading && h('p', { role: 'status' }, t('loading')),
+        query && list.error && h(Alert, null, list.error.message || t('failed')),
+        result && Object.values(result.sections).every(data => data.count === 0) && h('p', { role: 'status' }, t('noResults')),
+        result && Object.entries(result.sections).map(([section, data]) => data.count === 0 ? null :
+          h('div', { key: section, className: 'wd-stack' }, h('h3', null, t(labels[section]) + (data.unavailable ? '' : ` (${data.count})`)),
+            data.unavailable ? h(Alert, null, t('sectionUnavailable')) : h('div', { className: 'wd-row' },
+              data.items.map(row => h(Button, { key: row.id, onClick: () => open(section, row.id) }, row.title))))));
+    }
+    async function writeToday(scope, section, row, day, status, signal) {
+      if (section === 'waiting') {
+        const { items } = await api(scope, 'waiting_list', { view:'open' }, signal);
+        const current = items.find(item => item.id === row.id && item.version === row.version);
+        if (!current) return { code:'VERSION_CONFLICT' };
+        const { id, title, person, note, follow_up_on, version } = current;
+        await api(scope, 'waiting_save', { item:{ id, title, person, note, follow_up_on, status:'done' }, version, request_id:crypto.randomUUID() }, signal);
+        return { saved:true };
+      }
+      const task = section === 'tasks';
+      const target = task ? 'planner' : 'plans';
+      const args = { id: row.id, version: row.version, status,
+        ...(task ? { kind: 'tasks' } : { date: day, today_only: true, note: '', request_id: crypto.randomUUID() }) };
+      const response = await fetch(`/api/split-${target}/${scope}/${task ? 'status' : 'checkin'}`, {
+        method: 'POST', credentials: 'same-origin', signal,
+        headers: { 'Content-Type': 'application/json', [task ? 'X-DSH-Planner-UI' : 'X-DSH-Plans-UI']: '1' }, body: JSON.stringify(args),
+      });
+      const result = await response.json();
+      if (!response.ok || !result?.ok) return { code: result?.error?.code, error: result?.error?.message || '' };
+      return { saved: true };
+    }
     function Today({ t, locale, scope, active, go }) {
-      const [revision, reload] = useState(0);
-      const list = useList(scope, 'today', active, {}, revision);
-      const snapshot = list.value;
-      const timestamp = (value) => new Intl.DateTimeFormat(locale, { timeZone: snapshot.timezone, dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
+      const [revision, reload] = useState(0), [feedback, setFeedback] = useState(null), [busy, setBusy] = useState(false);
+      const operation = useRef(null);
+      const preference = 'workspace:subscriptionDays:' + scope;
+      const [days, setDays] = useState(() => {
+        try { const n = Number(localStorage.getItem(preference) ?? 7); return [0, 1, 3, 7, 30].includes(n) ? n : 7; }
+        catch { return 7; }
+      });
+      const [temporary, setTemporary] = useState(false);
+      const list = useList(scope, 'today', active, { days }, revision);
+      const snapshot = list.scope === scope ? list.value : null;
+      const refresh = useCallback(() => reload(n => n + 1), []);
+      useEffect(() => () => operation.current?.abort(), []);
+      useEffect(() => {
+        if (!active) return;
+        const update = () => { if (!document.hidden && !operation.current) refresh(); };
+        const timer = setInterval(update, 60_000);
+        window.addEventListener('focus', update);
+        document.addEventListener('visibilitychange', update);
+        return () => {
+          clearInterval(timer);
+          window.removeEventListener('focus', update);
+          document.removeEventListener('visibilitychange', update);
+        };
+      }, [active, refresh]);
+      const act = async (section, row, status) => {
+        if (operation.current || list.loading || list.error) return;
+        const controller = new AbortController();
+        operation.current = controller; setBusy(true); setFeedback(null);
+        try {
+          const result = await writeToday(scope, section, row, snapshot.today, status, controller.signal);
+          const message = result.code === 'DAY_CHANGED' ? t('dayChanged') : result.code === 'VERSION_CONFLICT' ? t('recordChanged') : result.error;
+          if (!controller.signal.aborted) setFeedback({ ok: result.saved, text: result.saved ? `${t('actionSaved')} · ${row.title}` : message || t('verifyWrite') });
+        } catch (error) {
+          if (!controller.signal.aborted) setFeedback({ text: error.code === 'VERSION_CONFLICT' ? t('recordChanged') : t('verifyWrite') });
+        } finally {
+          operation.current = null;
+          if (!controller.signal.aborted) { setBusy(false); refresh(); }
+        }
+      };
+      const timestamp = value => new Intl.DateTimeFormat(locale, { timeZone: snapshot.timezone, dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
       const rowDetail = (section, row) => {
         if (section === 'plans') return t(row.checkin === 'done' ? 'checkDone' : row.checkin === 'skipped' ? 'checkSkipped' : 'checkPending');
         if (section === 'events') return row.all_day ? t('allDay') : timestamp(row.occurrence_start);
-        const date = row.due_at ? timestamp(row.due_at) : row.follow_up_on || row.deadline;
+        const date = row.due_at ? timestamp(row.due_at) : row.due_on || row.follow_up_on || row.deadline;
         return [row.overdue && t('overdue'), date].filter(Boolean).join(' · ');
       };
+      const open = (section, row) => go(...todayDestination(scope, section, row?.calendar_date || snapshot.today, row?.id));
+      const action = (section, row, status, label) => h(Button, {
+        disabled: busy || !!list.loading || !!list.error || !Number.isInteger(row.version),
+        onClick: () => act(section, row, status), 'aria-label': `${t(label)} · ${row.title}`,
+      }, t(label));
+      const rows = (section, items) => h('ul', { className: 'wd-list' }, items.map(row => {
+        const label = t(section === 'events' ? 'openDay' : 'openRecord');
+        return h('li', { key: `${row.id}:${row.occurrence_start || ''}`, className: 'wd-row wd-spread' },
+          h('div', { className: 'wd-row-text' }, row.priority === 'high' && h('strong', { className: 'wd-urgent' }, t('urgent')),
+            h('strong', null, row.title), h('p', { className: 'wd-meta' }, rowDetail(section, row))),
+          section === 'tasks' && action(section, row, 'done', 'completeNow'),
+          section === 'waiting' && action(section, row, 'done', 'resolved'),
+          section === 'plans' && !row.checkin && action(section, row, 'done', 'markToday'),
+          section === 'plans' && !row.checkin && action(section, row, 'skipped', 'skipToday'),
+          h(Button, { onClick: () => open(section, row), 'aria-label': `${label} · ${row.title}` }, label));
+      }));
+      const count = (section, data) => section === 'plans' ? `${data.completed}/${data.count}` : section === 'tasks' ? data.count - data.overdue : data.count;
+      const card = section => {
+        const data = section === 'subscriptions' && list.fingerprint !== JSON.stringify({ days }) ? { unavailable: true, changing: !list.error } : snapshot.sections[section];
+        const current = data.items?.filter(row => section !== 'tasks' || !row.overdue) || [];
+        const past = section === 'tasks' && data.overdue ? data.items.filter(row => row.overdue) : [];
+        return h('div', { className: 'wd-card wd-stack', key: section },
+          h('div', { className: 'wd-row wd-spread' }, h('h3', null, `${t(section)}${data.unavailable ? '' : ` (${count(section, data)})`}`),
+            h(Button, { onClick: () => open(section), 'aria-label': `${t('openSection')} · ${t(section)}` }, t('openSection'))),
+          section === 'subscriptions' && h('div', { className: 'wd-stack' },
+            h('label', { className: 'wd-row' }, t('windowLabel'), h('select', { style: { width: 'auto' }, value: days, onChange: e => {
+              setDays(Number(e.target.value));
+              try { localStorage.setItem(preference, e.target.value); setTemporary(false); } catch { setTemporary(true); }
+            } }, [0, 1, 3, 7, 30].map(n => h('option', { key: n, value: n }, n)))),
+            h('p', { className: 'wd-meta' }, t('windowHelp') + ' ' + t('noAlerts')),
+            temporary && h('p', { role: 'status' }, t('preferenceError'))),
+          data.changing ? h('p', { role:'status' }, t('loading')) : data.unavailable ? h(Alert, null, t('sectionUnavailable')) : current.length ? rows(section, current) : h('p', { className: 'wd-muted' }, t('noTodayRows')),
+          section === 'tasks' && data.overdue > 0 && h('details', { className: 'wd-past' },
+            h('summary', null, `${t('overdueTasks')} (${data.overdue})`), rows(section, past),
+            past.length < data.overdue && h(Button, { onClick: () => go(scope + '-tasks', { group: 'overdue' }) }, t('seeAll'))),
+          !data.unavailable && current.length < data.count - (data.overdue || 0) && h(Button, { onClick: () => open(section) }, `${t('moreRows')}: ${data.count - (data.overdue || 0) - current.length} · ${t('seeAll')}`));
+      };
+      const shortcuts = [['taskDestination', scope + '-tasks'], ['addEvent', scope + '-calendar'], ['noteDestination', scope + '-notes'], ['waitingDestination', scope + '-desk', {area:'waiting', create:true}]];
+      if (scope === 'personal') shortcuts.push(['addEntry', 'personal-ledger']);
       return h('section', { hidden: !active, className: 'wd-stack', 'aria-label': t('today') },
-        h('div', { className: 'wd-card wd-stack' }, h('div', { className: 'wd-row wd-spread' }, h('h2', null, `${t('today')}${snapshot ? ` · ${snapshot.today}` : ''}`), h(Button, { onClick: () => reload(n => n + 1), disabled: list.loading }, t('refresh'))),
-          h('p', { className: 'wd-muted' }, `${t('todayIntro')}${snapshot ? ` · ${snapshot.timezone}` : ''}`),
-          list.loading && h('p', { role: 'status' }, t('loading')), list.error && h(Alert, null, list.error.message || t('failed'))),
-        snapshot && ['events', 'tasks', 'plans', 'waiting', 'subscriptions'].map(section => {
-          const data = snapshot.sections[section];
-          return h('div', { className: 'wd-card wd-stack', key: section },
-            h('div', { className: 'wd-row wd-spread' }, h('h3', null, `${t(section)}${data.unavailable ? '' : ` (${data.count})`}`), h(Button, { onClick: () => go(...todayDestination(scope, section, snapshot.today)), 'aria-label': `${t('openSection')} · ${t(section)}` }, t('openSection'))),
-            data.unavailable ? h(Alert, null, t('sectionUnavailable')) : data.items.length ? h('ul', { className: 'wd-list' }, data.items.map((row, index) => h('li', { key: `${row.id}:${index}`, className: 'wd-row wd-spread' },
-              h('div', { className: 'wd-row-text' }, h('strong', null, row.title), h('p', { className: 'wd-meta' }, rowDetail(section, row))),
-              h(Button, { onClick: () => go(...todayDestination(scope, section, row.calendar_date || snapshot.today, row.id)), 'aria-label': `${t(section === 'events' ? 'openDay' : 'openRecord')} · ${row.title}` }, t(section === 'events' ? 'openDay' : 'openRecord'))))) : h('p', { className: 'wd-muted' }, t('noTodayRows')),
-            !data.unavailable && data.items.length < data.count && h('p', { className: 'wd-muted' }, `${t('showingFirst')} ${data.items.length} / ${data.count}`));
-        }));
+        h('div', { className: 'wd-card wd-stack' },
+          h('div', { className: 'wd-row wd-spread' }, h('h2', null, `${t('today')}${snapshot ? ` · ${snapshot.today}` : ''}`),
+            h(Button, { onClick: refresh, disabled: busy || !!list.loading }, t('refresh'))),
+          snapshot && h('p', { className: 'wd-meta' }, `${snapshot.timezone} · ${t('updatedAt')} ${timestamp(list.updated)}`),
+          snapshot && h('div', { className: 'wd-summary' }, ['tasks', 'events', 'plans'].map(section => {
+            const data = snapshot.sections[section];
+            return h(Button, { key: section, onClick: () => open(section) }, t(section), h('strong', null, data.unavailable ? '—' : count(section, data)));
+          })),
+          h('div', { className: 'wd-row', role: 'group', 'aria-label': t('quickAdd') }, shortcuts.map(([label, panel, intent]) =>
+            h(Button, { key: panel, onClick: () => go(panel, intent || { create: true }) }, `＋ ${t(label)}`))),
+          h(SpaceSearch, { scope, t, go, active }),
+          (busy || (!snapshot && list.loading)) && h('p', { role: 'status' }, t(busy ? 'saving' : 'loading')),
+          list.error && h(Alert, null, list.error.message || t('failed')),
+          feedback && (feedback.ok ? h('p', { role: 'status' }, feedback.text) : h(Alert, null, feedback.text))),
+        snapshot && ['tasks', 'events', 'plans', 'waiting', 'subscriptions'].map(card));
     }
     function Subscriptions({ locale, active, intent }) {
       const t = locale.bind(NS);
@@ -467,7 +602,7 @@ window.__ModuleLoader__.load({
           const panel = scope + '-desk';
           const receive = () => {
             const intent = workspaceNavigation.take(panel);
-            if (intent?.area === 'waiting') { setWaitingTarget(intent.id ? intent : null); setArea('waiting'); }
+            if (intent?.area === 'waiting') { setWaitingTarget(intent.id || intent.create ? intent : null); setArea('waiting'); }
           };
           const stop = workspaceNavigation.subscribe(panel, receive);
           receive();
@@ -483,14 +618,13 @@ window.__ModuleLoader__.load({
         return h('section', { className: 'dwp-page wd-page', 'aria-label': t(scope + '-desk') }, h('style', null, css),
           h('div', { className: 'dwp-content wd-content' },
             h('header', { className: 'dwp-heading' }, h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })),
-              h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-desk')), h('p', null, t('intro')))),
+              h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-desk')))),
               h('div', { className: 'dwp-actions' }, h(Button, { onClick: () => go('personal-ledger', { area: 'subscriptions', scope }) }, t('openSubscription')))),
             h(Segments, { t, label: 'areas', choices: ['today', 'meeting', 'waiting'], selected: area, onChange: setArea, top: true }),
             navError && h(Alert, null, t('navigationFailed')),
-            h(Today, { t, locale: locale.active, scope, active: area === 'today', go }),
+            h(Today, { key: scope, t, locale: locale.active, scope, active: area === 'today', go }),
             h(Meeting, { t, scope, active: area === 'meeting', go }),
-            h(Records, { key: 'waiting', t, scope, active: area === 'waiting', kind: 'waiting', target: waitingTarget }),
-            h('footer', { className: 'dwp-caption dwp-footer' }, t('footer'))));
+            h(Records, { key: 'waiting', t, scope, active: area === 'waiting', kind: 'waiting', target: waitingTarget })));
       }
       for (const [scope, order] of [['work', 52], ['personal', 53]]) {
         const id = scope + '-desk';

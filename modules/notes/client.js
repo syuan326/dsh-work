@@ -31,8 +31,8 @@ window.__ModuleLoader__.load({
       data_checkins: "打卡",
       data_receipts: "防重复写入回执",
       data_bytes: "存储用量",
-      navQueued: "有一条待打开的记录。请先处理或关闭当前编辑。", navMissing: "未在本分区找到目标。",
-      'personal-notes': '个人笔记', 'work-notes': '工作笔记', intro: '留住想法，也留住来处。个人与工作笔记独立保存。', limits: '不自动导入旧数据，不关联原项目，也不自动生成长期记忆。',
+      fromNote: "创建待办", navQueued: "有待处理的跳转，请先完成或关闭当前编辑。", navMissing: "未在本分区找到目标。",
+      'personal-notes': '个人笔记', 'work-notes': '工作笔记',
       cards: '续航卡', cardsBadge: '续航卡', allNotes: '全部笔记', createCard: '新建续航卡', editCard: '编辑续航卡', saveCard: '保存续航卡',
       cardSaved: '续航卡已保存。', cardCount: '张续航卡', cardEmpty: '没有符合当前筛选的续航卡。可以调整筛选，或新建一张。',
       'personal-card': '个人续航卡', 'work-card': '工作续航卡', cardTitle: '项目名称', cardTagLimit: '续航卡标记已保留；还可添加 19 个标签，每个最多 40 字。',
@@ -64,8 +64,8 @@ window.__ModuleLoader__.load({
       data_checkins: "Check-ins",
       data_receipts: "Write receipts",
       data_bytes: "Storage",
-      navQueued: "A record is queued. Finish or close the current editor first.", navMissing: "Target not found in this space.",
-      'personal-notes': 'Personal notes', 'work-notes': 'Work notes', intro: 'Keep your ideas and their context. Personal and work notes are stored separately.', limits: 'No legacy import, source-project links or automatic long-term memory generation.',
+      fromNote: "Create task", navQueued: "Navigation is queued. Finish or close the current editor first.", navMissing: "Target not found in this space.",
+      'personal-notes': 'Personal notes', 'work-notes': 'Work notes',
       cards: 'Resume cards', cardsBadge: 'Resume card', allNotes: 'All notes', createCard: 'Create resume card', editCard: 'Edit resume card', saveCard: 'Save resume card',
       cardSaved: 'Resume card saved.', cardCount: 'resume cards', cardEmpty: 'No matching resume cards. Change the filters or create a card.',
       'personal-card': 'Personal resume card', 'work-card': 'Work resume card', cardTitle: 'Project name', cardTagLimit: 'The resume card tag is reserved. You can add up to 19 other tags, 40 characters each.',
@@ -328,7 +328,7 @@ window.__ModuleLoader__.load({
       flushAll();
       return h('div', { className: 'sn-reading' }, nodes);
     }
-    return { inject:['slots','locale'], apply(ctx) {
+    return { inject:['slots','locale','layout'], apply(ctx) {
       ctx.effect(()=>ctx.locale.register(NS,'zh',zh));ctx.effect(()=>ctx.locale.register(NS,'en',en));const t=ctx.locale.bind(NS);
       function useT(){useSyncExternalStore(useCallback(fn=>ctx.locale.subscribe(fn),[]),useCallback(()=>ctx.locale.getSnapshot(),[]));return t;}
       async function api(scope,action,args={},signal){
@@ -461,6 +461,13 @@ window.__ModuleLoader__.load({
         useEffect(()=>{if(confirm)confirmRef.current?.focus();},[confirm]);
         useEffect(()=>{if(detailOpen&&note&&!draft&&!busy)closeRef.current?.focus();},[detailOpen,note?.id,!!draft,busy]);
         const focusBack=()=>{for(const target of [rowTrigger.current,trigger.current,listRef.current]){if(target&&document.contains(target)&&!target.disabled){target.focus();return;}}};
+        const taskFromNote = () => {
+          if (!note || busy || draft || confirm || pending) return;
+          try {
+            workspaceNavigation.open(ctx.layout, scope + '-tasks', { create:true, fromNote:{ id:note.id, title:note.title } });
+            setDetailOpen(false);
+          } catch { setError(t('navMissing')); }
+        };
         const closeDetail=()=>{if(busy||confirm)return;setDetailOpen(false);setVersions(null);focusBack();};
         const closeConfirm=()=>{if(busy)return;setConfirm(null);requestAnimationFrame(()=>{const button=trigger.current;if(button&&document.contains(button)&&!button.disabled)button.focus();else closeRef.current?.focus();});};
         const trapTab=e=>{if(e.key!=='Tab')return;const root=e.currentTarget,nodes=[...root.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')].filter(node=>node.offsetParent!==null||node===document.activeElement);if(!nodes.length){e.preventDefault();return;}const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===root)){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}};
@@ -470,13 +477,20 @@ window.__ModuleLoader__.load({
           const panel = scope + '-notes';
           const receive = () => {
             const target = workspaceNavigation.take(panel);
-            if (typeof target?.id === 'string' && target.id.length && target.id.length <= 128) setNavigationId(target.id);
+            if (target?.create === true) setNavigationId(true);
+            else if (typeof target?.id === 'string' && target.id.length && target.id.length <= 128) setNavigationId(target.id);
           };
           const unsubscribe = workspaceNavigation.subscribe(panel, receive);
           receive();
           return unsubscribe;
         }, [scope]);
         useEffect(() => {
+          if (navigationId === true) {
+            if (loading || draft || confirm || busy || pending) return;
+            setNavigationId(null);
+            start(null);
+            return;
+          }
           if (!navigationId || draft || confirm || busy || pending || loading) return;
           setNavigationId(null); void pick(navigationId);
         }, [navigationId, draft, confirm, busy, pending, loading]);
@@ -495,7 +509,7 @@ window.__ModuleLoader__.load({
         };
         const start=(n,e,createCard=false)=>{
           const card=n?isCard(n):createCard;
-          trigger.current=e.currentTarget;if(!n)rowTrigger.current=null;
+          trigger.current=e?.currentTarget??null;if(!n)rowTrigger.current=null;
           setNotice('');setError('');setVersions(null);setDetailOpen(!!n);
           updateDraft({id:n?.id,version:n?.version,card,form:{title:n?.title??'',content:n?.content??(card?cardTemplate(t):''),
             tagText:(n?.tags||[]).filter(tag=>!card||tag!==CARD_TAG).join(', '),pinned:n?.pinned||false,archived:n?.archived||false}});
@@ -514,7 +528,7 @@ window.__ModuleLoader__.load({
         };
         return h('section',{className:'sn-page dwp-page'+(modalOpen?' sn-modal-open':''),'aria-label':t(scope+'-notes')},h('style',null,css),h('div',{className:'sn-wrap dwp-content'},
           h('header',{className:'dwp-heading'},
-            h('div',{className:'dwp-identity'},h('span',{className:'dwp-mark'},h(Icon,{size:22})),h('div',{className:'dwp-copy'},h('h1',null,t(scope+'-notes')),h('p',null,t('intro')))),
+            h('div',{className:'dwp-identity'},h('span',{className:'dwp-mark'},h(Icon,{size:22})),h('div',{className:'dwp-copy'},h('h1',null,t(scope+'-notes')))),
             h('div',{className:'dwp-actions'},h(Button,{disabled:busy||loading||!!confirm,onClick:()=>{setBackupRevision(n=>n+1);void load();}},t('refresh')),h(Button,{className:cardsOnly?undefined:'sn-primary',disabled,onClick:e=>start(null,e)},t('create')),
               h(Button,{className:cardsOnly?'sn-primary':undefined,disabled,onClick:e=>start(null,e,true)},t('createCard')))),
           error&&h('div',{className:'sn-notice sn-error',role:'alert'},error),notice&&h('div',{className:'sn-notice',role:'status'},notice),
@@ -539,11 +553,10 @@ window.__ModuleLoader__.load({
                   tags.slice(0,3).map(tag=>h('span',{key:tag,className:'sn-tag'},tag)),
                   tags.length>3&&h('span',{className:'sn-tag',title:tags.slice(3).join(' · ')},'+'+(tags.length-3))));
             })),
-          h('footer',{className:'dwp-caption dwp-footer'},t('limits')),
           draft&&h('div',{className:'sn-modal-backdrop'},h('div',{className:'sn-modal sn-editor-modal',role:'dialog','aria-modal':true,'aria-label':t(draftTitle(draft)),tabIndex:-1,onKeyDown:trapTab},
             h(Editor,{key:draft.id||'new',draft,scope,busy,error,pending,recovery,navigationId,onChange:updateDraft,onCancel:()=>{const editing=!!draft.id;updateDraft(null);if(editing&&note){setDetailOpen(true);requestAnimationFrame(()=>closeRef.current?.focus());}else requestAnimationFrame(focusBack);},onSave:saveDraft}))),
           !draft&&note&&detailOpen&&h('div',{className:'sn-modal-backdrop',onClick:e=>{if(e.target===e.currentTarget)closeDetail();}},h('article',{className:'sn-card sn-modal',role:'dialog','aria-modal':true,'aria-label':note.title,inert:!!confirm,tabIndex:-1,onKeyDown:e=>{if(e.key==='Escape'){e.stopPropagation();if(!busy)closeDetail();}else trapTab(e);}},
-            h('div',{className:'sn-modal-bar'},h('h2',null,note.title),h('div',{className:'sn-row'},h(Button,{disabled,onClick:e=>start(note,e)},t('edit')),h(Button,{disabled,onClick:()=>versions?setVersions(null):history()},t(versions?'back':'history')),h(Button,{disabled,className:'sn-danger',onClick:e=>{trigger.current=e.currentTarget;setConfirm({action:'delete',args:{id:note.id,version:note.version}});}},t('remove')),h('button',{type:'button',ref:closeRef,className:'sn-modal-close',disabled:busy,'aria-label':t('close'),onClick:closeDetail},'×'))),
+            h('div',{className:'sn-modal-bar'},h('h2',null,note.title),h('div',{className:'sn-row'},h(Button,{disabled,onClick:e=>start(note,e)},t('edit')),!versions && typeof workspaceNavigation !== 'undefined' && h(Button,{disabled,onClick:taskFromNote},t('fromNote')),h(Button,{disabled,onClick:()=>versions?setVersions(null):history()},t(versions?'back':'history')),h(Button,{disabled,className:'sn-danger',onClick:e=>{trigger.current=e.currentTarget;setConfirm({action:'delete',args:{id:note.id,version:note.version}});}},t('remove')),h('button',{type:'button',ref:closeRef,className:'sn-modal-close',disabled:busy,'aria-label':t('close'),onClick:closeDetail},'×'))),
             h('div',{className:'sn-modal-body'},error&&h('div',{className:'sn-notice sn-error',role:'alert'},error),notice&&h('div',{className:'sn-notice',role:'status'},notice),!confirm&&recovery,
               h('p',{className:'sn-muted'},t('revision')+' '+note.version+' · '+t('updated')+' '+new Date(note.updated_at).toLocaleString()),h('div',{className:'sn-tags'},isCard(note)&&h('span',{className:'sn-tag sn-card-mark'},t(scope+'-card')),[...(note.pinned?[t('pinned')]:[]),...(note.archived?[t('archived')]:[]),...note.tags.filter(tag=>tag!==CARD_TAG)].map((x,i)=>h('span',{key:i,className:'sn-tag'},x))),note.content?h(Markdown,{text:note.content}):h('p',{className:'sn-muted'},t('noContent')),
               versions&&h('section',{className:'sn-history'},h('h3',null,t('history')),versions.map(v=>h('details',{key:v.version},h('summary',null,t('revision')+' '+v.version+' · '+v.title+(v.version===note.version?' · '+t('current'):'')),h('div',{className:'sn-muted'},new Date(v.updated_at).toLocaleString()),h('p',{className:'sn-muted'},(v.tags||[]).map(tag=>tag===CARD_TAG?t('cardsBadge'):tag).join(' · ')),h(Markdown,{text:v.content}),v.version!==note.version&&h(Button,{disabled,onClick:e=>{trigger.current=e.currentTarget;setConfirm({action:'restore',args:{id:note.id,version:note.version,target_version:v.version}});}},t('restore')))))))),

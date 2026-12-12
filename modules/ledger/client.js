@@ -9,7 +9,7 @@ window.__ModuleLoader__.load({
     const MAX_CENTS = 100_000_000_000_000;
     const dictionaries = {
       zh: {
-        ledger: '账本', title: '个人账本', subtitle: '收支、预算与规划，统一保存在 DSH Host。',
+        ledger: '账本', title: '个人账本',
         overview: '概览', entries: '交易明细', analysis: '统计', budgets: '预算', planning: '规划', subscriptions: '订阅', settings: '分类与数据',
         month: '月份', monthRange: '月', quarter: '季度', q1: '第一季度', q2: '第二季度', q3: '第三季度', q4: '第四季度', year: '年', granularity: '统计周期', range: '日期范围',
         refresh: '刷新', loading: '正在加载…', saving: '正在保存…', loadFailed: '加载失败', retry: '重试',
@@ -25,7 +25,7 @@ window.__ModuleLoader__.load({
         adjustmentHistory: '调整记录', adjustmentHistoryHelp: '显示截至对账日期的余额调整。', noAdjustments: '截至该日期没有余额调整。', balancesMatch: '账面余额与实盘余额一致。',
         reconcileConflict: '账面余额或快照已变更，请核对最新数据后再提交。', reconcileDateHelp: '请选择不晚于今天的有效日期。',
         entrySaved: '已保存账目', viewEntry: '查看这笔', savedEntryDetails: '已保存账目详情',
-        add: '新增', edit: '编辑', remove: '删除', save: '保存', cancel: '取消', close: '关闭', saved: '已保存到 Host。', deleted: '已删除。',
+        add: '新增', edit: '编辑', remove: '删除', save: '保存', cancel: '取消', close: '关闭', saved: '已保存。', deleted: '已删除。',
         newEntry: '新增账目', amount: '金额（元）', type: '收支方向', category: '分类', date: '日期', description: '备注',
         search: '搜索备注或分类', allTypes: '全部收支', allCategories: '全部分类', applyFilter: '筛选',
         previous: '上一页', next: '下一页', page: '页码', total: '总计', empty: '没有符合条件的记录。', noData: '暂无数据',
@@ -51,7 +51,9 @@ window.__ModuleLoader__.load({
         totalAmount: '总金额（元）', periods: '分期期数', startDate: '起始日期', closed: '已结清', source: '报销来源',
         paid: '已结算', savedAmount: '已储蓄', settle: '登记还款／回款', syncEntry: '同步生成收支记录',
         owner: '关联项目', settleHelp: '登记结算会更新项目进度；勾选后同时生成对应收支账目。',
-        deleteTitle: '确认删除', deleteHelp: '此操作不可撤销。关联结算或自动生成的账目可能同时调整，请确认后再删除。',
+        deleteTitle: '确认删除', deleteHelp: '删除不可撤销。请确认以下影响。',
+        deletePayments: '删除结算记录', deleteEntries: '删除账目', retainEntries: '保留账目并解除关联', deleteDelta: '全部日期净额变动', deleteBalance: '今日账面余额（删除前 → 删除后）',
+        deleteStale: '记录或关联数据已变化，已刷新列表。请重新选择记录并预览。', deleteBlocked: '删除后可用金额不足，请先调整储蓄或账目。', createQueued: '已保留当前编辑，结束后将打开记账表单。',
         export: '导出 JSON 备份', exported: '备份已生成。', importFile: '选择 JSON 导入', legacyImport: '读取旧浏览器账本并预览',
         dataHelp: '导入前先预览，确认后才写入 Host。原秘书账本请先导出 JSON 再迁移，不会自动读取原数据库。旧浏览器账本只在点击迁移按钮时读取，且不会自动清理。',
         importPreview: '导入预览', importApply: '确认导入', imported: '导入成功。', conflicts: '冲突', monthly: '逐月合计', counts: '记录数量',
@@ -62,11 +64,11 @@ window.__ModuleLoader__.load({
         invalidAmount: '请输入有效金额，最多两位小数且不能超出范围。', positiveAmount: '金额必须大于 0。', invalidPeriod: '分期期数必须是 1 至 360 的整数。',
         invalidMonth: '请选择有效月份。', invalidDate: '请选择有效日期。', requestFailed: '操作失败', invalidResponse: 'Host 返回了无效响应。',
         unsaved: '取消将丢弃尚未保存的表单内容。', confirmDiscard: '确认放弃', budgetCategory: '分类', value: '金额',
-        hostStorage: '数据由 Host 持久化，页面与 LLM 工具共用同一账本。', operationFailed: '请求未完成；内容已保留，可以重试。',
+        operationFailed: '请求未完成；内容已保留，可以重试。',
         filterNote: '筛选只影响明细列表，不改变本期汇总。', linkedEntry: '此账目由结算生成，请在规划的结算记录中编辑或删除。', reloadOptions: '放弃分类草稿并重新载入', reloadHelp: '若其他页面修改了分类导致版本冲突，请放弃草稿、重新载入后再编辑。', version: '版本', optional: '可选', details: '详情',
       },
       en: {
-        ledger: 'Ledger', title: 'Personal ledger', subtitle: 'Income, budgets, and plans stored together on the DSH Host.',
+        ledger: 'Ledger', title: 'Personal ledger',
         overview: 'Overview', entries: 'Transactions', analysis: 'Analytics', budgets: 'Budgets', planning: 'Planning', subscriptions: 'Subscriptions', settings: 'Categories and data',
         month: 'Month', monthRange: 'Month', quarter: 'Quarter', q1: 'Q1', q2: 'Q2', q3: 'Q3', q4: 'Q4', year: 'Year', granularity: 'Period', range: 'Date range',
         refresh: 'Refresh', loading: 'Loading…', saving: 'Saving…', loadFailed: 'Could not load data', retry: 'Retry',
@@ -82,7 +84,7 @@ window.__ModuleLoader__.load({
         adjustmentHistory: 'Adjustment history', adjustmentHistoryHelp: 'Shows balance adjustments through the reconciliation date.', noAdjustments: 'No balance adjustments through this date.', balancesMatch: 'The book and actual balances match.',
         reconcileConflict: 'The book balance or snapshot changed. Review the latest values before submitting again.', reconcileDateHelp: 'Choose a valid date no later than today.',
         entrySaved: 'Transaction saved', viewEntry: 'View transaction', savedEntryDetails: 'Saved transaction details',
-        add: 'Add', edit: 'Edit', remove: 'Delete', save: 'Save', cancel: 'Cancel', close: 'Close', saved: 'Saved to Host.', deleted: 'Deleted.',
+        add: 'Add', edit: 'Edit', remove: 'Delete', save: 'Save', cancel: 'Cancel', close: 'Close', saved: 'Saved.', deleted: 'Deleted.',
         newEntry: 'Add transaction', amount: 'Amount (CNY)', type: 'Transaction type', category: 'Category', date: 'Date', description: 'Description',
         search: 'Search description or category', allTypes: 'All types', allCategories: 'All categories', applyFilter: 'Filter',
         previous: 'Previous', next: 'Next', page: 'Page', total: 'Total', empty: 'No matching records.', noData: 'No data yet',
@@ -108,7 +110,9 @@ window.__ModuleLoader__.load({
         totalAmount: 'Total amount (CNY)', periods: 'Installments', startDate: 'Starting date', closed: 'Closed', source: 'Reimbursement source',
         paid: 'Settled', savedAmount: 'Saved', settle: 'Record repayment / collection', syncEntry: 'Create a matching transaction',
         owner: 'Related item', settleHelp: 'Settlement updates the plan progress and optionally creates a matching transaction.',
-        deleteTitle: 'Confirm deletion', deleteHelp: 'This cannot be undone. Related settlements or generated transactions may also be adjusted. Confirm before continuing.',
+        deleteTitle: 'Confirm deletion', deleteHelp: 'Deletion cannot be undone. Review the impact below.',
+        deletePayments: 'Settlements deleted', deleteEntries: 'Transactions deleted', retainEntries: 'Transactions kept and unlinked', deleteDelta: 'Net change (all dates)', deleteBalance: 'Book balance today (before → after)',
+        deleteStale: 'The record or related data changed. Review the refreshed list and preview again.', deleteBlocked: 'This would leave insufficient spending funds. Adjust savings or transactions first.', createQueued: 'Your current edit is safe. Finish it to open the new transaction form.',
         export: 'Export JSON backup', exported: 'Backup generated.', importFile: 'Choose JSON to import', legacyImport: 'Read old browser ledger and preview',
         dataHelp: 'Preview before confirming writes to Host. Export JSON from the original secretary ledger to migrate it; the old database is not read automatically. Old browser data is read only after clicking migration and is not automatically removed.',
         importPreview: 'Import preview', importApply: 'Confirm import', imported: 'Import completed.', conflicts: 'Conflicts', monthly: 'Monthly totals', counts: 'Record counts',
@@ -119,7 +123,7 @@ window.__ModuleLoader__.load({
         invalidAmount: 'Enter a valid amount with at most two decimal places within the allowed range.', positiveAmount: 'Amount must be greater than zero.', invalidPeriod: 'Installments must be an integer between 1 and 360.',
         invalidMonth: 'Select a valid month.', invalidDate: 'Select a valid date.', requestFailed: 'Operation failed', invalidResponse: 'Host returned an invalid response.',
         unsaved: 'Canceling discards the unsaved form.', confirmDiscard: 'Discard changes', budgetCategory: 'Category', value: 'Amount',
-        hostStorage: 'Data is persisted on Host and shared by the page and LLM tools.', operationFailed: 'The request did not complete. Your input is preserved for retry.',
+        operationFailed: 'The request did not complete. Your input is preserved for retry.',
         filterNote: 'Filters affect the transaction list only, not period totals.', linkedEntry: 'This transaction was generated by a settlement. Edit or delete it in Planning settlements.', reloadOptions: 'Discard category draft and reload', reloadHelp: 'If another page changed categories and caused a version conflict, discard the draft and reload before editing.', version: 'Version', optional: 'Optional', details: 'Details',
       },
     };
@@ -237,6 +241,17 @@ window.__ModuleLoader__.load({
         .sort((a, b) => Number(b.remaining < 0) - Number(a.remaining < 0) ||
           (a.remaining < 0 ? a.remaining - b.remaining : 0) || a.name.localeCompare(b.name, locale));
     }
+    function deleteErrorKey(error) {
+      if (error.reason === 'FUNDED_GOAL') return 'fundedGoalDelete';
+      if (error.reason === 'LINKED_ENTRY') return 'linkedEntry';
+      if (error.code === 'INSUFFICIENT_AVAILABLE') return 'deleteBlocked';
+      if (error.code === 'CONFLICT' || error.code === 'NOT_FOUND') return 'deleteStale';
+      return null;
+    }
+    function consumeQueuedEntry({ queued, ready, editor, savingsEditor, confirmDelete, entryPreview, discard }, open, clear) {
+      if (!queued || !ready || editor || savingsEditor || confirmDelete || entryPreview || discard) return;
+      if (open('entries')) clear();
+    }
     async function call(action, args, t, signal) {
       const response = await fetch('/api/personal-ledger', {
         method: 'POST', credentials: 'same-origin', signal,
@@ -247,6 +262,7 @@ window.__ModuleLoader__.load({
       if (!response.ok || envelope.ok !== true) {
         const error = new Error(envelope.error && envelope.error.message || t('requestFailed'));
         error.code = envelope.error && envelope.error.code;
+        error.reason = envelope.error?.reason;
         throw error;
       }
       return envelope.value;
@@ -537,7 +553,6 @@ window.__ModuleLoader__.load({
 .pl-root th{color:var(--dsw-alias-label-secondary);font-size:11.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;background:color-mix(in srgb,var(--dsw-alias-label-primary) 3%,transparent)}
 .pl-root tbody tr:hover td{background:color-mix(in srgb,var(--dsw-alias-label-primary) 3%,transparent)}
 .pl-root td:first-child{font-weight:500}
-.pl-footer{font-size:12px;color:var(--dsw-alias-label-secondary);margin-top:24px;padding-top:14px;border-top:1px solid var(--dsw-alias-border-l1)}
 .pl-form{display:grid;gap:16px}
 .pl-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .pl-check{display:flex;gap:8px;align-items:center;min-height:32px;padding-block:2px;font-size:13px;cursor:pointer}
@@ -603,17 +618,19 @@ window.__ModuleLoader__.load({
       const planningTab = React.useRef(null);
       const reconciliationDrafts = React.useRef(new Map());
       const [subscriptionsVisited, setSubscriptionsVisited] = React.useState(false);
+      const [createQueued, setCreateQueued] = React.useState(false);
       const [subscriptionIntent, setSubscriptionIntent] = React.useState(null);
       const showTab = next => {
         if (next === 'subscriptions') setSubscriptionsVisited(true);
         setTab(next);
       };
       React.useEffect(() => {
-        if (typeof workspaceNavigation === 'undefined' || !Subscriptions) return;
+        if (typeof workspaceNavigation === 'undefined') return;
         const panel = 'personal-ledger';
         const receive = () => {
           const intent = workspaceNavigation.take(panel);
-          if (intent?.area !== 'subscriptions' || !['personal', 'work'].includes(intent.scope)) return;
+          if (intent?.create === true) { setCreateQueued(true); return; }
+          if (!Subscriptions || intent?.area !== 'subscriptions' || !['personal', 'work'].includes(intent.scope)) return;
           setSubscriptionIntent(intent);
           setSubscriptionsVisited(true);
           setTab('subscriptions');
@@ -781,7 +798,15 @@ window.__ModuleLoader__.load({
         else if (kind === 'settlements') form = { amount: amountText(value.amount_cents || owner.next_amount_cents || owner.remaining_cents || 0), date: value.date || data.options.today, sync_entry: record ? value.sync_entry : true };
         else form = { title: value.title || '', note: value.note || '', amount: record ? amountText(value.target_cents || value.total_cents) : '', start_month: value.start_month || month, deadline: value.deadline || '', kind: value.kind || 'installment', direction: value.direction || 'out', periods: value.periods || 1, start_date: value.start_date || '', date: value.date || data.options.today, closed: !!value.closed, source: value.source || '' };
         setEditor({ kind, record, owner, form, key: crypto.randomUUID() });
+        return true;
       }
+      React.useEffect(() => {
+        consumeQueuedEntry({ queued: createQueued, ready: data && !loading && !loadError && !busy && !busyRef.current,
+          editor, savingsEditor, confirmDelete, entryPreview, discard }, open, () => {
+          if (subscriptionsActive || reconciliationActive) showTab('entries');
+          setCreateQueued(false);
+        });
+      }, [createQueued, data, loading, loadError, busy, editor, savingsEditor, confirmDelete, entryPreview, discard, subscriptionsActive, reconciliationActive]);
       function change(name, value) { setEditor((current) => ({ ...current, key: crypto.randomUUID(), form: { ...current.form, [name]: value } })); }
       function closeEditor() { if (!busy) setDiscard(true); }
       async function submit(event) {
@@ -806,10 +831,45 @@ window.__ModuleLoader__.load({
           else await mutate('save', { kind, data: value, ...(record ? { id: record.id, version: record.version } : {}), idempotency_key: key }, kind === 'entries' ? 'entrySaved' : 'saved', () => { setEditor(null); if (kind === 'budgets') setMonth(f.month); });
         } catch (error) { setFormError(error.message); }
       }
-      function askDelete(kind, record) { setFormError(''); setConfirmDelete({ kind, record, key: crypto.randomUUID() }); }
+      function deleteError(error) {
+        if (!mounted.current) return true;
+        const key = deleteErrorKey(error);
+        if (key) {
+          setConfirmDelete(null);
+          setFormError(t(key));
+          refresh();
+          return true;
+        }
+        return false;
+      }
+      async function askDelete(kind, record) {
+        const release = acquireMutation();
+        if (!release) return;
+        setFormError(''); setNotice(null);
+        const target = { kind, id: record.id, version: record.version };
+        try {
+          const impact = await call('delete_preview', target, t);
+          if (!impact?.fingerprint || impact.target?.id !== target.id || impact.target.version !== target.version || ![impact.balance_before_cents, impact.balance_after_cents, impact.all_dates_delta_cents,
+            impact.settlements_deleted, impact.entries_deleted, impact.entries_retained].every(Number.isSafeInteger)) throw new Error(t('invalidResponse'));
+          if (mounted.current) setConfirmDelete({ record: impact.target, impact, request: { ...target, fingerprint: impact.fingerprint, idempotency_key: crypto.randomUUID() } });
+        } catch (error) {
+          if (!deleteError(error)) setFormError(t('requestFailed') + ': ' + error.message);
+        } finally { release(); }
+      }
       async function remove() {
-        const item = confirmDelete;
-        await mutate('delete', { kind: item.kind, id: item.record.id, version: item.record.version, idempotency_key: item.key }, 'deleted', () => { setConfirmDelete(null); setEditor(null); });
+        if (!confirmDelete) return;
+        await mutate('delete', confirmDelete.request, 'deleted', () => setConfirmDelete(null), deleteError);
+      }
+      function deleteDialog({ record, impact, request }) {
+        const description = [t(request.kind), impact.owner_title, record.title, record.category, record.date || record.month,
+          record.type && t(record.type), record.amount_cents && money(record.amount_cents), record.description].filter(Boolean).join(' · ');
+        return h(Modal, { title: t('deleteTitle'), onClose: () => { if (!busy) setConfirmDelete(null); }, busy, t },
+          h('strong', null, description), h('p', null, t('deleteHelp')),
+          h('p', null, `${t('deletePayments')}: ${impact.settlements_deleted} · ${t('deleteEntries')}: ${impact.entries_deleted} · ${t('retainEntries')}: ${impact.entries_retained}`),
+          h('p', null, `${t('deleteBalance')}: ${money(impact.balance_before_cents)} → ${money(impact.balance_after_cents)}`),
+          h('p', null, `${t('deleteDelta')}: ${money(impact.all_dates_delta_cents, 'exceptZero')}`),
+          formError && h('div', { className: 'pl-error', role: 'alert' }, formError),
+          h('div', { className: 'pl-actions' }, button('cancel', () => setConfirmDelete(null)), button('remove', remove, { className: 'pl-danger' })));
       }
       async function previewImport(payload) {
         if (busyRef.current) return;
@@ -996,9 +1056,10 @@ window.__ModuleLoader__.load({
       }
       return h('main', { className: 'pl-root dwp-page' }, h('style', null, css), h('div', { className: 'pl-shell dwp-content' },
         h('header', { className: 'dwp-heading' },
-          h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(WalletIcon)), h('div', { className: 'dwp-copy' }, h('h1', null, t('title')), h('p', null, t('subtitle')))),
+          h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(WalletIcon)), h('div', { className: 'dwp-copy' }, h('h1', null, t('title')))),
           !subscriptionsActive && !reconciliationActive && h('div', { className: 'dwp-actions' }, button('refresh', refresh, { disabled: busy || loading }), data && !loading && !loadError && button('newEntry', () => open('entries'), { className: 'pl-primary', disabled: busy }))),
         h('nav', { className: 'pl-tabs dwp-segments', role: 'tablist', 'aria-label': t('ledger') }, tabs.map((key) => h('button', { type: 'button', key, role: 'tab', ref: key === 'reconciliation' ? reconcileTab : key === 'planning' ? planningTab : undefined, 'aria-selected': tab === key, tabIndex: tab === key ? 0 : -1, disabled: busy, onKeyDown: (event) => { let index = tabs.indexOf(key); if (event.key === 'ArrowRight') index = (index + 1) % tabs.length; else if (event.key === 'ArrowLeft') index = (index + tabs.length - 1) % tabs.length; else if (event.key === 'Home') index = 0; else if (event.key === 'End') index = tabs.length - 1; else return; event.preventDefault(); showTab(tabs[index]); event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[index].focus(); }, onClick: () => showTab(key) }, t(key)))),
+        createQueued && (editor || savingsEditor || confirmDelete || entryPreview) && h('div', { className: 'pl-notice', role: 'status' }, t('createQueued'), button('cancel', () => setCreateQueued(false))),
         !subscriptionsActive && !reconciliationActive && notice ? h('div', { className: 'pl-notice pl-success pl-line' },
           h('span', { id: savedEntryStatusId, role: 'status' }, t(notice.key), notice.entry ? `: ${notice.entry.category} · ${money(notice.entry.amount_cents)} · ${notice.entry.date}` : null,
             notice.savingsMove ? ` ${t(savingsActions[notice.savingsMove.type][0])} · ${money(notice.savingsMove.amount)}${notice.savingsMove.goal ? ` · ${notice.savingsMove.goal}` : ''}` : null),
@@ -1022,8 +1083,7 @@ window.__ModuleLoader__.load({
           tab === 'overview' ? h(React.Fragment, null, totals(), h('p', { className: 'pl-muted' }, `${t('count')}: ${summary.count || 0}`), h('div', { className: 'pl-grid' }, trend(), categories())) : null,
           tab === 'entries' ? entryList() : null,
           tab === 'analysis' ? h(React.Fragment, null, totals(), trend(), categories(), h('section', { className: 'pl-card' }, h('h2', null, t('cumulative')), h('div', { className: 'pl-table-wrap', tabIndex: 0, role: 'region', 'aria-label': t('cumulative') }, h('table', null, h('thead', null, h('tr', null, ['month', 'income', 'expense', 'balance', 'cumulative'].map((key) => h('th', { key, scope: 'col' }, t(key))))), h('tbody', null, (summary.series || []).map((row) => h('tr', { key: row.month }, h('td', null, row.month), ...['income_cents', 'expense_cents', 'balance_cents', 'cumulative_cents'].map((key) => h('td', { key }, money(row[key])))))))))) : null,
-          tab === 'budgets' ? budgetList() : null, tab === 'planning' ? planList() : null, tab === 'settings' ? settings() : null) : null,
-        !subscriptionsActive && h('footer', { className: 'pl-footer' }, t('hostStorage'))),
+          tab === 'budgets' ? budgetList() : null, tab === 'planning' ? planList() : null, tab === 'settings' ? settings() : null) : null),
         entryPreview ? h(Modal, { title: t('savedEntryDetails'), onClose: () => setEntryPreview(null), busy, t },
           h('dl', { className: 'pl-entry-preview' }, [
             ['type', t(entryPreview.type)], ['category', entryPreview.category], ['amount', money(entryPreview.amount_cents)],
@@ -1042,7 +1102,7 @@ window.__ModuleLoader__.load({
         editor ? h(Modal, { title: `${t(editor.record ? 'edit' : 'add')} · ${t(editor.kind)}`, onClose: closeEditor, busy, t },
           discard ? h('div', { className: 'pl-form' }, h('p', null, t('unsaved')), h('div', { className: 'pl-actions' }, button('confirmDiscard', () => { setEditor(null); setDiscard(false); setFormError(''); }, { className: 'pl-danger' }), button('cancel', () => setDiscard(false)))) :
             h('form', { className: 'pl-form', onSubmit: submit }, editorFields(), formError ? h('div', { className: 'pl-error', role: 'alert' }, formError) : null, h('div', { className: 'pl-actions' }, h('button', { type: 'submit', className: 'pl-primary', disabled: busy }, t(busy ? 'saving' : 'save')), button('cancel', closeEditor)))) : null,
-        confirmDelete ? h(Modal, { title: t('deleteTitle'), onClose: () => { if (!busy) setConfirmDelete(null); }, busy, t }, h('p', null, t('deleteHelp')), h('p', null, confirmDelete.record.title || confirmDelete.record.category || confirmDelete.record.month || confirmDelete.record.date), formError ? h('div', { className: 'pl-error', role: 'alert' }, formError) : null, h('div', { className: 'pl-actions' }, button('remove', remove, { className: 'pl-danger' }), button('cancel', () => setConfirmDelete(null)))) : null);
+        confirmDelete ? deleteDialog(confirmDelete) : null);
     }
     return {
       inject: ['slots', 'locale'],

@@ -223,3 +223,26 @@ test('plan capacity and browser backup keep check-ins and receipts in the same s
   assert.deepEqual(d.stores.personal.get('current'), backup.state);
   assert.equal((await request(d.core, 'personal', 'backup_preview', { backup })).body.value.can_restore, false);
 });
+
+test('two rolling weeks span month boundaries and count scheduled days only, including skipped days', async () => {
+  const f = fixture();
+  f.setNow('2026-12-01T16:00:00Z');
+  const p = await created(f, { frequency: 'weekly', weekdays: [0, 2] });
+  for (const [i, date] of ['2026-11-25', '2026-11-30', '2026-12-02'].entries()) {
+    const result = await f.write('checkin', { id: p.id, version: i + 1, date, status: i === 0 ? 'skipped' : 'done' });
+    assert.ok(result.ok);
+  }
+  const later = await created(f, { start_date: '2026-12-03' });
+  const { trends } = (await f.core.call('personal', 'summary')).value;
+  assert.deepEqual(trends[p.id], { recent: { done: 2, scheduled: 2 }, previous: { done: 0, scheduled: 2 } });
+  assert.equal(trends[later.id].recent.scheduled, 0);
+});
+
+test('dashboard check-in cannot silently backfill a previous day after midnight', async () => {
+  const f = fixture(), plan = await created(f);
+  const args = {id:plan.id, version:plan.version, date:'2026-11-19', status:'done'};
+  f.setNow('2026-11-19T16:00:00Z');
+  const stale = await f.write('checkin', {...args, today_only:true});
+  assert.equal(stale.error.code, 'DAY_CHANGED');
+  assert.equal((await f.write('checkin',args)).ok,true, 'manual backfill remains available');
+});

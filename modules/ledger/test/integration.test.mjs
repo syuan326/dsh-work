@@ -121,3 +121,50 @@ test('savings writes require an admitted browser and AI cannot bypass the activi
   assert.equal(durable.entries.length, 1);
   assert.equal(durable.savings_movements.length, 1);
 });
+
+
+test('HTTP deletion requires a fresh preview, including the current balance', async () => {
+  let state = createInitialState();
+  const core = createLedgerCore({ store: { get: () => state, set: async next => { state = next; } }, now: () => new Date('2026-11-19T02:00:00Z') });
+  const handler = createUiHandler({ connection, call: (action, args) => core.call(action, args) });
+  const income = key => core.call('create', { type: 'income', category: '工资', amount_cents: 800, idempotency_key: key });
+  const row = await income('first');
+  const args = { kind: 'entries', id: row.id, version: row.version };
+  const preview = async () => (await request(handler, { action: 'delete_preview', args })).value.value;
+  const remove = fingerprint => request(handler, { action: 'delete', args: { ...args, fingerprint, idempotency_key: 'delete' } });
+  const impact = await preview();
+  assert.equal(impact.target.id, row.id);
+  assert.equal((await remove()).status, 409);
+  await income('second');
+  assert.equal((await remove(impact.fingerprint)).status, 409);
+  assert.equal(state.entries.length, 2);
+  assert.equal((await remove((await preview()).fingerprint)).status, 200);
+  assert.equal(state.entries.length, 1);
+});
+
+
+test('HTTP distinguishes newly funded goals and settlement-linked transactions from stale versions', async () => {
+  let state = createInitialState();
+  const core = createLedgerCore({ store: { get: () => state, set: async next => { state = next; } }, now: () => new Date('2026-11-19T02:00:00Z') });
+  const handler = createUiHandler({ connection, call: (action, args) => core.call(action, args) });
+  let i = 0;
+  const write = (action, args) => core.call(action, { ...args, idempotency_key: `intent-${++i}` });
+  await write('create', { type: 'income', category: '工资', amount_cents: 500 });
+  const goal = await write('save', { kind: 'goals', data: { title: '旅行', start_month: '2026-01', target_cents: 500 } });
+  const target = { kind: 'goals', id: goal.id, version: goal.version };
+  const { fingerprint } = await core.call('delete_preview', target);
+  await write('savings_move', { type: 'deposit', amount_cents: 100 });
+  await write('savings_move', { type: 'allocate', goal_id: goal.id, amount_cents: 100 });
+  const blocked = await request(handler, { action: 'delete', args: { ...target, fingerprint, idempotency_key: 'funded' } });
+  assert.equal(blocked.status, 409);
+  assert.equal(blocked.value.error.reason, 'FUNDED_GOAL');
+  const debt = await write('save', { kind: 'debts', data: { title: '电脑', total_cents: 100, periods: 1 } });
+  await write('settle', { data: { owner_kind: 'debts', owner_id: debt.id, owner_version: debt.version, date: '2026-11-01', amount_cents: 100 } });
+  const linked = state.entries.find(row => row.settlement_id);
+  const denied = await request(handler, { action: 'delete_preview', args: { kind: 'entries', id: linked.id, version: linked.version } });
+  assert.equal(denied.status, 409);
+  assert.equal(denied.value.error.reason, 'LINKED_ENTRY');
+  const stale = await request(handler, { action: 'delete_preview', args: { ...target, version: 999 } });
+  assert.equal(stale.status, 409);
+  assert.equal(stale.value.error.reason, undefined);
+});

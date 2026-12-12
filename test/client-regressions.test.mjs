@@ -20,6 +20,22 @@ test('all workspace pages use the same heading and bundled stylesheet', () => {
   assert.match(bundle, /className: 'sm-page sm-embed'/);
   assert.match(ui, /@container dwp-pane/);
 });
+test('workspace headings omit repeated intros while operation-specific guidance stays in place', () => {
+  const source = (name) => readFileSync(new URL(`../modules/${name}/client.js`, import.meta.url), 'utf8');
+  for (const name of ['mail', 'planner', 'plans', 'notes', 'ledger', 'desk']) {
+    const ui = source(name);
+    const title = ui.split('\n').find(line => line.includes('dwp-copy'));
+    assert.ok(title, `${name} still has a page title`);
+    assert.match(title, /h\('h1',/);
+    assert.doesNotMatch(title, /h\('p',/);
+    assert.doesNotMatch(ui, /\bdwp-footer\b|\bpl-footer\b/);
+  }
+  assert.match(source('mail'), /t\('analysisModelHint'\).*t\('analysisConsent'\)/);
+  assert.match(planner, /h\('summary', null, t\('overview'\)\).*t\('overviewHelp'\)/);
+  assert.match(source('plans'), /t\('month'\).*t\('checkinHelp'\)/);
+  assert.match(source('desk'), /function Subscriptions[\s\S]*?t\('subscriptionHelp'\)/);
+});
+
 test('subscription tab reuses scoped renewal controls independently of ledger data', () => {
   const desk = readFileSync(new URL('../modules/desk/client.js', import.meta.url), 'utf8');
   const ledger = readFileSync(new URL('../modules/ledger/client.js', import.meta.url), 'utf8');

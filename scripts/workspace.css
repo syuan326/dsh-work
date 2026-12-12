@@ -23,7 +23,7 @@
   border-radius: 16px;
   background: var(--dwp-surface);
 }
-.dwp-identity { min-width: 0; display: flex; align-items: flex-start; gap: 14px; flex: 1 1 340px; }
+.dwp-identity { min-width: 0; display: flex; align-items: center; gap: 14px; flex: 1 1 340px; }
 .dwp-copy { min-width: 0; overflow-wrap: anywhere; }
 .dwp-mark {
   display: grid;
@@ -37,7 +37,6 @@
   border: 1px solid color-mix(in srgb,var(--dwp-accent) 17%,var(--dwp-line));
 }
 .dwp-page .dwp-heading h1 { font-size: clamp(24px,3vw,32px); font-weight: 650; line-height: 1.22; letter-spacing: -.018em; margin: 0; }
-.dwp-page .dwp-heading p { color: var(--dwp-muted); font-size: 13px; line-height: 1.6; margin: 4px 0 0; max-width: 65ch; }
 .dwp-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .dwp-page .dwp-actions button { min-height: 38px; }
 .dwp-page .dwp-segments {
@@ -63,7 +62,6 @@
 .dwp-page .sm-module-bar .sm-tabs { margin: 0; }
 .dwp-page .sn-count { margin: 0 0 6px; font-variant-numeric: tabular-nums; }
 .dwp-page .sn-filters + .sn-muted { margin: 6px 0 14px; }
-.dwp-page .dwp-footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--dwp-line); }
 .dwp-page .sn-filters { display: flex; flex-wrap: wrap; align-items: end; }
 .dwp-page .sn-filters > .sn-field { flex: 1 1 120px; }
 .dwp-page .sn-filters > .sn-field:first-child { flex: 2 1 220px; }

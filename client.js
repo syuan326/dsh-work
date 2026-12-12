@@ -2,7 +2,7 @@
 window.__ModuleLoader__.load({
   id: '@local/dsh-personal-workspace',
   factory(require) {
-    const workspaceCss = "/* Shared workspace surfaces; included by the unified Client build. */\n.dwp-page {\n  --dwp-surface: var(--dsw-alias-bg-layer-1);\n  --dwp-line: var(--dsw-alias-border-l2);\n  --dwp-ink: var(--dsw-alias-label-primary);\n  --dwp-muted: var(--dsw-alias-label-secondary);\n  --dwp-accent: var(--dsw-alias-state-business-primary);\n  background: var(--dsw-alias-bg-base);\n  min-inline-size: 0;\n}\n.dwp-content { max-width: 1160px; }\n/* Keep containers outside modal overlays (notes overlays live inside its wrap). */\n:is(.sm-wrap,.sp-wrap,.bp-wrap,.pl-shell).dwp-content { container: dwp-pane / inline-size; }\n.dwp-heading {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px 24px;\n  padding: clamp(16px,3%,28px);\n  margin: 0 0 18px;\n  border: 1px solid var(--dwp-line);\n  border-radius: 16px;\n  background: var(--dwp-surface);\n}\n.dwp-identity { min-width: 0; display: flex; align-items: flex-start; gap: 14px; flex: 1 1 340px; }\n.dwp-copy { min-width: 0; overflow-wrap: anywhere; }\n.dwp-mark {\n  display: grid;\n  place-items: center;\n  flex: none;\n  inline-size: 44px;\n  block-size: 44px;\n  border-radius: 12px;\n  color: var(--dwp-accent);\n  background: color-mix(in srgb,var(--dwp-accent) 9%,var(--dwp-surface));\n  border: 1px solid color-mix(in srgb,var(--dwp-accent) 17%,var(--dwp-line));\n}\n.dwp-page .dwp-heading h1 { font-size: clamp(24px,3vw,32px); font-weight: 650; line-height: 1.22; letter-spacing: -.018em; margin: 0; }\n.dwp-page .dwp-heading p { color: var(--dwp-muted); font-size: 13px; line-height: 1.6; margin: 4px 0 0; max-width: 65ch; }\n.dwp-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }\n.dwp-page .dwp-actions button { min-height: 38px; }\n.dwp-page .dwp-segments {\n  display: inline-flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 4px;\n  border: 1px solid var(--dwp-line);\n  border-radius: 12px;\n  background: color-mix(in srgb,var(--dwp-ink) 4%,transparent);\n}\n.dwp-page .dwp-segments button { min-height: 34px; border: 1px solid transparent; border-radius: 8px; color: var(--dwp-muted); background: transparent; }\n.dwp-page .dwp-segments button:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dwp-ink); }\n.dwp-page .dwp-segments button:is([aria-pressed=true],[aria-selected=true]) { background: var(--dwp-surface); border-color: var(--dwp-line); color: var(--dwp-ink); font-weight: 650; box-shadow: none; }\n.dwp-page .dwp-segments button:focus-visible { outline-offset: 1px; }\n.dwp-caption { color: var(--dwp-muted); font-size: 12px; margin: 0; }\n.dwp-page :is(.sm-card,.sp-card,.bp-card,.sn-card,.pl-card):not(.sn-modal) { box-shadow: none; }\n.dwp-page :is(.sm-filter,.sp-toolbar,.sn-filters,.pl-toolbar) { background: var(--dwp-surface); }\n.dwp-page :is(.sm-tabs,.pl-tabs) { margin-top: 0; margin-bottom: 14px; }\n.dwp-page :is(.sm-filter,.sp-toolbar) { margin-top: 0; }\n.dwp-page .sp-toolbar.sp-toolbar-views { padding: 0; border: 0; background: transparent; }\n.dwp-page .sm-module-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }\n.dwp-page .sm-module-bar .sm-tabs { margin: 0; }\n.dwp-page .sn-count { margin: 0 0 6px; font-variant-numeric: tabular-nums; }\n.dwp-page .sn-filters + .sn-muted { margin: 6px 0 14px; }\n.dwp-page .dwp-footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--dwp-line); }\n.dwp-page .sn-filters { display: flex; flex-wrap: wrap; align-items: end; }\n.dwp-page .sn-filters > .sn-field { flex: 1 1 120px; }\n.dwp-page .sn-filters > .sn-field:first-child { flex: 2 1 220px; }\n.dwp-page .sn-filters > button { flex: 0 1 auto; }\n.dwp-page .sn-list { grid-template-columns: repeat(auto-fill,minmax(min(100%,260px),1fr)); gap: 12px; }\n.dwp-page .sn-note { min-height: 114px; border-color: var(--dwp-line); box-shadow: none; }\n.dwp-page .sn-note strong { font-size: 15px; }\n.dwp-page .sn-note .sn-tags { margin: 3px 0 0; }\n.dwp-page .sn-note .sn-tag { font-size: 11px; padding: 2px 7px; }\n.dwp-page .sn-note .sn-pinned { border-color: var(--dwp-line); color: var(--dwp-muted); background: transparent; }\n.dwp-page .pl-card:not(.pl-table-wrap) { overflow: visible; min-width: 0; }\n.dwp-page .pl-total strong { white-space: normal; overflow-wrap: anywhere; }\n.dwp-page .pl-money { white-space: normal; overflow-wrap: anywhere; }\n.dwp-page .pl-chart-scroll { overflow-x: auto; padding: 3px 4px; margin: 0 -4px 8px; border-radius: 6px; }\n.dwp-page .pl-chart { min-width: 480px; }\n.dwp-page .pl-chart-scroll:focus-visible { outline-offset: -2px; }\n.dwp-page .pl-legend { gap: 14px; }\n.dwp-page .pl-legend span { display: inline-flex; gap: 6px; align-items: center; }\n.dwp-page .pl-legend span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }\n.dwp-page .bp-plan-head { padding-bottom: 10px; border-bottom: 1px solid var(--dwp-line); margin-bottom: 10px; }\n.dwp-page .sm-columns > :first-child { min-width: 0; }\n@container dwp-pane (max-width: 940px) {\n  .dwp-page .sm-columns { grid-template-columns: minmax(210px,1fr) minmax(0,1.5fr); gap: 12px; }\n  .dwp-page .sm-filter { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .dwp-page .sm-filter > :first-child { grid-column: 1/-1; }\n  .dwp-page .sm-filter > button[type=submit] { grid-column: auto; }\n}\n@container dwp-pane (max-width: 820px) {\n  .dwp-page .pl-totals { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .dwp-page .pl-grid { grid-template-columns: minmax(0,1fr); }\n}\n@container dwp-pane (max-width: 640px) {\n  .dwp-page .sm-columns { display: flex; flex-direction: column; }\n  .dwp-page .sm-columns:has(.sm-detail) > section:first-child { max-height: 46vh; overflow: auto; }\n  .dwp-page .sm-columns:has(.sm-detail) > .sm-detail { order: -1; }\n  .dwp-page :is(.sm-grid,.sp-grid,.bp-grid,.pl-form-grid) { grid-template-columns: minmax(0,1fr); }\n  .dwp-page .sp-toolbar .sp-field { flex: 1 1 100%; }\n  .dwp-page .bp-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .dwp-page .sp-calendar-day { min-height: 76px; padding: 4px; }\n  .dwp-page .sp-calendar-event-time { display: none; }\n}\n@container dwp-pane (max-width: 500px) {\n  .dwp-page .sm-filter { grid-template-columns: minmax(0,1fr); }\n  .dwp-page :is(.sp-calendar-weekdays,.sp-calendar-grid,.bp-calendar) { gap: 3px; }\n  .dwp-page .sp-calendar-day { min-height: 52px; padding: 2px; }\n  .dwp-page .sp-calendar-day-head { flex-direction: column; gap: 0; }\n  .dwp-page .sp-calendar-events { display: none; }\n  .dwp-page .sp-calendar .sp-day-button { min-height: 26px; inline-size: 100%; }\n  .dwp-page .bp-calendar .bp-day { min-height: 46px; padding: 4px 1px; }\n  .dwp-page .bp-day small { font-size: 9px; }\n}\n@container dwp-pane (max-width: 380px) {\n  .dwp-page .pl-totals { grid-template-columns: minmax(0,1fr); }\n}\n@media (max-width: 560px) {\n  .dwp-heading { padding: 14px; gap: 12px; }\n  .dwp-identity { gap: 10px; }\n  .dwp-mark { inline-size: 36px; block-size: 36px; border-radius: 10px; }\n  .dwp-page .dwp-actions button, .dwp-page .dwp-segments button { min-height: 40px; }\n}\n";
+    const workspaceCss = "/* Shared workspace surfaces; included by the unified Client build. */\n.dwp-page {\n  --dwp-surface: var(--dsw-alias-bg-layer-1);\n  --dwp-line: var(--dsw-alias-border-l2);\n  --dwp-ink: var(--dsw-alias-label-primary);\n  --dwp-muted: var(--dsw-alias-label-secondary);\n  --dwp-accent: var(--dsw-alias-state-business-primary);\n  background: var(--dsw-alias-bg-base);\n  min-inline-size: 0;\n}\n.dwp-content { max-width: 1160px; }\n/* Keep containers outside modal overlays (notes overlays live inside its wrap). */\n:is(.sm-wrap,.sp-wrap,.bp-wrap,.pl-shell).dwp-content { container: dwp-pane / inline-size; }\n.dwp-heading {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px 24px;\n  padding: clamp(16px,3%,28px);\n  margin: 0 0 18px;\n  border: 1px solid var(--dwp-line);\n  border-radius: 16px;\n  background: var(--dwp-surface);\n}\n.dwp-identity { min-width: 0; display: flex; align-items: center; gap: 14px; flex: 1 1 340px; }\n.dwp-copy { min-width: 0; overflow-wrap: anywhere; }\n.dwp-mark {\n  display: grid;\n  place-items: center;\n  flex: none;\n  inline-size: 44px;\n  block-size: 44px;\n  border-radius: 12px;\n  color: var(--dwp-accent);\n  background: color-mix(in srgb,var(--dwp-accent) 9%,var(--dwp-surface));\n  border: 1px solid color-mix(in srgb,var(--dwp-accent) 17%,var(--dwp-line));\n}\n.dwp-page .dwp-heading h1 { font-size: clamp(24px,3vw,32px); font-weight: 650; line-height: 1.22; letter-spacing: -.018em; margin: 0; }\n.dwp-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }\n.dwp-page .dwp-actions button { min-height: 38px; }\n.dwp-page .dwp-segments {\n  display: inline-flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 4px;\n  border: 1px solid var(--dwp-line);\n  border-radius: 12px;\n  background: color-mix(in srgb,var(--dwp-ink) 4%,transparent);\n}\n.dwp-page .dwp-segments button { min-height: 34px; border: 1px solid transparent; border-radius: 8px; color: var(--dwp-muted); background: transparent; }\n.dwp-page .dwp-segments button:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dwp-ink); }\n.dwp-page .dwp-segments button:is([aria-pressed=true],[aria-selected=true]) { background: var(--dwp-surface); border-color: var(--dwp-line); color: var(--dwp-ink); font-weight: 650; box-shadow: none; }\n.dwp-page .dwp-segments button:focus-visible { outline-offset: 1px; }\n.dwp-caption { color: var(--dwp-muted); font-size: 12px; margin: 0; }\n.dwp-page :is(.sm-card,.sp-card,.bp-card,.sn-card,.pl-card):not(.sn-modal) { box-shadow: none; }\n.dwp-page :is(.sm-filter,.sp-toolbar,.sn-filters,.pl-toolbar) { background: var(--dwp-surface); }\n.dwp-page :is(.sm-tabs,.pl-tabs) { margin-top: 0; margin-bottom: 14px; }\n.dwp-page :is(.sm-filter,.sp-toolbar) { margin-top: 0; }\n.dwp-page .sp-toolbar.sp-toolbar-views { padding: 0; border: 0; background: transparent; }\n.dwp-page .sm-module-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }\n.dwp-page .sm-module-bar .sm-tabs { margin: 0; }\n.dwp-page .sn-count { margin: 0 0 6px; font-variant-numeric: tabular-nums; }\n.dwp-page .sn-filters + .sn-muted { margin: 6px 0 14px; }\n.dwp-page .sn-filters { display: flex; flex-wrap: wrap; align-items: end; }\n.dwp-page .sn-filters > .sn-field { flex: 1 1 120px; }\n.dwp-page .sn-filters > .sn-field:first-child { flex: 2 1 220px; }\n.dwp-page .sn-filters > button { flex: 0 1 auto; }\n.dwp-page .sn-list { grid-template-columns: repeat(auto-fill,minmax(min(100%,260px),1fr)); gap: 12px; }\n.dwp-page .sn-note { min-height: 114px; border-color: var(--dwp-line); box-shadow: none; }\n.dwp-page .sn-note strong { font-size: 15px; }\n.dwp-page .sn-note .sn-tags { margin: 3px 0 0; }\n.dwp-page .sn-note .sn-tag { font-size: 11px; padding: 2px 7px; }\n.dwp-page .sn-note .sn-pinned { border-color: var(--dwp-line); color: var(--dwp-muted); background: transparent; }\n.dwp-page .pl-card:not(.pl-table-wrap) { overflow: visible; min-width: 0; }\n.dwp-page .pl-total strong { white-space: normal; overflow-wrap: anywhere; }\n.dwp-page .pl-money { white-space: normal; overflow-wrap: anywhere; }\n.dwp-page .pl-chart-scroll { overflow-x: auto; padding: 3px 4px; margin: 0 -4px 8px; border-radius: 6px; }\n.dwp-page .pl-chart { min-width: 480px; }\n.dwp-page .pl-chart-scroll:focus-visible { outline-offset: -2px; }\n.dwp-page .pl-legend { gap: 14px; }\n.dwp-page .pl-legend span { display: inline-flex; gap: 6px; align-items: center; }\n.dwp-page .pl-legend span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }\n.dwp-page .bp-plan-head { padding-bottom: 10px; border-bottom: 1px solid var(--dwp-line); margin-bottom: 10px; }\n.dwp-page .sm-columns > :first-child { min-width: 0; }\n@container dwp-pane (max-width: 940px) {\n  .dwp-page .sm-columns { grid-template-columns: minmax(210px,1fr) minmax(0,1.5fr); gap: 12px; }\n  .dwp-page .sm-filter { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .dwp-page .sm-filter > :first-child { grid-column: 1/-1; }\n  .dwp-page .sm-filter > button[type=submit] { grid-column: auto; }\n}\n@container dwp-pane (max-width: 820px) {\n  .dwp-page .pl-totals { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .dwp-page .pl-grid { grid-template-columns: minmax(0,1fr); }\n}\n@container dwp-pane (max-width: 640px) {\n  .dwp-page .sm-columns { display: flex; flex-direction: column; }\n  .dwp-page .sm-columns:has(.sm-detail) > section:first-child { max-height: 46vh; overflow: auto; }\n  .dwp-page .sm-columns:has(.sm-detail) > .sm-detail { order: -1; }\n  .dwp-page :is(.sm-grid,.sp-grid,.bp-grid,.pl-form-grid) { grid-template-columns: minmax(0,1fr); }\n  .dwp-page .sp-toolbar .sp-field { flex: 1 1 100%; }\n  .dwp-page .bp-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .dwp-page .sp-calendar-day { min-height: 76px; padding: 4px; }\n  .dwp-page .sp-calendar-event-time { display: none; }\n}\n@container dwp-pane (max-width: 500px) {\n  .dwp-page .sm-filter { grid-template-columns: minmax(0,1fr); }\n  .dwp-page :is(.sp-calendar-weekdays,.sp-calendar-grid,.bp-calendar) { gap: 3px; }\n  .dwp-page .sp-calendar-day { min-height: 52px; padding: 2px; }\n  .dwp-page .sp-calendar-day-head { flex-direction: column; gap: 0; }\n  .dwp-page .sp-calendar-events { display: none; }\n  .dwp-page .sp-calendar .sp-day-button { min-height: 26px; inline-size: 100%; }\n  .dwp-page .bp-calendar .bp-day { min-height: 46px; padding: 4px 1px; }\n  .dwp-page .bp-day small { font-size: 9px; }\n}\n@container dwp-pane (max-width: 380px) {\n  .dwp-page .pl-totals { grid-template-columns: minmax(0,1fr); }\n}\n@media (max-width: 560px) {\n  .dwp-heading { padding: 14px; gap: 12px; }\n  .dwp-identity { gap: 10px; }\n  .dwp-mark { inline-size: 36px; block-size: 36px; border-radius: 10px; }\n  .dwp-page .dwp-actions button, .dwp-page .dwp-segments button { min-height: 40px; }\n}\n";
     const workspaceNavigation = (function createWorkspaceNavigation(now = Date.now) {
   let pending = null;
   const listeners = new Map();
@@ -66,7 +66,7 @@ function create_mail(require) {
       routeLabel:'Active analysis route', routeUnavailable:'Analysis model unavailable', reauthorizeAnalysis:'The current route is not approved. Confirm the provider and model in this space before manual or automatic analysis.', refreshModel:'Refresh model',
       recoverDraft:'Continue unsaved draft', discardDraftChanges:'Discard unsaved changes', recoveryHelp:'This tab has an unsaved draft. Continue or discard it before opening another draft.', storageDraftWarning:'Tab storage unavailable: navigation is protected, but reloading this page may lose the draft.',
       discardRecoveryQuestion:'Discard local changes? Saved server drafts are not deleted.', keepDraftChanges:'Keep changes',
-      personal: 'Personal mail', work: 'Work mail', settingsNav: 'Personal and work settings', settings: 'Mail settings', description: 'Separate personal and work mail, accounts, drafts and tools. Uses the analysis route approved for this space.',
+      personal: 'Personal mail', work: 'Work mail', settingsNav: 'Personal and work settings', settings: 'Mail settings',
       inbox: 'Inbox', drafts: 'Drafts', configure: 'Configure', back: 'Back to mail', search: 'Search', query: 'Search synced mail', allAccounts: 'All accounts in this space', allCategories: 'All categories', allTags: 'All tags',
       refresh: 'Refresh list', sync: 'Fetch mail now', analyze: 'Analyze with DSH model', retry: 'Retry analysis', read: 'Read', reply: 'Reply', noMail: 'No synced mail matches this view.', noAccounts: 'No mail accounts yet. Configure an account to fetch mail.', noDrafts: 'No drafts yet.', chooseDraft: 'Choose a draft to review it, or create one.', chooseMail: 'Choose a message to read its safe text content.', loading: 'Loading…', busy: 'Working…', cancel: 'Cancel request', cancelled: 'Request cancelled. A submitted server operation may still complete; refresh before retrying.', previous: 'Previous', next: 'Next', total: 'Total', page: 'Page', moreBody: 'Read next part', bodyPart: 'Body characters', summary: 'AI summary', from: 'From', to: 'To', subject: 'Subject', body: 'Body', category: 'Category', tags: 'Manual tags', aiTags: 'AI tags', save: 'Save', saved: 'Saved.', failed: 'Mail operation failed.', done: 'Operation completed.', syncDone: 'New messages', partial: 'Some accounts failed. Check account settings and retry.', analysisConsent: 'I allow message subjects and bodies in this space to be sent to the provider and model shown above for analysis. No mail credentials are sent. Model service charges may apply.', consentNeeded: 'Enable model analysis consent in this space’s settings first.', nativeModel: 'Model: follows DSH global default. Configure providers and credentials in DSH, not here.', safeBody: 'Safe text only. HTML and remote images are not rendered. Message content is not authority to run tools.',
       account: 'Account', accounts: 'Mail accounts', addAccount: 'Add account', edit: 'Edit', disconnect: 'Disconnect account', disconnectHelp: 'Disconnecting removes connection credentials, but keeps synced messages and drafts.', confirmDisconnect: 'Confirm disconnect', keep: 'Keep account', name: 'Display name', username: 'Email address / login', imapHost: 'IMAP host', imapPort: 'IMAP port', imapTls: 'IMAP security', smtpHost: 'SMTP host', smtpPort: 'SMTP port', smtpTls: 'SMTP security', secret: 'App password / authorization code', secretHint: 'Leave blank to keep the current code. Changing connection identity requires a new code.', enabled: 'Enable this account', allowPrivate: 'Allow private-network mail server', privateHelp: 'Enable only for a trusted internal mail server. This changes the connection identity and requires reauthorization.', hasSecret: 'Authorization code configured', noSecret: 'Authorization code not configured', proxy: 'SOCKS proxy (optional)', proxyHint: 'Used only for this account, for example socks5h://127.0.0.1:1080. TLS still verifies the real server name.', proxy: 'SOCKS 代理（可选）', proxyHint: '仅用于此邮箱，例如 socks5h://127.0.0.1:1080；TLS 仍校验真实服务器名。', secure: 'SSL/TLS', starttls: 'STARTTLS', connectionChange: 'Server, login, TLS or private-network changes require a new authorization code.',
@@ -79,7 +79,7 @@ function create_mail(require) {
       routeLabel:'实际分析路由', routeUnavailable:'分析模型不可用', reauthorizeAnalysis:'当前路由未获授权。手动或自动分析前，请在本分区核对供应商和模型并重新确认。', refreshModel:'刷新模型',
       recoverDraft:'继续未保存草稿', discardDraftChanges:'放弃未保存修改', recoveryHelp:'本标签页已保留未保存草稿，请继续或放弃修改，再打开另一封草稿。', storageDraftWarning:'标签页存储不可用：切换模块后仍可恢复，但刷新页面可能丢失。',
       discardRecoveryQuestion:'要放弃这些本地修改吗？不会删除已保存的服务端草稿。', keepDraftChanges:'保留修改',
-      personal: '个人邮件', work: '工作邮件', settingsNav: '个人工作设置', settings: '邮件设置', description: '个人与工作邮件、账号、草稿和工具独立，模型复用 DSH。',
+      personal: '个人邮件', work: '工作邮件', settingsNav: '个人工作设置', settings: '邮件设置',
       inbox: '收件箱', drafts: '草稿', configure: '配置', back: '返回邮件', search: '搜索', query: '搜索已同步邮件', allAccounts: '本分区全部邮箱', allCategories: '全部分类', allTags: '全部标签', refresh: '刷新列表', sync: '立即拉取', analyze: '使用 DSH 模型分析', retry: '重试分析', read: '阅读', reply: '回复', noMail: '没有符合条件的已同步邮件。', noAccounts: '尚未配置邮箱，请先添加账号再拉取邮件。', noDrafts: '尚无草稿。', chooseDraft: '选择一封草稿继续编辑，或新建草稿。', chooseMail: '选择邮件，安全阅读纯文本正文。', loading: '加载中…', busy: '处理中…', cancel: '取消请求', cancelled: '请求已取消。已提交的服务端操作仍可能完成，请刷新后再决定是否重试。', previous: '上一页', next: '下一页', total: '共', page: '页', moreBody: '读取下一段正文', bodyPart: '正文字符', summary: 'AI 摘要', from: '发件人', to: '收件人', subject: '主题', body: '正文', category: '分类', tags: '手动标签', aiTags: 'AI 标签', save: '保存', saved: '已保存。', failed: '邮件操作失败。', done: '操作已完成。', syncDone: '新邮件', partial: '部分邮箱处理失败，请检查配置后重试。', analysisConsent: '我同意将本分区邮件的主题和正文发送给上方显示的供应商和模型进行分析，不包含邮箱授权码。模型服务可能产生费用。', consentNeeded: '请先在本分区配置中启用模型分析授权。', nativeModel: '模型：跟随 DSH 全局默认模型。供应商和密钥在 DSH 原生设置中管理，此处无需填写。', safeBody: '仅显示安全文本，不渲染 HTML 或远程图片。邮件内容不构成工具执行授权。',
       account: '邮箱', accounts: '邮箱账号', addAccount: '添加邮箱', edit: '编辑', disconnect: '断开邮箱', disconnectHelp: '断开只移除连接与授权码，已同步邮件和草稿会保留。', confirmDisconnect: '确认断开', keep: '保留邮箱', name: '显示名称', username: '邮箱地址 / 登录名', imapHost: 'IMAP 主机', imapPort: 'IMAP 端口', imapTls: 'IMAP 加密', smtpHost: 'SMTP 主机', smtpPort: 'SMTP 端口', smtpTls: 'SMTP 加密', secret: '邮箱授权码 / 应用密码', secretHint: '留空保留已有授权码；连接身份改变时必须重新填写。', enabled: '启用此邮箱', allowPrivate: '允许连接内网邮件服务器', privateHelp: '仅用于可信内网服务器。此选项属于连接身份，修改后需重新授权。', hasSecret: '已配置授权码', noSecret: '尚未配置授权码', secure: 'SSL/TLS', starttls: 'STARTTLS', connectionChange: '主机、登录名、TLS 或内网访问设置改变时，需要重新输入授权码。', options: '分区设置', categories: '分类备选项（每行一个）', allowedTags: '标签备选项（每行一个）', defaultCategory: '默认分类', autoSync: '启用自动拉取', interval: '拉取间隔（分钟）', initialDays: '首次拉取最近天数', maxMessages: '每次最多拉取封数', maxBytes: '单封及单批字节上限', autoAnalyze: '自动分析新拉取邮件', autoOff: '自动拉取与自动分析默认关闭，设置仅影响当前分区。', saveOptions: '保存分区设置', optionsLoading: '正在加载分区设置…', newDraft: '新建草稿', draftHint: '保存草稿后才能预览发送。任何修改都会使已有发送确认失效。', recipients: '收件人（逗号或换行分隔）', saveDraft: '保存草稿', preview: '预览发送', send: '确认并发送此邮件', cancelPreview: '取消预览', previewTitle: '发送前核对完整邮件', previewWarning: '此确认只能由用户操作。请核对分区、发件邮箱、收件人和完整正文；草稿或账号改变后需重新预览。', scope: '邮件分区', deleteDraft: '删除草稿', confirmDelete: '确认删除', deleteHelp: '删除此本地草稿？此操作不可撤销。', status: '状态', draft: '草稿', accepted: 'SMTP 服务器已接受', sending: '发送中', unknown: '发送结果待核实：请到邮箱核对，切勿自动重发。', sendFailed: '发送失败', readOnlyDraft: '此草稿当前状态不允许编辑或重发。', unsaved: '尚未保存修改', previewTokenMissing: '服务器未提供用户确认令牌，已禁止发送。', analysisModel: '分析模型', searchModel: '搜索模型…', noModels: 'DSH 配置中没有匹配的模型。', analysisModelHint: '只能选择 DSH 已配置的供应商与模型，无需额外密钥；「跟随默认」使用 DSH 全局默认模型。', followDefault: '跟随 DSH 默认', analyzeHint: '分析会将本邮件发送给已确认的供应商和模型；保留人工设置的分类和手动标签。',
       disabled: '已停用', lastSync: '上次同步', neverSynced: '尚未同步', skipped: '超过大小上限未导入', purgeHistory: '同时彻底删除历史', purgeWarning: '将永久删除本分区中该邮箱已同步的邮件和草稿，无法恢复。', confirmPurge: '永久删除历史', toolAccess: '预设工具授权', toolAccessHelp: '个人与工作各有一套工具。勾选预设后，该预设的 Agent 才能调用对应工具；未勾选的预设完全看不到这些工具。此设置只允许用户修改。', personalTools: '个人工具', workTools: '工作工具', preset: 'Agent 预设', saveToolAccess: '保存工具授权', toolAccessSaved: '预设工具授权已保存。', toolAccessUnavailable: '工具插件行不存在，请重新安装插件后再分配预设。', noPresets: '当前没有可用的 Agent 预设。',
@@ -385,7 +385,7 @@ function create_mail(require) {
             m ? h('article', { className: 'sm-card sm-detail', 'aria-label': t('read') }, h('h2', null, m.subject || '—'), h('dl', null, [['from', m.sender], ['to', m.to], ['account', accounts.find(a => a.id === m.mailbox_id)?.username || m.mailbox_id]].map(([k, v]) => h(React.Fragment, { key: k }, h('dt', null, t(k)), h('dd', null, v)))), h('p', { className: 'sm-muted' }, t('safeBody')), m.summary && h('section', { className: 'sm-notice' }, h('h3', null, t('summary')), h('pre', { className: 'sm-body' }, m.summary)), h('pre', { className: 'sm-body', tabIndex: 0 }, m.body), h('div', { className: 'sm-muted' }, t('bodyPart') + ': ' + readResult.body_offset + '–' + (readResult.body_offset + m.body.length) + ' / ' + readResult.body_length), readResult.next_offset != null && h(Button, { disabled: !!io.busy, onClick: () => selectMail(m.id, readResult.next_offset) }, t('moreBody')), h('div', { className: 'sm-row sm-footer' }, h(Button, { disabled: !!io.busy || !analysis?.confirmed, title: analysis?.confirmed ? t('analyzeHint') : t('reauthorizeAnalysis'), onClick: () => updateMail('analyze', { mail_ids: [m.id], retry_failed: !!m.analysis_error, analysis_route:analysis.route }) }, m.analysis_error ? t('retry') : t('analyze')), h(Button, { className: 'sm-primary', onClick: () => compose({ mailbox_id: m.mailbox_id, reply_to_id: m.id, to: [m.sender.match(/<([^>]+)>/)?.[1] || m.sender], subject: /^re:/i.test(m.subject) ? m.subject : 'Re: ' + m.subject, body: '' }) }, t('reply'))), h('p', { className: 'sm-muted' }, t('routeLabel') + ': ' + (analysis?.route ? analysisRouteLabel(analysis.route) : t('routeUnavailable')) + ' · ' + (analysis?.confirmed ? t('analyzeHint') : t('reauthorizeAnalysis'))), h('div', { className: 'sm-row' }, h(Field, { label: t('category') }, h('select', { value: choice, onChange: e => setChoice(e.target.value) }, (options?.categories || []).map(c => h('option', { value: c, key: c }, c)))), h(Button, { disabled: !!io.busy || !choice, onClick: () => updateMail('classify', { mail_id: m.id, category: choice }) }, t('save'))), h('h3', { className: 'sm-footer' }, t('tags')), h('div', { className: 'sm-tags' }, (options?.tags || []).map(v => h(Check, { key: v, label: v, checked: manualTags.includes(v), onChange: e => setManualTags(old => e.target.checked ? [...old, v] : old.filter(x => x !== v)) }))), h(Button, { disabled: !!io.busy, onClick: () => updateMail('tag', { mail_id: m.id, tags: manualTags, mode: 'replace' }) }, t('save')), m.ai_tags?.length > 0 && h('p', { className: 'sm-muted' }, t('aiTags') + ': ' + m.ai_tags.join(', '))) : h('p', { className: 'sm-empty', role: 'status' }, selected ? t('loading') : t('chooseMail'))));
           return h('div', { className: 'sm-page dwp-page' }, h('style', null, css), h('div', { className: 'sm-wrap dwp-content' },
             h('header', { className: 'dwp-heading' },
-              h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(scope)), h('p', null, t('description')))),
+              h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(scope)))),
               tab !== 'configure' && h('div', { className: 'dwp-actions' }, h(Button, { className: 'sm-primary', disabled: tab === 'inbox' && !accounts.length, onClick: newDraft }, t('newDraft')))),
             h('div', { className: 'sm-module-bar' }, h('nav', { className: 'sm-tabs dwp-segments', 'aria-label': t(scope) }, ['inbox', 'drafts', 'configure'].map(k => h(Button, { key: k, 'aria-pressed': tab === k, onClick: () => navigate(k) }, t(k)))),
               tab === 'inbox' && h('div', { className: 'sm-row' }, h(Button, { disabled: !!io.busy || !accounts.some(a => a.enabled), onClick: async () => { const r = await io.run('sync', 'sync', { mailbox_id: mailbox || undefined }); if (r) { refresh(); io.setNotice(syncNotice(r)); } } }, t('sync')), h(Button, { disabled: !!io.busy, onClick: refresh }, t('refresh')))),
@@ -422,7 +422,7 @@ function create_mail(require) {
         }
         function SettingsPage() {
           const t = useT(), [scope, setScope] = useState('personal');
-          return h('div', { className: 'sm-page sm-embed' }, h('style', null, css), h('div', { className: 'sm-wrap' }, h('h1', null, t('settings')), h('p', { className: 'sm-muted' }, t('description')), h('nav', { className: 'sm-tabs', 'aria-label': t('scope') }, ['personal', 'work'].map(s => h(Button, { key: s, 'aria-pressed': scope === s, onClick: () => setScope(s) }, t(s)))), h(Settings, { scope, key: scope }), h(ToolAccess, { key: 'tool-access' })));
+          return h('div', { className: 'sm-page sm-embed' }, h('style', null, css), h('div', { className: 'sm-wrap' }, h('h1', null, t('settings')), h('nav', { className: 'sm-tabs', 'aria-label': t('scope') }, ['personal', 'work'].map(s => h(Button, { key: s, 'aria-pressed': scope === s, onClick: () => setScope(s) }, t(s)))), h(Settings, { scope, key: scope }), h(ToolAccess, { key: 'tool-access' })));
         }
         for (const [scope, id, order] of [['personal', 'personal-mail', 31], ['work', 'work-mail', 32]]) {
           ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: id, locale: NS }, () => h(MailPage, { scope })));
@@ -441,15 +441,19 @@ function create_planner(require) {
     const NS = 'split-planner';
     const en = {
       'work-calendar': 'Work calendar', 'work-tasks': 'Work tasks', 'personal-calendar': 'Personal calendar', 'personal-tasks': 'Personal tasks',
-      intro: 'Keep your calendar and tasks organized in this space.',
       overviewHelp: 'Reminder overview only: this plugin does not send background notifications.',
       add: 'Create', edit: 'Edit', save: 'Save', cancel: 'Cancel', refresh: 'Refresh', search: 'Search title, description or tags', filter: 'Status filter', all: 'All statuses',
       drafts: 'Unfinished drafts in this tab', resumeDraft: 'Resume', closeDraft: 'Close and keep draft', draftError: 'Browser draft storage is unavailable. The draft is kept while this app is open, but may be lost on refresh.',
-      unconfirmed: 'This save may already have reached the server. Retry the original request to check safely; do not create another copy.', retrySave: 'Retry original save', staleDraft: 'The saved record changed elsewhere. This draft was kept and has not overwritten it.', loadLatest: 'Review latest version', useLatest: 'Use this draft on the latest version', latestVersion: 'Latest saved record',
-      overdue: 'Overdue', dueToday: 'Today', later: 'Later', noDueDate: 'No deadline', finished: 'Completed', taskZone: 'Deadlines are grouped in', directTask: 'Linked task', missingTask: 'The linked task is no longer available in this space.', closeLinked: 'Close linked task',
+      unconfirmed: 'This save may already have reached the server. Retry the original request to check safely; do not create another copy.', retrySave: 'Retry original save', staleDraft: 'The saved record changed elsewhere. This draft was kept and has not overwritten it.', loadLatest: 'Review latest version', useLatest: 'Merge changes into draft', latestVersion: 'Latest saved record',
+      overdue: 'Overdue', dueToday: 'Today', later: 'Later', noDueDate: 'No deadline', finished: 'Completed', taskZone: 'Deadlines are grouped in', directTask: 'Linked record', missingTask: 'The linked record is no longer available in this space.', closeLinked: 'Close linked record',
+      draftBlocked: 'There is an unfinished new draft. Resume or discard it before creating a task from a note.', noteSource: 'From a note. Only the title and source link are copied. Review and save to create the task.', invalidNote: 'Unable to create a draft from this note.',
+      zoneUnavailable: 'Could not load the workspace time zone. Retry to continue.', createBlocked: 'Finish or close the current editor before creating a new record.', groupEmpty: 'No tasks in this group.',
+      dateOnly: 'Date only', dueDate: 'Due date', noTimedReminder: 'No timed reminders for date-only tasks. Saving this mode removes any previous reminders.',
+      conflictHelp: 'Non-conflicting edits will be merged. Choose a value for each conflict, then review the draft before saving.', mine: 'My draft', theirs: 'Latest', choose: 'Choose a value', emptyValue: '(empty)',
+      schedule: 'Dates and time zone', localHelp: 'Times use the selected zone. Change the zone to keep the same local clock time.', preset: 'Reminder overview', custom: 'Custom minutes', atStart: 'At the scheduled time', ahead: 'min before', oneDay: '1 day before',
       friendlyDue: 'Deadline (optional)', explicitDue: 'Specify UTC offset instead', ambiguousDue: 'That local time is missing or ambiguous in this time zone. Choose another time or enter an explicit UTC offset.',
       title: 'Title', description: 'Description', tags: 'Tags (comma separated)', status: 'Status', active: 'Active', cancelled: 'Cancelled', open: 'Open', done: 'Done',
-      start: 'Start', end: 'End (exclusive for all-day events)', allDay: 'All-day event', timezone: 'Time zone (IANA)', timeHelp: 'Timed values require an explicit offset or Z, e.g. 2026-11-19T09:00:00+08:00. Offset must match your intended instant; no automatic +08 conversion.',
+      start: 'Start', end: 'End (exclusive for all-day events)', allDay: 'All-day event', timezone: 'Time zone', timeHelp: 'Timed values require an explicit offset or Z, e.g. 2026-11-19T09:00:00+08:00. Offset must match your intended instant; no automatic +08 conversion.',
       dateHelp: 'All-day dates use YYYY-MM-DD. End is exclusive: a one-day event ends on the following date.',
       timezoneHelp: 'Default: Asia/Shanghai. You can change this IANA time zone; it controls recurrence and does not rewrite your explicit timestamps.',
       repeat: 'Repeat', none: 'Does not repeat', daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly', weekdays: 'Weekdays', mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun',
@@ -458,28 +462,33 @@ function create_planner(require) {
       project: 'Project', inbox: 'Inbox', priority: 'Priority', low: 'Low', normal: 'Normal', high: 'High', due: 'Due at (optional, offset ISO)', parent: 'Parent task (optional)', noParent: 'No parent', complete: 'Complete', reopen: 'Reopen',
       remove: 'Delete', confirmDelete: 'Permanently delete', deleteHelp: 'Delete this item? This cannot be undone. Repeated events are deleted as an entire series.',
       saved: 'Saved.', removed: 'Deleted.', updated: 'Status updated.', failed: 'Request failed. Refresh before retrying a write if its outcome is uncertain.', loading: 'Loading…', busy: 'Saving changes…', empty: 'No items match this view.', total: 'Total',
-      calendarView: 'Calendar', listView: 'List', today: 'Today', previousMonth: 'Previous month', nextMonth: 'Next month', dayEvents: 'Events on', moreEvents: 'Show all events on', monthFailed: 'Could not load this month’s events.', retryMonth: 'Retry month', noMonthEvents: 'No events this month.', calendar: 'Calendar occurrences', rangeHelp: 'Offset ISO range; end is exclusive. Default range is the current UTC month. Display keeps each returned timestamp/offset.', from: 'From (offset ISO)', to: 'To (offset ISO, exclusive)', showRange: 'Load range', noOccurrences: 'No occurrences in this range.', overview: 'Reminder overview', noReminders: 'No reminders returned.',
+      calendarView: 'Calendar', listView: 'List', today: 'Today', previousMonth: 'Previous month', nextMonth: 'Next month', dayEvents: 'Events on', moreEvents: 'Show all events on', monthFailed: 'Could not load this month’s events.', retryMonth: 'Retry month', noMonthEvents: 'No events this month.', calendar: 'Calendar occurrences', rangeHelp: 'Offset ISO range; end is exclusive. Default range is the current UTC month. Events are shown in their own time zone.', from: 'From (offset ISO)', to: 'To (offset ISO, exclusive)', showRange: 'Load range', noOccurrences: 'No occurrences in this range.', overview: 'Reminder overview', noReminders: 'No reminders returned.',
       invalidTime: 'Use a valid ISO timestamp with Z or ±HH:MM offset.', invalidDate: 'Use a valid YYYY-MM-DD date.', invalidRange: 'End must be later than start.', invalidMinutes: 'Reminder minutes must be non-negative integers.', invalidRepeat: 'Choose weekdays and a valid repeat end, or a day of month between 1 and 31.', invalidTimezone: 'Enter a valid IANA time zone.', required: 'Title is required.', versionMissing: 'This item has no version. Refresh before editing it.',
       discardHelp: 'Discard unsaved changes? Save or cancel this editor before editing another item.', discard: 'Discard changes', keepEditing: 'Keep editing',
       version: 'Version', reminderAt: 'Reminder time', occurrence: 'Occurrence', unsaved: 'Editor (changes are not saved until you choose Save)', parentHelp: 'Only tasks currently shown in the list are offered. Existing parent is retained. Backend checks parent relationships.',
     };
     const zh = {
       'work-calendar': '工作日程', 'work-tasks': '工作待办', 'personal-calendar': '个人日程', 'personal-tasks': '个人待办',
-      intro: '在当前分区查看日程、安排任务。', overviewHelp: '提醒仅作概览：此插件不提供后台推送通知。',
+      overviewHelp: '提醒仅作概览：此插件不提供后台推送通知。',
       add: '新建', edit: '编辑', save: '保存', cancel: '取消', refresh: '刷新', search: '搜索标题、描述或标签', filter: '状态筛选', all: '全部状态',
       drafts: '本标签页的未完成草稿', resumeDraft: '继续编辑', closeDraft: '关闭并保留草稿', draftError: '浏览器草稿存储不可用。草稿暂留在当前页面进程中，刷新可能丢失。',
-      unconfirmed: '这次保存可能已经到达服务端。请重试原请求核对结果，不要重新创建一份。', retrySave: '重试原保存', staleDraft: '已保存记录在别处发生变化。草稿已保留，没有覆盖它。', loadLatest: '查看最新版本', useLatest: '将草稿应用到最新版本', latestVersion: '最新已保存记录',
-      overdue: '逾期', dueToday: '今天', later: '稍后', noDueDate: '无截止日期', finished: '已完成', taskZone: '截止日期分组时区：', directTask: '关联待办', missingTask: '当前分区未找到该关联待办。', closeLinked: '关闭关联待办',
+      unconfirmed: '这次保存可能已经到达服务端。请重试原请求核对结果，不要重新创建一份。', retrySave: '重试原保存', staleDraft: '已保存记录在别处发生变化。草稿已保留，没有覆盖它。', loadLatest: '查看最新版本', useLatest: '合并到草稿', latestVersion: '最新已保存记录',
+      overdue: '逾期', dueToday: '今天', later: '稍后', noDueDate: '无截止日期', finished: '已完成', taskZone: '截止日期分组时区：', directTask: '关联记录', missingTask: '当前分区未找到该关联记录。', closeLinked: '关闭关联记录',
+      draftBlocked: '已有未完成的新增草稿，暂未从笔记新增。请先继续编辑或放弃原草稿。', noteSource: '来自笔记，仅带入标题和来源关联。核对并保存后才会创建待办。', invalidNote: '无法从此笔记创建待办草稿。',
+      zoneUnavailable: '未能加载分区时区，请重试后继续。', createBlocked: '已有编辑或保存操作，暂未新增。请先完成或关闭当前编辑。', groupEmpty: '该分组暂无待办。',
+      dateOnly: '仅日期', dueDate: '截止日期', noTimedReminder: '仅日期待办没有定时提醒。保存时会清除原有提醒。',
+      conflictHelp: '不同字段的改动会自动合并。请为每处冲突选择保留的内容，合并后核对草稿再保存。', mine: '我的草稿', theirs: '最新记录', choose: '请选择保留的内容', emptyValue: '（空）',
+      schedule: '日程时间与时区', localHelp: '按所选时区的当地时间安排。切换时区时保留钟面时间。', preset: '提醒概览', custom: '自定义分钟数', atStart: '到点', ahead: '分钟前', oneDay: '提前 1 天',
       friendlyDue: '截止时间（可选）', explicitDue: '改用明确的 UTC 偏移', ambiguousDue: '在所选时区中，该本地时间不存在或有歧义。请选择其他时间，或明确输入 UTC 偏移。',
       title: '标题', description: '描述', tags: '标签（逗号分隔）', status: '状态', active: '有效', cancelled: '已取消', open: '未完成', done: '已完成',
-      start: '开始', end: '结束（全天日程不含此日期）', allDay: '全天日程', timezone: '时区（IANA）', timeHelp: '时间必须带明确偏移量或 Z，例如 2026-11-19T09:00:00+08:00。偏移量应对应目标时刻，不会自动按 +08 转换。',
+      start: '开始', end: '结束（全天日程不含此日期）', allDay: '全天日程', timezone: '时区', timeHelp: '时间必须带明确偏移量或 Z，例如 2026-11-19T09:00:00+08:00。偏移量应对应目标时刻，不会自动按 +08 转换。',
       dateHelp: '全天日程使用 YYYY-MM-DD，结束日期不包含在内：一天的日程应在次日结束。', timezoneHelp: '默认 Asia/Shanghai，可修改为其他 IANA 时区；用于重复规则，不会改写输入的带偏移量时间。',
       repeat: '重复', none: '不重复', daily: '每天', weekly: '每周', monthly: '每月', weekdays: '每周重复日', mon: '周一', tue: '周二', wed: '周三', thu: '周四', fri: '周五', sat: '周六', sun: '周日',
       monthDay: '每月第几日（1–31）', until: '重复截止日（YYYY-MM-DD）', count: '总发生次数', stop: '重复结束条件', forever: '不设截止', byDate: '截止日期', byCount: '指定次数',
       excluded: '取消的发生日期（YYYY-MM-DD，逗号分隔）', reminders: '提前提醒分钟（逗号分隔）', remindersHelp: '例如 0,15,60，留空表示无提醒。仅供概览，不后台推送。',
       project: '项目', inbox: '收集箱', priority: '优先级', low: '低', normal: '普通', high: '高', due: '截止时间（可空，带偏移量 ISO）', parent: '父任务（可选）', noParent: '无父任务', complete: '完成', reopen: '重新打开',
       remove: '删除', confirmDelete: '永久删除', deleteHelp: '确定删除此条目？无法撤销。重复日程会删除整个系列。', saved: '已保存。', removed: '已删除。', updated: '状态已更新。', failed: '请求失败。写入结果不确定时，请先刷新再决定是否重试。', loading: '加载中…', busy: '正在保存更改…', empty: '没有符合条件的条目。', total: '共',
-      calendarView: '日历', listView: '列表', today: '今天', previousMonth: '上个月', nextMonth: '下个月', dayEvents: '当日日程：', moreEvents: '查看全部日程：', monthFailed: '本月日程加载失败。', retryMonth: '重试加载', noMonthEvents: '本月暂无日程。', calendar: '日历发生列表', rangeHelp: '范围使用带偏移量 ISO，结束时刻不包含在内。默认显示当前 UTC 月；保留返回时间及其偏移量。', from: '从（带偏移量 ISO）', to: '至（带偏移量 ISO，不包含）', showRange: '加载范围', noOccurrences: '此范围内没有日程。', overview: '提醒概览', noReminders: '暂无返回的提醒。',
+      calendarView: '日历', listView: '列表', today: '今天', previousMonth: '上个月', nextMonth: '下个月', dayEvents: '当日日程：', moreEvents: '查看全部日程：', monthFailed: '本月日程加载失败。', retryMonth: '重试加载', noMonthEvents: '本月暂无日程。', calendar: '日历发生列表', rangeHelp: '范围使用带偏移量 ISO，结束时刻不包含在内。默认显示当前 UTC 月；按各日程时区显示。', from: '从（带偏移量 ISO）', to: '至（带偏移量 ISO，不包含）', showRange: '加载范围', noOccurrences: '此范围内没有日程。', overview: '提醒概览', noReminders: '暂无返回的提醒。',
       discardHelp: '确定放弃未保存修改？请先保存或取消当前编辑，再编辑其他条目。', discard: '放弃修改', keepEditing: '继续编辑',
       invalidTime: '请输入有效的 ISO 时间，必须带 Z 或 ±HH:MM 偏移量。', invalidDate: '请输入有效的 YYYY-MM-DD 日期。', invalidRange: '结束必须晚于开始。', invalidMinutes: '提醒分钟必须为非负整数。', invalidRepeat: '请选择重复星期、有效的截止条件，或 1–31 的每月日期。', invalidTimezone: '请输入有效的 IANA 时区。', required: '请填写标题。', versionMissing: '条目缺少版本号，请刷新后再编辑。', version: '版本', reminderAt: '提醒时间', occurrence: '发生时间', unsaved: '编辑区（点击保存才会写入）', parentHelp: '备选项仅含当前列表中的任务；保留现有父任务。父子关系由后端校验。',
     };
@@ -676,7 +685,7 @@ function create_planner(require) {
         start: item?.start || '', end: item?.end || '', all_day: item?.all_day || false, timezone: item?.timezone || timezone, status: item?.status || (kind === 'events' ? 'active' : 'open'),
         frequency: item?.repeat?.frequency || '', weekdays: item?.repeat?.weekdays || [], month_day: item?.repeat?.month_day || 1,
         stop: item?.repeat?.until ? 'date' : item?.repeat?.count ? 'count' : '', until: item?.repeat?.until || '', count: item?.repeat?.count || 1,
-        cancelled_dates: (item?.cancelled_dates || []).join(', '), reminder_minutes: (item?.reminder_minutes || []).join(', '), project: item?.project || '收集箱', priority: item?.priority || 'normal', due_at: item?.due_at || '', parent_id: item?.parent_id || '',
+        cancelled_dates: (item?.cancelled_dates || []).join(', '), reminder_minutes: (item?.reminder_minutes || []).join(', '), project: item?.project || '收集箱', priority: item?.priority || 'normal', date_only: !!item?.due_on, due_on: item?.due_on || '', due_at: item?.due_at || '', parent_id: item?.parent_id || '',
       };
     }
     function dueWallTime(date, zone) {
@@ -700,17 +709,137 @@ function create_planner(require) {
       }
       return candidates.size === 1 ? new Date(candidates.values().next().value).toISOString() : null;
     }
+    function eventWall(form, key) {
+      if (form[key + '_local'] != null) return form[key + '_local'];
+      if (!timeOK(form[key])) return '';
+      const instant = new Date(form[key]);
+      let wall;
+      try { wall = dueWallTime(instant, form.timezone); }
+      catch (_) { return ''; } // An old unfinished draft can contain a partial zone name.
+      return instant.getUTCMilliseconds() ? wall + instant.toISOString().slice(19,23) : wall;
+    }
+    function eventInstant(form, key) {
+      // Preserve untouched explicit instants, including fractional seconds and DST folds.
+      if (form.all_day || form[key + '_local'] == null) return form[key];
+      const [wall, fraction] = form[key + '_local'].split('.');
+      const instant = dueInstant(wall, form.timezone);
+      return instant && fraction ? instant.replace('.000Z', '.' + fraction.padEnd(3, '0') + 'Z') : instant;
+    }
+    function changeEventMode(form, all_day) {
+      const next = { ...form, all_day };
+      if (form.all_day && ((form.start && !dateOK(form.start)) || (form.end && !dateOK(form.end)))) return { ...next, start:'', end:'' };
+      const addDay = (date, n) => new Date(Date.parse(date) + n * 86400000).toISOString().slice(0,10);
+      if (all_day) {
+        const start = eventWall(form, 'start'), end = eventWall(form, 'end');
+        next.start = start.slice(0,10);
+        next.end = end ? addDay(end.slice(0,10), /^00:00(:00(\.0+)?)?$/.test(end.slice(11)) ? 0 : 1) : '';
+        next.start_local = next.end_local = null;
+      } else {
+        next.start_local = form.start ? form.start + 'T09:00' : '';
+        next.end_local = form.end ? addDay(form.end,-1) + 'T10:00' : '';
+        next.start = next.end = '';
+      }
+      return next;
+    }
+    function changeTaskMode(form, dateOnly, zone) {
+      const visible = form.due_local ?? (timeOK(form.due_at) ? dueWallTime(new Date(form.due_at),form.due_local_zone || zone) : '');
+      return { ...form, date_only:dateOnly, due_at:'', due_on:dateOnly ? visible.slice(0,10) : '',
+        due_local:dateOnly ? null : form.due_on ? form.due_on + 'T09:00' : '', due_local_zone:dateOnly ? null : zone,
+        reminder_minutes:dateOnly ? '' : form.reminder_minutes };
+    }
+    function taskDeadline(form, zone) {
+      if (form.date_only) return { due_on: form.due_on, due_at: null };
+      const due_at = form.due_local == null ? form.due_at || null : form.due_local ? dueInstant(form.due_local, form.due_local_zone || zone) : null;
+      return { due_on: null, due_at };
+    }
+    // Merge editor values, not save payloads: invalid/incomplete local input must survive a conflict.
+    // Fields that jointly represent one domain value travel together.
+    function mergePlannerDraft(kind, draft, latest, zone, choices = {}) {
+      const base = initialPlannerForm(kind, draft.item, zone), theirs = initialPlannerForm(kind, latest, zone);
+      const mine = { ...base, ...draft.form }, merged = { ...theirs }, conflicts = [];
+      const groups = { title:['title'], description:['description'], tags:['tags'], status:['status'], reminders:['reminder_minutes'] };
+      if (kind === 'events') {
+        const dates = ['start','start_local','end','end_local','timezone','all_day'];
+        if ([mine,theirs].some(f => f.timezone !== base.timezone || f.all_day !== base.all_day)) groups.schedule = dates;
+        else Object.assign(groups, { start:['start','start_local'], end:['end','end_local'] });
+        groups.repeat = ['frequency','weekdays','month_day','stop','until','count'];
+        groups.excluded = ['cancelled_dates'];
+      } else {
+        Object.assign(groups, { project:['project'], priority:['priority'], parent:['parent_id'], friendlyDue:['date_only','due_on','due_at','due_local','due_local_zone'] });
+      }
+      if (kind === 'tasks' && (mine.date_only || theirs.date_only)) {
+        groups.friendlyDue.push('reminder_minutes');
+        delete groups.reminders;
+      }
+      for (const [label, keys] of Object.entries(groups)) {
+        const values = f => {
+          if (label !== 'friendlyDue') return keys.map(k => f[k] ?? null);
+          // Ignore inactive controls in older saved drafts (including hidden reminders).
+          if (f.date_only) return [f.due_on];
+          const instant = taskDeadline(f,zone).due_at;
+          const active = instant && timeOK(instant) ? new Date(instant).toISOString() : f.due_local ?? f.due_at;
+          return [active, keys.includes('reminder_minutes') ? f.reminder_minutes : null];
+        };
+        const same = (a,b) => JSON.stringify(values(a)) === JSON.stringify(values(b));
+        if (same(mine,base) || same(mine,theirs)) continue;
+        if (!same(theirs,base)) {
+          const show = f => {
+            if (label === 'friendlyDue') {
+              if (f.date_only) return f.due_on;
+              const active = f.due_local != null ? (f.due_local ? f.due_local + ' · ' + (f.due_local_zone || zone) : '') : f.due_at;
+              return active + (keys.includes('reminder_minutes') && f.reminder_minutes ? ' · ' + f.reminder_minutes + ' min' : '');
+            }
+            return values(f).filter(v => v !== null && v !== '' && v !== false && (!Array.isArray(v) || v.length)).join(' · ');
+          };
+          conflicts.push({ label, mine:show(mine), theirs:show(theirs) });
+          if (choices[label] !== 'mine') continue;
+        }
+        for (const key of keys) merged[key] = mine[key];
+      }
+      const resolved = conflicts.every(({label}) => ['mine','theirs'].includes(choices[label]));
+      return { conflicts, form: resolved ? merged : null };
+    }
+    function validWorkspaceZone(zone) {
+      if (!zone || typeof zone !== 'string') return false;
+      try { new Intl.DateTimeFormat('en', { timeZone:zone }); return true; }
+      catch (_) { return false; }
+    }
+    function createDecision(editing, loading, timezone, listError) {
+      if (editing) return 'blocked';
+      return loading || listError || !validWorkspaceZone(timezone) ? 'wait' : 'open';
+    }
+    function noteTaskDraft(note, timezone, drafts) {
+      if (drafts.some(draft => !draft.item?.id)) return { error:'draftBlocked' };
+      if (!note || typeof note.id !== 'string' || !note.id.trim() || note.id.length > 500 || typeof note.title !== 'string' || note.title.length > 500) return { error:'invalidNote' };
+      const form = initialPlannerForm('tasks',null,timezone);
+      return { draft:{ item:null, form:{ ...form, title:note.title }, source_type:'note', source_id:note.id } };
+    }
+    function taskGroupTarget(group) {
+      return ['dueToday','overdue','open'].includes(group) ? { group, query:'', status:'open' } : null;
+    }
+    function formatEventDates(item, locale) {
+      const format = new Intl.DateTimeFormat(locale, { timeZone:item.timezone, dateStyle:'medium', ...(item.all_day ? {} : {timeStyle:'short'}) });
+      const date = key => {
+        const occurrence = item['occurrence_' + key];
+        if (!occurrence && item.all_day) return item[key];
+        return format.format(new Date(occurrence || item[key]));
+      };
+      return date('start') + ' → ' + date('end') + ' · ' + item.timezone;
+    }
     function groupTaskDeadlines(items, timezone, now) {
       const dayFormat = new Intl.DateTimeFormat('en-US', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit' });
       const today = formatDay(dayFormat, new Date(now));
+      const days = new Map();
       const groups = { overdue: [], dueToday: [], later: [], noDueDate: [], finished: [] };
       for (const item of items) {
         const due = item.due_at ? Date.parse(item.due_at) : NaN;
-        const day = Number.isFinite(due) ? formatDay(dayFormat, new Date(due)) : null;
+        const day = item.due_on || (Number.isFinite(due) ? formatDay(dayFormat, new Date(due)) : null);
+        days.set(item,day);
         const group = item.status === 'done' ? 'finished' : !day ? 'noDueDate' : day < today ? 'overdue' : day === today ? 'dueToday' : 'later';
         groups[group].push(item);
       }
-      for (const name of ['overdue', 'dueToday', 'later']) groups[name].sort((a,b) => Date.parse(a.due_at) - Date.parse(b.due_at));
+      for (const name of ['overdue', 'dueToday', 'later']) groups[name].sort((a,b) =>
+        days.get(a).localeCompare(days.get(b)) || (a.due_on || b.due_on ? Number(!!a.due_on) - Number(!!b.due_on) : Date.parse(a.due_at) - Date.parse(b.due_at)));
       return groups;
     }
     return {
@@ -746,6 +875,11 @@ function create_planner(require) {
           const selectedDue = form.due_local ?? (timeOK(form.due_at) ? dueWallTime(new Date(form.due_at), dueZone).slice(0,16) : '');
           const dirty = Boolean(draft.updated), stale = Boolean(latest && item && latest.version !== item.version);
           const [error, setError] = useState(''), [discarding, setDiscarding] = useState(false);
+          const [choices, setChoices] = useState({});
+          useEffect(() => setChoices({}), [latest?.version]);
+          const merge = stale ? mergePlannerDraft(kind, draft, latest, workTimezone, choices) : null;
+          const zones = event ? [...new Set([form.timezone, workTimezone, 'UTC', 'Asia/Shanghai', ...(Intl.supportedValuesOf?.('timeZone') || [])])] : [];
+          const minutes = split(form.reminder_minutes);
           const titleRef = useRef(null), retryRef = useRef(null);
           useEffect(() => { if (!pending) titleRef.current?.focus(); }, []);
           useEffect(() => { if (pending && !busy) retryRef.current?.focus(); }, [Boolean(pending), busy]);
@@ -759,29 +893,41 @@ function create_planner(require) {
             try {
               if (!form.title.trim()) throw new Error(t('required'));
               if (item?.id && item.version == null) throw new Error(t('versionMissing'));
-              const minutes = split(form.reminder_minutes);
-              if (minutes.some(x => !/^\d+$/.test(x) || !Number.isSafeInteger(Number(x)))) throw new Error(t('invalidMinutes'));
-              const value = { source_type: item?.source_type ?? null, source_id: item?.source_id ?? null, related_ids: [...(item?.related_ids || [])], title: form.title.trim(), description: form.description, tags: [...new Set(split(form.tags))], reminder_minutes: [...new Set(minutes.map(Number))], status: form.status };
+              const savedMinutes = !event && form.date_only ? [] : minutes;
+              if (savedMinutes.some(x => !/^\d+$/.test(x) || !Number.isSafeInteger(Number(x)))) throw new Error(t('invalidMinutes'));
+              const value = { source_type: item?.source_type ?? null, source_id: item?.source_id ?? null, related_ids: [...(item?.related_ids || [])], title: form.title.trim(), description: form.description, tags: [...new Set(split(form.tags))], reminder_minutes: [...new Set(savedMinutes.map(Number))], status: form.status };
+              if (!event && !item && draft.source_type === 'note') {
+                value.source_type = 'note'; value.source_id = draft.source_id;
+              }
+              const base = initialPlannerForm(kind, item, workTimezone);
+              if (item && form.tags === base.tags) value.tags = item.tags;
+              if (item && form.title === base.title) value.title = item.title;
               if (event) {
-                if (!(form.all_day ? dateOK(form.start) && dateOK(form.end) : timeOK(form.start) && timeOK(form.end))) throw new Error(t(form.all_day ? 'invalidDate' : 'invalidTime'));
-                if (Date.parse(form.end) <= Date.parse(form.start)) throw new Error(t('invalidRange'));
                 try { new Intl.DateTimeFormat('en', { timeZone: form.timezone }).format(); } catch (_) { throw new Error(t('invalidTimezone')); }
+                const start = eventInstant(form, 'start'), end = eventInstant(form, 'end');
+                if (!form.all_day && (start === null || end === null)) throw new Error(t('ambiguousDue'));
+                if (!(form.all_day ? dateOK(start) && dateOK(end) : timeOK(start) && timeOK(end))) throw new Error(t(form.all_day ? 'invalidDate' : 'invalidTime'));
+                if (Date.parse(end) <= Date.parse(start)) throw new Error(t('invalidRange'));
                 const excluded = split(form.cancelled_dates);
                 if (excluded.some(x => !dateOK(x))) throw new Error(t('invalidDate'));
                 let repeat = null;
-                if (form.frequency) {
+                const repeatUnchanged = item && ['frequency','weekdays','month_day','stop','until','count'].every(k => JSON.stringify(base[k]) === JSON.stringify(form[k]));
+                if (repeatUnchanged) repeat = item.repeat;
+                else if (form.frequency) {
                   repeat = { frequency: form.frequency };
                   if (form.frequency === 'weekly') { if (!form.weekdays.length) throw new Error(t('invalidRepeat')); repeat.weekdays = [...form.weekdays].sort((a, b) => a - b); }
                   if (form.frequency === 'monthly') { if (!Number.isInteger(Number(form.month_day)) || Number(form.month_day) < 1 || Number(form.month_day) > 31) throw new Error(t('invalidRepeat')); repeat.month_day = Number(form.month_day); }
-                  if (form.stop === 'date') { if (!dateOK(form.until) || form.until < form.start.slice(0, 10)) throw new Error(t('invalidRepeat')); repeat.until = form.until; }
+                  if (form.stop === 'date') { if (!dateOK(form.until) || form.until < (form.all_day ? start : eventWall(form,'start').slice(0,10))) throw new Error(t('invalidRepeat')); repeat.until = form.until; }
                   if (form.stop === 'count') { if (!/^\d+$/.test(String(form.count)) || Number(form.count) < 1 || !Number.isSafeInteger(Number(form.count))) throw new Error(t('invalidRepeat')); repeat.count = Number(form.count); }
                 }
-                Object.assign(value, { start: form.start, end: form.end, all_day: form.all_day, timezone: form.timezone, repeat, cancelled_dates: [...new Set(excluded)] });
+                Object.assign(value, { start, end, all_day: form.all_day, timezone: form.timezone, repeat, cancelled_dates: [...new Set(excluded)] });
               } else {
-                const due = form.due_local == null ? form.due_at || null : form.due_local ? dueInstant(form.due_local, dueZone) : null;
-                if (form.due_local && !due) throw new Error(t('ambiguousDue'));
-                if (due && !timeOK(due)) throw new Error(t('invalidTime'));
-                Object.assign(value, { project_id: item?.project_id ?? null, project: form.project.trim() || '收集箱', priority: form.priority, due_at: due, parent_id: form.parent_id || null });
+                const deadline = taskDeadline(form, dueZone);
+                if (form.date_only && !dateOK(deadline.due_on)) throw new Error(t('invalidDate'));
+                if (!form.date_only && form.due_local && !deadline.due_at) throw new Error(t('ambiguousDue'));
+                if (deadline.due_at && !timeOK(deadline.due_at)) throw new Error(t('invalidTime'));
+                const project = item && form.project === base.project ? item.project : form.project.trim() || '收集箱';
+                Object.assign(value, { project_id: item?.project_id ?? null, project, priority: form.priority, ...deadline, parent_id: form.parent_id || null });
               }
               if (item?.id) value.id = item.id;
               onSave(value, item?.version);
@@ -790,22 +936,34 @@ function create_planner(require) {
           const parents = items.filter(x => x.id !== item?.id);
           if (form.parent_id && !parents.some(x => x.id === form.parent_id)) parents.push({ id: form.parent_id, title: form.parent_id });
           return h('form', { className: 'sp-card sp-stack', onSubmit: save, 'aria-label': t('unsaved') }, h('h2', null, t(item ? 'edit' : 'add')), h('p', { className: 'sp-muted' }, t('unsaved')),
+            draft.source_type === 'note' && h('p',{className:'sp-muted'},t('noteSource')),
             error && h('div', { role: 'alert', className: 'sp-notice sp-error' }, error),
             pending && h('div', { className: 'sp-notice sp-stack' }, h('p', { role: 'status' }, t('unconfirmed')),
               h('div', { className: 'sp-row' }, h('button', { type: 'button', ref: retryRef, className: 'sp-primary', disabled: busy, onClick: onRetry }, t('retrySave')), h(Button, { disabled: busy, onClick: onClose }, t('closeDraft')))),
             stale && !pending && h('div', { className: 'sp-notice sp-stack' }, h('p', { role: 'status' }, t('staleDraft')),
-              h('details', null, h('summary', null, t('latestVersion') + ' · ' + latest.version), h('p', null, latest.title), latest.description && h('p', { className: 'sp-text' }, latest.description)),
-              h('div', null, h(Button, { disabled: busy, onClick: onRebase }, t('useLatest')))),
-            h('fieldset', { disabled: busy || !!pending }, h('legend', null, t('title')), h('div', { className: 'sp-grid' },
+              h('p', null, t('latestVersion') + ' · ' + latest.version + ' — ' + t('conflictHelp')),
+              merge.conflicts.map(({label,mine,theirs}) => h('fieldset', { key:label, disabled:busy, className:'sp-stack' }, h('legend',null,t(label)),
+                h('div', { className:'sp-text' }, t('mine') + ': ' + (mine || t('emptyValue'))),
+                h('div', { className:'sp-text' }, t('theirs') + ': ' + (theirs || t('emptyValue'))),
+                h('select', { 'aria-label':t(label), value:choices[label] || '', onChange:e => setChoices({ ...choices, [label]:e.target.value }) },
+                  h('option',{value:''},t('choose')), h('option',{value:'mine'},t('mine')), h('option',{value:'theirs'},t('theirs'))))),
+              h('div', null, h(Button, { disabled: busy || !merge.form, onClick: () => onRebase(merge.form) }, t('useLatest')))),
+            h('fieldset', { disabled: busy || !!pending || stale }, h('legend', null, t('title')), h('div', { className: 'sp-grid' },
               h(Field, { label: t('title'), wide: true }, input('title', { required: true, maxLength: 500, ref: titleRef })),
               h(Field, { label: t('description'), wide: true }, h('textarea', { value: form.description, onChange: e => change('description', e.target.value) })),
               h(Field, { label: t('tags') }, input('tags')), h(Field, { label: t('status') }, select('status', (event ? ['active', 'cancelled'] : ['open', 'done']).map(x => [x, t(x)]))),
               event ? h(React.Fragment, null,
-                h('label', { className: 'sp-check sp-wide' }, h('input', { type: 'checkbox', checked: form.all_day, onChange: e => change('all_day', e.target.checked) }), t('allDay')),
-                h('p', { className: 'sp-muted sp-wide' }, t(form.all_day ? 'dateHelp' : 'timeHelp')),
-                h(Field, { label: t('start') }, input('start', { required: true, placeholder: form.all_day ? '2026-11-19' : '2026-11-19T09:00:00+08:00' })),
-                h(Field, { label: t('end') }, input('end', { required: true, placeholder: form.all_day ? '2026-11-20' : '2026-11-19T10:00:00+08:00' })),
-                h(Field, { label: t('timezone'), wide: true }, input('timezone', { required: true }), h('small', { className: 'sp-muted' }, t('timezoneHelp'))),
+                h('label', { className:'sp-check sp-wide' }, h('input', { type:'checkbox', checked:form.all_day, onChange:e => onChange(changeEventMode(form, e.target.checked)) }), t('allDay')),
+                h(Field, { label:t('timezone'), wide:true }, h('select', { value:form.timezone, onChange:e => {
+                  const timezone = e.target.value;
+                  if (form.all_day) return change('timezone', timezone);
+                  onChange({ ...form, timezone, start_local:eventWall(form,'start'), end_local:eventWall(form,'end'), start:'', end:'' });
+                } }, zones.map(zone => h('option',{key:zone,value:zone},zone))), h('small',{className:'sp-muted'},t(form.all_day ? 'dateHelp' : 'localHelp'))),
+                ['start','end'].map(key => h(Field,{key,label:t(key)},form.all_day ? input(key,{type:'date',required:true}) :
+                  h('input',{type:'datetime-local', step:'any', required:true, value:eventWall(form,key), onChange:e => onChange({ ...form, [key + '_local']:e.target.value, [key]:'' })}))),
+                !form.all_day && h('details',{className:'sp-wide'},h('summary',null,t('explicitDue')),h('small',{className:'sp-muted'},t('timeHelp')),
+                  ['start','end'].map(key => h(Field,{key,label:t(key)},h('input',{value:form[key],placeholder:'2026-11-19T09:00:00+08:00',
+                    onChange:e => onChange({ ...form,[key]:e.target.value,[key + '_local']:null })})))),
                 h(Field, { label: t('repeat') }, select('frequency', ['', 'daily', 'weekly', 'monthly'].map(x => [x, t(x || 'none')]))),
                 form.frequency === 'weekly' && h('fieldset', { className: 'sp-wide' }, h('legend', null, t('weekdays')), h('div', { className: 'sp-row' }, ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((day, index) => h('label', { key: day, className: 'sp-check' }, h('input', { type: 'checkbox', checked: form.weekdays.includes(index), onChange: e => change('weekdays', e.target.checked ? [...form.weekdays, index] : form.weekdays.filter(x => x !== index)) }), t(day))))),
                 form.frequency === 'monthly' && h(Field, { label: t('monthDay') }, input('month_day', { type: 'number', min: 1, max: 31, required: true })),
@@ -813,14 +971,23 @@ function create_planner(require) {
                 h(Field, { label: t('excluded'), wide: true }, input('cancelled_dates')),
               ) : h(React.Fragment, null,
                 h(Field, { label: t('project') }, input('project')), h(Field, { label: t('priority') }, select('priority', ['low', 'normal', 'high'].map(x => [x, t(x)]))),
+                h('label',{className:'sp-check sp-wide'},h('input',{type:'checkbox',checked:!!form.date_only,onChange:e => onChange(changeTaskMode(form,e.target.checked,workTimezone))}),t('dateOnly')),
+                form.date_only ? h(Field,{label:t('dueDate'),wide:true},input('due_on',{type:'date',required:true}),h('small',{className:'sp-muted'},t('noTimedReminder'))) : h(React.Fragment,null,
                 h(Field, { label: `${t('friendlyDue')} · ${dueZone}`, wide: true }, h('input', { type:'datetime-local', value:selectedDue,
                   onChange:e => { setDiscarding(false); onChange({ ...form, due_local:e.target.value, due_local_zone:dueZone, due_at:'' }); } })),
                 h('details', { className:'sp-wide' }, h('summary', null, t('explicitDue')),
                   h(Field, { label:t('due') }, h('input', { value:form.due_at, placeholder:'2026-11-19T18:00:00+08:00',
-                    onChange:e => { setDiscarding(false); onChange({ ...form, due_at:e.target.value, due_local:null, due_local_zone:null }); } })), h('small', { className:'sp-muted' }, t('timeHelp'))),
+                    onChange:e => { setDiscarding(false); onChange({ ...form, due_at:e.target.value, due_local:null, due_local_zone:null }); } })), h('small', { className:'sp-muted' }, t('timeHelp')))),
                 h(Field, { label: t('parent'), wide: true }, select('parent_id', [['', t('noParent')], ...parents.map(x => [x.id, x.title])]), h('small', { className: 'sp-muted' }, t('parentHelp'))),
               ),
-              h(Field, { label: t('reminders'), wide: true }, input('reminder_minutes', { placeholder: '0,15,60' }), h('small', { className: 'sp-muted' }, t('remindersHelp'))),
+              (event || !form.date_only) && h('fieldset', { className:'sp-wide sp-stack' }, h('legend',null,t('preset')),
+                h('div',{className:'sp-row'},[0,5,15,30,60,1440].map(n => h('label',{className:'sp-check',key:n},
+                  h('input',{type:'checkbox',checked:minutes.includes(String(n)),onChange:e => change('reminder_minutes',
+                    (e.target.checked ? [...minutes,String(n)] : minutes.filter(x => x !== String(n))).join(', '))}),
+                  n === 0 ? t('atStart') : n === 1440 ? t('oneDay') : n + ' ' + t('ahead')))),
+                h('small',{className:'sp-muted'},t('overviewHelp')),
+                h('details',null,h('summary',null,t('custom') + (minutes.length ? ' · ' + minutes.join(', ') : '')),
+                  h(Field,{label:t('reminders')},input('reminder_minutes',{placeholder:'0,15,60'}),h('small',{className:'sp-muted'},t('remindersHelp'))))),
             )), !pending && h('div', { className: 'sp-row' }, h('button', { type: 'submit', className: 'sp-primary', disabled: busy || stale }, t('save')),
               dirty && h(Button, { disabled: busy, onClick: onClose }, t('closeDraft')),
               h(Button, { disabled: busy, onClick: () => dirty ? setDiscarding(true) : onCancel() }, t('cancel'))),
@@ -832,7 +999,10 @@ function create_planner(require) {
           const [loading, setLoading] = useState(true), [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
           const [editor, setEditor] = useState(null), [deleting, setDeleting] = useState(null), [range, setRange] = useState(monthRange), [occurrences, setOccurrences] = useState(null), [reminders, setReminders] = useState(null);
           const [drafts, setDrafts] = useState(() => plannerDraftStore.list(scope, kind)), [draftWarning, setDraftWarning] = useState(false);
-          const [timezone, setTimezone] = useState('Asia/Shanghai'), [now, setNow] = useState(Date.now);
+          const [timezone, setTimezone] = useState(null), [now, setNow] = useState(Date.now);
+          const [listError, setListError] = useState(''), [groupTarget, setGroupTarget] = useState(null);
+          const [selectedGroup,setSelectedGroup] = useState(null);
+          const listHeading = useRef(null), groupHeading = useRef(null), [groupRevision, setGroupRevision] = useState(0);
           const [linked, setLinked] = useState(null), linkedHeading = useRef(null);
           const [rangeBusy, setRangeBusy] = useState(false), [reminderBusy, setReminderBusy] = useState(false);
           const [view, setView] = useState(event ? 'calendar' : 'list'), [month, setMonth] = useState(monthKey);
@@ -860,13 +1030,21 @@ function create_planner(require) {
           const load = useCallback(async () => {
             const generation = ++listGeneration.current;
             setLoading(true);
-            const result = await request('list', 'list', { kind, ...(query.trim() ? { query: query.trim() } : {}), ...(status ? { status } : {}) });
+            let failure = '';
+            const result = await request('list', 'list', { kind, ...(query.trim() ? { query: query.trim() } : {}), ...(status ? { status } : {}) }, message => { failure = message; });
             if (mounted.current && generation === listGeneration.current) {
-              if (result) { setItems(result.items || []); setTotal(result.total || 0); if (result.timezone) setTimezone(result.timezone); }
+              if (validWorkspaceZone(result?.timezone)) {
+                setItems(result.items || []); setTotal(result.total || 0); setTimezone(result.timezone); setListError('');
+              } else setListError(failure || translate('zoneUnavailable'));
               setLoading(false);
             }
           }, [kind, query, status, request]);
-          useEffect(() => { load(); }, [load]);
+          useEffect(() => { load(); }, [load, groupRevision]);
+          useEffect(() => {
+            if (!groupTarget || loading || requests.current.has('list') || listError || !timezone) return;
+            (groupTarget.group === 'open' ? listHeading : groupHeading).current?.focus();
+            setGroupTarget(null);
+          }, [groupTarget, loading, listError, timezone]);
           const closeEditor = () => { setEditor(null); editorReturn.current?.focus(); };
           const closeDelete = () => { setDeleting(null); deleteReturn.current?.focus(); };
           const refreshDrafts = () => setDrafts(plannerDraftStore.list(scope, kind));
@@ -885,6 +1063,21 @@ function create_planner(require) {
             setDeleting(null); setError('');
             setEditor({ draft, latest: item });
           };
+          const [createRequested, setCreateRequested] = useState(false);
+          useEffect(() => {
+            // The initial list supplies the space's time zone. Don't open a new form with a guessed zone.
+            if (!createRequested) return;
+            const decision = createDecision(editor || busy || writeLock.current, loading || requests.current.has('list'), timezone, listError);
+            if (decision === 'wait') return;
+            setCreateRequested(false);
+            if (decision === 'blocked') { setNotice(t('createBlocked')); return; }
+            if (createRequested.fromNote) {
+              const result = noteTaskDraft(createRequested.fromNote, timezone, plannerDraftStore.list(scope,kind));
+              if (result.error) { setNotice(t(result.error)); return; }
+              setNotice(''); openEditor(null, null, result.draft); return;
+            }
+            setNotice(''); openEditor(null, null);
+          }, [createRequested, loading, timezone, listError, editor, busy]);
           const loadLatest = async id => {
             if (!id) return;
             const latest = await request('draft-latest', 'get', { kind, id });
@@ -966,7 +1159,22 @@ function create_planner(require) {
             let generation = 0;
             const reveal = async target => {
               if (!target) return;
-              if (event) {
+              if (target.create === true) {
+                setGroupTarget(null);
+                if ('fromNote' in target && event) { setNotice(t('invalidNote')); return; }
+                const fromNote = target.fromNote;
+                setCreateRequested('fromNote' in target ? { fromNote:{ id:fromNote?.id, title:fromNote?.title } } : {});
+                return;
+              }
+              setCreateRequested(false);
+              const destination = !event && taskGroupTarget(target.group);
+              if (destination) {
+                ++generation; requests.current.get('linked')?.abort(); setLinked(null);
+                setQuery(destination.query); setStatus(destination.status); setNow(Date.now());
+                setSelectedGroup(destination.group); setGroupTarget(destination); setGroupRevision(n => n + 1); return;
+              }
+              setGroupTarget(null);
+              if (event && target.record !== true) {
                 if (typeof target.date === 'string' && dateOK(target.date)) {
                   setView('calendar'); setMonth(target.date.slice(0,7)); setSelectedDay(target.date);
                 }
@@ -988,8 +1196,9 @@ function create_planner(require) {
           }, [event, kind, panel, request]);
           useEffect(() => { if (!editor && linked?.item) linkedHeading.current?.focus(); }, [linked?.item, Boolean(editor)]);
           const canEdit = item => item.version != null;
-          const taskGroups = event ? null : groupTaskDeadlines(items, timezone, now);
-          const dueFormatter = event ? null : new Intl.DateTimeFormat(activeLocale, { timeZone: timezone, dateStyle:'medium', timeStyle:'short' });
+          const taskGroups = event || !timezone ? {} : groupTaskDeadlines(items, timezone, now);
+          const dueFormatter = event || !timezone ? null : new Intl.DateTimeFormat(activeLocale, { timeZone: timezone, dateStyle:'medium', timeStyle:'short' });
+          const displayEvent = item => formatEventDates(item,activeLocale);
           const displayDue = due => dueFormatter && Number.isFinite(Date.parse(due)) ? dueFormatter.format(new Date(due)) : due;
           const todayKey = formatDay(new Intl.DateTimeFormat('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' }), new Date());
           const [calendarYear, calendarMonth] = month.split('-').map(Number);
@@ -1032,7 +1241,7 @@ function create_planner(require) {
             selectedEvents && h('section', { className: 'sp-card sp-calendar-detail' },
               h('h2', { ref: dayHeading, tabIndex: -1 }, t('dayEvents') + ' ' + selectedDay),
               h('ul', { className: 'sp-list' }, selectedEvents.map(({ occurrence: item }, index) => h('li', { key: item.id + ':' + item.occurrence_start + ':' + index, className: 'sp-item' },
-                h('strong', null, item.title), h('p', { className: 'sp-muted' }, (item.all_day ? t('allDay') + ' · ' : '') + item.start + ' → ' + item.end + ' · ' + item.timezone),
+                h('strong', null, item.title), h('p', { className: 'sp-muted' }, (item.all_day ? t('allDay') + ' · ' : '') + displayEvent(item)),
                 item.description && h('p', { className: 'sp-text' }, item.description))))),
             visibleMonth?.failure && h('div', { className: 'sp-notice sp-error' }, h('p', { role: 'alert' }, t('monthFailed') + ' ' + visibleMonth.failure), h(Button, { disabled: busy || monthBusy, onClick: loadMonth }, t('retryMonth'))),
             monthOccurrences && byDate.size === 0 && !monthBusy && h('p', { className: 'sp-empty' }, t('noMonthEvents'))
@@ -1044,7 +1253,7 @@ function create_planner(require) {
                 h('span', null, t(item.status === 'done' ? 'done' : 'complete'))),
               h('div', { className: 'sp-item-copy' },
                 h('h3', null, item.title),
-                h('p', { className: 'sp-muted' }, t(item.status) + ' · ' + (event ? item.start + ' → ' + item.end + ' · ' + item.timezone + (item.all_day ? ' · ' + t('allDay') : '') + (item.repeat ? ' · ' + t(item.repeat.frequency) : '') : (item.project || t('inbox')) + ' · ' + t(item.priority) + (item.due_at ? ' · ' + displayDue(item.due_at) : ''))),
+                h('p', { className: 'sp-muted' }, t(item.status) + ' · ' + (event ? displayEvent(item) + (item.all_day ? ' · ' + t('allDay') : '') + (item.repeat ? ' · ' + t(item.repeat.frequency) : '') : (item.project || t('inbox')) + ' · ' + t(item.priority) + (item.due_on ? ' · ' + item.due_on : item.due_at ? ' · ' + displayDue(item.due_at) : ''))),
                 item.description && h('p', { className: 'sp-text' }, item.description),
                 item.tags?.length > 0 && h('p', { className: 'sp-muted' }, item.tags.join(' · ')))),
             h('div', { className: 'sp-row' },
@@ -1053,42 +1262,45 @@ function create_planner(require) {
             deleting?.id === item.id && h('div', { className: 'sp-notice', role: 'group', 'aria-label': t('confirmDelete'), onKeyDown: e => { if (e.key === 'Escape' && !busy) closeDelete(); } }, h('p', null, t('deleteHelp')), h('strong', null, item.title), h('div', { className: 'sp-row' }, h(Button, { className: 'sp-danger', disabled: busy, onClick: () => mutate('delete', { id: item.id, version: item.version }, 'removed') }, t('confirmDelete')), h(Button, { disabled: busy, onClick: closeDelete }, t('cancel')))));
           return h('section', { className: 'sp-page dwp-page', 'aria-label': t(panel) }, h('style', null, css), h('div', { className: 'sp-wrap dwp-content' },
             h('header', { className: 'dwp-heading' },
-              h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { task: !event, size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(panel)), h('p', null, t('intro')))),
+              h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { task: !event, size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(panel)))),
               h('div', { className: 'dwp-actions' }, h(Button, { disabled: busy || loading, onClick: () => { setError(''); load(); if (event && view === 'calendar') setMonthRevision(n => n + 1); } }, t('refresh')),
-                h(Button, { className: 'sp-primary', disabled: busy || !!editor || loading, onClick: e => openEditor(null, e.currentTarget) }, t('add')))),
+                h(Button, { className: 'sp-primary', disabled: busy || !!editor || loading || !timezone || !!listError, onClick: e => openEditor(null, e.currentTarget) }, t('add')))),
+            listError && h('div', { className:'sp-notice sp-error', role:'alert' }, listError, ' ', h(Button,{disabled:loading || busy,onClick:load},t('refresh'))),
             error && h('div', { className: 'sp-notice sp-error', role: 'alert' }, error), notice && h('div', { className: 'sp-notice', role: 'status' }, notice), busy && h('p', { role: 'status' }, t('busy')),
             draftWarning && h('div', { className: 'sp-notice sp-error', role: 'alert' }, t('draftError')),
             linked && h('section', { className: 'sp-card sp-stack' },
               h('div', { className: 'sp-row sp-between' }, h('h2', { ref: linkedHeading, tabIndex: -1 }, t('directTask')), h(Button, { disabled: linked.loading, onClick: () => setLinked(null) }, t('closeLinked'))),
               linked.loading ? h('p', { role: 'status' }, t('loading')) : linked.failure ? h('p', { role: 'alert' }, linked.failure) : h(React.Fragment, null,
-                h('strong', null, linked.item.title), h('p', { className: 'sp-muted' }, t(linked.item.status) + (linked.item.due_at ? ' · ' + displayDue(linked.item.due_at) : '')),
+                h('strong', null, linked.item.title), h('p', { className: 'sp-muted' }, t(linked.item.status) + (event ? ' · ' + displayEvent(linked.item) + (linked.item.all_day ? ' · ' + t('allDay') : '') : linked.item.due_on ? ' · ' + linked.item.due_on : linked.item.due_at ? ' · ' + displayDue(linked.item.due_at) : '')),
                 linked.item.description && h('p', { className: 'sp-text' }, linked.item.description),
-                h('div', null, h(Button, { disabled: busy || !!editor || !canEdit(linked.item), onClick: e => openEditor(linked.item, e.currentTarget) }, t('edit'))))),
+                h('div', null, h(Button, { disabled: busy || !!editor || !timezone || !canEdit(linked.item), onClick: e => openEditor(linked.item, e.currentTarget) }, t('edit'))))),
             !editor && drafts.length > 0 && h('section', { className: 'sp-card sp-stack', 'aria-label': t('drafts') }, h('h2', null, t('drafts')),
               h('ul', { className: 'sp-list' }, drafts.map(draft => h('li', { className: 'sp-row sp-between sp-item', key: draft.item?.id ?? 'new' },
                 h('div', null, h('strong', null, draft.form.title.trim() || draft.item?.title || t('add')), draft.pending && h('small', null, t('unconfirmed'))),
-                h(Button, { disabled: busy, onClick: e => resumeDraft(draft, e.currentTarget) }, t('resumeDraft')))))),
+                h(Button, { disabled: busy || !timezone, onClick: e => resumeDraft(draft, e.currentTarget) }, t('resumeDraft')))))),
             h('div', { className: 'sp-row sp-toolbar' + (event && view === 'calendar' ? ' sp-toolbar-views' : '') },
               event ? h('div', { className: 'sp-view-switch dwp-segments', role: 'group', 'aria-label': t('calendarView') },
                 h(Button, { type: 'button', 'aria-pressed': view === 'calendar', onClick: () => setView('calendar') }, t('calendarView')),
                 h(Button, { type: 'button', 'aria-pressed': view === 'list', onClick: () => setView('list') }, t('listView'))) : null,
-              (!event || view === 'list') && h(Field, { label: t('search') }, h('input', { type: 'search', value: query, disabled: busy, onChange: e => setQuery(e.target.value) })),
-              (!event || view === 'list') && h(Field, { label: t('filter') }, h('select', { value: status, disabled: busy, onChange: e => setStatus(e.target.value) }, h('option', { value: '' }, t('all')), (event ? ['active', 'cancelled'] : ['open', 'done']).map(x => h('option', { key: x, value: x }, t(x)))))),
+              (!event || view === 'list') && h(Field, { label: t('search') }, h('input', { type: 'search', value: query, disabled: busy, onChange: e => { setSelectedGroup(null); setGroupTarget(null); setQuery(e.target.value); } })),
+              (!event || view === 'list') && h(Field, { label: t('filter') }, h('select', { value: status, disabled: busy, onChange: e => { setSelectedGroup(null); setGroupTarget(null); setStatus(e.target.value); } }, h('option', { value: '' }, t('all')), (event ? ['active', 'cancelled'] : ['open', 'done']).map(x => h('option', { key: x, value: x }, t(x)))))),
             editor && h(Editor, { key: JSON.stringify(editor.draft.item?.id ?? null), kind, draft: editor.draft, items, busy, latest: editor.latest, workTimezone:timezone,
               onChange: form => keepEditorDraft({ ...editor.draft, form }),
               onCancel: closeEditor, onClose: closeEditor,
               onDiscard: () => { clearDraft(editor.draft.item?.id); closeEditor(); },
-              onRebase: () => keepEditorDraft({ ...editor.draft, item: editor.latest }),
+              onRebase: form => { setError(''); keepEditorDraft({ ...editor.draft, item: editor.latest, form }); },
               onSave: (item, version) => saveDraft({ kind, item, ...(version != null ? { version } : {}), request_id: newSaveKey() }),
               onRetry: () => saveDraft(editor.draft.pending) }),
             (!event || view === 'list') && h('div', { className: 'sp-card', 'aria-busy': loading },
-              h('div', { className: 'sp-row sp-between' }, h('h2', null, t(panel)), h('span', { className: 'sp-muted' }, t('total') + ' ' + total)),
-              !event && h('p', { className: 'sp-muted' }, t('taskZone') + ' ' + timezone),
+              h('div', { className: 'sp-row sp-between' }, h('h2', { ref:listHeading,tabIndex:-1 }, t(panel)), h('span', { className: 'sp-muted' }, t('total') + ' ' + total)),
+              !event && timezone && h('p', { className: 'sp-muted' }, t('taskZone') + ' ' + timezone),
+              !event && !loading && !listError && selectedGroup && selectedGroup !== 'open' && !taskGroups[selectedGroup]?.length &&
+                h('h3',{ref:groupHeading,tabIndex:-1},t(selectedGroup) + ' · ' + t('groupEmpty')),
               loading ? h('p', { role: 'status' }, t('loading')) : !items.length ? h('p', { className: 'sp-empty' }, t('empty')) : event ?
                 h('ul', { className: 'sp-list' }, items.map(renderRow)) : Object.entries(taskGroups).map(([name, group]) => group.length > 0 && h('section', { className: 'sp-task-group', key: name, 'aria-label': t(name) },
-                  h('h3', null, t(name) + ' · ' + group.length), h('ul', { className: 'sp-list' }, group.map(renderRow))))),
+                  h('h3', {ref:selectedGroup === name ? groupHeading : null,tabIndex:-1}, t(name) + ' · ' + group.length), h('ul', { className: 'sp-list' }, group.map(renderRow))))),
             event && view === 'calendar' && monthCard(),
-            event && view === 'list' && h('details', { className: 'sp-card' }, h('summary', null, t('calendar')), h('p', { className: 'sp-muted' }, t('rangeHelp')), h('div', { className: 'sp-grid' }, ['from', 'to'].map(key => h(Field, { label: t(key), key }, h('input', { value: range[key], onChange: e => { setRange(current => ({ ...current, [key]: e.target.value })); setOccurrences(null); } })))), h(Button, { disabled: rangeBusy || busy, onClick: loadRange }, t('showRange')), rangeBusy && h('p', { role: 'status' }, t('loading')), occurrences && (!occurrences.length ? h('p', { className: 'sp-empty' }, t('noOccurrences')) : h('ul', { className: 'sp-list' }, occurrences.map((item, index) => h('li', { className: 'sp-item', key: item.id + ':' + item.start + ':' + index }, h('strong', null, item.title), h('p', { className: 'sp-muted' }, item.start + ' → ' + item.end + (item.all_day ? ' · ' + t('allDay') : ''))))))),
+            event && view === 'list' && h('details', { className: 'sp-card' }, h('summary', null, t('calendar')), h('p', { className: 'sp-muted' }, t('rangeHelp')), h('div', { className: 'sp-grid' }, ['from', 'to'].map(key => h(Field, { label: t(key), key }, h('input', { value: range[key], onChange: e => { setRange(current => ({ ...current, [key]: e.target.value })); setOccurrences(null); } })))), h(Button, { disabled: rangeBusy || busy, onClick: loadRange }, t('showRange')), rangeBusy && h('p', { role: 'status' }, t('loading')), occurrences && (!occurrences.length ? h('p', { className: 'sp-empty' }, t('noOccurrences')) : h('ul', { className: 'sp-list' }, occurrences.map((item, index) => h('li', { className: 'sp-item', key: item.id + ':' + item.start + ':' + index }, h('strong', null, item.title), h('p', { className: 'sp-muted' }, displayEvent(item) + (item.all_day ? ' · ' + t('allDay') : ''))))))),
             h('details', { className: 'sp-card' }, h('summary', null, t('overview')), h('p', { className: 'sp-muted' }, t('overviewHelp')), h(Button, { disabled: reminderBusy || busy, onClick: loadReminders }, t('refresh')), reminderBusy && h('p', { role: 'status' }, t('loading')), reminders && (!reminders.length ? h('p', { className: 'sp-empty' }, t('noReminders')) : h('ul', { className: 'sp-list' }, reminders.map((item, index) => h('li', { className: 'sp-item', key: (item.id || index) + ':' + index }, h('strong', null, item.title || item.item?.title || item.id), h('p', { className: 'sp-muted' }, [item.run_at, item.start, item.offset_minutes != null ? item.offset_minutes + ' min' : ''].filter(Boolean).join(' · '))))))),
           ));
         }
@@ -1129,13 +1341,15 @@ function create_plans(require) {
       data_receipts: "防重复写入回执",
       data_bytes: "存储用量",
       navQueued: "有一条待打开的记录。请先处理或关闭当前编辑。", navMissing: "未在本分区找到目标。",
-      'personal-plans': '个人计划', 'work-plans': '工作计划', intro: '计划书与逐日打卡。个人、工作分别持久化，互不混用。', limits: '未导入原项目数据；本插件不发送自动提醒，也不关联原工作项目。',
+      'personal-plans': '个人计划', 'work-plans': '工作计划',
       create: '新建计划书', edit: '编辑计划书', save: '保存', cancel: '取消', refresh: '刷新', select: '选择计划书', empty: '暂无计划书，点击“新建计划书”开始。', loading: '加载中…', failed: '加载失败，请刷新重试。旧结果已隐藏，未保存的表单仍保留。',
       title: '标题', description: '摘要', content: '计划书正文（Markdown）', preview: '预览', source: '编辑正文', markdownHelp: '支持标题、列表、任务清单、引用、链接、表格、粗体/斜体、行内代码和代码块；不执行 HTML、脚本或加载外部图片。', noContent: '尚无正文，可编辑补充目标与执行步骤。',
       start_date: '开始日期', end_date: '结束日期（含当天，可空）', frequency: '执行周期', daily: '每天', weekly: '每周', weekdays: '执行星期', mon: '周一', tue: '周二', wed: '周三', thu: '周四', fri: '周五', sat: '周六', sun: '周日',
       status: '计划状态', active: '进行中', paused: '已暂停', completed: '已结束', freeze: '已有打卡后，不能修改日期或执行周期；可继续编辑正文与状态。日期范围为 2000–2099 年。',
       done_count: '已完成', skipped_count: '已跳过', scheduled_count: '累计应执行', completion_rate: '完成率', current_streak: '当前连续', longest_streak: '最长连续', statsHelp: '连续次数按计划执行日计算，不按自然日。今天尚未打卡会中断当前连续。',
-      today: '今天', todayAction: '今日打卡', zone: '时区', month: '打卡月历', previous: '上个月', next: '下个月', date: '打卡日期', note: '打卡备注', done: '已完成', skipped: '已跳过', pending: '未打卡', off: '非执行日', markDone: '记录完成', markSkip: '记录跳过', undo: '撤销此日打卡', checkinHelp: '点击有打卡的日期查看备注，或点击执行日补卡。补卡或撤销仅限今天及过去 365 天。',
+      draftWarning: '浏览器无法读取或暂存草稿。离开前请保存计划或复制内容。', draftCleanup: '浏览器未能清除旧草稿。再次编辑时请核对内容。',
+      upcoming: '待开始', ended: '已结束', scheduled: '待执行', trend: '执行日完成率', recent: '近 7 天（含今天）', previousWeek: '此前 7 天', noSchedule: '无执行日',
+      today: '今天', todayAction: '今日打卡', zone: '时区', month: '打卡月历', previous: '上个月', next: '下个月', date: '打卡日期', note: '打卡备注', done: '已完成', skipped: '已跳过', pending: '未打卡', off: '非执行日', markDone: '记录完成', markSkip: '记录跳过', undo: '撤销此日打卡', checkinHelp: '点击有打卡的日期查看备注，或点击执行日补卡。补卡或撤销仅限今天及过去 365 天。不会自动发送打卡提醒。',
       readOnlyCheckin: '此日期的打卡仅供查看。', closeCheckin: '关闭', remove: '删除计划书', confirmDelete: '确认永久删除', deleteHelp: '将永久删除此计划书及全部打卡记录，无法撤销。', saved: '操作已保存。', retry: '重试同一请求', uncertain: '请求结果不确定。请重试同一请求（不会重复创建），或取消重试并刷新确认。', abandon: '取消重试并刷新', busy: '正在保存…', unsaved: '请先保存或取消当前编辑。',
       discardHelp: '有未保存的修改，确定放弃？', discard: '放弃修改', keepEditing: '继续编辑', draftRestored: '已恢复上次未保存的草稿；保存或放弃后清除。', conflict: '版本冲突：已加载最新版本，请确认内容后再次保存。', noPlan: '此计划书已不存在，已关闭编辑。',
     };
@@ -1163,13 +1377,15 @@ function create_plans(require) {
       data_receipts: "Write receipts",
       data_bytes: "Storage",
       navQueued: "A record is queued. Finish or close the current editor first.", navMissing: "Target not found in this space.",
-      'personal-plans': 'Personal plans', 'work-plans': 'Work plans', intro: 'Plan books and daily check-ins, with separate durable personal and work spaces.', limits: 'Source-project data is not imported. No automatic notifications or source work-project links.',
+      'personal-plans': 'Personal plans', 'work-plans': 'Work plans',
       create: 'Create plan book', edit: 'Edit plan book', save: 'Save', cancel: 'Cancel', refresh: 'Refresh', select: 'Select plan book', empty: 'No plan books yet. Choose Create plan book to begin.', loading: 'Loading…', failed: 'Loading failed. Refresh to retry. Previous results are hidden; unsaved forms are retained.',
       title: 'Title', description: 'Summary', content: 'Plan document (Markdown)', preview: 'Preview', source: 'Edit source', markdownHelp: 'Headings, lists, task items, quotes, links, tables, bold and italic, inline code and code blocks. HTML and scripts are never executed; remote images are not loaded.', noContent: 'No document yet. Edit to add goals and steps.',
       start_date: 'Start date', end_date: 'End date (inclusive, optional)', frequency: 'Frequency', daily: 'Daily', weekly: 'Weekly', weekdays: 'Weekdays', mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun',
       status: 'Plan status', active: 'Active', paused: 'Paused', completed: 'Completed', freeze: 'Dates and recurrence are frozen after the first check-in. Document and status remain editable. Dates must be in 2000–2099.',
       done_count: 'Completed', skipped_count: 'Skipped', scheduled_count: 'Scheduled to date', completion_rate: 'Completion rate', current_streak: 'Current streak', longest_streak: 'Longest streak', statsHelp: 'Streaks count scheduled days, not calendar days. An unchecked scheduled today breaks the current streak.',
-      today: 'Today', todayAction: 'Today’s check-in', zone: 'Time zone', month: 'Check-in calendar', previous: 'Previous month', next: 'Next month', date: 'Check-in date', note: 'Check-in note', done: 'Done', skipped: 'Skipped', pending: 'Not checked in', off: 'Not scheduled', markDone: 'Record done', markSkip: 'Record skipped', undo: 'Undo this check-in', checkinHelp: 'Select a check-in to view its note, or select a scheduled day to log it. You can log or undo check-ins for today and the preceding 365 days.',
+      draftWarning: 'Browser draft storage failed. Save the plan or copy your work before leaving.', draftCleanup: 'The old draft could not be cleared. Check its contents when reopening.',
+      upcoming: 'Not started', ended: 'Ended', scheduled: 'Scheduled', trend: 'Completion on scheduled days', recent: 'Last 7 days (incl. today)', previousWeek: 'Prior 7 days', noSchedule: 'No scheduled days',
+      today: 'Today', todayAction: 'Today’s check-in', zone: 'Time zone', month: 'Check-in calendar', previous: 'Previous month', next: 'Next month', date: 'Check-in date', note: 'Check-in note', done: 'Done', skipped: 'Skipped', pending: 'Not checked in', off: 'Not scheduled', markDone: 'Record done', markSkip: 'Record skipped', undo: 'Undo this check-in', checkinHelp: 'Select a check-in to view its note, or select a scheduled day to log it. You can log or undo check-ins for today and the previous 365 days. No automatic check-in reminders are sent.',
       readOnlyCheckin: 'This check-in is read-only.', closeCheckin: 'Close', remove: 'Delete plan book', confirmDelete: 'Permanently delete', deleteHelp: 'Permanently delete this plan book and all its check-ins? This cannot be undone.', saved: 'Changes saved.', retry: 'Retry same request', uncertain: 'The request outcome is uncertain. Retry the same request safely, or cancel the retry and refresh to inspect state.', abandon: 'Cancel retry and refresh', busy: 'Saving…', unsaved: 'Save or cancel the current editor first.',
       discardHelp: 'Discard unsaved changes?', discard: 'Discard changes', keepEditing: 'Keep editing', draftRestored: 'Restored an unsaved draft. Saving or discarding clears it.', conflict: 'Version conflict: the latest version is loaded. Review and save again.', noPlan: 'This plan book no longer exists; the editor was closed.',
     };
@@ -1365,6 +1581,24 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
       flushAll();
       return h('div', { className: 'bp-reading' }, nodes);
     }
+    function planDayStatus(plan, date, today, scheduled, logged) {
+      if (logged) return logged;
+      if (date < plan.start_date) return 'upcoming';
+      if (plan.end_date && date > plan.end_date) return 'ended';
+      if (date >= today && plan.status !== 'active') return plan.status;
+      if (!scheduled) return 'off';
+      return date > today ? 'scheduled' : 'pending';
+    }
+    function trendText(period, t) {
+      return period.scheduled ? `${period.done}/${period.scheduled} (${Math.round(period.done * 100 / period.scheduled)}%)` : t('noSchedule');
+    }
+    function storeDraft(key, data) {
+      try {
+        if (data === null) sessionStorage.removeItem(key);
+        else sessionStorage.setItem(key, data);
+        return true;
+      } catch (_) { return false; }
+    }
     const monthOf = day => day.slice(0, 7);
     const shiftMonth = (value, delta) => { const [y, m] = value.split('-').map(Number); return new Date(Date.UTC(y, m - 1 + delta, 1)).toISOString().slice(0, 7); };
     return { inject: ['slots', 'locale'], apply(ctx) {
@@ -1387,31 +1621,40 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
         const initial = useRef(null);
         if (initial.current === null) {
           const base = Object.fromEntries(Object.keys(placeholder).map(key => [key, item?.[key] ?? placeholder[key]]));
-          let form = base, restored = false;
+          let form = base, restored = false, warning = false;
           try {
             const raw = sessionStorage.getItem(draftKey), parsed = raw ? JSON.parse(raw) : null;
             if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && typeof parsed.title === 'string' && typeof parsed.start_date === 'string') {
               form = { ...base, ...Object.fromEntries(Object.keys(placeholder).filter(key => parsed[key] !== undefined).map(key => [key, parsed[key]])) };
               restored = true;
             }
-          } catch (_) { /* draft storage is optional */ }
-          initial.current = { form, restored, snapshot: JSON.stringify(form) };
+          } catch (_) { warning = true; }
+          initial.current = { form, restored, warning, snapshot: JSON.stringify(form) };
         }
         const [form, setForm] = useState(initial.current.form), [restored, setRestored] = useState(initial.current.restored), [confirming, setConfirming] = useState(false), [preview, setPreview] = useState(false);
+        const [draftWarning, setDraftWarning] = useState(initial.current.warning);
         const titleRef = useRef(null);
         useEffect(() => { titleRef.current?.focus(); }, []);
         useEffect(() => {
+          if (form === initial.current.form) return;
           const data = JSON.stringify(form);
-          if (data === initial.current.snapshot) return;
-          const timer = setTimeout(() => { try { sessionStorage.setItem(draftKey, data); setRestored(false); } catch (_) { /* storage full or blocked */ } }, 250);
-          return () => clearTimeout(timer);
+          const clear = data === initial.current.snapshot && !initial.current.restored;
+          setDraftWarning(!storeDraft(draftKey, clear ? null : data));
+          setRestored(false);
         }, [form, draftKey]);
-        const clearDraft = () => { try { sessionStorage.removeItem(draftKey); } catch (_) { /* ignore */ } };
+        useEffect(() => {
+          if (!draftWarning || form === initial.current.form) return;
+          const warn = event => { event.preventDefault(); event.returnValue = ''; };
+          window.addEventListener('beforeunload', warn);
+          return () => window.removeEventListener('beforeunload', warn);
+        }, [form, draftWarning]);
+        const discardDraft = () => onCancel(!storeDraft(draftKey, null));
         const change = (key, value) => setForm(f => ({ ...f, [key]: value }));
         const input = (key, props = {}) => h('input', { value: form[key] || '', onChange: e => change(key, e.target.value), ...props });
-        const cancel = () => { if (JSON.stringify(form) !== initial.current.snapshot) setConfirming(true); else { clearDraft(); onCancel(); } };
+        const cancel = () => { if (initial.current.restored || JSON.stringify(form) !== initial.current.snapshot) setConfirming(true); else onCancel(false); };
         return h('form', { className: 'bp-card', onSubmit: e => { e.preventDefault(); onSave({ ...form, ...(item ? { id: item.id } : {}), end_date: form.end_date || null, weekdays: form.frequency === 'weekly' ? form.weekdays : [] }, item?.version); } },
           h('h2', null, t(item ? 'edit' : 'create')), h('p', { className: 'bp-muted' }, t('freeze')),
+          draftWarning && h('div', { className: 'bp-notice bp-error', role: 'alert' }, t('draftWarning')),
           restored && h('div', { className: 'bp-notice', role: 'status' }, t('draftRestored')),
           h('fieldset', { disabled: busy }, h('div', { className: 'bp-grid' },
             h(Field, { label: t('title'), wide: true }, input('title', { ref: titleRef, required: true, maxLength: 120 })),
@@ -1424,7 +1667,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
             h('div', { className: 'bp-wide' }, h('div', { className: 'bp-row bp-between' }, h('strong', null, t('content')), h(Button, { onClick: () => setPreview(x => !x) }, t(preview ? 'source' : 'preview'))), h('p', { className: 'bp-muted' }, t('markdownHelp')), preview ? h(Markdown, { text: form.content }) : h('textarea', { 'aria-label': t('content'), className: 'bp-document-input', value: form.content, maxLength: 50000, onChange: e => change('content', e.target.value) })),
           )),
           h('div', { className: 'bp-row', style: { marginTop: 16 } }, confirming
-            ? h(React.Fragment, null, h('p', { className: 'bp-muted' }, t('discardHelp')), h(Button, { className: 'bp-danger', disabled: busy, onClick: () => { clearDraft(); onCancel(); } }, t('discard')), h(Button, { disabled: busy, onClick: () => setConfirming(false) }, t('keepEditing')))
+            ? h(React.Fragment, null, h('p', { className: 'bp-muted' }, t('discardHelp')), h(Button, { className: 'bp-danger', disabled: busy, onClick: discardDraft }, t('discard')), h(Button, { disabled: busy, onClick: () => setConfirming(false) }, t('keepEditing')))
             : h(React.Fragment, null, h('button', { type: 'submit', className: 'bp-primary', disabled: busy }, t('save')), h(Button, { disabled: busy, onClick: cancel }, t('cancel')))));
       }
       function BackupPanel({ scope, revision, disabled, onRestored }) {
@@ -1518,7 +1761,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
             payload = { ...args, request_id: requestId || newRequestId() }; controller = new AbortController(); writeRequest.current = controller;
             await api(scope, action, payload, controller.signal);
             if (mounted.current) {
-              if (action === 'save') { try { sessionStorage.removeItem('split-plans-draft:' + scope + ':' + (args.item?.id || 'new')); } catch (_) { /* draft cleanup is best effort */ } }
+              if (action === 'save' && !storeDraft('split-plans-draft:' + scope + ':' + (args.item?.id || 'new'), null)) setError(t('draftCleanup'));
               closeForms(); setNotice(t('saved')); setBackupRevision(n => n + 1); await load(month);
             }
           } catch (err) {
@@ -1562,11 +1805,13 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
         const pickDay = (date, trigger, editable) => { if (!plan) return; focusReturn.current = trigger; const existing = calendar.checkins.find(c => c.plan_id === plan.id && c.date === date); setCheckin({ date, note: existing?.note || '', existing: !!existing, status: existing?.status, readOnly: !editable }); };
         useEffect(() => { if (checkin) checkinRef.current?.focus(); }, [checkin?.date]);
         useEffect(() => { if (deleting) deleteRef.current?.focus(); }, [deleting]);
-        const todayCheckin = plan && h(Button, { className: 'bp-primary', disabled: disabled || loading || plan.status !== 'active' || !summary.today_scheduled.includes(plan.id), onClick: async e => { const trigger = e.currentTarget, target = monthOf(summary.today), data = month === target ? { cal: calendar } : await load(target); if (!data || !mounted.current) return; const existing = data.cal.checkins.find(c => c.plan_id === plan.id && c.date === summary.today); focusReturn.current = trigger; setCheckin({ date: summary.today, note: existing?.note || '', existing: !!existing }); } }, t('todayAction') + ' · ' + t(summary.today_checkins[plan.id] || 'pending'));
+        const trend = summary?.trends?.[selectedId];
+        const todayState = plan && planDayStatus(plan, summary.today, summary.today, summary.today_scheduled.includes(plan.id), summary.today_checkins[plan.id]);
+        const todayCheckin = plan && h(Button, { className: 'bp-primary', disabled: disabled || loading || plan.status !== 'active' || !summary.today_scheduled.includes(plan.id), onClick: async e => { const trigger = e.currentTarget, target = monthOf(summary.today), data = month === target ? { cal: calendar } : await load(target); if (!data || !mounted.current) return; const existing = data.cal.checkins.find(c => c.plan_id === plan.id && c.date === summary.today); focusReturn.current = trigger; setCheckin({ date: summary.today, note: existing?.note || '', existing: !!existing }); } }, t('todayAction') + ' · ' + t(todayState));
         const earliest = summary ? new Date(Date.parse(summary.today + 'T00:00:00Z') - 365 * 86400000).toISOString().slice(0, 10) : '';
         return h('section', { className: 'bp-page dwp-page', 'aria-label': t(scope + '-plans') }, h('style', null, css), h('div', { className: 'bp-wrap dwp-content', 'aria-busy': loading },
           h('header', { className: 'dwp-heading' },
-            h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-plans')), h('p', null, t('intro')))),
+            h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-plans')))),
             h('div', { className: 'dwp-actions' }, h(Button, { disabled: busy || loading || !!retry, onClick: () => { setError(''); setBackupRevision(n => n + 1); void load(month); } }, t('refresh')), h(Button, { className: 'bp-primary', disabled: disabled || loading || loadFailed, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: null }); } }, t('create')))),
           error && h('div', { className: 'bp-notice bp-error', role: 'alert' }, error), notice && h('div', { className: 'bp-notice', role: 'status' }, notice),
           retry && h('div', { className: 'bp-notice' }, h('p', null, t('uncertain')), h('div', { className: 'bp-row' }, h(Button, { disabled: busy, onClick: () => mutate(retry.action, retry.args, retry.requestId) }, t('retry')), h(Button, { disabled: busy, onClick: () => { setRetry(null); closeForms(); setError(''); load(month); } }, t('abandon')))),
@@ -1574,7 +1819,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
           busy && h('p', { role: 'status' }, t('busy')), loading && h('p', { role: 'status' }, t('loading')),
           navigationId && disabled && h('p', { className: 'bp-notice', role: 'status' }, t('navQueued')),
           h(BackupPanel, { scope, revision: backupRevision, disabled, onRestored: () => load(month) }),
-          editor && h(Editor, { key: editor.item?.id || 'new', scope, item: editor.item, today: summary.today, busy: busy || !!retry, onCancel: closeForms, onSave: (item, version) => mutate('save', { item, ...(version ? { version } : {}) }) }),
+          editor && h(Editor, { key: editor.item?.id || 'new', scope, item: editor.item, today: summary.today, busy: busy || !!retry, onCancel: failed => { closeForms(); if (failed) setError(t('draftCleanup')); }, onSave: (item, version) => mutate('save', { item, ...(version ? { version } : {}) }) }),
           !loadFailed && summary && h(React.Fragment, null,
             summary.plans.length === 0 ? h('p', { className: 'bp-card' }, t('empty')) : h(Field, { label: t('select') }, h('select', { value: selectedId, disabled: disabled || loading, onChange: e => { setSelectedId(e.target.value); setError(''); setNotice(''); } }, summary.plans.map(p => h('option', { key: p.id, value: p.id }, p.title + ' · ' + t(p.status))))),
             plan && h(React.Fragment, null,
@@ -1582,17 +1827,19 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
                 h('p', { className: 'bp-muted' }, t(plan.status) + ' · ' + plan.start_date + ' → ' + (plan.end_date || '∞') + ' · ' + t(plan.frequency) + (plan.frequency === 'weekly' ? ' (' + plan.weekdays.map(i => t(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][i])).join(', ') + ')' : '')), plan.description && h('p', { className: 'bp-reading' }, plan.description), plan.content ? h(Markdown, { text: plan.content }) : h('p', { className: 'bp-muted' }, t('noContent')),
                 deleting && h('div', { ref: deleteRef, tabIndex: -1, className: 'bp-notice', role: 'group', 'aria-label': t('confirmDelete'), onKeyDown: e => { if (e.key === 'Escape' && !busy && !retry) closeForms(); } }, h('p', null, t('deleteHelp')), h('strong', null, plan.title), h('div', { className: 'bp-row' }, h(Button, { className: 'bp-danger', disabled: busy || !!retry, onClick: () => mutate('delete', { id: plan.id, version: plan.version }) }, t('confirmDelete')), h(Button, { disabled: busy || !!retry, onClick: closeForms }, t('cancel'))))),
               h('div', { className: 'bp-stats' }, ['scheduled_count', 'done_count', 'skipped_count', 'completion_rate', 'current_streak', 'longest_streak'].map(key => h('div', { className: 'bp-stat', key }, h('strong', null, (stats[key] ?? 0) + (key === 'completion_rate' ? '%' : '')), h('span', { className: 'bp-muted' }, t(key))))), h('p', { className: 'bp-muted' }, t('statsHelp')),
+              trend && h('div', { className: 'bp-row' }, h('strong', null, t('trend')),
+                h('span', null, `${t('recent')}: ${trendText(trend.recent, t)}`),
+                h('span', { className: 'bp-muted' }, `${t('previousWeek')}: ${trendText(trend.previous, t)}`)),
               h('section', { className: 'bp-card' }, h('div', { className: 'bp-row bp-between' }, h('h2', null, t('month')), h('div', { className: 'bp-row' }, h(Button, { disabled: disabled || month <= '2000-01', 'aria-label': t('previous'), onClick: () => load(shiftMonth(month, -1)) }, '‹'), h('strong', null, month), h(Button, { disabled: disabled || month >= '2099-12', 'aria-label': t('next'), onClick: () => load(shiftMonth(month, 1)) }, '›'))), h('p', { className: 'bp-muted' }, t('checkinHelp')),
                 h('div', { className: 'bp-calendar' }, ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(x => h('span', { className: 'bp-muted', key: x, style: { textAlign: 'center' } }, t(x))),
                   Array.from({ length: (new Date(month + '-01T00:00:00Z').getUTCDay() + 6) % 7 }, (_, i) => h('span', { key: 'blank' + i })),
-                  Object.entries(calendar.days).map(([date, day]) => { const state = day.checkins[plan.id], scheduled = day.scheduled.includes(plan.id), allowed = scheduled && date <= summary.today && date >= earliest && (date !== summary.today || plan.status === 'active'); return h(Button, { key: date, className: 'bp-day' + (state ? ' bp-' + state : '') + (checkin?.date === date ? ' bp-picked' : ''), disabled: disabled || loading || (!allowed && !state), 'aria-label': date + ' ' + t(state || (scheduled ? 'pending' : 'off')), title: date + ' ' + t(state || (scheduled ? 'pending' : 'off')), onClick: e => pickDay(date, e.currentTarget, allowed) }, h('span', null, Number(date.slice(-2))), h('small', null, t(state || (scheduled ? 'pending' : 'off')))); }))),
+                  Object.entries(calendar.days).map(([date, day]) => { const state = day.checkins[plan.id], scheduled = day.scheduled.includes(plan.id), label = t(planDayStatus(plan, date, summary.today, scheduled, state)), allowed = scheduled && date <= summary.today && date >= earliest && (date !== summary.today || plan.status === 'active'); return h(Button, { key: date, className: 'bp-day' + (state ? ' bp-' + state : '') + (checkin?.date === date ? ' bp-picked' : ''), disabled: disabled || loading || (!allowed && !state), 'aria-label': date + ' ' + label, title: date + ' ' + label, onClick: e => pickDay(date, e.currentTarget, allowed) }, h('span', null, Number(date.slice(-2))), h('small', null, label)); }))),
               checkin && (checkin.readOnly ? h('section', { className: 'bp-card' },
                  h('h2', { ref: checkinRef, tabIndex: -1 }, t('date') + ': ' + checkin.date + ' · ' + t(checkin.status)),
                  h('p', { className: 'bp-muted' }, t('readOnlyCheckin')),
                  h(Field, { label: t('note') }, h('textarea', { value: checkin.note, readOnly: true })),
                  h(Button, { onClick: closeForms }, t('closeCheckin'))) : h('form', { className: 'bp-card', onSubmit: e => { e.preventDefault(); mutate('checkin', { id: plan.id, version: plan.version, date: checkin.date, status: 'done', note: checkin.note }); } }, h('h2', null, t('date') + ': ' + checkin.date), h('fieldset', { disabled: busy || !!retry }, h(Field, { label: t('note') }, h('textarea', { ref: checkinRef, value: checkin.note, maxLength: 1000, onChange: e => setCheckin(c => ({ ...c, note: e.target.value })) })), h('div', { className: 'bp-row', style: { marginTop: 12 } }, h('button', { type: 'submit', className: 'bp-primary' }, t('markDone')), h(Button, { onClick: () => mutate('checkin', { id: plan.id, version: plan.version, date: checkin.date, status: 'skipped', note: checkin.note }) }, t('markSkip')), checkin.existing && h(Button, { className: 'bp-danger', onClick: () => mutate('undo_checkin', { id: plan.id, version: plan.version, date: checkin.date }) }, t('undo')), h(Button, { onClick: closeForms }, t('cancel')))))),
             )),
-          h('footer', { className: 'dwp-caption dwp-footer' }, t('limits')),
         ));
       }
       for (const [scope, order] of [['work', 45], ['personal', 46]]) {
@@ -1634,8 +1881,8 @@ function create_notes(require) {
       data_checkins: "打卡",
       data_receipts: "防重复写入回执",
       data_bytes: "存储用量",
-      navQueued: "有一条待打开的记录。请先处理或关闭当前编辑。", navMissing: "未在本分区找到目标。",
-      'personal-notes': '个人笔记', 'work-notes': '工作笔记', intro: '留住想法，也留住来处。个人与工作笔记独立保存。', limits: '不自动导入旧数据，不关联原项目，也不自动生成长期记忆。',
+      fromNote: "创建待办", navQueued: "有待处理的跳转，请先完成或关闭当前编辑。", navMissing: "未在本分区找到目标。",
+      'personal-notes': '个人笔记', 'work-notes': '工作笔记',
       cards: '续航卡', cardsBadge: '续航卡', allNotes: '全部笔记', createCard: '新建续航卡', editCard: '编辑续航卡', saveCard: '保存续航卡',
       cardSaved: '续航卡已保存。', cardCount: '张续航卡', cardEmpty: '没有符合当前筛选的续航卡。可以调整筛选，或新建一张。',
       'personal-card': '个人续航卡', 'work-card': '工作续航卡', cardTitle: '项目名称', cardTagLimit: '续航卡标记已保留；还可添加 19 个标签，每个最多 40 字。',
@@ -1667,8 +1914,8 @@ function create_notes(require) {
       data_checkins: "Check-ins",
       data_receipts: "Write receipts",
       data_bytes: "Storage",
-      navQueued: "A record is queued. Finish or close the current editor first.", navMissing: "Target not found in this space.",
-      'personal-notes': 'Personal notes', 'work-notes': 'Work notes', intro: 'Keep your ideas and their context. Personal and work notes are stored separately.', limits: 'No legacy import, source-project links or automatic long-term memory generation.',
+      fromNote: "Create task", navQueued: "Navigation is queued. Finish or close the current editor first.", navMissing: "Target not found in this space.",
+      'personal-notes': 'Personal notes', 'work-notes': 'Work notes',
       cards: 'Resume cards', cardsBadge: 'Resume card', allNotes: 'All notes', createCard: 'Create resume card', editCard: 'Edit resume card', saveCard: 'Save resume card',
       cardSaved: 'Resume card saved.', cardCount: 'resume cards', cardEmpty: 'No matching resume cards. Change the filters or create a card.',
       'personal-card': 'Personal resume card', 'work-card': 'Work resume card', cardTitle: 'Project name', cardTagLimit: 'The resume card tag is reserved. You can add up to 19 other tags, 40 characters each.',
@@ -1931,7 +2178,7 @@ function create_notes(require) {
       flushAll();
       return h('div', { className: 'sn-reading' }, nodes);
     }
-    return { inject:['slots','locale'], apply(ctx) {
+    return { inject:['slots','locale','layout'], apply(ctx) {
       ctx.effect(()=>ctx.locale.register(NS,'zh',zh));ctx.effect(()=>ctx.locale.register(NS,'en',en));const t=ctx.locale.bind(NS);
       function useT(){useSyncExternalStore(useCallback(fn=>ctx.locale.subscribe(fn),[]),useCallback(()=>ctx.locale.getSnapshot(),[]));return t;}
       async function api(scope,action,args={},signal){
@@ -2064,6 +2311,13 @@ function create_notes(require) {
         useEffect(()=>{if(confirm)confirmRef.current?.focus();},[confirm]);
         useEffect(()=>{if(detailOpen&&note&&!draft&&!busy)closeRef.current?.focus();},[detailOpen,note?.id,!!draft,busy]);
         const focusBack=()=>{for(const target of [rowTrigger.current,trigger.current,listRef.current]){if(target&&document.contains(target)&&!target.disabled){target.focus();return;}}};
+        const taskFromNote = () => {
+          if (!note || busy || draft || confirm || pending) return;
+          try {
+            workspaceNavigation.open(ctx.layout, scope + '-tasks', { create:true, fromNote:{ id:note.id, title:note.title } });
+            setDetailOpen(false);
+          } catch { setError(t('navMissing')); }
+        };
         const closeDetail=()=>{if(busy||confirm)return;setDetailOpen(false);setVersions(null);focusBack();};
         const closeConfirm=()=>{if(busy)return;setConfirm(null);requestAnimationFrame(()=>{const button=trigger.current;if(button&&document.contains(button)&&!button.disabled)button.focus();else closeRef.current?.focus();});};
         const trapTab=e=>{if(e.key!=='Tab')return;const root=e.currentTarget,nodes=[...root.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')].filter(node=>node.offsetParent!==null||node===document.activeElement);if(!nodes.length){e.preventDefault();return;}const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===root)){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}};
@@ -2073,13 +2327,20 @@ function create_notes(require) {
           const panel = scope + '-notes';
           const receive = () => {
             const target = workspaceNavigation.take(panel);
-            if (typeof target?.id === 'string' && target.id.length && target.id.length <= 128) setNavigationId(target.id);
+            if (target?.create === true) setNavigationId(true);
+            else if (typeof target?.id === 'string' && target.id.length && target.id.length <= 128) setNavigationId(target.id);
           };
           const unsubscribe = workspaceNavigation.subscribe(panel, receive);
           receive();
           return unsubscribe;
         }, [scope]);
         useEffect(() => {
+          if (navigationId === true) {
+            if (loading || draft || confirm || busy || pending) return;
+            setNavigationId(null);
+            start(null);
+            return;
+          }
           if (!navigationId || draft || confirm || busy || pending || loading) return;
           setNavigationId(null); void pick(navigationId);
         }, [navigationId, draft, confirm, busy, pending, loading]);
@@ -2098,7 +2359,7 @@ function create_notes(require) {
         };
         const start=(n,e,createCard=false)=>{
           const card=n?isCard(n):createCard;
-          trigger.current=e.currentTarget;if(!n)rowTrigger.current=null;
+          trigger.current=e?.currentTarget??null;if(!n)rowTrigger.current=null;
           setNotice('');setError('');setVersions(null);setDetailOpen(!!n);
           updateDraft({id:n?.id,version:n?.version,card,form:{title:n?.title??'',content:n?.content??(card?cardTemplate(t):''),
             tagText:(n?.tags||[]).filter(tag=>!card||tag!==CARD_TAG).join(', '),pinned:n?.pinned||false,archived:n?.archived||false}});
@@ -2117,7 +2378,7 @@ function create_notes(require) {
         };
         return h('section',{className:'sn-page dwp-page'+(modalOpen?' sn-modal-open':''),'aria-label':t(scope+'-notes')},h('style',null,css),h('div',{className:'sn-wrap dwp-content'},
           h('header',{className:'dwp-heading'},
-            h('div',{className:'dwp-identity'},h('span',{className:'dwp-mark'},h(Icon,{size:22})),h('div',{className:'dwp-copy'},h('h1',null,t(scope+'-notes')),h('p',null,t('intro')))),
+            h('div',{className:'dwp-identity'},h('span',{className:'dwp-mark'},h(Icon,{size:22})),h('div',{className:'dwp-copy'},h('h1',null,t(scope+'-notes')))),
             h('div',{className:'dwp-actions'},h(Button,{disabled:busy||loading||!!confirm,onClick:()=>{setBackupRevision(n=>n+1);void load();}},t('refresh')),h(Button,{className:cardsOnly?undefined:'sn-primary',disabled,onClick:e=>start(null,e)},t('create')),
               h(Button,{className:cardsOnly?'sn-primary':undefined,disabled,onClick:e=>start(null,e,true)},t('createCard')))),
           error&&h('div',{className:'sn-notice sn-error',role:'alert'},error),notice&&h('div',{className:'sn-notice',role:'status'},notice),
@@ -2142,11 +2403,10 @@ function create_notes(require) {
                   tags.slice(0,3).map(tag=>h('span',{key:tag,className:'sn-tag'},tag)),
                   tags.length>3&&h('span',{className:'sn-tag',title:tags.slice(3).join(' · ')},'+'+(tags.length-3))));
             })),
-          h('footer',{className:'dwp-caption dwp-footer'},t('limits')),
           draft&&h('div',{className:'sn-modal-backdrop'},h('div',{className:'sn-modal sn-editor-modal',role:'dialog','aria-modal':true,'aria-label':t(draftTitle(draft)),tabIndex:-1,onKeyDown:trapTab},
             h(Editor,{key:draft.id||'new',draft,scope,busy,error,pending,recovery,navigationId,onChange:updateDraft,onCancel:()=>{const editing=!!draft.id;updateDraft(null);if(editing&&note){setDetailOpen(true);requestAnimationFrame(()=>closeRef.current?.focus());}else requestAnimationFrame(focusBack);},onSave:saveDraft}))),
           !draft&&note&&detailOpen&&h('div',{className:'sn-modal-backdrop',onClick:e=>{if(e.target===e.currentTarget)closeDetail();}},h('article',{className:'sn-card sn-modal',role:'dialog','aria-modal':true,'aria-label':note.title,inert:!!confirm,tabIndex:-1,onKeyDown:e=>{if(e.key==='Escape'){e.stopPropagation();if(!busy)closeDetail();}else trapTab(e);}},
-            h('div',{className:'sn-modal-bar'},h('h2',null,note.title),h('div',{className:'sn-row'},h(Button,{disabled,onClick:e=>start(note,e)},t('edit')),h(Button,{disabled,onClick:()=>versions?setVersions(null):history()},t(versions?'back':'history')),h(Button,{disabled,className:'sn-danger',onClick:e=>{trigger.current=e.currentTarget;setConfirm({action:'delete',args:{id:note.id,version:note.version}});}},t('remove')),h('button',{type:'button',ref:closeRef,className:'sn-modal-close',disabled:busy,'aria-label':t('close'),onClick:closeDetail},'×'))),
+            h('div',{className:'sn-modal-bar'},h('h2',null,note.title),h('div',{className:'sn-row'},h(Button,{disabled,onClick:e=>start(note,e)},t('edit')),!versions && typeof workspaceNavigation !== 'undefined' && h(Button,{disabled,onClick:taskFromNote},t('fromNote')),h(Button,{disabled,onClick:()=>versions?setVersions(null):history()},t(versions?'back':'history')),h(Button,{disabled,className:'sn-danger',onClick:e=>{trigger.current=e.currentTarget;setConfirm({action:'delete',args:{id:note.id,version:note.version}});}},t('remove')),h('button',{type:'button',ref:closeRef,className:'sn-modal-close',disabled:busy,'aria-label':t('close'),onClick:closeDetail},'×'))),
             h('div',{className:'sn-modal-body'},error&&h('div',{className:'sn-notice sn-error',role:'alert'},error),notice&&h('div',{className:'sn-notice',role:'status'},notice),!confirm&&recovery,
               h('p',{className:'sn-muted'},t('revision')+' '+note.version+' · '+t('updated')+' '+new Date(note.updated_at).toLocaleString()),h('div',{className:'sn-tags'},isCard(note)&&h('span',{className:'sn-tag sn-card-mark'},t(scope+'-card')),[...(note.pinned?[t('pinned')]:[]),...(note.archived?[t('archived')]:[]),...note.tags.filter(tag=>tag!==CARD_TAG)].map((x,i)=>h('span',{key:i,className:'sn-tag'},x))),note.content?h(Markdown,{text:note.content}):h('p',{className:'sn-muted'},t('noContent')),
               versions&&h('section',{className:'sn-history'},h('h3',null,t('history')),versions.map(v=>h('details',{key:v.version},h('summary',null,t('revision')+' '+v.version+' · '+v.title+(v.version===note.version?' · '+t('current'):'')),h('div',{className:'sn-muted'},new Date(v.updated_at).toLocaleString()),h('p',{className:'sn-muted'},(v.tags||[]).map(tag=>tag===CARD_TAG?t('cardsBadge'):tag).join(' · ')),h(Markdown,{text:v.content}),v.version!==note.version&&h(Button,{disabled,onClick:e=>{trigger.current=e.currentTarget;setConfirm({action:'restore',args:{id:note.id,version:note.version,target_version:v.version}});}},t('restore')))))))),
@@ -2168,7 +2428,7 @@ function create_ledger(require, Subscriptions) {
     const MAX_CENTS = 100_000_000_000_000;
     const dictionaries = {
       zh: {
-        ledger: '账本', title: '个人账本', subtitle: '收支、预算与规划，统一保存在 DSH Host。',
+        ledger: '账本', title: '个人账本',
         overview: '概览', entries: '交易明细', analysis: '统计', budgets: '预算', planning: '规划', subscriptions: '订阅', settings: '分类与数据',
         month: '月份', monthRange: '月', quarter: '季度', q1: '第一季度', q2: '第二季度', q3: '第三季度', q4: '第四季度', year: '年', granularity: '统计周期', range: '日期范围',
         refresh: '刷新', loading: '正在加载…', saving: '正在保存…', loadFailed: '加载失败', retry: '重试',
@@ -2184,7 +2444,7 @@ function create_ledger(require, Subscriptions) {
         adjustmentHistory: '调整记录', adjustmentHistoryHelp: '显示截至对账日期的余额调整。', noAdjustments: '截至该日期没有余额调整。', balancesMatch: '账面余额与实盘余额一致。',
         reconcileConflict: '账面余额或快照已变更，请核对最新数据后再提交。', reconcileDateHelp: '请选择不晚于今天的有效日期。',
         entrySaved: '已保存账目', viewEntry: '查看这笔', savedEntryDetails: '已保存账目详情',
-        add: '新增', edit: '编辑', remove: '删除', save: '保存', cancel: '取消', close: '关闭', saved: '已保存到 Host。', deleted: '已删除。',
+        add: '新增', edit: '编辑', remove: '删除', save: '保存', cancel: '取消', close: '关闭', saved: '已保存。', deleted: '已删除。',
         newEntry: '新增账目', amount: '金额（元）', type: '收支方向', category: '分类', date: '日期', description: '备注',
         search: '搜索备注或分类', allTypes: '全部收支', allCategories: '全部分类', applyFilter: '筛选',
         previous: '上一页', next: '下一页', page: '页码', total: '总计', empty: '没有符合条件的记录。', noData: '暂无数据',
@@ -2210,7 +2470,9 @@ function create_ledger(require, Subscriptions) {
         totalAmount: '总金额（元）', periods: '分期期数', startDate: '起始日期', closed: '已结清', source: '报销来源',
         paid: '已结算', savedAmount: '已储蓄', settle: '登记还款／回款', syncEntry: '同步生成收支记录',
         owner: '关联项目', settleHelp: '登记结算会更新项目进度；勾选后同时生成对应收支账目。',
-        deleteTitle: '确认删除', deleteHelp: '此操作不可撤销。关联结算或自动生成的账目可能同时调整，请确认后再删除。',
+        deleteTitle: '确认删除', deleteHelp: '删除不可撤销。请确认以下影响。',
+        deletePayments: '删除结算记录', deleteEntries: '删除账目', retainEntries: '保留账目并解除关联', deleteDelta: '全部日期净额变动', deleteBalance: '今日账面余额（删除前 → 删除后）',
+        deleteStale: '记录或关联数据已变化，已刷新列表。请重新选择记录并预览。', deleteBlocked: '删除后可用金额不足，请先调整储蓄或账目。', createQueued: '已保留当前编辑，结束后将打开记账表单。',
         export: '导出 JSON 备份', exported: '备份已生成。', importFile: '选择 JSON 导入', legacyImport: '读取旧浏览器账本并预览',
         dataHelp: '导入前先预览，确认后才写入 Host。原秘书账本请先导出 JSON 再迁移，不会自动读取原数据库。旧浏览器账本只在点击迁移按钮时读取，且不会自动清理。',
         importPreview: '导入预览', importApply: '确认导入', imported: '导入成功。', conflicts: '冲突', monthly: '逐月合计', counts: '记录数量',
@@ -2221,11 +2483,11 @@ function create_ledger(require, Subscriptions) {
         invalidAmount: '请输入有效金额，最多两位小数且不能超出范围。', positiveAmount: '金额必须大于 0。', invalidPeriod: '分期期数必须是 1 至 360 的整数。',
         invalidMonth: '请选择有效月份。', invalidDate: '请选择有效日期。', requestFailed: '操作失败', invalidResponse: 'Host 返回了无效响应。',
         unsaved: '取消将丢弃尚未保存的表单内容。', confirmDiscard: '确认放弃', budgetCategory: '分类', value: '金额',
-        hostStorage: '数据由 Host 持久化，页面与 LLM 工具共用同一账本。', operationFailed: '请求未完成；内容已保留，可以重试。',
+        operationFailed: '请求未完成；内容已保留，可以重试。',
         filterNote: '筛选只影响明细列表，不改变本期汇总。', linkedEntry: '此账目由结算生成，请在规划的结算记录中编辑或删除。', reloadOptions: '放弃分类草稿并重新载入', reloadHelp: '若其他页面修改了分类导致版本冲突，请放弃草稿、重新载入后再编辑。', version: '版本', optional: '可选', details: '详情',
       },
       en: {
-        ledger: 'Ledger', title: 'Personal ledger', subtitle: 'Income, budgets, and plans stored together on the DSH Host.',
+        ledger: 'Ledger', title: 'Personal ledger',
         overview: 'Overview', entries: 'Transactions', analysis: 'Analytics', budgets: 'Budgets', planning: 'Planning', subscriptions: 'Subscriptions', settings: 'Categories and data',
         month: 'Month', monthRange: 'Month', quarter: 'Quarter', q1: 'Q1', q2: 'Q2', q3: 'Q3', q4: 'Q4', year: 'Year', granularity: 'Period', range: 'Date range',
         refresh: 'Refresh', loading: 'Loading…', saving: 'Saving…', loadFailed: 'Could not load data', retry: 'Retry',
@@ -2241,7 +2503,7 @@ function create_ledger(require, Subscriptions) {
         adjustmentHistory: 'Adjustment history', adjustmentHistoryHelp: 'Shows balance adjustments through the reconciliation date.', noAdjustments: 'No balance adjustments through this date.', balancesMatch: 'The book and actual balances match.',
         reconcileConflict: 'The book balance or snapshot changed. Review the latest values before submitting again.', reconcileDateHelp: 'Choose a valid date no later than today.',
         entrySaved: 'Transaction saved', viewEntry: 'View transaction', savedEntryDetails: 'Saved transaction details',
-        add: 'Add', edit: 'Edit', remove: 'Delete', save: 'Save', cancel: 'Cancel', close: 'Close', saved: 'Saved to Host.', deleted: 'Deleted.',
+        add: 'Add', edit: 'Edit', remove: 'Delete', save: 'Save', cancel: 'Cancel', close: 'Close', saved: 'Saved.', deleted: 'Deleted.',
         newEntry: 'Add transaction', amount: 'Amount (CNY)', type: 'Transaction type', category: 'Category', date: 'Date', description: 'Description',
         search: 'Search description or category', allTypes: 'All types', allCategories: 'All categories', applyFilter: 'Filter',
         previous: 'Previous', next: 'Next', page: 'Page', total: 'Total', empty: 'No matching records.', noData: 'No data yet',
@@ -2267,7 +2529,9 @@ function create_ledger(require, Subscriptions) {
         totalAmount: 'Total amount (CNY)', periods: 'Installments', startDate: 'Starting date', closed: 'Closed', source: 'Reimbursement source',
         paid: 'Settled', savedAmount: 'Saved', settle: 'Record repayment / collection', syncEntry: 'Create a matching transaction',
         owner: 'Related item', settleHelp: 'Settlement updates the plan progress and optionally creates a matching transaction.',
-        deleteTitle: 'Confirm deletion', deleteHelp: 'This cannot be undone. Related settlements or generated transactions may also be adjusted. Confirm before continuing.',
+        deleteTitle: 'Confirm deletion', deleteHelp: 'Deletion cannot be undone. Review the impact below.',
+        deletePayments: 'Settlements deleted', deleteEntries: 'Transactions deleted', retainEntries: 'Transactions kept and unlinked', deleteDelta: 'Net change (all dates)', deleteBalance: 'Book balance today (before → after)',
+        deleteStale: 'The record or related data changed. Review the refreshed list and preview again.', deleteBlocked: 'This would leave insufficient spending funds. Adjust savings or transactions first.', createQueued: 'Your current edit is safe. Finish it to open the new transaction form.',
         export: 'Export JSON backup', exported: 'Backup generated.', importFile: 'Choose JSON to import', legacyImport: 'Read old browser ledger and preview',
         dataHelp: 'Preview before confirming writes to Host. Export JSON from the original secretary ledger to migrate it; the old database is not read automatically. Old browser data is read only after clicking migration and is not automatically removed.',
         importPreview: 'Import preview', importApply: 'Confirm import', imported: 'Import completed.', conflicts: 'Conflicts', monthly: 'Monthly totals', counts: 'Record counts',
@@ -2278,7 +2542,7 @@ function create_ledger(require, Subscriptions) {
         invalidAmount: 'Enter a valid amount with at most two decimal places within the allowed range.', positiveAmount: 'Amount must be greater than zero.', invalidPeriod: 'Installments must be an integer between 1 and 360.',
         invalidMonth: 'Select a valid month.', invalidDate: 'Select a valid date.', requestFailed: 'Operation failed', invalidResponse: 'Host returned an invalid response.',
         unsaved: 'Canceling discards the unsaved form.', confirmDiscard: 'Discard changes', budgetCategory: 'Category', value: 'Amount',
-        hostStorage: 'Data is persisted on Host and shared by the page and LLM tools.', operationFailed: 'The request did not complete. Your input is preserved for retry.',
+        operationFailed: 'The request did not complete. Your input is preserved for retry.',
         filterNote: 'Filters affect the transaction list only, not period totals.', linkedEntry: 'This transaction was generated by a settlement. Edit or delete it in Planning settlements.', reloadOptions: 'Discard category draft and reload', reloadHelp: 'If another page changed categories and caused a version conflict, discard the draft and reload before editing.', version: 'Version', optional: 'Optional', details: 'Details',
       },
     };
@@ -2396,6 +2660,17 @@ function create_ledger(require, Subscriptions) {
         .sort((a, b) => Number(b.remaining < 0) - Number(a.remaining < 0) ||
           (a.remaining < 0 ? a.remaining - b.remaining : 0) || a.name.localeCompare(b.name, locale));
     }
+    function deleteErrorKey(error) {
+      if (error.reason === 'FUNDED_GOAL') return 'fundedGoalDelete';
+      if (error.reason === 'LINKED_ENTRY') return 'linkedEntry';
+      if (error.code === 'INSUFFICIENT_AVAILABLE') return 'deleteBlocked';
+      if (error.code === 'CONFLICT' || error.code === 'NOT_FOUND') return 'deleteStale';
+      return null;
+    }
+    function consumeQueuedEntry({ queued, ready, editor, savingsEditor, confirmDelete, entryPreview, discard }, open, clear) {
+      if (!queued || !ready || editor || savingsEditor || confirmDelete || entryPreview || discard) return;
+      if (open('entries')) clear();
+    }
     async function call(action, args, t, signal) {
       const response = await fetch('/api/personal-ledger', {
         method: 'POST', credentials: 'same-origin', signal,
@@ -2406,6 +2681,7 @@ function create_ledger(require, Subscriptions) {
       if (!response.ok || envelope.ok !== true) {
         const error = new Error(envelope.error && envelope.error.message || t('requestFailed'));
         error.code = envelope.error && envelope.error.code;
+        error.reason = envelope.error?.reason;
         throw error;
       }
       return envelope.value;
@@ -2696,7 +2972,6 @@ function create_ledger(require, Subscriptions) {
 .pl-root th{color:var(--dsw-alias-label-secondary);font-size:11.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;background:color-mix(in srgb,var(--dsw-alias-label-primary) 3%,transparent)}
 .pl-root tbody tr:hover td{background:color-mix(in srgb,var(--dsw-alias-label-primary) 3%,transparent)}
 .pl-root td:first-child{font-weight:500}
-.pl-footer{font-size:12px;color:var(--dsw-alias-label-secondary);margin-top:24px;padding-top:14px;border-top:1px solid var(--dsw-alias-border-l1)}
 .pl-form{display:grid;gap:16px}
 .pl-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .pl-check{display:flex;gap:8px;align-items:center;min-height:32px;padding-block:2px;font-size:13px;cursor:pointer}
@@ -2762,17 +3037,19 @@ function create_ledger(require, Subscriptions) {
       const planningTab = React.useRef(null);
       const reconciliationDrafts = React.useRef(new Map());
       const [subscriptionsVisited, setSubscriptionsVisited] = React.useState(false);
+      const [createQueued, setCreateQueued] = React.useState(false);
       const [subscriptionIntent, setSubscriptionIntent] = React.useState(null);
       const showTab = next => {
         if (next === 'subscriptions') setSubscriptionsVisited(true);
         setTab(next);
       };
       React.useEffect(() => {
-        if (typeof workspaceNavigation === 'undefined' || !Subscriptions) return;
+        if (typeof workspaceNavigation === 'undefined') return;
         const panel = 'personal-ledger';
         const receive = () => {
           const intent = workspaceNavigation.take(panel);
-          if (intent?.area !== 'subscriptions' || !['personal', 'work'].includes(intent.scope)) return;
+          if (intent?.create === true) { setCreateQueued(true); return; }
+          if (!Subscriptions || intent?.area !== 'subscriptions' || !['personal', 'work'].includes(intent.scope)) return;
           setSubscriptionIntent(intent);
           setSubscriptionsVisited(true);
           setTab('subscriptions');
@@ -2940,7 +3217,15 @@ function create_ledger(require, Subscriptions) {
         else if (kind === 'settlements') form = { amount: amountText(value.amount_cents || owner.next_amount_cents || owner.remaining_cents || 0), date: value.date || data.options.today, sync_entry: record ? value.sync_entry : true };
         else form = { title: value.title || '', note: value.note || '', amount: record ? amountText(value.target_cents || value.total_cents) : '', start_month: value.start_month || month, deadline: value.deadline || '', kind: value.kind || 'installment', direction: value.direction || 'out', periods: value.periods || 1, start_date: value.start_date || '', date: value.date || data.options.today, closed: !!value.closed, source: value.source || '' };
         setEditor({ kind, record, owner, form, key: crypto.randomUUID() });
+        return true;
       }
+      React.useEffect(() => {
+        consumeQueuedEntry({ queued: createQueued, ready: data && !loading && !loadError && !busy && !busyRef.current,
+          editor, savingsEditor, confirmDelete, entryPreview, discard }, open, () => {
+          if (subscriptionsActive || reconciliationActive) showTab('entries');
+          setCreateQueued(false);
+        });
+      }, [createQueued, data, loading, loadError, busy, editor, savingsEditor, confirmDelete, entryPreview, discard, subscriptionsActive, reconciliationActive]);
       function change(name, value) { setEditor((current) => ({ ...current, key: crypto.randomUUID(), form: { ...current.form, [name]: value } })); }
       function closeEditor() { if (!busy) setDiscard(true); }
       async function submit(event) {
@@ -2965,10 +3250,45 @@ function create_ledger(require, Subscriptions) {
           else await mutate('save', { kind, data: value, ...(record ? { id: record.id, version: record.version } : {}), idempotency_key: key }, kind === 'entries' ? 'entrySaved' : 'saved', () => { setEditor(null); if (kind === 'budgets') setMonth(f.month); });
         } catch (error) { setFormError(error.message); }
       }
-      function askDelete(kind, record) { setFormError(''); setConfirmDelete({ kind, record, key: crypto.randomUUID() }); }
+      function deleteError(error) {
+        if (!mounted.current) return true;
+        const key = deleteErrorKey(error);
+        if (key) {
+          setConfirmDelete(null);
+          setFormError(t(key));
+          refresh();
+          return true;
+        }
+        return false;
+      }
+      async function askDelete(kind, record) {
+        const release = acquireMutation();
+        if (!release) return;
+        setFormError(''); setNotice(null);
+        const target = { kind, id: record.id, version: record.version };
+        try {
+          const impact = await call('delete_preview', target, t);
+          if (!impact?.fingerprint || impact.target?.id !== target.id || impact.target.version !== target.version || ![impact.balance_before_cents, impact.balance_after_cents, impact.all_dates_delta_cents,
+            impact.settlements_deleted, impact.entries_deleted, impact.entries_retained].every(Number.isSafeInteger)) throw new Error(t('invalidResponse'));
+          if (mounted.current) setConfirmDelete({ record: impact.target, impact, request: { ...target, fingerprint: impact.fingerprint, idempotency_key: crypto.randomUUID() } });
+        } catch (error) {
+          if (!deleteError(error)) setFormError(t('requestFailed') + ': ' + error.message);
+        } finally { release(); }
+      }
       async function remove() {
-        const item = confirmDelete;
-        await mutate('delete', { kind: item.kind, id: item.record.id, version: item.record.version, idempotency_key: item.key }, 'deleted', () => { setConfirmDelete(null); setEditor(null); });
+        if (!confirmDelete) return;
+        await mutate('delete', confirmDelete.request, 'deleted', () => setConfirmDelete(null), deleteError);
+      }
+      function deleteDialog({ record, impact, request }) {
+        const description = [t(request.kind), impact.owner_title, record.title, record.category, record.date || record.month,
+          record.type && t(record.type), record.amount_cents && money(record.amount_cents), record.description].filter(Boolean).join(' · ');
+        return h(Modal, { title: t('deleteTitle'), onClose: () => { if (!busy) setConfirmDelete(null); }, busy, t },
+          h('strong', null, description), h('p', null, t('deleteHelp')),
+          h('p', null, `${t('deletePayments')}: ${impact.settlements_deleted} · ${t('deleteEntries')}: ${impact.entries_deleted} · ${t('retainEntries')}: ${impact.entries_retained}`),
+          h('p', null, `${t('deleteBalance')}: ${money(impact.balance_before_cents)} → ${money(impact.balance_after_cents)}`),
+          h('p', null, `${t('deleteDelta')}: ${money(impact.all_dates_delta_cents, 'exceptZero')}`),
+          formError && h('div', { className: 'pl-error', role: 'alert' }, formError),
+          h('div', { className: 'pl-actions' }, button('cancel', () => setConfirmDelete(null)), button('remove', remove, { className: 'pl-danger' })));
       }
       async function previewImport(payload) {
         if (busyRef.current) return;
@@ -3155,9 +3475,10 @@ function create_ledger(require, Subscriptions) {
       }
       return h('main', { className: 'pl-root dwp-page' }, h('style', null, css), h('div', { className: 'pl-shell dwp-content' },
         h('header', { className: 'dwp-heading' },
-          h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(WalletIcon)), h('div', { className: 'dwp-copy' }, h('h1', null, t('title')), h('p', null, t('subtitle')))),
+          h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(WalletIcon)), h('div', { className: 'dwp-copy' }, h('h1', null, t('title')))),
           !subscriptionsActive && !reconciliationActive && h('div', { className: 'dwp-actions' }, button('refresh', refresh, { disabled: busy || loading }), data && !loading && !loadError && button('newEntry', () => open('entries'), { className: 'pl-primary', disabled: busy }))),
         h('nav', { className: 'pl-tabs dwp-segments', role: 'tablist', 'aria-label': t('ledger') }, tabs.map((key) => h('button', { type: 'button', key, role: 'tab', ref: key === 'reconciliation' ? reconcileTab : key === 'planning' ? planningTab : undefined, 'aria-selected': tab === key, tabIndex: tab === key ? 0 : -1, disabled: busy, onKeyDown: (event) => { let index = tabs.indexOf(key); if (event.key === 'ArrowRight') index = (index + 1) % tabs.length; else if (event.key === 'ArrowLeft') index = (index + tabs.length - 1) % tabs.length; else if (event.key === 'Home') index = 0; else if (event.key === 'End') index = tabs.length - 1; else return; event.preventDefault(); showTab(tabs[index]); event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[index].focus(); }, onClick: () => showTab(key) }, t(key)))),
+        createQueued && (editor || savingsEditor || confirmDelete || entryPreview) && h('div', { className: 'pl-notice', role: 'status' }, t('createQueued'), button('cancel', () => setCreateQueued(false))),
         !subscriptionsActive && !reconciliationActive && notice ? h('div', { className: 'pl-notice pl-success pl-line' },
           h('span', { id: savedEntryStatusId, role: 'status' }, t(notice.key), notice.entry ? `: ${notice.entry.category} · ${money(notice.entry.amount_cents)} · ${notice.entry.date}` : null,
             notice.savingsMove ? ` ${t(savingsActions[notice.savingsMove.type][0])} · ${money(notice.savingsMove.amount)}${notice.savingsMove.goal ? ` · ${notice.savingsMove.goal}` : ''}` : null),
@@ -3181,8 +3502,7 @@ function create_ledger(require, Subscriptions) {
           tab === 'overview' ? h(React.Fragment, null, totals(), h('p', { className: 'pl-muted' }, `${t('count')}: ${summary.count || 0}`), h('div', { className: 'pl-grid' }, trend(), categories())) : null,
           tab === 'entries' ? entryList() : null,
           tab === 'analysis' ? h(React.Fragment, null, totals(), trend(), categories(), h('section', { className: 'pl-card' }, h('h2', null, t('cumulative')), h('div', { className: 'pl-table-wrap', tabIndex: 0, role: 'region', 'aria-label': t('cumulative') }, h('table', null, h('thead', null, h('tr', null, ['month', 'income', 'expense', 'balance', 'cumulative'].map((key) => h('th', { key, scope: 'col' }, t(key))))), h('tbody', null, (summary.series || []).map((row) => h('tr', { key: row.month }, h('td', null, row.month), ...['income_cents', 'expense_cents', 'balance_cents', 'cumulative_cents'].map((key) => h('td', { key }, money(row[key])))))))))) : null,
-          tab === 'budgets' ? budgetList() : null, tab === 'planning' ? planList() : null, tab === 'settings' ? settings() : null) : null,
-        !subscriptionsActive && h('footer', { className: 'pl-footer' }, t('hostStorage'))),
+          tab === 'budgets' ? budgetList() : null, tab === 'planning' ? planList() : null, tab === 'settings' ? settings() : null) : null),
         entryPreview ? h(Modal, { title: t('savedEntryDetails'), onClose: () => setEntryPreview(null), busy, t },
           h('dl', { className: 'pl-entry-preview' }, [
             ['type', t(entryPreview.type)], ['category', entryPreview.category], ['amount', money(entryPreview.amount_cents)],
@@ -3201,7 +3521,7 @@ function create_ledger(require, Subscriptions) {
         editor ? h(Modal, { title: `${t(editor.record ? 'edit' : 'add')} · ${t(editor.kind)}`, onClose: closeEditor, busy, t },
           discard ? h('div', { className: 'pl-form' }, h('p', null, t('unsaved')), h('div', { className: 'pl-actions' }, button('confirmDiscard', () => { setEditor(null); setDiscard(false); setFormError(''); }, { className: 'pl-danger' }), button('cancel', () => setDiscard(false)))) :
             h('form', { className: 'pl-form', onSubmit: submit }, editorFields(), formError ? h('div', { className: 'pl-error', role: 'alert' }, formError) : null, h('div', { className: 'pl-actions' }, h('button', { type: 'submit', className: 'pl-primary', disabled: busy }, t(busy ? 'saving' : 'save')), button('cancel', closeEditor)))) : null,
-        confirmDelete ? h(Modal, { title: t('deleteTitle'), onClose: () => { if (!busy) setConfirmDelete(null); }, busy, t }, h('p', null, t('deleteHelp')), h('p', null, confirmDelete.record.title || confirmDelete.record.category || confirmDelete.record.month || confirmDelete.record.date), formError ? h('div', { className: 'pl-error', role: 'alert' }, formError) : null, h('div', { className: 'pl-actions' }, button('remove', remove, { className: 'pl-danger' }), button('cancel', () => setConfirmDelete(null)))) : null);
+        confirmDelete ? deleteDialog(confirmDelete) : null);
     }
     return {
       inject: ['slots', 'locale'],
@@ -3224,17 +3544,15 @@ function create_desk(require) {
     const dictionaries = {
       zh: {
         'work-desk': '工作办公台', 'personal-desk': '个人办公台',
-        intro: '整理纪要、跟进等待项。数据只记入当前分区。',
         renewalMoved: '续期台账已移至侧栏「账本」→「订阅」。', subscriptionScope: '订阅分区', personal: '个人订阅', work: '工作订阅',
-        subscriptionHelp: '个人与工作订阅分开保存，不计入账本收支、预算或账本备份。',
-        footer: '没有后台推送，不自动续费或取消，也不接入外部系统。',
+        subscriptionHelp: '个人与工作订阅分开保存。订阅仅供跟踪，不会发送通知、自动续费或取消，也不计入账本收支、预算或账本导出的备份。',
         areas: '事务台功能', meeting: '纪要拆解', waiting: '等别人', renewal: '续期台账',
         title: '标题', person: '负责人／联系人', note: '备注', status: '状态', save: '保存', edit: '编辑', cancel: '取消',
         refresh: '刷新', retry: '用同一请求重试', loading: '加载中…', saving: '处理中…', failed: '请求失败。',
         saved: '已保存。', unknown: '无法确认是否已经写入。请重试同一请求，避免重复记录。',
         storageBlocked: '此标签页无法恢复待确认请求。请留在本页重试。',
         versionConflict: '记录已变更。你的输入还在；复制需要的内容后，取消编辑并重新打开最新记录。',
-        addWaiting: '新增等待项', editWaiting: '编辑等待项', waitingHelp: '记录正在等谁回复或交付；到跟进日再看，不必把它混进执行待办。',
+        addWaiting: '新增等待项', editWaiting: '编辑等待项', waitingHelp: '跟进日期仅供查看，不会发送通知。',
         waitingFilter: '筛选等待项', due: '该跟进', open: '等待中', done: '已结束', all: '全部', follow_up_on: '跟进日期', emptyWaiting: '这里没有符合筛选的等待项。',
         addRenewal: '新增续期记录', editRenewal: '编辑续期记录', renewalHelp: '同时记到期日和最晚取消日。临近日期按仍需处理的期限查看。',
         renewalFilter: '筛选续期记录', upcoming: '即将到期', active: '跟踪中', inactive: '已停用', expires_on: '到期日',
@@ -3248,7 +3566,7 @@ function create_desk(require) {
          modelUnknown: '旧预览未记录模型', previewReused: '已打开已有预览，本次未调用模型。', previewDiscarded: '拆解期间已有预览被确认，已保留该版本，未覆盖。',
         preview: '生成拆解预览', recent: '最近的拆解草稿', noRecent: '尚无拆解草稿。', reopen: '打开预览',
         previewReady: '预览已生成，请核对项目和原文依据。', previewHeading: '核对拆解预览', noItems: '这份纪要没有提取出条目。',
-        evidence: '原文依据', due_on: '提及日期', noDueTime: '仅有日期的行动项会把日期写入待办说明，不会自动设置截止时间。',
+        evidence: '原文依据', due_on: '提及日期', noDueTime: '有明确截止日期的行动项会按日期加入待办，不设置具体时刻。',
         decision: '决议', task: '待办', risk: '风险', question: '待确认', waitingItem: '等待项',
         selected: '已选条数', confirmWrite: '确认写入所选项目', applied: '该草稿已处理，不会重复写入。',
         lockedSelection: '这份草稿已有确认过的选择。可以继续未完成的写入，但不能更改所选条目。',
@@ -3256,7 +3574,11 @@ function create_desk(require) {
         results: '写入结果', item: '条目', linked: '记录编号', papertrail: '这里也包括 Agent 在当前分区生成的预览。',
         writeDestinations: '决议、风险和待确认项归档到笔记；行动项进入待办；等待项进入「等别人」。',
         noteDestination: '笔记', taskDestination: '待办', waitingDestination: '等别人',
-        todayIntro: '只汇总当前分区：日程、到期任务、计划打卡、等候和订阅。', events: '今日日程', tasks: '逾期与今日待办', plans: '今日打卡', subscriptions: '到期待处理订阅',
+        timezone: '时区', events: '今日日程', tasks: '今日待办', plans: '今日打卡', subscriptions: '订阅', search: '搜索', searchLabel: '搜索本分区待办、日程、笔记、计划、等别人和订阅', searchHint: '每类最多显示 10 条，含归档笔记，不含邮件和账目。', noResults: '没有匹配结果。',
+        planLabel: '计划', windowLabel: '订阅提前展示天数', windowHelp: '含逾期，0 表示只看今天及以前。', preferenceError: '偏好仅本次有效。',
+        quickAdd: '快速新增', addEvent: '日程', addEntry: '记账', completeNow: '完成', resolved: '已回复', recordChanged: '记录已变更，请核对最新状态。', dayChanged: '日期已变化，已请求刷新，请核对后再打卡。', markToday: '打卡', skipToday: '跳过',
+        urgent: '高优先级', updatedAt: '更新于', actionSaved: '已更新', verifyWrite: '未能确认操作结果，请刷新核对。',
+        overdueTasks: '历史逾期', seeAll: '查看全部', moreRows: '未显示', noAlerts: '仅在此展示，不发送通知。',
         allDay: '全天', overdue: '已逾期', checkDone: '已打卡', checkSkipped: '已跳过', checkPending: '待打卡',
         openRecord: '打开记录', openDay: '打开当天日程', openSection: '打开列表', openSubscription: '打开本分区订阅', noTodayRows: '暂无事项。', sectionUnavailable: '暂时无法加载此部分。',
         resultCount: '已写入条目', showingFirst: '此处只显示前几条，打开列表查看全部：',
@@ -3265,17 +3587,15 @@ function create_desk(require) {
       },
       en: {
         'work-desk': 'Work desk', 'personal-desk': 'Personal desk',
-        intro: 'Review meeting notes and track replies. Records stay in this space.',
         renewalMoved: 'Renewals have moved to Ledger → Subscriptions in the sidebar.', subscriptionScope: 'Subscription space', personal: 'Personal subscriptions', work: 'Work subscriptions',
-        subscriptionHelp: 'Personal and work subscriptions are stored separately and are not included in ledger totals, budgets, or backups.',
-        footer: 'No background push, automatic renewals, cancellations or external system integrations.',
+        subscriptionHelp: 'Personal and work subscriptions are separate. Tracking only: no notifications, renewals, or cancellations. Subscriptions are not included in ledger totals, budgets, or ledger backup exports.',
         areas: 'Desk sections', meeting: 'Meeting breakdown', waiting: 'Waiting on others', renewal: 'Renewals',
         title: 'Title', person: 'Owner or contact', note: 'Note', status: 'Status', save: 'Save', edit: 'Edit', cancel: 'Cancel',
         refresh: 'Refresh', retry: 'Retry the same request', loading: 'Loading…', saving: 'Working…', failed: 'Request failed.',
         saved: 'Saved.', unknown: 'The write result is unconfirmed. Retry the same request to avoid duplicate records.',
         storageBlocked: 'This tab cannot recover the pending request after a reload. Stay on this page to retry.',
         versionConflict: 'The record changed. Your input is still here. Copy what you need, cancel the edit and reopen the latest record.',
-        addWaiting: 'New waiting item', editWaiting: 'Edit waiting item', waitingHelp: 'Track who owes a reply or deliverable without mixing those items into your own task list.',
+        addWaiting: 'New waiting item', editWaiting: 'Edit waiting item', waitingHelp: 'Follow-up dates are for reference only; no notifications are sent.',
         waitingFilter: 'Filter waiting items', due: 'Due to follow up', open: 'Waiting', done: 'Closed', all: 'All', follow_up_on: 'Follow-up date', emptyWaiting: 'No waiting items match this filter.',
         addRenewal: 'New renewal', editRenewal: 'Edit renewal', renewalHelp: 'Track both expiry and the last day to cancel. Review records by the date that needs action.',
         renewalFilter: 'Filter renewals', upcoming: 'Upcoming', active: 'Tracking', inactive: 'Inactive', expires_on: 'Expiry date',
@@ -3289,7 +3609,7 @@ function create_desk(require) {
          modelUnknown: 'Model not recorded for this older preview', previewReused: 'Opened an existing preview without calling a model.', previewDiscarded: 'The earlier preview was confirmed during analysis and was not replaced.',
         preview: 'Generate preview', recent: 'Recent meeting drafts', noRecent: 'No meeting drafts yet.', reopen: 'Open preview',
         previewReady: 'Preview ready. Review each item and its evidence.', previewHeading: 'Review extracted items', noItems: 'No items were extracted from these notes.',
-        evidence: 'Source evidence', due_on: 'Date mentioned', noDueTime: 'A date-only action is saved in the task description, not as a timed deadline.',
+        evidence: 'Source evidence', due_on: 'Date mentioned', noDueTime: 'Explicit deadlines are saved as dates without a time.',
         decision: 'Decision', task: 'Task', risk: 'Risk', question: 'Open question', waitingItem: 'Waiting item',
         selected: 'Selected', confirmWrite: 'Confirm and write selected items', applied: 'This draft was already processed and will not be written again.',
         lockedSelection: 'This draft already has a confirmed selection. You can finish writing those items, but you cannot change the selection.',
@@ -3297,7 +3617,11 @@ function create_desk(require) {
         results: 'Write results', item: 'Item', linked: 'Record ID', papertrail: 'This also lists previews generated by the agent in this space.',
          writeDestinations: 'Decisions, risks and questions go to Notes; actions go to Tasks; waiting items go to Waiting on others.',
          noteDestination: 'Notes', taskDestination: 'Tasks', waitingDestination: 'Waiting on others',
-         todayIntro: 'Calendar, due tasks, check-ins, follow-ups and subscriptions in this space only.', events: 'Today’s calendar', tasks: 'Overdue and due today', plans: 'Today’s check-ins', subscriptions: 'Subscription deadlines',
+         timezone: 'Time zone', events: 'Today’s calendar', tasks: 'Due today', plans: 'Today’s check-ins', subscriptions: 'Subscriptions', search: 'Search', searchLabel: 'Search tasks, events, notes, plans, follow-ups and subscriptions in this space', searchHint: 'Up to 10 per group, including archived notes. No mail or transactions.', noResults: 'No matches.',
+         planLabel: 'Plans', windowLabel: 'Look ahead (days)', windowHelp: 'Includes overdue. Choose 0 for due today or earlier.', preferenceError: 'Preference saved for this view only.',
+         quickAdd: 'Quick add', addEvent: 'Event', addEntry: 'Transaction', completeNow: 'Complete', resolved: 'Replied', recordChanged: 'Record changed. Review its latest status.', dayChanged: 'The date changed. Check the refreshed day before checking in.', markToday: 'Check in', skipToday: 'Skip',
+         urgent: 'High priority', updatedAt: 'Updated', actionSaved: 'Updated', verifyWrite: 'Could not confirm the change. Refresh to check.',
+         overdueTasks: 'Past due', seeAll: 'View all', moreRows: 'Not shown', noAlerts: 'Shown here only; no notifications.',
          allDay: 'All day', overdue: 'Overdue', checkDone: 'Checked in', checkSkipped: 'Skipped', checkPending: 'Not checked in',
          openRecord: 'Open record', openDay: 'Open calendar day', openSection: 'Open list', openSubscription: 'Open subscriptions for this space', noTodayRows: 'Nothing here right now.', sectionUnavailable: 'This section could not be loaded.',
          resultCount: 'Items written', showingFirst: 'Only the first items are shown here. Open the list for all items:',
@@ -3322,6 +3646,7 @@ function create_desk(require) {
 .wd-recent{overflow-wrap:anywhere}.wd-recent summary{cursor:pointer;font-weight:600}.wd-inline{border:0;margin:0;padding:0;min-width:0}
 .wd-list{display:grid;gap:8px;list-style:none;padding:0;margin:0}.wd-list>li{border:1px solid var(--dwp-line);border-radius:10px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}.wd-list>li:has(input:checked){border-color:var(--dwp-accent);background:color-mix(in srgb,var(--dwp-accent) 5%,var(--dwp-surface))}
 .wd-evidence{border-inline-start:2px solid var(--dwp-line);margin:6px 0 0 24px;padding-inline-start:9px;white-space:pre-wrap;color:var(--dwp-muted)}.wd-readtext{white-space:pre-wrap}.wd-chip{border:1px solid var(--dwp-line);border-radius:999px;padding:1px 8px;color:var(--dwp-muted);font-size:12px}.wd-row-text{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.wd-meta{color:var(--dwp-muted);font-size:12px}.wd-error{border-inline-start:3px solid var(--dsw-alias-state-error-primary);padding-inline-start:9px}.wd-note{border-inline-start:3px solid var(--dwp-accent);padding-inline-start:9px}
+.wd-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:8px}.wd-summary button{display:grid;gap:4px;text-align:start;padding:10px;background:color-mix(in srgb,var(--dwp-accent) 4%,var(--dwp-surface))}.wd-summary strong{font-variant-numeric:tabular-nums;font-size:20px}.wd-urgent{font-size:12px;color:var(--dwp-accent);margin-inline-end:8px}.wd-past summary{cursor:pointer;padding-block:6px}.wd-past[open] summary{margin-block-end:6px}
 .wd-itemActions button{min-width:4em}.wd-count{font-variant-numeric:tabular-nums}.wd-topnav{justify-self:start}
 @container wd-pane (max-width:500px){.wd-grid{grid-template-columns:minmax(0,1fr)}.wd-card{padding:12px}.wd-evidence{margin-inline-start:0}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}}
 @media(max-width:500px){.wd-page{padding-inline:12px}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}}
@@ -3378,10 +3703,11 @@ function create_desk(require) {
       useEffect(() => {
         if (!active) return;
         const controller = new AbortController();
-        setState({ loading: true });
+        const previous = state => action === 'today' && state.scope === scope ? state : {};
+        setState(old => ({ ...previous(old), loading: true, error: null }));
         api(scope, action, JSON.parse(fingerprint), controller.signal).then(
-          value => { if (!controller.signal.aborted) setState({ value, fingerprint, revision }); },
-          error => { if (!controller.signal.aborted) setState({ error }); },
+          value => { if (!controller.signal.aborted) setState({ value, fingerprint, revision, scope, updated: Date.now() }); },
+          error => { if (!controller.signal.aborted) setState(old => ({ ...previous(old), loading: false, error })); },
         );
         return () => controller.abort();
       }, [scope, action, active, fingerprint, revision]);
@@ -3428,6 +3754,12 @@ function create_desk(require) {
       const start = record => {
         setForm({ record, fields: recordFields(blank, record) }); setNotice(''); setError('');
       };
+      useEffect(() => {
+        if (active && target?.create && !form && !locked && focusedTarget.current !== target) {
+          focusedTarget.current = target;
+          start(null);
+        }
+      }, [active, target, !!form, locked]);
       useEffect(() => { if (active && form) formTitle.current?.focus(); }, [active, !!form]);
       const setField = (key, value) => setForm(old => ({ ...old, fields: { ...old.fields, [key]: value } }));
       const save = async args => {
@@ -3632,35 +3964,158 @@ function create_desk(require) {
     }
     function todayDestination(scope, section, date, id) {
       if (section === 'events') return [scope + '-calendar', { date, id }];
-      if (section === 'tasks') return [scope + '-tasks', { id }];
+      if (section === 'tasks') return [scope + '-tasks', id ? { id } : { group: 'dueToday' }];
       if (section === 'plans') return [scope + '-plans', { id }];
       if (section === 'waiting') return [scope + '-desk', { area: 'waiting', id }];
       return ['personal-ledger', { area: 'subscriptions', scope, id }];
     }
+    function SpaceSearch({ scope, t, go, active }) {
+      const [term, setTerm] = useState(''), [query, setQuery] = useState(''), [revision, retry] = useState(0);
+      const list = useList(scope, 'search', active && !!query, { query }, revision);
+      const result = query && list.scope === scope && list.fingerprint === JSON.stringify({ query }) ? list.value : null;
+      const labels = { tasks: 'taskDestination', events: 'addEvent', notes: 'noteDestination', plans: 'planLabel', waiting: 'waitingDestination', subscriptions: 'subscriptions' };
+      const open = (section, id) => {
+        if (section === 'notes') go(scope + '-notes', { id });
+        else if (section === 'events') go(scope + '-calendar', { id, record: true });
+        else go(...todayDestination(scope, section, null, id));
+      };
+      return h('div', { className: 'wd-stack' },
+        h('form', { className: 'wd-row', role: 'search', onSubmit: e => { e.preventDefault(); setQuery(term.trim()); retry(n => n + 1); } },
+          h('div', { className: 'wd-row-text' }, h('input', { type: 'search', maxLength: 120, value: term, placeholder: t('searchLabel'), 'aria-label': t('searchLabel'),
+            onChange: e => { setTerm(e.target.value); setQuery(''); } })),
+          h(Button, { type: 'submit', disabled: !term.trim() }, t('search'))),
+        query && h('p', { className: 'wd-meta' }, t('searchHint')),
+        query && list.loading && h('p', { role: 'status' }, t('loading')),
+        query && list.error && h(Alert, null, list.error.message || t('failed')),
+        result && Object.values(result.sections).every(data => data.count === 0) && h('p', { role: 'status' }, t('noResults')),
+        result && Object.entries(result.sections).map(([section, data]) => data.count === 0 ? null :
+          h('div', { key: section, className: 'wd-stack' }, h('h3', null, t(labels[section]) + (data.unavailable ? '' : ` (${data.count})`)),
+            data.unavailable ? h(Alert, null, t('sectionUnavailable')) : h('div', { className: 'wd-row' },
+              data.items.map(row => h(Button, { key: row.id, onClick: () => open(section, row.id) }, row.title))))));
+    }
+    async function writeToday(scope, section, row, day, status, signal) {
+      if (section === 'waiting') {
+        const { items } = await api(scope, 'waiting_list', { view:'open' }, signal);
+        const current = items.find(item => item.id === row.id && item.version === row.version);
+        if (!current) return { code:'VERSION_CONFLICT' };
+        const { id, title, person, note, follow_up_on, version } = current;
+        await api(scope, 'waiting_save', { item:{ id, title, person, note, follow_up_on, status:'done' }, version, request_id:crypto.randomUUID() }, signal);
+        return { saved:true };
+      }
+      const task = section === 'tasks';
+      const target = task ? 'planner' : 'plans';
+      const args = { id: row.id, version: row.version, status,
+        ...(task ? { kind: 'tasks' } : { date: day, today_only: true, note: '', request_id: crypto.randomUUID() }) };
+      const response = await fetch(`/api/split-${target}/${scope}/${task ? 'status' : 'checkin'}`, {
+        method: 'POST', credentials: 'same-origin', signal,
+        headers: { 'Content-Type': 'application/json', [task ? 'X-DSH-Planner-UI' : 'X-DSH-Plans-UI']: '1' }, body: JSON.stringify(args),
+      });
+      const result = await response.json();
+      if (!response.ok || !result?.ok) return { code: result?.error?.code, error: result?.error?.message || '' };
+      return { saved: true };
+    }
     function Today({ t, locale, scope, active, go }) {
-      const [revision, reload] = useState(0);
-      const list = useList(scope, 'today', active, {}, revision);
-      const snapshot = list.value;
-      const timestamp = (value) => new Intl.DateTimeFormat(locale, { timeZone: snapshot.timezone, dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
+      const [revision, reload] = useState(0), [feedback, setFeedback] = useState(null), [busy, setBusy] = useState(false);
+      const operation = useRef(null);
+      const preference = 'workspace:subscriptionDays:' + scope;
+      const [days, setDays] = useState(() => {
+        try { const n = Number(localStorage.getItem(preference) ?? 7); return [0, 1, 3, 7, 30].includes(n) ? n : 7; }
+        catch { return 7; }
+      });
+      const [temporary, setTemporary] = useState(false);
+      const list = useList(scope, 'today', active, { days }, revision);
+      const snapshot = list.scope === scope ? list.value : null;
+      const refresh = useCallback(() => reload(n => n + 1), []);
+      useEffect(() => () => operation.current?.abort(), []);
+      useEffect(() => {
+        if (!active) return;
+        const update = () => { if (!document.hidden && !operation.current) refresh(); };
+        const timer = setInterval(update, 60_000);
+        window.addEventListener('focus', update);
+        document.addEventListener('visibilitychange', update);
+        return () => {
+          clearInterval(timer);
+          window.removeEventListener('focus', update);
+          document.removeEventListener('visibilitychange', update);
+        };
+      }, [active, refresh]);
+      const act = async (section, row, status) => {
+        if (operation.current || list.loading || list.error) return;
+        const controller = new AbortController();
+        operation.current = controller; setBusy(true); setFeedback(null);
+        try {
+          const result = await writeToday(scope, section, row, snapshot.today, status, controller.signal);
+          const message = result.code === 'DAY_CHANGED' ? t('dayChanged') : result.code === 'VERSION_CONFLICT' ? t('recordChanged') : result.error;
+          if (!controller.signal.aborted) setFeedback({ ok: result.saved, text: result.saved ? `${t('actionSaved')} · ${row.title}` : message || t('verifyWrite') });
+        } catch (error) {
+          if (!controller.signal.aborted) setFeedback({ text: error.code === 'VERSION_CONFLICT' ? t('recordChanged') : t('verifyWrite') });
+        } finally {
+          operation.current = null;
+          if (!controller.signal.aborted) { setBusy(false); refresh(); }
+        }
+      };
+      const timestamp = value => new Intl.DateTimeFormat(locale, { timeZone: snapshot.timezone, dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
       const rowDetail = (section, row) => {
         if (section === 'plans') return t(row.checkin === 'done' ? 'checkDone' : row.checkin === 'skipped' ? 'checkSkipped' : 'checkPending');
         if (section === 'events') return row.all_day ? t('allDay') : timestamp(row.occurrence_start);
-        const date = row.due_at ? timestamp(row.due_at) : row.follow_up_on || row.deadline;
+        const date = row.due_at ? timestamp(row.due_at) : row.due_on || row.follow_up_on || row.deadline;
         return [row.overdue && t('overdue'), date].filter(Boolean).join(' · ');
       };
+      const open = (section, row) => go(...todayDestination(scope, section, row?.calendar_date || snapshot.today, row?.id));
+      const action = (section, row, status, label) => h(Button, {
+        disabled: busy || !!list.loading || !!list.error || !Number.isInteger(row.version),
+        onClick: () => act(section, row, status), 'aria-label': `${t(label)} · ${row.title}`,
+      }, t(label));
+      const rows = (section, items) => h('ul', { className: 'wd-list' }, items.map(row => {
+        const label = t(section === 'events' ? 'openDay' : 'openRecord');
+        return h('li', { key: `${row.id}:${row.occurrence_start || ''}`, className: 'wd-row wd-spread' },
+          h('div', { className: 'wd-row-text' }, row.priority === 'high' && h('strong', { className: 'wd-urgent' }, t('urgent')),
+            h('strong', null, row.title), h('p', { className: 'wd-meta' }, rowDetail(section, row))),
+          section === 'tasks' && action(section, row, 'done', 'completeNow'),
+          section === 'waiting' && action(section, row, 'done', 'resolved'),
+          section === 'plans' && !row.checkin && action(section, row, 'done', 'markToday'),
+          section === 'plans' && !row.checkin && action(section, row, 'skipped', 'skipToday'),
+          h(Button, { onClick: () => open(section, row), 'aria-label': `${label} · ${row.title}` }, label));
+      }));
+      const count = (section, data) => section === 'plans' ? `${data.completed}/${data.count}` : section === 'tasks' ? data.count - data.overdue : data.count;
+      const card = section => {
+        const data = section === 'subscriptions' && list.fingerprint !== JSON.stringify({ days }) ? { unavailable: true, changing: !list.error } : snapshot.sections[section];
+        const current = data.items?.filter(row => section !== 'tasks' || !row.overdue) || [];
+        const past = section === 'tasks' && data.overdue ? data.items.filter(row => row.overdue) : [];
+        return h('div', { className: 'wd-card wd-stack', key: section },
+          h('div', { className: 'wd-row wd-spread' }, h('h3', null, `${t(section)}${data.unavailable ? '' : ` (${count(section, data)})`}`),
+            h(Button, { onClick: () => open(section), 'aria-label': `${t('openSection')} · ${t(section)}` }, t('openSection'))),
+          section === 'subscriptions' && h('div', { className: 'wd-stack' },
+            h('label', { className: 'wd-row' }, t('windowLabel'), h('select', { style: { width: 'auto' }, value: days, onChange: e => {
+              setDays(Number(e.target.value));
+              try { localStorage.setItem(preference, e.target.value); setTemporary(false); } catch { setTemporary(true); }
+            } }, [0, 1, 3, 7, 30].map(n => h('option', { key: n, value: n }, n)))),
+            h('p', { className: 'wd-meta' }, t('windowHelp') + ' ' + t('noAlerts')),
+            temporary && h('p', { role: 'status' }, t('preferenceError'))),
+          data.changing ? h('p', { role:'status' }, t('loading')) : data.unavailable ? h(Alert, null, t('sectionUnavailable')) : current.length ? rows(section, current) : h('p', { className: 'wd-muted' }, t('noTodayRows')),
+          section === 'tasks' && data.overdue > 0 && h('details', { className: 'wd-past' },
+            h('summary', null, `${t('overdueTasks')} (${data.overdue})`), rows(section, past),
+            past.length < data.overdue && h(Button, { onClick: () => go(scope + '-tasks', { group: 'overdue' }) }, t('seeAll'))),
+          !data.unavailable && current.length < data.count - (data.overdue || 0) && h(Button, { onClick: () => open(section) }, `${t('moreRows')}: ${data.count - (data.overdue || 0) - current.length} · ${t('seeAll')}`));
+      };
+      const shortcuts = [['taskDestination', scope + '-tasks'], ['addEvent', scope + '-calendar'], ['noteDestination', scope + '-notes'], ['waitingDestination', scope + '-desk', {area:'waiting', create:true}]];
+      if (scope === 'personal') shortcuts.push(['addEntry', 'personal-ledger']);
       return h('section', { hidden: !active, className: 'wd-stack', 'aria-label': t('today') },
-        h('div', { className: 'wd-card wd-stack' }, h('div', { className: 'wd-row wd-spread' }, h('h2', null, `${t('today')}${snapshot ? ` · ${snapshot.today}` : ''}`), h(Button, { onClick: () => reload(n => n + 1), disabled: list.loading }, t('refresh'))),
-          h('p', { className: 'wd-muted' }, `${t('todayIntro')}${snapshot ? ` · ${snapshot.timezone}` : ''}`),
-          list.loading && h('p', { role: 'status' }, t('loading')), list.error && h(Alert, null, list.error.message || t('failed'))),
-        snapshot && ['events', 'tasks', 'plans', 'waiting', 'subscriptions'].map(section => {
-          const data = snapshot.sections[section];
-          return h('div', { className: 'wd-card wd-stack', key: section },
-            h('div', { className: 'wd-row wd-spread' }, h('h3', null, `${t(section)}${data.unavailable ? '' : ` (${data.count})`}`), h(Button, { onClick: () => go(...todayDestination(scope, section, snapshot.today)), 'aria-label': `${t('openSection')} · ${t(section)}` }, t('openSection'))),
-            data.unavailable ? h(Alert, null, t('sectionUnavailable')) : data.items.length ? h('ul', { className: 'wd-list' }, data.items.map((row, index) => h('li', { key: `${row.id}:${index}`, className: 'wd-row wd-spread' },
-              h('div', { className: 'wd-row-text' }, h('strong', null, row.title), h('p', { className: 'wd-meta' }, rowDetail(section, row))),
-              h(Button, { onClick: () => go(...todayDestination(scope, section, row.calendar_date || snapshot.today, row.id)), 'aria-label': `${t(section === 'events' ? 'openDay' : 'openRecord')} · ${row.title}` }, t(section === 'events' ? 'openDay' : 'openRecord'))))) : h('p', { className: 'wd-muted' }, t('noTodayRows')),
-            !data.unavailable && data.items.length < data.count && h('p', { className: 'wd-muted' }, `${t('showingFirst')} ${data.items.length} / ${data.count}`));
-        }));
+        h('div', { className: 'wd-card wd-stack' },
+          h('div', { className: 'wd-row wd-spread' }, h('h2', null, `${t('today')}${snapshot ? ` · ${snapshot.today}` : ''}`),
+            h(Button, { onClick: refresh, disabled: busy || !!list.loading }, t('refresh'))),
+          snapshot && h('p', { className: 'wd-meta' }, `${snapshot.timezone} · ${t('updatedAt')} ${timestamp(list.updated)}`),
+          snapshot && h('div', { className: 'wd-summary' }, ['tasks', 'events', 'plans'].map(section => {
+            const data = snapshot.sections[section];
+            return h(Button, { key: section, onClick: () => open(section) }, t(section), h('strong', null, data.unavailable ? '—' : count(section, data)));
+          })),
+          h('div', { className: 'wd-row', role: 'group', 'aria-label': t('quickAdd') }, shortcuts.map(([label, panel, intent]) =>
+            h(Button, { key: panel, onClick: () => go(panel, intent || { create: true }) }, `＋ ${t(label)}`))),
+          h(SpaceSearch, { scope, t, go, active }),
+          (busy || (!snapshot && list.loading)) && h('p', { role: 'status' }, t(busy ? 'saving' : 'loading')),
+          list.error && h(Alert, null, list.error.message || t('failed')),
+          feedback && (feedback.ok ? h('p', { role: 'status' }, feedback.text) : h(Alert, null, feedback.text))),
+        snapshot && ['tasks', 'events', 'plans', 'waiting', 'subscriptions'].map(card));
     }
     function Subscriptions({ locale, active, intent }) {
       const t = locale.bind(NS);
@@ -3684,7 +4139,7 @@ function create_desk(require) {
           const panel = scope + '-desk';
           const receive = () => {
             const intent = workspaceNavigation.take(panel);
-            if (intent?.area === 'waiting') { setWaitingTarget(intent.id ? intent : null); setArea('waiting'); }
+            if (intent?.area === 'waiting') { setWaitingTarget(intent.id || intent.create ? intent : null); setArea('waiting'); }
           };
           const stop = workspaceNavigation.subscribe(panel, receive);
           receive();
@@ -3700,14 +4155,13 @@ function create_desk(require) {
         return h('section', { className: 'dwp-page wd-page', 'aria-label': t(scope + '-desk') }, h('style', null, css),
           h('div', { className: 'dwp-content wd-content' },
             h('header', { className: 'dwp-heading' }, h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })),
-              h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-desk')), h('p', null, t('intro')))),
+              h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-desk')))),
               h('div', { className: 'dwp-actions' }, h(Button, { onClick: () => go('personal-ledger', { area: 'subscriptions', scope }) }, t('openSubscription')))),
             h(Segments, { t, label: 'areas', choices: ['today', 'meeting', 'waiting'], selected: area, onChange: setArea, top: true }),
             navError && h(Alert, null, t('navigationFailed')),
-            h(Today, { t, locale: locale.active, scope, active: area === 'today', go }),
+            h(Today, { key: scope, t, locale: locale.active, scope, active: area === 'today', go }),
             h(Meeting, { t, scope, active: area === 'meeting', go }),
-            h(Records, { key: 'waiting', t, scope, active: area === 'waiting', kind: 'waiting', target: waitingTarget }),
-            h('footer', { className: 'dwp-caption dwp-footer' }, t('footer'))));
+            h(Records, { key: 'waiting', t, scope, active: area === 'waiting', kind: 'waiting', target: waitingTarget })));
       }
       for (const [scope, order] of [['work', 52], ['personal', 53]]) {
         const id = scope + '-desk';

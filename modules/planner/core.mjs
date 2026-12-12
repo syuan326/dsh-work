@@ -14,7 +14,7 @@ function wallMs(wall, zone) {
 }
 function zoneCheck(zone) { try { new Intl.DateTimeFormat('en',{timeZone:zone}).format(); } catch { fail('未知时区'); } }
 const common = ['id','version','created_at','updated_at','title','description','tags','source_type','source_id','related_ids'];
-const fields = {events:[...common,'start','end','all_day','timezone','repeat','cancelled_dates','status','reminder_minutes'],tasks:[...common,'project','project_id','priority','due_at','parent_id','status','reminder_minutes']};
+const fields = {events:[...common,'start','end','all_day','timezone','repeat','cancelled_dates','status','reminder_minutes'],tasks:[...common,'project','project_id','priority','due_at','due_on','parent_id','status','reminder_minutes']};
 function string(v, name, max=500) { if(typeof v!=='string'||v.length>max) fail(`${name} 必须为字符串且长度不超过 ${max}`); return v; }
 function strings(v,name) { if(!Array.isArray(v)||v.length>1000||v.some(x=>typeof x!=='string'||x.length>1000)) fail(`${name} 必须为字符串数组`); return v; }
 function validate(kind, input) {
@@ -27,10 +27,15 @@ function validate(kind, input) {
   if(!Array.isArray(o.reminder_minutes)||o.reminder_minutes.length>100||o.reminder_minutes.some(x=>!Number.isInteger(x)||x<0||x>525600)) fail('提醒分钟必须为 0 至 525600 的整数数组');
   o.reminder_minutes=[...new Set(o.reminder_minutes)].sort((a,b)=>a-b);
   if(kind==='tasks') {
-    Object.assign(o,{project:'收集箱',project_id:null,priority:'normal',due_at:null,parent_id:null,status:'open',...o});
+    Object.assign(o,{project:'收集箱',project_id:null,priority:'normal',due_at:null,due_on:null,parent_id:null,status:'open',...o});
     string(o.project,'project'); if(!['low','normal','high'].includes(o.priority)) fail('优先级无效');
     if(!['open','done'].includes(o.status)) fail('任务状态无效');
     if(o.due_at!==null&&!iso(o.due_at)) fail('截止时间必须包含 UTC 偏移');
+    if(o.due_on!==null) {
+      if(!isDate(o.due_on)) fail('截止日期必须是有效的 YYYY-MM-DD');
+      if(o.due_at!==null) fail('截止日期与精确截止时间不能同时设置');
+      if(o.reminder_minutes.length) fail('仅日期待办无法设置定时提醒，请先指定截止时间');
+    }
     for(const k of ['project_id','parent_id']) if(o[k]!==null) string(o[k],k,128);
   } else {
     Object.assign(o,{all_day:false,timezone:'Asia/Shanghai',repeat:null,cancelled_dates:[],status:'active',...o});
@@ -131,7 +136,13 @@ export function createPlannerCore({stores,timezone='Asia/Shanghai',now=()=>new D
       let items=await entries(table);
       if(args.query) {if(typeof args.query!=='string') fail('query 必须为字符串'); const q=args.query.toLocaleLowerCase(); items=items.filter(x=>JSON.stringify(x).toLocaleLowerCase().includes(q));}
       if(args.status&&args.status!=='all') items=items.filter(x=>x.status===args.status);
-      if(args.from||args.to) {const [from,to]=range(args.from,args.to);items=items.filter(x=>kind==='events'?expand(x,from,to).length:x.due_at&&Date.parse(x.due_at)>=from&&Date.parse(x.due_at)<to);}
+      if(args.from||args.to) {
+        const [from,to]=range(args.from,args.to);
+        // Floating dates overlap any queried portion of that local day. The upper bound is exclusive.
+        const first=parts(from,timezone).slice(0,10), last=parts(to-1,timezone).slice(0,10);
+        items=items.filter(x=>kind==='events'?expand(x,from,to).length:
+          x.due_on ? first<=x.due_on && x.due_on<=last : x.due_at&&Date.parse(x.due_at)>=from&&Date.parse(x.due_at)<to);
+      }
       items.sort((a,b)=>b.created_at.localeCompare(a.created_at)||a.id.localeCompare(b.id)); return {ok:true,value:{items,total:items.length,timezone}};
     }
     if(!['get','save','delete','status'].includes(action)) fail('未知操作');

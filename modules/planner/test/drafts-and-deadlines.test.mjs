@@ -129,3 +129,127 @@ test('deadline grouping respects configured midnight boundaries and leaves compl
   assert.equal(dueInstant('2030-03-10T02:30','America/New_York'),null);
   assert.equal(dueInstant('2030-11-03T01:30','America/New_York'),null);
 });
+
+
+const forms = runInNewContext(client.slice(client.indexOf('    const split ='),client.indexOf("    return {\n      inject:")) +
+  '\n({ initialPlannerForm, mergePlannerDraft, eventInstant, eventWall, changeEventMode, taskDeadline, changeTaskMode, createDecision, taskGroupTarget, formatEventDates, noteTaskDraft });');
+const zone = 'America/New_York';
+
+test('date-only tasks use valid local dates, remain exclusive with due_at and require no timed reminders', async () => {
+  const {core,stores} = setup(), tool = toolDefinition(core,'personal');
+  assert.ok(tool.parameters.properties.item.properties.due_on);
+  for (const fields of [{due_on:'2030-02-29'},{due_on:'2030-1-2'},{due_on:0},{due_on:'2030-01-01',due_at:'2030-01-01T12:00Z'},{due_on:'2030-01-01',reminder_minutes:[5]}]) {
+    assert.equal((await tool.execute({action:'save',kind:'tasks',item:{title:'invalid',...fields}})).error.code,'VALIDATION');
+  }
+  const {item} = (await tool.execute({action:'save',kind:'tasks',item:{title:'floating',due_on:'2030-01-01'}})).value;
+  assert.equal(item.due_at,null);
+  const range = (from,to) => tool.execute({action:'list',kind:'tasks',from,to}).then(r=>r.value.total);
+  assert.equal(await range('2030-01-01T00:00Z','2030-01-01T05:00Z'),0);
+  assert.equal(await range('2030-01-02T04:00Z','2030-01-02T05:00Z'),1);
+  assert.equal(await range('2030-01-02T05:00Z','2030-01-02T06:00Z'),0);
+  assert.equal((await tool.execute({action:'status',kind:'tasks',id:item.id,version:1,status:'done'})).value.item.due_on,item.due_on);
+  assert.equal((await tool.execute({action:'reminders',at:'2029-12-31T00:00Z'})).value.total,0);
+  const old = (await core.call('personal','save',save({title:'old',due_at:'2030-01-01T18:00Z'}))).value.item;
+  delete stores.personal.tasks.rows.get(old.id).due_on;
+  const updated = (await core.call('personal','status',{kind:'tasks',id:old.id,status:'done',version:1})).value.item;
+  assert.equal(updated.due_on,null); assert.equal(updated.due_at,old.due_at);
+});
+
+test('meeting import accepts a floating date while retries never overwrite previous imports', async () => {
+  const {core} = setup(), id = 'meeting-' + 'e'.repeat(64), due_on = '2032-02-29';
+  const first = await core.importMeetingTask('work',id,{title:'date',due_on});
+  assert.equal(first.item.due_on,due_on);
+  assert.deepEqual(await core.importMeetingTask('work',id,{title:'changed'}),first);
+  const old = 'meeting-' + 'f'.repeat(64);
+  await core.importMeetingTask('work',old,{title:'original'});
+  assert.equal((await core.importMeetingTask('work',old,{title:'updated',due_on})).item.due_on,null);
+});
+
+test('floating deadlines group by calendar date and follow timed tasks on the same day', () => {
+  const result = groupTaskDeadlines([{id:'day',due_on:'2030-01-01'}, {id:'next',due_on:'2030-01-02'},
+    {id:'time',due_at:'2030-01-02T04:59Z'}, {id:'late',due_on:'2029-12-31'}, {id:'done',due_on:'2029-12-31',status:'done'}], zone,'2030-01-02T01:00Z');
+  assert.deepEqual(plain(result.dueToday.map(x=>x.id)),['time','day']);
+  assert.equal(result.later[0].id,'next'); assert.equal(result.overdue[0].id,'late'); assert.equal(result.finished[0].id,'done');
+  const form = forms.initialPlannerForm('tasks',result.dueToday[1],zone);
+  assert.deepEqual(plain(forms.taskDeadline({...form,due_local:'2030-01-02T09:00'},zone)),{due_on:'2030-01-01',due_at:null});
+  assert.deepEqual(plain(forms.taskDeadline({...form,date_only:false,due_local:'2030-01-02T09:00'},zone)),{due_on:null,due_at:'2030-01-02T14:00:00.000Z'});
+});
+
+test('three-way merge keeps external deadline, priority, status, reminders and edits to different fields', () => {
+  const item = {title:'original',description:'old',due_at:'2030-01-01T09:00Z',version:1};
+  const form = {...forms.initialPlannerForm('tasks',item,zone),description:'draft'};
+  const latest = {...item,due_at:'2030-01-03T09:00Z',priority:'high',status:'done',reminder_minutes:[0,15],version:2};
+  const merged = forms.mergePlannerDraft('tasks',{item,form},latest,zone);
+  assert.equal(merged.conflicts.length,0);
+  assert.deepEqual(plain(merged.form),plain({...forms.initialPlannerForm('tasks',latest,zone),description:'draft'}));
+  const conflict = {...latest,description:'external',due_at:null,due_on:'2030-01-05',reminder_minutes:[]};
+  const draft = {item,form:{...form,due_at:'',due_local:'2030-01-04T09:00'}};
+  const unresolved = forms.mergePlannerDraft('tasks',draft,conflict,zone,{description:'mine'});
+  assert.equal(unresolved.form,null);
+  assert.deepEqual(plain(unresolved.conflicts.map(c=>c.label)),['description','friendlyDue']);
+  const resolved = forms.mergePlannerDraft('tasks',draft,conflict,zone,{description:'mine',friendlyDue:'theirs'});
+  assert.equal(resolved.form.description,'draft');
+  assert.deepEqual(plain(forms.taskDeadline(resolved.form,zone)),{due_on:'2030-01-05',due_at:null});
+});
+
+test('event editor preserves explicit folds and precision, rejects DST gaps/folds, merges end independently', () => {
+  const item = {title:'event',timezone:zone,start:'2030-11-03T01:30:00.123-05:00',end:'2030-11-03T03:00:00-05:00'};
+  const form = forms.initialPlannerForm('events',item,zone);
+  assert.equal(forms.eventWall(form,'start'),'2030-11-03T01:30:00.123');
+  assert.equal(forms.eventInstant(form,'start'),item.start);
+  for (const start_local of ['2030-03-10T02:30','2030-11-03T01:30']) assert.equal(forms.eventInstant({...form,start_local},'start'),null);
+  const mine = {...form,start:'',start_local:'2030-11-03T02:30'};
+  const latest = {...item,end:'2030-11-03T04:00:00-05:00',repeat:{frequency:'daily',count:5}};
+  const merged = forms.mergePlannerDraft('events',{item,form:mine},latest,zone).form;
+  assert.equal(forms.eventInstant(merged,'start'),'2030-11-03T07:30:00.000Z');
+  assert.equal(forms.eventInstant(merged,'end'),latest.end);
+  assert.equal(merged.frequency,'daily'); assert.equal(merged.count,5);
+  assert.equal(forms.mergePlannerDraft('events',{item,form:mine},{...latest,timezone:'Asia/Shanghai'},zone).form,null);
+  const day = forms.changeEventMode(merged,true);
+  assert.equal(day.start,'2030-11-03'); assert.equal(day.end,'2030-11-04');
+  assert.equal(forms.eventInstant(forms.changeEventMode(day,false),'start'),'2030-11-03T14:00:00.000Z');
+});
+
+
+test('quick create waits for a successful zone load and never displaces an active editor', () => {
+  for (const timezone of [null,'','Invalid/Zone',undefined]) assert.equal(forms.createDecision(false,false,timezone,''),'wait');
+  assert.equal(forms.createDecision(false,true,zone,''),'wait');
+  assert.equal(forms.createDecision(false,false,zone,'list failed'),'wait');
+  assert.equal(forms.createDecision(false,false,zone,''),'open');
+  assert.equal(forms.createDecision(true,false,zone,''),'blocked');
+  assert.equal(forms.createDecision(true,true,null,''),'blocked');
+  for (const group of ['dueToday','overdue','open']) assert.deepEqual(plain(forms.taskGroupTarget(group)),{group,query:'',status:'open'});
+  assert.equal(forms.taskGroupTarget('done'),null);
+});
+
+test('mode switch uses only the visible date and merge never shows hidden values', () => {
+  const item = {title:'original',due_at:'2030-01-01T01:00Z',reminder_minutes:[15]};
+  const before = {...forms.initialPlannerForm('tasks',item,zone),due_on:'2020-02-01'};
+  const day = forms.changeTaskMode(before,true,zone);
+  assert.equal(day.due_on,'2029-12-31'); assert.equal(day.due_at,''); assert.equal(day.reminder_minutes,'');
+  const precise = forms.changeTaskMode({...day,due_on:'2030-01-04'},false,zone);
+  assert.equal(precise.due_local,'2030-01-04T09:00'); assert.equal(precise.due_on,'');
+  assert.equal(forms.changeTaskMode({...precise,due_local:'2030-01-05T16:00'},true,zone).due_on,'2030-01-05');
+  const stale = {...day,due_at:item.due_at,due_local:'2020-02-02T10:00',reminder_minutes:'15'};
+  const merged = forms.mergePlannerDraft('tasks',{item,form:stale},{...item,due_at:null,due_on:'2030-01-02',reminder_minutes:[]},zone);
+  assert.deepEqual(plain(merged.conflicts),[{label:'friendlyDue',mine:'2029-12-31',theirs:'2030-01-02'}]);
+});
+
+test('event date display prefers occurrence timestamps and falls back to source timestamps', () => {
+  const item = {timezone:zone,start:'2030-01-01T17:00Z',end:'2030-01-01T18:00Z'};
+  const occurrence = {...item,occurrence_start:'2030-01-08T17:00Z',occurrence_end:'2030-01-08T18:00Z'};
+  assert.match(forms.formatEventDates(item,'en-US'),/Jan 1, 2030/);
+  const text = forms.formatEventDates(occurrence,'en-US');
+  assert.match(text,/Jan 8, 2030/); assert.doesNotMatch(text,/Jan 1, 2030/);
+  assert.match(forms.formatEventDates({...occurrence,all_day:true},'en-US'),/Jan 8, 2030/);
+});
+
+test('note navigation pre-fills title and source only, without writing or overwriting a draft', () => {
+  const note = {id:'note-42',title:'Review this',content:'never copy full content'};
+  const {draft} = forms.noteTaskDraft(note,zone,[]);
+  assert.equal(draft.item,null); assert.equal(draft.source_type,'note'); assert.equal(draft.source_id,note.id);
+  assert.equal(draft.form.title,note.title); assert.equal(draft.form.description,'');
+  assert.doesNotMatch(JSON.stringify(draft),/never copy full content/);
+  assert.equal(forms.noteTaskDraft(note,zone,[draft]).error,'draftBlocked');
+  assert.equal(forms.noteTaskDraft({id:'',title:'invalid'},zone,[]).error,'invalidNote');
+});

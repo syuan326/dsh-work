@@ -58,19 +58,27 @@ function cleanItem(raw) {
   if (frequency === 'weekly' && !weekdays.length) fail('VALIDATION', '每周计划至少选择一天');
   return { title, description: text(raw.description, 4000, ''), content: text(raw.content, 50000, ''), start_date, end_date, frequency, weekdays, status };
 }
-function statsFor(plans, checkins, today) {
+function statsFor(plans, checkins, today, trends) {
+  const recentStart = shift(today, -6), previousStart = shift(today, -13);
   return Object.fromEntries(plans.map(plan => {
     const logs = new Map(checkins.filter(c => c.plan_id === plan.id).map(c => [c.date, c.status]));
+    const recent = { done: 0, scheduled: 0 }, previous = { done: 0, scheduled: 0 };
     let scheduled_count = 0, done_count = 0, skipped_count = 0, longest_streak = 0, run = 0;
     const last = plan.end_date && plan.end_date < today ? plan.end_date : today;
     for (let date = plan.start_date; date <= last; date = shift(date, 1)) {
       const status = logs.get(date);
       if (!wasScheduled(plan, date, logs.has(date))) continue;
       scheduled_count++;
+      if (trends && date >= previousStart) {
+        const period = date >= recentStart ? recent : previous;
+        period.scheduled++;
+        if (status === 'done') period.done++;
+      }
       if (status === 'done') { done_count++; run++; }
       else { if (status === 'skipped') skipped_count++; run = 0; }
       longest_streak = Math.max(longest_streak, run);
     }
+    if (trends) trends[plan.id] = { recent, previous };
     return [plan.id, { scheduled_count, done_count, skipped_count, completion_rate: scheduled_count ? Math.round(done_count / scheduled_count * 100) : 0, current_streak: run, longest_streak, today_status: logs.get(today) ?? null }];
   }));
 }
@@ -203,7 +211,7 @@ export function createPlansCore({ stores, timezone = 'Asia/Shanghai', now = () =
       await table.put('current', args.backup.state);
       return { restored: true, scope };
     }
-    exact(args, action === 'summary' ? [] : action === 'calendar' ? ['year', 'month'] : action === 'save' ? ['item', 'version', 'request_id'] : action === 'delete' ? ['id', 'version', 'request_id'] : action === 'checkin' ? ['id', 'date', 'status', 'note', 'version', 'request_id'] : ['id', 'date', 'version', 'request_id']);
+    exact(args, action === 'summary' ? [] : action === 'calendar' ? ['year', 'month'] : action === 'save' ? ['item', 'version', 'request_id'] : action === 'delete' ? ['id', 'version', 'request_id'] : action === 'checkin' ? ['id', 'date', 'status', 'note', 'version', 'request_id', 'today_only'] : ['id', 'date', 'version', 'request_id']);
     const write = !['summary', 'calendar'].includes(action);
     let fingerprint;
     if (write) {
@@ -217,12 +225,17 @@ export function createPlansCore({ stores, timezone = 'Asia/Shanghai', now = () =
       if (state.receipts.length >= LIMITS.receipts) fail('CAPACITY', '幂等收据容量已满；为避免重复写入不会自动淘汰');
     }
     const today = todayAt();
+    if (action === 'checkin' && args.today_only !== undefined) {
+      if (args.today_only !== true) fail('VALIDATION', 'today_only 只允许 true');
+      if (args.date !== today) fail('DAY_CHANGED', '日期已变更，请刷新后重新确认今天的打卡。');
+    }
     if (!write) {
       const plans = state.plans.slice().sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id.localeCompare(a.id));
-      const stats = statsFor(plans, state.checkins, today);
+      const trends = action === 'summary' ? Object.create(null) : null;
+      const stats = statsFor(plans, state.checkins, today, trends);
       if (action === 'summary') {
         const today_checkins = Object.fromEntries(state.checkins.filter(c => c.date === today).map(c => [c.plan_id, c.status]));
-        return { plans, stats, today, today_scheduled: plans.filter(p => wasScheduled(p, today, Object.hasOwn(today_checkins, p.id))).map(p => p.id), today_checkins, timezone };
+        return { plans, stats, trends: { ...trends }, today, today_scheduled: plans.filter(p => wasScheduled(p, today, Object.hasOwn(today_checkins, p.id))).map(p => p.id), today_checkins, timezone };
       }
       const { year, month } = args;
       if (!Number.isInteger(year) || year < 2000 || year > 2099 || !Number.isInteger(month) || month < 1 || month > 12) fail('VALIDATION', '年月限 2000–2099 年、1–12 月');

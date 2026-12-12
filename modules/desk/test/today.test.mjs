@@ -40,7 +40,7 @@ test('today is a bounded same-space projection, keeps partial results, and does 
   const plans = { async call(scope, action, args) {
     calls.push([scope, action, args]);
     return { ok: true, value: { today:'2026-12-03', today_scheduled:['active','paused'], today_checkins:{active:'done'}, plans:[
-      { id:'active', title:'Daily', status:'active', content:'not returned' },
+      { id:'active', title:'Daily', version:3, status:'active', content:'not returned' },
       { id:'paused', title:'Paused', status:'paused' },
     ] } };
   } };
@@ -58,8 +58,9 @@ test('today is a bounded same-space projection, keeps partial results, and does 
   assert.deepEqual(value.sections.events, { unavailable:true });
   assert.equal(value.sections.tasks.count, 13);
   assert.equal(value.sections.tasks.items.length, 12);
-  assert.deepEqual(value.sections.tasks.items[0], { id:'overdue', title:'Earlier', due_at:'2026-12-02T15:59:59.000Z', overdue:true });
-  assert.deepEqual(value.sections.plans.items, [{ id:'active', title:'Daily', checkin:'done' }]);
+  assert.equal(value.sections.tasks.overdue, 1);
+  assert.ok(value.sections.tasks.items.every(row => !row.overdue));
+  assert.deepEqual(value.sections.plans.items, [{ id:'active', title:'Daily', version:3, checkin:'done' }]);
   assert.equal(value.sections.waiting.items[0].title, 'Work followup');
   assert.deepEqual(Object.keys(value.sections.subscriptions.items[0]).sort(), ['deadline','id','overdue','title']);
   assert.equal(value.sections.subscriptions.items[0].deadline, '2026-12-01');
@@ -68,4 +69,55 @@ test('today is a bounded same-space projection, keeps partial results, and does 
   assert.equal(tool.isConcurrencySafe(), true);
   assert.deepEqual((await tool.execute({})).value, value);
   assert.deepEqual(stores.work.get(), before);
+});
+
+test('high priority and date-only tasks survive a backlog, bounded in the local day', async () => {
+  const items = Array.from({ length: 15 }, (_, i) => ({ id: `late-${i}`, due_on: '2026-12-02' }));
+  items.push({ id: 'later', due_on:'2026-12-04' }, { id: 'date', due_on:'2026-12-03', version: 3 },
+    { id: 'urgent', priority:'high', due_at:'2026-12-03T23:59:59+08:00', version: 8 },
+    { id: 'timed', due_at:'2026-12-02T16:00:00Z' }, { id:'no-date' });
+  const planner = { call: async () => ({ok:true, value:{items, occurrences:[]}}) };
+  const desk = createDesk({ stores:{ personal:memory() }, planner, now:() => new Date('2026-12-02T16:00:00Z') });
+  const { tasks } = (await desk.call('personal','today')).value.sections;
+  assert.equal(tasks.count,18);
+  assert.equal(tasks.overdue,15);
+  assert.equal(tasks.items.length,12);
+  assert.deepEqual(tasks.items.slice(0,3).map(row=>row.id), ['urgent','timed','date']);
+  assert.equal(tasks.items[0].version,8);
+  assert.equal(tasks.items[2].due_on,'2026-12-03');
+});
+
+test('subscription window includes the cancellation boundary and rejects unsupported values', async () => {
+  const desk = createDesk({ stores:{ personal:memory() }, now:() => new Date('2026-12-03T08:00:00Z') });
+  assert.ok((await desk.call('personal','renewal_save',{item:{title:'Dec',expires_on:'2026-12-20',cancel_by:'2026-12-10'},request_id:'add'})).ok);
+  assert.equal((await desk.call('personal','today')).value.sections.subscriptions.count,1);
+  assert.equal((await desk.call('personal','today',{days:3})).value.sections.subscriptions.count,0);
+  assert.equal((await desk.call('personal','today',{days:0})).value.sections.subscriptions.count,0);
+  assert.equal((await desk.call('personal','today',{days:-1})).error.code,'VALIDATION');
+});
+
+test('search returns titles only, never reads across scopes, tolerates partial failure and caps groups', async () => {
+  const calls=[];
+  const planner={async call(scope, action, {kind}) {
+    calls.push(scope);
+    if (kind==='events') throw new Error('private failure details');
+    return {ok:true,value:{items:Array.from({length:15},(_,id)=>({id,title:`Item ${id}`,description:'SERVER private description'}))}};
+  }};
+  const notes={async call(scope, action, args) {
+    calls.push(scope); assert.equal(args.query,'server');
+    return {ok:true,value:{notes:[{id:'n',title:'Note',excerpt:'secret'}]}};
+  }};
+  const desk=createDesk({stores:{personal:memory(),work:memory()},planner,notes});
+  await desk.call('work','waiting_save',{item:{title:'server other space'},request_id:'work'});
+  await desk.call('personal','waiting_save',{item:{title:'server home'},request_id:'personal'});
+  const tool=toolDefinitions(desk,'personal').find(t=>t.name==='desk_personal_search');
+  assert.ok(tool.isConcurrencySafe());
+  const {sections}= (await tool.execute({query:' Server '})).value;
+  assert.deepEqual(calls,['personal','personal','personal']);
+  assert.equal(sections.tasks.count,15); assert.equal(sections.tasks.items.length,10);
+  assert.equal(sections.events.unavailable,true); assert.equal(sections.plans.unavailable,true);
+  assert.deepEqual(sections.notes.items,[{id:'n',title:'Note'}]);
+  assert.equal(sections.waiting.items[0].title,'server home');
+  assert.doesNotMatch(JSON.stringify(sections),/secret|private|other space/);
+  for(const args of [{query:' '},{query:'x'.repeat(121)},{query:'x',scope:'work'}]) assert.equal((await desk.call('personal','search',args)).error.code,'VALIDATION');
 });
