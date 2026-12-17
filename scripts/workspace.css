@@ -1,27 +1,40 @@
 /* Shared workspace surfaces; included by the unified Client build. */
 .dwp-page {
   --dwp-surface: var(--dsw-alias-bg-layer-1);
+  --dwp-surface-raised: var(--dsw-alias-bg-layer-2);
   --dwp-line: var(--dsw-alias-border-l2);
+  --dwp-line-soft: var(--dsw-alias-border-l1);
   --dwp-ink: var(--dsw-alias-label-primary);
   --dwp-muted: var(--dsw-alias-label-secondary);
   --dwp-accent: var(--dsw-alias-state-business-primary);
-  background: var(--dsw-alias-bg-base);
+  --dwp-success: var(--dsw-alias-state-success-primary);
+  --dwp-warn: var(--dsw-alias-state-warn-primary);
+  background:
+    radial-gradient(1000px 360px at 108% -160px, color-mix(in srgb,var(--dwp-accent) 9%,transparent), transparent 70%),
+    radial-gradient(860px 320px at -8% 0%, color-mix(in srgb,var(--dwp-success) 4%,transparent), transparent 72%),
+    var(--dsw-alias-bg-base);
   min-inline-size: 0;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb,var(--dwp-ink) 18%,transparent) transparent;
 }
 .dwp-content { max-width: 1160px; }
 /* Keep containers outside modal overlays (notes overlays live inside its wrap). */
 :is(.sm-wrap,.sp-wrap,.bp-wrap,.pl-shell).dwp-content { container: dwp-pane / inline-size; }
 .dwp-heading {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
-  padding: clamp(16px,3%,28px);
+  padding: clamp(16px,2.6%,26px);
   margin: 0 0 18px;
-  border: 1px solid var(--dwp-line);
-  border-radius: 16px;
-  background: var(--dwp-surface);
+  border: 1px solid color-mix(in srgb,var(--dwp-line) 82%,var(--dwp-accent) 18%);
+  border-radius: 18px;
+  background:
+    radial-gradient(420px 150px at 97% -40%, color-mix(in srgb,var(--dwp-accent) 13%,transparent), transparent 72%),
+    linear-gradient(135deg, color-mix(in srgb,var(--dwp-accent) 4%,var(--dwp-surface)), var(--dwp-surface) 48%, color-mix(in srgb,var(--dwp-success) 3%,var(--dwp-surface)));
+  box-shadow: 0 1px 2px rgb(16 24 40 / 4%);
 }
 .dwp-identity { min-width: 0; display: flex; align-items: center; gap: 14px; flex: 1 1 340px; }
 .dwp-copy { min-width: 0; overflow-wrap: anywhere; }
@@ -29,30 +42,33 @@
   display: grid;
   place-items: center;
   flex: none;
-  inline-size: 44px;
-  block-size: 44px;
-  border-radius: 12px;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 14px;
   color: var(--dwp-accent);
-  background: color-mix(in srgb,var(--dwp-accent) 9%,var(--dwp-surface));
-  border: 1px solid color-mix(in srgb,var(--dwp-accent) 17%,var(--dwp-line));
+  background: linear-gradient(150deg, color-mix(in srgb,var(--dwp-accent) 18%,var(--dwp-surface)), color-mix(in srgb,var(--dwp-accent) 6%,var(--dwp-surface)));
+  border: 1px solid color-mix(in srgb,var(--dwp-accent) 20%,var(--dwp-line));
+  box-shadow: inset 0 1px 0 color-mix(in srgb,#fff 30%,transparent), 0 8px 20px -16px color-mix(in srgb,var(--dwp-accent) 55%,transparent);
 }
-.dwp-page .dwp-heading h1 { font-size: clamp(24px,3vw,32px); font-weight: 650; line-height: 1.22; letter-spacing: -.018em; margin: 0; }
+.dwp-page .dwp-heading h1 { font-size: clamp(24px,2.8vw,31px); font-weight: 680; line-height: 1.18; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
 .dwp-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.dwp-page .dwp-actions button { min-height: 38px; }
+.dwp-page .dwp-actions button { min-height: 38px; border-radius: 10px; }
 .dwp-page .dwp-segments {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px;
-  padding: 4px;
+  padding: 5px;
   border: 1px solid var(--dwp-line);
-  border-radius: 12px;
-  background: color-mix(in srgb,var(--dwp-ink) 4%,transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb,var(--dwp-ink) 5%,transparent);
+  box-shadow: inset 0 1px 2px rgb(16 24 40 / 4%);
 }
-.dwp-page .dwp-segments button { min-height: 34px; border: 1px solid transparent; border-radius: 8px; color: var(--dwp-muted); background: transparent; }
+.dwp-page .dwp-segments button { min-height: 34px; border: 1px solid transparent; border-radius: 9px; color: var(--dwp-muted); background: transparent; }
 .dwp-page .dwp-segments button:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dwp-ink); }
 .dwp-page .dwp-segments button:is([aria-pressed=true],[aria-selected=true]) { background: var(--dwp-surface); border-color: var(--dwp-line); color: var(--dwp-ink); font-weight: 650; box-shadow: none; }
 .dwp-page .dwp-segments button:focus-visible { outline-offset: 1px; }
 .dwp-caption { color: var(--dwp-muted); font-size: 12px; margin: 0; }
+.dwp-page ::selection { background: color-mix(in srgb,var(--dwp-accent) 24%,transparent); }
 .dwp-page :is(.sm-card,.sp-card,.bp-card,.sn-card,.pl-card):not(.sn-modal) { box-shadow: none; }
 .dwp-page :is(.sm-filter,.sp-toolbar,.sn-filters,.pl-toolbar) { background: var(--dwp-surface); }
 .dwp-page :is(.sm-tabs,.pl-tabs) { margin-top: 0; margin-bottom: 14px; }
@@ -121,4 +137,11 @@
   .dwp-identity { gap: 10px; }
   .dwp-mark { inline-size: 36px; block-size: 36px; border-radius: 10px; }
   .dwp-page .dwp-actions button, .dwp-page .dwp-segments button { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dwp-page *, .dwp-page *::before, .dwp-page *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

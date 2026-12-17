@@ -94,25 +94,62 @@ window.__ModuleLoader__.load({
     };
     const css = `
 /* Workspace desk. Shared headings and segmented buttons come from workspace.css. */
-.wd-page{height:100%;min-width:0;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:calc(var(--dsh-frame-top-clearance,0px) + 22px) clamp(14px,3.2vw,44px) 48px;color:var(--dsw-alias-label-primary);font:inherit;font-size:14px;line-height:1.55}
-.wd-content{margin-inline:auto;display:grid;gap:14px;min-width:0;container:wd-pane / inline-size}
+.wd-page{height:100%;min-width:0;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:calc(var(--dsh-frame-top-clearance,0px) + 22px) clamp(14px,3.2vw,44px) 52px;color:var(--dsw-alias-label-primary);font:inherit;font-size:14px;line-height:1.55;scrollbar-gutter:stable}
+.wd-content{margin-inline:auto;display:grid;gap:16px;min-width:0;container:wd-pane / inline-size}
 .wd-content>.dwp-heading{margin-bottom:0}.wd-content p{margin:0;overflow-wrap:anywhere}
-.wd-content h2,.wd-content h3{margin:0;line-height:1.3;overflow-wrap:anywhere}.wd-content h2{font-size:19px}.wd-content h3{font-size:15px}
-.wd-card{border:1px solid var(--dwp-line);border-radius:14px;padding:16px;background:var(--dwp-surface);min-width:0}
+.wd-content h2,.wd-content h3{margin:0;line-height:1.3;overflow-wrap:anywhere}.wd-content h2{font-size:19px;font-weight:650;letter-spacing:-.01em}.wd-content h3{font-size:15px;font-weight:650}
+.wd-card{border:1px solid var(--dwp-line);border-radius:16px;padding:18px;background:color-mix(in srgb,var(--dwp-surface) 96%,transparent);min-width:0;box-shadow:0 1px 2px rgb(16 24 40 / 3%)}
+.wd-hero{padding:clamp(16px,2.4%,24px);border-color:color-mix(in srgb,var(--dwp-line) 78%,var(--dwp-accent) 22%);background:radial-gradient(440px 170px at 100% -50%,color-mix(in srgb,var(--dwp-accent) 12%,transparent),transparent 72%),linear-gradient(140deg,color-mix(in srgb,var(--dwp-accent) 3%,var(--dwp-surface)),var(--dwp-surface) 54%)}
+.wd-hero-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wd-kicker{color:var(--dwp-accent);font-size:11px;font-weight:700;letter-spacing:.14em;line-height:1.4;text-transform:uppercase}
+.wd-hero-title{font-size:clamp(24px,3.2vw,34px)!important;font-weight:680!important;line-height:1.12!important;letter-spacing:-.03em!important;font-variant-numeric:tabular-nums}
 .wd-stack{display:grid;gap:12px;min-width:0}.wd-stack[hidden]{display:none}.wd-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-width:0}.wd-spread{justify-content:space-between}.wd-muted{color:var(--dwp-muted)}.wd-labeled{display:grid;gap:4px;min-width:0}
-.wd-content :is(input,textarea,select,button){font:inherit;color:inherit;box-sizing:border-box}.wd-content button{padding:6px 12px;min-height:34px;border:1px solid var(--dwp-line);border-radius:8px;background:var(--dwp-surface);cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.wd-content button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}.wd-content button:disabled{opacity:.6;cursor:not-allowed}.wd-content :focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-focus-ring-color,var(--dwp-accent));outline-offset:2px}
-.wd-content .wd-primary{background:var(--dwp-accent);border-color:var(--dwp-accent);color:var(--dsw-alias-label-primary-foreground)}.wd-content .wd-primary:hover:not(:disabled){background:color-mix(in srgb,var(--dwp-accent) 90%,var(--dwp-surface))}
-.wd-content :is(input:not([type=checkbox]),textarea,select){width:100%;min-width:0;min-height:38px;border:1px solid var(--dwp-line);border-radius:8px;padding:6px 9px;background:var(--dwp-surface)}.wd-content textarea{resize:vertical}.wd-content .wd-source{min-height:132px;line-height:1.6}
+.wd-content :is(input,textarea,select,button){font:inherit;color:inherit;box-sizing:border-box}.wd-content button{padding:6px 12px;min-height:34px;border:1px solid var(--dwp-line);border-radius:9px;background:var(--dwp-surface);cursor:pointer;max-width:100%;overflow-wrap:anywhere;transition:background .16s,border-color .16s,color .16s,transform .08s}
+.wd-content button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l3)}
+.wd-content button:active:not(:disabled){transform:translateY(1px)}
+.wd-content button:disabled{opacity:.55;cursor:not-allowed}.wd-content :focus-visible{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-focus-ring-color,var(--dwp-accent));outline-offset:2px}
+.wd-content .wd-primary{background:var(--dwp-accent);border-color:var(--dwp-accent);color:var(--dsw-alias-label-primary-foreground);font-weight:600}.wd-content .wd-primary:hover:not(:disabled){background:color-mix(in srgb,var(--dwp-accent) 90%,var(--dwp-surface));border-color:color-mix(in srgb,var(--dwp-accent) 90%,var(--dwp-surface))}
+.wd-content :is(input:not([type=checkbox]),textarea,select){width:100%;min-width:0;min-height:38px;border:1px solid var(--dwp-line);border-radius:10px;padding:6px 10px;background:var(--dwp-surface);transition:border-color .16s,box-shadow .16s}.wd-content textarea{resize:vertical}.wd-content .wd-source{min-height:132px;line-height:1.6}
 .wd-content input[type=checkbox]{accent-color:var(--dwp-accent);inline-size:16px;block-size:16px;flex:none;margin:2px 0 0}.wd-check{display:flex;align-items:flex-start;gap:8px;cursor:pointer;min-width:0}
 .wd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.wd-full{grid-column:1/-1}
 .wd-recent{overflow-wrap:anywhere}.wd-recent summary{cursor:pointer;font-weight:600}.wd-inline{border:0;margin:0;padding:0;min-width:0}
-.wd-list{display:grid;gap:8px;list-style:none;padding:0;margin:0}.wd-list>li{border:1px solid var(--dwp-line);border-radius:10px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}.wd-list>li:has(input:checked){border-color:var(--dwp-accent);background:color-mix(in srgb,var(--dwp-accent) 5%,var(--dwp-surface))}
-.wd-evidence{border-inline-start:2px solid var(--dwp-line);margin:6px 0 0 24px;padding-inline-start:9px;white-space:pre-wrap;color:var(--dwp-muted)}.wd-readtext{white-space:pre-wrap}.wd-chip{border:1px solid var(--dwp-line);border-radius:999px;padding:1px 8px;color:var(--dwp-muted);font-size:12px}.wd-row-text{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.wd-meta{color:var(--dwp-muted);font-size:12px}.wd-error{border-inline-start:3px solid var(--dsw-alias-state-error-primary);padding-inline-start:9px}.wd-note{border-inline-start:3px solid var(--dwp-accent);padding-inline-start:9px}
-.wd-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:8px}.wd-summary button{display:grid;gap:4px;text-align:start;padding:10px;background:color-mix(in srgb,var(--dwp-accent) 4%,var(--dwp-surface))}.wd-summary strong{font-variant-numeric:tabular-nums;font-size:20px}.wd-urgent{font-size:12px;color:var(--dwp-accent);margin-inline-end:8px}.wd-past summary{cursor:pointer;padding-block:6px}.wd-past[open] summary{margin-block-end:6px}
+.wd-list{display:grid;gap:8px;list-style:none;padding:0;margin:0}.wd-list>li{border:1px solid var(--dwp-line);border-radius:11px;padding:11px 12px;min-width:0;overflow-wrap:anywhere;background:color-mix(in srgb,var(--dwp-ink) 1.5%,transparent);transition:background .16s,border-color .16s}.wd-list>li:hover{background:color-mix(in srgb,var(--dwp-ink) 3%,transparent)}.wd-list>li:has(input:checked){border-color:var(--dwp-accent);background:color-mix(in srgb,var(--dwp-accent) 6%,var(--dwp-surface))}
+.wd-evidence{border-inline-start:2px solid var(--dwp-line);margin:6px 0 0 24px;padding-inline-start:9px;white-space:pre-wrap;color:var(--dwp-muted)}.wd-readtext{white-space:pre-wrap}.wd-chip{border:1px solid var(--dwp-line);border-radius:999px;padding:1px 8px;color:var(--dwp-muted);font-size:12px}.wd-row-text{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.wd-meta{color:var(--dwp-muted);font-size:12px;line-height:1.55}.wd-error{border-inline-start:3px solid var(--dsw-alias-state-error-primary);padding-inline-start:9px}.wd-note{border-inline-start:3px solid var(--dwp-accent);padding-inline-start:9px}
+.wd-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wd-summary button{--wd-tone:var(--dwp-accent);position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-height:92px;padding:12px 14px;text-align:start;border:1px solid color-mix(in srgb,var(--wd-tone) 18%,var(--dwp-line));border-radius:13px;background:color-mix(in srgb,var(--wd-tone) 6%,var(--dwp-surface))}
+.wd-summary button::after{content:'→';position:absolute;inset-block-start:11px;inset-inline-end:12px;color:var(--wd-tone);font-size:14px;line-height:1;opacity:.65;transition:transform .16s,opacity .16s}
+.wd-summary button:hover:not(:disabled){border-color:color-mix(in srgb,var(--wd-tone) 34%,var(--dwp-line));background:color-mix(in srgb,var(--wd-tone) 11%,var(--dwp-surface))}
+.wd-summary button:hover::after{opacity:1;transform:translateX(2px)}
+.wd-summary button[data-section=events]{--wd-tone:var(--dwp-success)}.wd-summary button[data-section=plans]{--wd-tone:var(--dwp-warn)}
+.wd-summary .wd-stat-label{color:var(--dwp-muted);font-size:12px;font-weight:550;line-height:1.4}
+.wd-summary strong{color:var(--dwp-ink);font-size:clamp(24px,2.6vw,30px);font-weight:680;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.wd-quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}.wd-quick-label{margin-inline-end:2px;color:var(--dwp-muted);font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.wd-quick button{min-height:32px;padding:5px 11px;border-radius:999px;border-color:color-mix(in srgb,var(--dwp-accent) 18%,var(--dwp-line));background:color-mix(in srgb,var(--dwp-accent) 6%,var(--dwp-surface));font-size:12.5px;font-weight:550}
+.wd-quick button:hover:not(:disabled){border-color:color-mix(in srgb,var(--dwp-accent) 34%,var(--dwp-line));background:color-mix(in srgb,var(--dwp-accent) 12%,var(--dwp-surface))}
+.wd-search{display:grid;gap:8px}.wd-search form{gap:8px}.wd-search input{min-height:40px;border-radius:11px;background:var(--dwp-surface)}.wd-search button[type=submit]{min-height:40px;padding-inline:16px}
+.wd-today-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:16px;align-items:start;min-width:0}
+.wd-col{display:grid;gap:14px;min-width:0}
+.wd-row-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto;margin-inline-start:auto}
+.wd-row-actions button{min-height:31px;padding:4px 10px;font-size:12.5px}
+.wd-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wd-card-title{display:flex;align-items:center;gap:9px;min-width:0}
+.wd-section-mark{display:grid;place-items:center;flex:none;inline-size:30px;block-size:30px;border:1px solid color-mix(in srgb,var(--wd-tone,var(--dwp-accent)) 18%,var(--dwp-line));border-radius:9px;color:var(--wd-tone,var(--dwp-accent));background:color-mix(in srgb,var(--wd-tone,var(--dwp-accent)) 9%,var(--dwp-surface))}
+.wd-card[data-section=tasks]{--wd-tone:var(--dwp-accent)}.wd-card[data-section=events]{--wd-tone:var(--dwp-success)}.wd-card[data-section=plans]{--wd-tone:var(--dwp-warn)}.wd-card[data-section=waiting]{--wd-tone:var(--dwp-accent)}.wd-card[data-section=subscriptions]{--wd-tone:var(--dwp-success)}
+.wd-badge{display:inline-grid;place-items:center;min-inline-size:22px;block-size:22px;padding:0 7px;border-radius:999px;color:var(--dwp-muted);background:color-mix(in srgb,var(--dwp-ink) 6%,transparent);font-size:11px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums}
+.wd-card-link{min-height:30px!important;padding:4px 9px!important;border-color:transparent!important;background:transparent!important;color:var(--dwp-muted);font-size:12px}
+.wd-card-link:hover:not(:disabled){border-color:var(--dwp-line)!important;background:var(--dsw-alias-interactive-bg-hover)!important;color:var(--dwp-ink)}
+.wd-pref{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--dwp-line-soft);border-radius:11px;background:color-mix(in srgb,var(--dwp-ink) 2.5%,transparent);font-size:12.5px}
+.wd-content .wd-pref select{width:auto;min-height:32px;padding:3px 8px;border-radius:8px}
+.wd-empty{margin:0;padding:20px 14px;border:1px dashed color-mix(in srgb,var(--dwp-line) 80%,var(--dwp-ink) 20%);border-radius:12px;color:var(--dwp-muted);font-size:13px;line-height:1.6;text-align:center;background:color-mix(in srgb,var(--dwp-ink) 1.5%,transparent)}
+.wd-urgent{display:inline-flex;align-items:center;border-radius:999px;padding:1px 7px;margin-inline-end:8px;background:color-mix(in srgb,var(--dwp-accent) 10%,transparent);font-size:11px!important;line-height:1.6;color:var(--dwp-accent)}
+.wd-past summary{cursor:pointer;padding-block:4px;color:var(--dwp-muted);font-size:12.5px;font-weight:600}.wd-past[open] summary{margin-block-end:6px}
 .wd-itemActions button{min-width:4em}.wd-count{font-variant-numeric:tabular-nums}.wd-topnav{justify-self:start}
-@container wd-pane (max-width:500px){.wd-grid{grid-template-columns:minmax(0,1fr)}.wd-card{padding:12px}.wd-evidence{margin-inline-start:0}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}}
-@media(max-width:500px){.wd-page{padding-inline:12px}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}}
+.wd-content .wd-more{align-self:flex-start;min-height:30px;padding:4px 10px;border-color:transparent;background:transparent;color:var(--dwp-muted);font-size:12px}
+.wd-content .wd-more:hover:not(:disabled){color:var(--dwp-ink);border-color:var(--dwp-line);background:var(--dsw-alias-interactive-bg-hover)}
+@container wd-pane (max-width:800px){.wd-today-grid{grid-template-columns:minmax(0,1fr)}}
+@container wd-pane (max-width:560px){.wd-summary{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.wd-grid{grid-template-columns:minmax(0,1fr)}.wd-card{padding:14px}.wd-evidence{margin-inline-start:0}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}.wd-card-head{align-items:flex-start}}
+@media(max-width:500px){.wd-page{padding-inline:12px}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}.wd-hero-title{font-size:26px!important}}
+@media (prefers-reduced-motion:reduce){.wd-content *{transition:none!important}}
 `;
     const emptyWaiting = { title: '', person: '', follow_up_on: '', note: '', status: 'open' };
     const emptyRenewal = { title: '', expires_on: '', cancel_by: '', auto_renew: false, amount: '', note: '', status: 'active' };
@@ -122,6 +159,17 @@ window.__ModuleLoader__.load({
     function Icon({ size = 18 }) {
       return h('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
         h('rect', { x: 4, y: 3, width: 16, height: 18, rx: 3 }), h('path', { d: 'M8 8h8M8 12h8m-8 4h4m2 0 1 1 2-2' }));
+    }
+    function SectionIcon({ section, size = 16 }) {
+      const marks = {
+        tasks: [['path', { d: 'M9 6h10M9 12h10M9 18h10' }], ['path', { d: 'm3.5 6 1.5 1.5L7.5 5M3.5 12 5 13.5 7.5 11M3.5 18 5 19.5 7.5 17' }]],
+        events: [['rect', { x: 3, y: 5, width: 18, height: 16, rx: 3 }], ['path', { d: 'M8 3v4M16 3v4M3 10h18' }]],
+        plans: [['path', { d: 'M4 12a8 8 0 1 0 2.4-5.7L4 8.5' }], ['path', { d: 'M4 4v4.5h4.5M9 12l2 2 4-4' }]],
+        waiting: [['circle', { cx: 12, cy: 12, r: 8.5 }], ['path', { d: 'M12 7.5V12l3 2' }]],
+        subscriptions: [['rect', { x: 3, y: 5, width: 18, height: 14, rx: 3 }], ['path', { d: 'M3 9h18M7 15h3' }], ['path', { d: 'M18 13.5a2 2 0 1 0 0 3' }]],
+      };
+      return h('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
+        (marks[section] || marks.tasks).map(([tag, attrs], index) => h(tag, { key: index, ...attrs })));
     }
     function Button({ children, ...props }) { return h('button', { type: 'button', ...props }, children); }
     function Field({ label, full, children }) { return h('label', { className: 'wd-labeled' + (full ? ' wd-full' : '') }, h('span', null, label), children); }
@@ -442,7 +490,7 @@ window.__ModuleLoader__.load({
         else if (section === 'events') go(scope + '-calendar', { id, record: true });
         else go(...todayDestination(scope, section, null, id));
       };
-      return h('div', { className: 'wd-stack' },
+      return h('div', { className: 'wd-stack wd-search' },
         h('form', { className: 'wd-row', role: 'search', onSubmit: e => { e.preventDefault(); setQuery(term.trim()); retry(n => n + 1); } },
           h('div', { className: 'wd-row-text' }, h('input', { type: 'search', maxLength: 120, value: term, placeholder: t('searchLabel'), 'aria-label': t('searchLabel'),
             onChange: e => { setTerm(e.target.value); setQuery(''); } })),
@@ -534,51 +582,64 @@ window.__ModuleLoader__.load({
         return h('li', { key: `${row.id}:${row.occurrence_start || ''}`, className: 'wd-row wd-spread' },
           h('div', { className: 'wd-row-text' }, row.priority === 'high' && h('strong', { className: 'wd-urgent' }, t('urgent')),
             h('strong', null, row.title), h('p', { className: 'wd-meta' }, rowDetail(section, row))),
-          section === 'tasks' && action(section, row, 'done', 'completeNow'),
-          section === 'waiting' && action(section, row, 'done', 'resolved'),
-          section === 'plans' && !row.checkin && action(section, row, 'done', 'markToday'),
-          section === 'plans' && !row.checkin && action(section, row, 'skipped', 'skipToday'),
-          h(Button, { onClick: () => open(section, row), 'aria-label': `${label} · ${row.title}` }, label));
+          h('div', { className: 'wd-row-actions' },
+            section === 'tasks' && action(section, row, 'done', 'completeNow'),
+            section === 'waiting' && action(section, row, 'done', 'resolved'),
+            section === 'plans' && !row.checkin && action(section, row, 'done', 'markToday'),
+            section === 'plans' && !row.checkin && action(section, row, 'skipped', 'skipToday'),
+            h(Button, { onClick: () => open(section, row), 'aria-label': `${label} · ${row.title}` }, label)));
       }));
       const count = (section, data) => section === 'plans' ? `${data.completed}/${data.count}` : section === 'tasks' ? data.count - data.overdue : data.count;
       const card = section => {
         const data = section === 'subscriptions' && list.fingerprint !== JSON.stringify({ days }) ? { unavailable: true, changing: !list.error } : snapshot.sections[section];
         const current = data.items?.filter(row => section !== 'tasks' || !row.overdue) || [];
         const past = section === 'tasks' && data.overdue ? data.items.filter(row => row.overdue) : [];
-        return h('div', { className: 'wd-card wd-stack', key: section },
-          h('div', { className: 'wd-row wd-spread' }, h('h3', null, `${t(section)}${data.unavailable ? '' : ` (${count(section, data)})`}`),
-            h(Button, { onClick: () => open(section), 'aria-label': `${t('openSection')} · ${t(section)}` }, t('openSection'))),
+        return h('div', { className: 'wd-card wd-stack', key: section, 'data-section': section },
+          h('div', { className: 'wd-card-head' },
+            h('div', { className: 'wd-card-title' },
+              h('span', { className: 'wd-section-mark' }, h(SectionIcon, { section })),
+              h('h3', null, t(section)),
+              !data.unavailable && h('span', { className: 'wd-badge' }, String(count(section, data)))),
+            h(Button, { className: 'wd-card-link', onClick: () => open(section), 'aria-label': `${t('openSection')} · ${t(section)}` }, t('openSection'))),
           section === 'subscriptions' && h('div', { className: 'wd-stack' },
-            h('label', { className: 'wd-row' }, t('windowLabel'), h('select', { style: { width: 'auto' }, value: days, onChange: e => {
+            h('label', { className: 'wd-pref' }, t('windowLabel'), h('select', { value: days, onChange: e => {
               setDays(Number(e.target.value));
               try { localStorage.setItem(preference, e.target.value); setTemporary(false); } catch { setTemporary(true); }
             } }, [0, 1, 3, 7, 30].map(n => h('option', { key: n, value: n }, n)))),
             h('p', { className: 'wd-meta' }, t('windowHelp') + ' ' + t('noAlerts')),
             temporary && h('p', { role: 'status' }, t('preferenceError'))),
-          data.changing ? h('p', { role:'status' }, t('loading')) : data.unavailable ? h(Alert, null, t('sectionUnavailable')) : current.length ? rows(section, current) : h('p', { className: 'wd-muted' }, t('noTodayRows')),
+          data.changing ? h('p', { role:'status' }, t('loading')) : data.unavailable ? h(Alert, null, t('sectionUnavailable')) : current.length ? rows(section, current) : h('p', { className: 'wd-empty' }, t('noTodayRows')),
           section === 'tasks' && data.overdue > 0 && h('details', { className: 'wd-past' },
             h('summary', null, `${t('overdueTasks')} (${data.overdue})`), rows(section, past),
-            past.length < data.overdue && h(Button, { onClick: () => go(scope + '-tasks', { group: 'overdue' }) }, t('seeAll'))),
-          !data.unavailable && current.length < data.count - (data.overdue || 0) && h(Button, { onClick: () => open(section) }, `${t('moreRows')}: ${data.count - (data.overdue || 0) - current.length} · ${t('seeAll')}`));
+            past.length < data.overdue && h(Button, { className: 'wd-more', onClick: () => go(scope + '-tasks', { group: 'overdue' }) }, t('seeAll'))),
+          !data.unavailable && current.length < data.count - (data.overdue || 0) && h(Button, { className: 'wd-more', onClick: () => open(section) }, `${t('moreRows')}: ${data.count - (data.overdue || 0) - current.length} · ${t('seeAll')}`));
       };
       const shortcuts = [['taskDestination', scope + '-tasks'], ['addEvent', scope + '-calendar'], ['noteDestination', scope + '-notes'], ['waitingDestination', scope + '-desk', {area:'waiting', create:true}]];
       if (scope === 'personal') shortcuts.push(['addEntry', 'personal-ledger']);
       return h('section', { hidden: !active, className: 'wd-stack', 'aria-label': t('today') },
-        h('div', { className: 'wd-card wd-stack' },
-          h('div', { className: 'wd-row wd-spread' }, h('h2', null, `${t('today')}${snapshot ? ` · ${snapshot.today}` : ''}`),
+        h('div', { className: 'wd-card wd-hero wd-stack' },
+          h('div', { className: 'wd-hero-head' },
+            h('div', { className: 'wd-stack' },
+              h('p', { className: 'wd-kicker' }, t('today')),
+              h('h2', { className: 'wd-hero-title' }, snapshot ? snapshot.today : t('today'))),
             h(Button, { onClick: refresh, disabled: busy || !!list.loading }, t('refresh'))),
           snapshot && h('p', { className: 'wd-meta' }, `${snapshot.timezone} · ${t('updatedAt')} ${timestamp(list.updated)}`),
           snapshot && h('div', { className: 'wd-summary' }, ['tasks', 'events', 'plans'].map(section => {
             const data = snapshot.sections[section];
-            return h(Button, { key: section, onClick: () => open(section) }, t(section), h('strong', null, data.unavailable ? '—' : count(section, data)));
+            return h(Button, { key: section, 'data-section': section, onClick: () => open(section) },
+              h('span', { className: 'wd-stat-label' }, t(section)), h('strong', null, data.unavailable ? '—' : count(section, data)));
           })),
-          h('div', { className: 'wd-row', role: 'group', 'aria-label': t('quickAdd') }, shortcuts.map(([label, panel, intent]) =>
-            h(Button, { key: panel, onClick: () => go(panel, intent || { create: true }) }, `＋ ${t(label)}`))),
+          h('div', { className: 'wd-quick', role: 'group', 'aria-label': t('quickAdd') },
+            h('span', { className: 'wd-quick-label', 'aria-hidden': true }, t('quickAdd')),
+            shortcuts.map(([label, panel, intent]) =>
+              h(Button, { key: panel, onClick: () => go(panel, intent || { create: true }) }, `＋ ${t(label)}`))),
           h(SpaceSearch, { scope, t, go, active }),
           (busy || (!snapshot && list.loading)) && h('p', { role: 'status' }, t(busy ? 'saving' : 'loading')),
           list.error && h(Alert, null, list.error.message || t('failed')),
           feedback && (feedback.ok ? h('p', { role: 'status' }, feedback.text) : h(Alert, null, feedback.text))),
-        snapshot && ['tasks', 'events', 'plans', 'waiting', 'subscriptions'].map(card));
+        snapshot && h('div', { className: 'wd-today-grid' },
+          h('div', { className: 'wd-col wd-col-main' }, ['tasks', 'events', 'plans'].map(card)),
+          h('div', { className: 'wd-col wd-col-side' }, ['waiting', 'subscriptions'].map(card))));
     }
     function Subscriptions({ locale, active, intent }) {
       const t = locale.bind(NS);

@@ -36,6 +36,18 @@ test('workspace headings omit repeated intros while operation-specific guidance 
   assert.match(source('desk'), /function Subscriptions[\s\S]*?t\('subscriptionHelp'\)/);
 });
 
+test('today dashboard keeps a scannable hero, grouped row actions and responsive two-column sections', () => {
+  const desk = readFileSync(new URL('../modules/desk/client.js', import.meta.url), 'utf8');
+  assert.match(desk, /className: 'wd-card wd-hero wd-stack'/);
+  assert.match(desk, /className: 'wd-summary'/);
+  assert.match(desk, /className: 'wd-quick'/);
+  assert.match(desk, /className: 'wd-today-grid'/);
+  assert.match(desk, /className: 'wd-card-head'/);
+  assert.match(desk, /className: 'wd-row-actions'/);
+  assert.match(desk, /className: 'wd-empty'/);
+  assert.match(desk, /@container wd-pane \(max-width:800px\)\{\.wd-today-grid\{grid-template-columns:minmax\(0,1fr\)\}/);
+});
+
 test('subscription tab reuses scoped renewal controls independently of ledger data', () => {
   const desk = readFileSync(new URL('../modules/desk/client.js', import.meta.url), 'utf8');
   const ledger = readFileSync(new URL('../modules/ledger/client.js', import.meta.url), 'utf8');
