@@ -49,7 +49,7 @@ window.__ModuleLoader__.load({
         name: '名称', note: '说明', target: '目标金额（元）', startMonth: '起始月份', deadline: '截止日期',
         debtKind: '借贷类型', installment: '分期', loan: '借贷', direction: '借贷方向', out: '借出（别人欠我）', in: '借入（我欠别人）',
         totalAmount: '总金额（元）', periods: '分期期数', startDate: '起始日期', closed: '已结清', source: '报销来源',
-        paid: '已结算', savedAmount: '已储蓄', settle: '登记还款／回款', syncEntry: '同步生成收支记录',
+        paid: '已结算', savedAmount: '已储蓄', settle: '登记还款／回款', syncEntry: '同步生成收支记录', settlementCategory: '收支分类',
         owner: '关联项目', settleHelp: '登记结算会更新项目进度；勾选后同时生成对应收支账目。',
         deleteTitle: '确认删除', deleteHelp: '删除不可撤销。请确认以下影响。',
         deletePayments: '删除结算记录', deleteEntries: '删除账目', retainEntries: '保留账目并解除关联', deleteDelta: '全部日期净额变动', deleteBalance: '今日账面余额（删除前 → 删除后）',
@@ -108,7 +108,7 @@ window.__ModuleLoader__.load({
         name: 'Title', note: 'Notes', target: 'Target amount (CNY)', startMonth: 'Starting month', deadline: 'Deadline',
         debtKind: 'Debt type', installment: 'Installment', loan: 'Loan', direction: 'Loan direction', out: 'Lent (others owe me)', in: 'Borrowed (I owe others)',
         totalAmount: 'Total amount (CNY)', periods: 'Installments', startDate: 'Starting date', closed: 'Closed', source: 'Reimbursement source',
-        paid: 'Settled', savedAmount: 'Saved', settle: 'Record repayment / collection', syncEntry: 'Create a matching transaction',
+        paid: 'Settled', savedAmount: 'Saved', settle: 'Record repayment / collection', syncEntry: 'Create a matching transaction', settlementCategory: 'Transaction category',
         owner: 'Related item', settleHelp: 'Settlement updates the plan progress and optionally creates a matching transaction.',
         deleteTitle: 'Confirm deletion', deleteHelp: 'Deletion cannot be undone. Review the impact below.',
         deletePayments: 'Settlements deleted', deleteEntries: 'Transactions deleted', retainEntries: 'Transactions kept and unlinked', deleteDelta: 'Net change (all dates)', deleteBalance: 'Book balance today (before → after)',
@@ -788,14 +788,15 @@ window.__ModuleLoader__.load({
           });
         } catch (error) { setFormError(error.message); }
       }
-      function open(kind, record = null, owner = null) {
+       function settlementType(owner) { return owner.resource === 'ledger_reimbursements' || (owner.kind === 'loan' && owner.direction === 'out') ? 'income' : 'expense'; }
+       function open(kind, record = null, owner = null) {
         if (!data || busy) return;
         setFormError(''); setDiscard(false);
         const value = record || {};
         let form;
         if (kind === 'entries') form = { type: value.type || 'expense', category: value.category || data.options.expense_categories[0], amount: record ? amountText(value.amount_cents) : '', date: value.date || data.options.today, description: value.description || '' };
         else if (kind === 'budgets') form = { month: value.month || (period === 'month' ? month : ''), amounts: Object.fromEntries([...new Set([...data.options.expense_categories, ...Object.keys(value.amounts || {})])].map((name) => [name, amountText((value.amounts || {})[name] || 0)])) };
-        else if (kind === 'settlements') form = { amount: amountText(value.amount_cents || owner.next_amount_cents || owner.remaining_cents || 0), date: value.date || data.options.today, sync_entry: record ? value.sync_entry : true };
+        else if (kind === 'settlements') { const type = settlementType(owner); form = { amount: amountText(value.amount_cents || owner.next_amount_cents || owner.remaining_cents || 0), date: value.date || data.options.today, category: value.category || data.options[`${type}_categories`][0], sync_entry: record ? value.sync_entry : true }; }
         else form = { title: value.title || '', note: value.note || '', amount: record ? amountText(value.target_cents || value.total_cents) : '', start_month: value.start_month || month, deadline: value.deadline || '', kind: value.kind || 'installment', direction: value.direction || 'out', periods: value.periods || 1, start_date: value.start_date || '', date: value.date || data.options.today, closed: !!value.closed, source: value.source || '' };
         setEditor({ kind, record, owner, form, key: crypto.randomUUID() });
         return true;
@@ -816,7 +817,7 @@ window.__ModuleLoader__.load({
           let value;
           if (kind === 'entries') value = { type: f.type, category: f.category, amount_cents: toCents(f.amount, t), date: f.date, description: f.description };
           else if (kind === 'budgets') value = { month: f.month, amounts: Object.fromEntries(Object.entries(f.amounts).map(([name, amount]) => [name, toCents(amount || '0', t, false)])) };
-          else if (kind === 'settlements') value = { owner_kind: owner.resource.replace(/^ledger_/, ''), owner_id: owner.id, owner_version: owner.version, amount_cents: toCents(f.amount, t), date: f.date, sync_entry: f.sync_entry };
+          else if (kind === 'settlements') value = { owner_kind: owner.resource.replace(/^ledger_/, ''), owner_id: owner.id, owner_version: owner.version, amount_cents: toCents(f.amount, t), date: f.date, category: f.category, sync_entry: f.sync_entry };
           else {
             value = { title: f.title, note: f.note, ...(record && record.reminder_at ? { reminder_at: record.reminder_at } : {}) };
             if (kind === 'goals') Object.assign(value, { target_cents: toCents(f.amount, t), start_month: f.start_month || null, deadline: f.deadline || null });
@@ -1047,7 +1048,7 @@ window.__ModuleLoader__.load({
             h('div', { className: 'pl-form-grid' }, input('amount', 'amount', { inputMode: 'decimal', required: true }), input('date', 'date', { type: 'date', required: true })), select('category', f.category, (value) => change('category', value), names.map((name) => [name, name])), input('description', 'description', { maxLength: 2000 }));
         }
         if (kind === 'budgets') return h(React.Fragment, null, input('month', 'month', { type: 'month', required: true }), h('p', { className: 'pl-muted' }, t('budgetHelp')), h('div', { className: 'pl-form-grid' }, Object.entries(f.amounts).map(([name, value]) => h('label', { className: 'pl-field', key: name }, h('span', null, name), h('input', { inputMode: 'decimal', value, disabled: busy, onChange: (event) => change('amounts', { ...f.amounts, [name]: event.target.value }) })))));
-        if (kind === 'settlements') return h(React.Fragment, null, h('p', null, `${t('owner')}: ${editor.owner.title}`), h('p', { className: 'pl-muted' }, t('settleHelp')), input('amount', 'amount', { inputMode: 'decimal', required: true }), input('date', 'date', { type: 'date', required: true }), check('syncEntry', 'sync_entry'));
+        if (kind === 'settlements') { const type = settlementType(editor.owner); const names = data.options[`${type}_categories`]; return h(React.Fragment, null, h('p', null, `${t('owner')}: ${editor.owner.title}`), h('p', { className: 'pl-muted' }, t('settleHelp')), input('amount', 'amount', { inputMode: 'decimal', required: true }), input('date', 'date', { type: 'date', required: true }), select('settlementCategory', f.category, (value) => change('category', value), names.map((name) => [name, name])), check('syncEntry', 'sync_entry')); }
         return h(React.Fragment, null, input('name', 'title', { maxLength: 200, required: true }), input('note', 'note', { maxLength: 2000 }), input(kind === 'goals' ? 'target' : 'totalAmount', 'amount', { inputMode: 'decimal', required: true }),
           kind === 'goals' ? h('div', { className: 'pl-form-grid' }, input('plannedStartMonth', 'start_month', { type: 'month' }), input('deadline', 'deadline', { type: 'date' })) : null,
           kind === 'debts' ? h(React.Fragment, null, select('debtKind', f.kind, (value) => change('kind', value), [['installment', t('installment')], ['loan', t('loan')]]), f.kind === 'loan' ? select('direction', f.direction, (value) => change('direction', value), [['out', t('out')], ['in', t('in')]]) : null, h('div', { className: 'pl-form-grid' }, f.kind === 'installment' ? input('periods', 'periods', { type: 'number', min: 1, max: 360, step: 1, required: true }) : null, input('startDate', 'start_date', { type: 'date' }))) : null,

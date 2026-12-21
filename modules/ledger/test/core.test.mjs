@@ -70,3 +70,5 @@ test('future transaction deletion separates current balance from all dates and e
   await assert.rejects(core.call('delete', { ...target, fingerprint: impact.fingerprint, idempotency_key: 'old' }), { code: 'CONFLICT' });
   assert.equal((await core.call('delete_preview', target)).balance_before_cents, 1200);
 });
+
+test('settlement uses selected category for synced entry',async()=>{const {core}=setup();await core.call('create',{...entry(100),idempotency_key:'categorized-fund'});const d=await core.call('save',{kind:'debts',data:{title:'借入',kind:'loan',direction:'in',total_cents:100},idempotency_key:'categorized-loan'});const r=await core.call('settle',{data:{owner_kind:'debts',owner_id:d.id,owner_version:1,amount_cents:100,date:'2026-11-19',category:'住房'},idempotency_key:'categorized-pay'});assert.equal(r.settlement.category,'住房');assert.equal((await core.call('query')).items.find(item=>item.settlement_id).category,'住房');});
