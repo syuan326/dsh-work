@@ -21,7 +21,7 @@ export async function apply(ctx, config = {}) {
   }
   core = createNotesCore({ stores });
   ctx.effect(() => ctx.provide('splitNotes', core));
-  ctx.effect(() => ctx.webServer.register({ kind: 'prefix', path: '/api/split-notes', handler: createUiHandler({ connection: ctx.connection, core }) }));
+  ctx.effect(() => ctx.webServer.register({ kind: 'prefix', path: '/api/split-notes', auth: 'required', handler: createUiHandler({ connection: ctx.connection, core }) }));
   ctx.inject(['tools'], scoped => {
     for (const scope of SCOPES) scoped.effect(() => scoped.tools.register(toolDefinition(core, scope)));
   });

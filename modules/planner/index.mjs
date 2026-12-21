@@ -28,6 +28,7 @@ export async function apply(ctx, { timezone = 'Asia/Shanghai' } = {}) {
   ctx.effect(() => ctx.provide('splitPlanner', core));
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix', path: '/api/split-planner',
+    auth: 'required',
     handler: createUiHandler({ connection: ctx.connection, core }),
   }));
   ctx.inject(['tools'], scoped => {

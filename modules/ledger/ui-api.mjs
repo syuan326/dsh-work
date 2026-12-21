@@ -4,13 +4,22 @@ export const UI_ACTIONS = new Set([
 ]);
 const MAX_BODY = 22 * 1024 * 1024;
 export function createUiHandler({ connection, call }) {
-  return async (req, res) => {
+  return async (req, res, peer) => {
     const reply = (status, body) => {
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
       res.end(JSON.stringify(body));
     };
-    const admission = connection.admit({ headers: req.headers });
-    if (admission.rejection || admission.peer !== connection.browserPeer) return reply(admission.rejection ?? 403, { ok: false, error: { code: 'UNAUTHORIZED', message: '仅已认证的用户页面可访问个人账本' } });
+    // DSH 0.3 supplies the admitted Peer as the third WebRoute argument.
+    // Keep the old admission fallback for older DSH hosts.
+    if (!peer) {
+      const admission = connection.admit({ headers: req.headers });
+      if (admission.rejection) return reply(admission.rejection, { ok: false, error: { code: 'UNAUTHORIZED', message: '仅已认证的用户页面可访问个人账本' } });
+      peer = admission.peer;
+    }
+    // The 0.3 WebRoute peer is the authenticated page peer, but it is not
+    // necessarily the same object as connection.browserPeer. `auth: required`
+    // already performed the admission; identity comparison here rejected
+    // valid ledger requests.
     if (req.method !== 'POST' || req.headers['x-dsh-ledger-ui'] !== '1' || !String(req.headers['content-type']).startsWith('application/json')) return reply(403, { ok: false, error: { code: 'USER_ONLY', message: '请从账本页面操作' } });
     try {
       let size = 0;

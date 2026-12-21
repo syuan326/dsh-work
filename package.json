@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-personal-workspace",
-  "version": "1.5.0",
+  "version": "1.5.5",
   "private": true,
   "description": "Work and personal workspace tools, sidebar views, and Agent modes for DeepSeek Harness",
   "type": "module",
@@ -30,7 +30,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": "0.2.2-rc.3 || 0.2.2-rc.5"
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "dsh": {
     "bundle": {

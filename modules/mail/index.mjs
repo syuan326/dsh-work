@@ -146,6 +146,7 @@ export async function apply(ctx, config = {}) {
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix',
     path: '/api/split-mail',
+    auth: 'required',
     handler: createUiHandler({ connection: ctx.connection, core: { call }, confirmations, signal: abort.signal, toolAccess, saveToolAccess, models }),
   }));
 

@@ -17,7 +17,10 @@ export function apply(ctx, { space }) {
   const sync = () => {
     // Preset and Host activation can settle in either order. Only mask registered
     // names; keep each mask after unregistration so hot reloading cannot reopen it.
-    const deny = ctx.tools.definitions().map(tool => tool.name).filter(name =>
+    // DSH 0.3 exposes the scoped registry through getAll(); the old
+    // definitions() helper was removed and caused the mask to throw during
+    // tools/change, leaving the Host with an invalid response.
+    const deny = ctx.tools.getAll().map(tool => tool.name).filter(name =>
       !masked.has(name) && (belongsTo(name, other) || (space === 'work' && personalLedger.has(name))));
     if (deny.length === 0) return;
     // Restrict emits tools/change synchronously, so mark names before registering.

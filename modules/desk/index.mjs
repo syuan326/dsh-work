@@ -63,8 +63,13 @@ export async function apply(ctx, { timezone, planner, notes, plans }) {
   }
   desk = createDesk({ stores, timezone, planner, plans, notes, models:createMeetingModels(ctx), extract:meetingExtractor(ctx), addTask:(...args)=>planner.importMeetingTask(...args), saveNote:(scope,request_id,item)=>notes.call(scope,'save',{request_id,item}) });
   ctx.effect(()=>ctx.provide('workspaceDesk',desk));
-  ctx.effect(()=>ctx.webServer.register({kind:'prefix',path:'/api/workspace-desk',handler:createUiHandler({connection:ctx.connection,desk})}));
-  for (const scope of SCOPES) for (const tool of toolDefinitions(desk,scope)) {
-    ctx.effect(()=>ctx.tools.register(tool,{when:({agent})=>presetAllowed(ctx,[`${scope}-mode`],agent)}));
-  }
+  ctx.effect(()=>ctx.webServer.register({kind:'prefix',path:'/api/workspace-desk',auth:'required',handler:createUiHandler({connection:ctx.connection,desk})}));
+  // DSH 0.3 removed the second `when` argument from tools.register().
+  // Register through the injected scoped registry instead; the preset mask
+  // handles the work/personal boundary at the selected Agent scope.
+  ctx.inject(['tools'], scoped => {
+    for (const scope of SCOPES) for (const tool of toolDefinitions(desk, scope)) {
+      scoped.effect(() => scoped.tools.register(tool));
+    }
+  });
 }

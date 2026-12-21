@@ -34,6 +34,11 @@ export async function apply(ctx) {
   for (const definition of createToolDefinitions(call)) ctx.effect(() => ctx.tools.register(definition));
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact', path: '/api/personal-ledger',
+    // DSH 0.3 authenticates named Web routes before invoking the handler.
+    // Without this declaration the browser fetch reached the legacy handler
+    // without a Peer and was returned an HTML/401 response, which the ledger
+    // client reported as “Host returned an invalid response”.
+    auth: 'required',
     handler: createUiHandler({ connection: ctx.connection, call }),
   }));
 }

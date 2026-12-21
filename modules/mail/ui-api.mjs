@@ -23,15 +23,20 @@ export function createConfirmations(now = () => Date.now()) {
 const CORE_ACTIONS = new Set(['accounts', 'list', 'search', 'read', 'sync', 'options', 'settings_save', 'account_save', 'account_delete', 'classify', 'tag', 'analyze', 'draft', 'send_preview', 'send']);
 
 export function createUiHandler({ connection, core, confirmations, signal, toolAccess, saveToolAccess, models }) {
-  return async (req, res) => {
+  return async (req, res, peer) => {
     const reply = (status, value) => {
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
       res.end(JSON.stringify(value));
     };
-    const admission = connection.admit({ headers: req.headers });
-    if (admission.rejection || admission.peer !== connection.browserPeer) {
-      return reply(admission.rejection || 403, { ok: false, error: { code: 'UNAUTHORIZED', message: '仅已认证的用户页面可访问' } });
+    // DSH 0.3 authenticates an `auth: 'required'` WebRoute before dispatch
+    // and passes the admitted Peer as the third argument. Keep the explicit
+    // admission fallback only for hosts that do not provide that Peer.
+    if (!peer) {
+      const admission = connection.admit({ headers: req.headers });
+      if (admission.rejection) return reply(admission.rejection, { ok: false, error: { code: 'UNAUTHORIZED', message: '仅已认证的用户页面可访问' } });
+      peer = admission.peer;
     }
+    if (!peer) return reply(403, { ok: false, error: { code: 'UNAUTHORIZED', message: '仅已认证的用户页面可访问' } });
     if (req.method !== 'POST' || req.headers['x-dsh-mail-ui'] !== '1' || !String(req.headers['content-type']).startsWith('application/json')) {
       return reply(403, { ok: false, error: { code: 'USER_ONLY', message: '请通过邮件页面操作' } });
     }
@@ -68,13 +73,13 @@ export function createUiHandler({ connection, core, confirmations, signal, toolA
       if (action === 'send') {
         const current = await core.call(scope, 'send_preview', args, context);
         if (current.ok === false) return reply(400, current);
-        if (!confirmations.consume(args.confirmation_id, scope, current.preview, admission.peer)) {
+        if (!confirmations.consume(args.confirmation_id, scope, current.preview, peer)) {
           return reply(403, { ok: false, error: { code: 'CONFIRMATION_INVALID', message: '确认已失效，请重新预览并确认' } });
         }
         result = await core.call(scope, action, { ...args, account_version: current.preview.account_version }, { ...context, approved: true });
       } else {
         result = await core.call(scope, action, args, context);
-        if (action === 'send_preview' && result.ok !== false) result = { ...result, confirmation_id: confirmations.issue(scope, result.preview, admission.peer) };
+        if (action === 'send_preview' && result.ok !== false) result = { ...result, confirmation_id: confirmations.issue(scope, result.preview, peer) };
       }
       reply(result.ok === false ? 400 : 200, result.ok === false ? result : { ok: true, value: result });
     } catch {

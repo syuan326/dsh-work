@@ -22,7 +22,7 @@ export async function apply(ctx, config = {}) {
   }
   core = createPlansCore({ stores, timezone });
   ctx.effect(() => ctx.provide('splitPlans', core));
-  ctx.effect(() => ctx.webServer.register({ kind: 'prefix', path: '/api/split-plans', handler: createUiHandler({ connection: ctx.connection, core }) }));
+  ctx.effect(() => ctx.webServer.register({ kind: 'prefix', path: '/api/split-plans', auth: 'required', handler: createUiHandler({ connection: ctx.connection, core }) }));
   ctx.inject(['tools'], scoped => {
     for (const scope of SCOPES) scoped.effect(() => scoped.tools.register(toolDefinition(core, scope)));
   });

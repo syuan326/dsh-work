@@ -28,7 +28,7 @@ export function meetingExtractor(ctx) {
 const PATH = /^\/api\/workspace-desk\/(personal|work)\/([a-z_]+)$/;
 const MAX_BODY = 320 * 1024;
 export function createUiHandler({ connection, desk }) {
-  return async (req, res) => {
+  return async (req, res, peer) => {
     const reply = (status, result) => {
       if (res.destroyed) return;
       res.writeHead(status, { 'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' });
@@ -38,8 +38,13 @@ export function createUiHandler({ connection, desk }) {
     const cancel = () => abort.abort();
     res.on?.('close', cancel);
     try {
-      const admission = connection.admit({ headers:req.headers });
-      if (admission.rejection || !connection.browserPeer || admission.peer !== connection.browserPeer) return reply(admission.rejection || 403, {ok:false,error:{code:'UNAUTHORIZED',message:'请从已登录的 DSH 页面访问。'}});
+      // DSH 0.3 validates `auth: 'required'` and supplies the Peer to the route.
+      if (!peer) {
+        const admission = connection.admit({ headers:req.headers });
+        if (admission.rejection) return reply(admission.rejection, {ok:false,error:{code:'UNAUTHORIZED',message:'请从已登录的 DSH 页面访问。'}});
+        peer = admission.peer;
+      }
+      if (!peer) return reply(403,{ok:false,error:{code:'UNAUTHORIZED',message:'请从已登录的 DSH 页面访问。'}});
       if (req.method !== 'POST' || req.headers['x-dsh-desk-ui'] !== '1' || !/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) return reply(403,{ok:false,error:{code:'INVALID_REQUEST',message:'请求格式无效。'}});
       const match = new URL(req.url,'http://local').pathname.match(PATH);
       if (!match) return reply(404,{ok:false,error:{code:'NOT_FOUND',message:'没有这个办公台入口。'}});

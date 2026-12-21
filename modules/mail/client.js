@@ -183,7 +183,9 @@ window.__ModuleLoader__.load({
         }
         async function api(scope, action, args, signal) {
           const response = await fetch('/api/split-mail/' + scope + '/' + action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-DSH-Mail-UI': '1' }, body: JSON.stringify(args || {}), credentials: 'same-origin', signal });
-          const result = await response.json();
+          let result;
+          try { result = await response.json(); }
+          catch { throw new Error(translate('failed') + ' (HTTP ' + response.status + ')'); }
           if (!response.ok || result.ok !== true) throw new Error(result.error?.message || (typeof result.error === 'string' ? result.error : translate('failed')));
           return result.value;
         }
