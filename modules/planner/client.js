@@ -7,7 +7,7 @@ window.__ModuleLoader__.load({
     const NS = 'split-planner';
     const en = {
       'work-calendar': 'Work calendar', 'work-tasks': 'Work tasks', 'personal-calendar': 'Personal calendar', 'personal-tasks': 'Personal tasks',
-      overviewHelp: 'Reminder overview only: this plugin does not send background notifications.',
+      overviewHelp: 'Upcoming reminders in the next 7 days. When the dsh-notify-bell plugin is installed, reminders are delivered to the notification center.',
       add: 'Create', edit: 'Edit', save: 'Save', cancel: 'Cancel', refresh: 'Refresh', search: 'Search title, description or tags', filter: 'Status filter', all: 'All statuses',
       drafts: 'Unfinished drafts in this tab', resumeDraft: 'Resume', closeDraft: 'Close and keep draft', draftError: 'Browser draft storage is unavailable. The draft is kept while this app is open, but may be lost on refresh.',
       unconfirmed: 'This save may already have reached the server. Retry the original request to check safely; do not create another copy.', retrySave: 'Retry original save', staleDraft: 'The saved record changed elsewhere. This draft was kept and has not overwritten it.', loadLatest: 'Review latest version', useLatest: 'Merge changes into draft', latestVersion: 'Latest saved record',
@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
       timezoneHelp: 'Default: Asia/Shanghai. You can change this IANA time zone; it controls recurrence and does not rewrite your explicit timestamps.',
       repeat: 'Repeat', none: 'Does not repeat', daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly', weekdays: 'Weekdays', mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun',
       monthDay: 'Day of month (1–31)', until: 'Last repeat date (YYYY-MM-DD)', count: 'Number of occurrences', stop: 'Repeat ends', forever: 'No end', byDate: 'On a date', byCount: 'After a count',
-      excluded: 'Cancelled occurrence dates (YYYY-MM-DD, comma separated)', reminders: 'Reminder lead times (minutes, comma separated)', remindersHelp: 'For example 0,15,60. Leave blank for none. Overview only; no background push.',
+      excluded: 'Cancelled occurrence dates (YYYY-MM-DD, comma separated)', reminders: 'Reminder lead times (minutes, comma separated)', remindersHelp: 'For example 0,15,60. Leave blank for none. When dsh-notify-bell is installed, reminders are delivered to the notification center.',
       project: 'Project', inbox: 'Inbox', priority: 'Priority', low: 'Low', normal: 'Normal', high: 'High', due: 'Due at (optional, offset ISO)', parent: 'Parent task (optional)', noParent: 'No parent', complete: 'Complete', reopen: 'Reopen',
       remove: 'Delete', confirmDelete: 'Permanently delete', deleteHelp: 'Delete this item? This cannot be undone. Repeated events are deleted as an entire series.',
       saved: 'Saved.', removed: 'Deleted.', updated: 'Status updated.', failed: 'Request failed. Refresh before retrying a write if its outcome is uncertain.', loading: 'Loading…', busy: 'Saving changes…', empty: 'No items match this view.', total: 'Total',
@@ -35,7 +35,7 @@ window.__ModuleLoader__.load({
     };
     const zh = {
       'work-calendar': '工作日程', 'work-tasks': '工作待办', 'personal-calendar': '个人日程', 'personal-tasks': '个人待办',
-      overviewHelp: '提醒仅作概览：此插件不提供后台推送通知。',
+      overviewHelp: '提醒概览列出未来 7 天内到点的提醒；启用 dsh-notify-bell 通知铃铛插件后，提醒会自动推送到通知中心。',
       add: '新建', edit: '编辑', save: '保存', cancel: '取消', refresh: '刷新', search: '搜索标题、描述或标签', filter: '状态筛选', all: '全部状态',
       drafts: '本标签页的未完成草稿', resumeDraft: '继续编辑', closeDraft: '关闭并保留草稿', draftError: '浏览器草稿存储不可用。草稿暂留在当前页面进程中，刷新可能丢失。',
       unconfirmed: '这次保存可能已经到达服务端。请重试原请求核对结果，不要重新创建一份。', retrySave: '重试原保存', staleDraft: '已保存记录在别处发生变化。草稿已保留，没有覆盖它。', loadLatest: '查看最新版本', useLatest: '合并到草稿', latestVersion: '最新已保存记录',
@@ -51,7 +51,7 @@ window.__ModuleLoader__.load({
       dateHelp: '全天日程使用 YYYY-MM-DD，结束日期不包含在内：一天的日程应在次日结束。', timezoneHelp: '默认 Asia/Shanghai，可修改为其他 IANA 时区；用于重复规则，不会改写输入的带偏移量时间。',
       repeat: '重复', none: '不重复', daily: '每天', weekly: '每周', monthly: '每月', weekdays: '每周重复日', mon: '周一', tue: '周二', wed: '周三', thu: '周四', fri: '周五', sat: '周六', sun: '周日',
       monthDay: '每月第几日（1–31）', until: '重复截止日（YYYY-MM-DD）', count: '总发生次数', stop: '重复结束条件', forever: '不设截止', byDate: '截止日期', byCount: '指定次数',
-      excluded: '取消的发生日期（YYYY-MM-DD，逗号分隔）', reminders: '提前提醒分钟（逗号分隔）', remindersHelp: '例如 0,15,60，留空表示无提醒。仅供概览，不后台推送。',
+      excluded: '取消的发生日期（YYYY-MM-DD，逗号分隔）', reminders: '提前提醒分钟（逗号分隔）', remindersHelp: '例如 0,15,60，留空表示无提醒。启用 dsh-notify-bell 通知铃铛插件后，提醒会自动推送到通知中心。',
       project: '项目', inbox: '收集箱', priority: '优先级', low: '低', normal: '普通', high: '高', due: '截止时间（可空，带偏移量 ISO）', parent: '父任务（可选）', noParent: '无父任务', complete: '完成', reopen: '重新打开',
       remove: '删除', confirmDelete: '永久删除', deleteHelp: '确定删除此条目？无法撤销。重复日程会删除整个系列。', saved: '已保存。', removed: '已删除。', updated: '状态已更新。', failed: '请求失败。写入结果不确定时，请先刷新再决定是否重试。', loading: '加载中…', busy: '正在保存更改…', empty: '没有符合条件的条目。', total: '共',
       calendarView: '日历', listView: '列表', today: '今天', previousMonth: '上个月', nextMonth: '下个月', dayEvents: '当日日程：', moreEvents: '查看全部日程：', monthFailed: '本月日程加载失败。', retryMonth: '重试加载', noMonthEvents: '本月暂无日程。', calendar: '日历发生列表', rangeHelp: '范围使用带偏移量 ISO，结束时刻不包含在内。默认显示当前 UTC 月；按各日程时区显示。', from: '从（带偏移量 ISO）', to: '至（带偏移量 ISO，不包含）', showRange: '加载范围', noOccurrences: '此范围内没有日程。', overview: '提醒概览', noReminders: '暂无返回的提醒。',

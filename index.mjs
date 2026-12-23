@@ -7,6 +7,7 @@ import { apply as ledger } from './modules/ledger/index.js';
 import { apply as desk } from './modules/desk/index.mjs';
 import { registerMailTools, Config as MailConfig } from './modules/mail/tools.mjs';
 import { backupDirectory, startBackup } from './modules/backup/index.mjs';
+import { setupNotifications } from './modules/notifications/index.mjs';
 
 const { default: Schema } = await dsh('@deepseek-ai/schemastery');
 export const name = 'personal-workspace';
@@ -18,6 +19,9 @@ export const Config = Schema.object({
   backup: Schema.object({
     enabled: Schema.boolean().default(false),
     directory: Schema.string(),
+  }).default({}),
+  notifications: Schema.object({
+    enabled: Schema.boolean().default(true),
   }).default({}),
 });
 
@@ -46,6 +50,15 @@ export async function apply(ctx, config) {
     } catch (error) {
       // A backup configuration mistake must not take down the workspace.
       console.warn('[personal-workspace] Daily backup could not start:', error.message);
+    }
+  }
+  // 日程/待办提醒 → dsh-notify-bell（可选依赖，未安装时静默跳过）。
+  if (config.notifications?.enabled !== false) {
+    try {
+      await setupNotifications(ctx, { planner: ctx.splitPlanner, timezone: config.timezone });
+    } catch (error) {
+      // A notification-state problem must not take down the workspace.
+      console.warn('[personal-workspace] Notification adapter could not start:', error?.message || error);
     }
   }
 }

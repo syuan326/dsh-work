@@ -38,7 +38,7 @@ function fixture(config = Config({})) {
 
 test('one Host entry opens the original domains and the scoped desk domains', async () => {
   const f = fixture(); await apply(f.ctx, Config({}));
-  assert.equal(f.domains.length, 11);
+  assert.equal(f.domains.length, 12);
   assert.equal(f.tools.size, 53);
   for (const scope of ['work','personal']) {
     const search = f.tools.get(`desk_${scope}_search`);
@@ -56,6 +56,7 @@ test('one Host entry opens the original domains and the scoped desk domains', as
     assert.equal(f.tools.has(`desk_${scope}_meeting_apply`), false);
   }
   assert.ok(f.domains.some(d => d.name === 'personal_ledger'));
+  assert.ok(f.domains.some(d => d.name === 'workspace_notify_state'));
   for (const scope of ['personal', 'work']) for (const kind of ['mail', 'planner', 'plans', 'notes']) assert.ok(f.domains.some(d => d.name === `split_${kind}_${scope}`));
   assert.equal(f.tools.get('personal_mail_read').options.when({ agent: { ctx: { preset: 'standard' } } }), false);
   assert.ok(f.ctx.splitMail && f.ctx.splitPlanner && f.ctx.splitPlans && f.ctx.splitNotes && f.ctx.personalLedger);
