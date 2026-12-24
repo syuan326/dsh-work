@@ -10,6 +10,7 @@ window.__ModuleLoader__.load({
         renewalMoved: '续期台账已移至侧栏「账本」→「订阅」。', subscriptionScope: '订阅分区', personal: '个人订阅', work: '工作订阅',
         subscriptionHelp: '个人与工作订阅分开保存。订阅仅供跟踪，不会发送通知、自动续费或取消，也不计入账本收支、预算或账本导出的备份。',
         areas: '事务台功能', meeting: '纪要拆解', waiting: '等别人', renewal: '续期台账',
+        navMail: '邮件', navCalendar: '日程', navTasks: '待办', navPlans: '计划', navNotes: '笔记',
         title: '标题', person: '负责人／联系人', note: '备注', status: '状态', save: '保存', edit: '编辑', cancel: '取消',
         refresh: '刷新', retry: '用同一请求重试', loading: '加载中…', saving: '处理中…', failed: '请求失败。',
         saved: '已保存。', unknown: '无法确认是否已经写入。请重试同一请求，避免重复记录。',
@@ -53,6 +54,7 @@ window.__ModuleLoader__.load({
         renewalMoved: 'Renewals have moved to Ledger → Subscriptions in the sidebar.', subscriptionScope: 'Subscription space', personal: 'Personal subscriptions', work: 'Work subscriptions',
         subscriptionHelp: 'Personal and work subscriptions are separate. Tracking only: no notifications, renewals, or cancellations. Subscriptions are not included in ledger totals, budgets, or ledger backup exports.',
         areas: 'Desk sections', meeting: 'Meeting breakdown', waiting: 'Waiting on others', renewal: 'Renewals',
+        navMail: 'Mail', navCalendar: 'Calendar', navTasks: 'Tasks', navPlans: 'Plans', navNotes: 'Notes',
         title: 'Title', person: 'Owner or contact', note: 'Note', status: 'Status', save: 'Save', edit: 'Edit', cancel: 'Cancel',
         refresh: 'Refresh', retry: 'Retry the same request', loading: 'Loading…', saving: 'Working…', failed: 'Request failed.',
         saved: 'Saved.', unknown: 'The write result is unconfirmed. Retry the same request to avoid duplicate records.',
@@ -146,6 +148,13 @@ window.__ModuleLoader__.load({
 .wd-itemActions button{min-width:4em}.wd-count{font-variant-numeric:tabular-nums}.wd-topnav{justify-self:start}
 .wd-content .wd-more{align-self:flex-start;min-height:30px;padding:4px 10px;border-color:transparent;background:transparent;color:var(--dwp-muted);font-size:12px}
 .wd-content .wd-more:hover:not(:disabled){color:var(--dwp-ink);border-color:var(--dwp-line);background:var(--dsw-alias-interactive-bg-hover)}
+.wd-embedded{margin-inline:auto;margin-top:16px;min-width:0}
+.wd-embedded[hidden]{display:none}
+.wd-embedded>.dwp-page{height:auto;min-height:0;overflow:visible;padding:0;background:transparent}
+.wd-embedded>.dwp-page>.dwp-content{max-width:none;margin-inline:0}
+.wd-embedded>.dwp-page .dwp-heading{padding:14px 18px;margin-bottom:14px;border-radius:14px}
+.wd-embedded>.dwp-page .dwp-mark{inline-size:36px;block-size:36px;border-radius:10px}
+.wd-embedded>.dwp-page .dwp-heading h1{font-size:clamp(18px,2vw,22px)}
 @container wd-pane (max-width:800px){.wd-today-grid{grid-template-columns:minmax(0,1fr)}}
 @container wd-pane (max-width:560px){.wd-summary{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.wd-grid{grid-template-columns:minmax(0,1fr)}.wd-card{padding:14px}.wd-evidence{margin-inline-start:0}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}.wd-card-head{align-items:flex-start}}
 @media(max-width:500px){.wd-page{padding-inline:12px}.wd-content :is(input:not([type=checkbox]),textarea,select){font-size:16px}.wd-hero-title{font-size:26px!important}}
@@ -175,8 +184,8 @@ window.__ModuleLoader__.load({
     function Field({ label, full, children }) { return h('label', { className: 'wd-labeled' + (full ? ' wd-full' : '') }, h('span', null, label), children); }
     function Check({ label, ...props }) { return h('label', { className: 'wd-check' }, h('input', { type: 'checkbox', ...props }), h('span', null, label)); }
     function Alert({ children }) { return children ? h('p', { role: 'alert', className: 'wd-error' }, children) : null; }
-    function Segments({ t, label, choices, selected, onChange, top }) {
-      return h('div', { className: 'dwp-segments' + (top ? ' wd-topnav' : ''), role: 'group', 'aria-label': t(label) }, choices.map(key => h(Button, { key, 'aria-pressed': key === selected, onClick: () => onChange(key) }, t(key))));
+    function Segments({ t, label, choices, labels, selected, onChange, top }) {
+      return h('div', { className: 'dwp-segments' + (top ? ' wd-topnav' : ''), role: 'group', 'aria-label': t(label) }, choices.map(key => h(Button, { key, 'aria-pressed': key === selected, onClick: () => onChange(key) }, t(labels?.[key] || key))));
     }
     async function api(scope, action, args, signal) {
       try {
@@ -656,19 +665,33 @@ window.__ModuleLoader__.load({
       const translate = ctx.locale.bind(NS);
       function Page({ scope }) {
         const locale = useSyncExternalStore(useCallback(fn => ctx.locale.subscribe(fn), []), useCallback(() => ctx.locale.getSnapshot(), []));
-        const t = translate, [area, setArea] = useState('today');
+        const t = translate, [area, setArea] = useState('today'), [visited, setVisited] = useState({});
         const [waitingTarget, setWaitingTarget] = useState(null), [navError, setNavError] = useState(false);
+        const embeddedAreas = ['mail', 'calendar', 'tasks', 'plans', 'notes'];
+        const views = typeof deskViews !== 'undefined' ? deskViews : null;
+        const areaChoices = views ? ['today', 'mail', 'calendar', 'tasks', 'plans', 'notes', 'meeting', 'waiting'] : ['today', 'meeting', 'waiting'];
+        const areaLabels = { mail: 'navMail', calendar: 'navCalendar', tasks: 'navTasks', plans: 'navPlans', notes: 'navNotes' };
+        const selectArea = useCallback(next => {
+          setArea(next);
+          if (embeddedAreas.includes(next)) setVisited(prev => prev[next] ? prev : { ...prev, [next]: true });
+        }, []);
         useEffect(() => {
           if (typeof workspaceNavigation === 'undefined') return;
           const panel = scope + '-desk';
           const receive = () => {
             const intent = workspaceNavigation.take(panel);
-            if (intent?.area === 'waiting') { setWaitingTarget(intent.id || intent.create ? intent : null); setArea('waiting'); }
+            if (intent?.area === 'waiting') { setWaitingTarget(intent.id || intent.create ? intent : null); selectArea('waiting'); }
+          };
+          const receiveArea = () => {
+            const nextArea = workspaceNavigation.takeArea?.(panel);
+            if (nextArea) selectArea(nextArea);
           };
           const stop = workspaceNavigation.subscribe(panel, receive);
+          const stopArea = workspaceNavigation.subscribeArea ? workspaceNavigation.subscribeArea(panel, receiveArea) : () => {};
+          receiveArea();
           receive();
-          return stop;
-        }, [scope]);
+          return () => { stop(); stopArea(); };
+        }, [scope, selectArea]);
         const go = (panel, intent) => {
           setNavError(false);
           try {
@@ -681,11 +704,12 @@ window.__ModuleLoader__.load({
             h('header', { className: 'dwp-heading' }, h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })),
               h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-desk')))),
               h('div', { className: 'dwp-actions' }, h(Button, { onClick: () => go('personal-ledger', { area: 'subscriptions', scope }) }, t('openSubscription')))),
-            h(Segments, { t, label: 'areas', choices: ['today', 'meeting', 'waiting'], selected: area, onChange: setArea, top: true }),
+            h(Segments, { t, label: 'areas', choices: areaChoices, labels: areaLabels, selected: area, onChange: selectArea, top: true }),
             navError && h(Alert, null, t('navigationFailed')),
             h(Today, { key: scope, t, locale: locale.active, scope, active: area === 'today', go }),
             h(Meeting, { t, scope, active: area === 'meeting', go }),
-            h(Records, { key: 'waiting', t, scope, active: area === 'waiting', kind: 'waiting', target: waitingTarget })));
+            h(Records, { key: 'waiting', t, scope, active: area === 'waiting', kind: 'waiting', target: waitingTarget })),
+          ...embeddedAreas.map(key => visited[key] && views?.[key] ? h('div', { key: `${scope}:${key}`, className: 'dwp-content wd-embedded', hidden: area !== key }, views[key]({ scope })) : null));
       }
       for (const [scope, order] of [['work', 52], ['personal', 53]]) {
         const id = scope + '-desk';

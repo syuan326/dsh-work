@@ -565,7 +565,14 @@ window.__ModuleLoader__.load({
             h('div',{className:'sn-modal-body'},error&&h('div',{className:'sn-notice sn-error',role:'alert'},error),recovery,h('strong',null,note?.title),confirm.action==='restore'&&h('p',null,t('revision')+' '+confirm.args.target_version),h('p',null,t(confirm.action==='delete'?'deleteHelp':'restoreHelp')),h('div',{className:'sn-row'},h(Button,{disabled:busy||!!pending,className:confirm.action==='delete'?'sn-danger':'sn-primary',onClick:()=>mutate(confirm.action,confirm.args)},t('confirm')),h(Button,{disabled:busy||!!pending,onClick:closeConfirm},t('cancel'))))))
         ));
       }
-      for(const [scope,order] of [['work',47],['personal',48]]){const id=scope+'-notes';ctx.slots.inject('main',()=>ctx.slots.register({name:'main',key:id,locale:NS},()=>h(Page,{scope,key:scope})));ctx.slots.inject('sidebar.panellist',()=>ctx.slots.register({name:'sidebar.panellist',id,order,locale:NS,label:()=>t(id)},props=>h(Icon,props)));}
+      if (typeof deskViews !== 'undefined') {
+        ctx.effect(() => {
+          deskViews.notes = ({ scope }) => h(Page, { scope, key: scope });
+          return () => { delete deskViews.notes; };
+        });
+      } else {
+        for(const [scope,order] of [['work',47],['personal',48]]){const id=scope+'-notes';ctx.slots.inject('main',()=>ctx.slots.register({name:'main',key:id,locale:NS},()=>h(Page,{scope,key:scope})));ctx.slots.inject('sidebar.panellist',()=>ctx.slots.register({name:'sidebar.panellist',id,order,locale:NS,label:()=>t(id)},props=>h(Icon,props)));}
+      }
     }};
   }
 });

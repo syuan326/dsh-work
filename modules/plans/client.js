@@ -30,7 +30,8 @@ window.__ModuleLoader__.load({
       navQueued: "有一条待打开的记录。请先处理或关闭当前编辑。", navMissing: "未在本分区找到目标。",
       'personal-plans': '个人计划', 'work-plans': '工作计划',
       create: '新建计划书', edit: '编辑计划书', save: '保存', cancel: '取消', refresh: '刷新', select: '选择计划书', empty: '暂无计划书，点击“新建计划书”开始。', loading: '加载中…', failed: '加载失败，请刷新重试。旧结果已隐藏，未保存的表单仍保留。',
-      title: '标题', description: '摘要', content: '计划书正文（Markdown）', preview: '预览', source: '编辑正文', markdownHelp: '支持标题、列表、任务清单、引用、链接、表格、粗体/斜体、行内代码和代码块；不执行 HTML、脚本或加载外部图片。', noContent: '尚无正文，可编辑补充目标与执行步骤。',
+      title: '标题', description: '摘要', content: '计划书正文（Markdown）', preview: '预览', source: '编辑正文', markdownHelp: '使用 ![图片说明](https://…) 内嵌图片。浏览器会向图片来源请求；仅支持 HTTPS 直链，不执行 HTML 或脚本。', noContent: '尚无正文，可编辑补充目标与执行步骤。',
+      imageFailed: '图片未能加载', openImage: '打开原图', todayRecord: '查看今日打卡',
       start_date: '开始日期', end_date: '结束日期（含当天，可空）', frequency: '执行周期', daily: '每天', weekly: '每周', weekdays: '执行星期', mon: '周一', tue: '周二', wed: '周三', thu: '周四', fri: '周五', sat: '周六', sun: '周日',
       status: '计划状态', active: '进行中', paused: '已暂停', completed: '已结束', freeze: '已有打卡后，不能修改日期或执行周期；可继续编辑正文与状态。日期范围为 2000–2099 年。',
       done_count: '已完成', skipped_count: '已跳过', scheduled_count: '累计应执行', completion_rate: '完成率', current_streak: '当前连续', longest_streak: '最长连续', statsHelp: '连续次数按计划执行日计算，不按自然日。今天尚未打卡会中断当前连续。',
@@ -66,7 +67,8 @@ window.__ModuleLoader__.load({
       navQueued: "A record is queued. Finish or close the current editor first.", navMissing: "Target not found in this space.",
       'personal-plans': 'Personal plans', 'work-plans': 'Work plans',
       create: 'Create plan book', edit: 'Edit plan book', save: 'Save', cancel: 'Cancel', refresh: 'Refresh', select: 'Select plan book', empty: 'No plan books yet. Choose Create plan book to begin.', loading: 'Loading…', failed: 'Loading failed. Refresh to retry. Previous results are hidden; unsaved forms are retained.',
-      title: 'Title', description: 'Summary', content: 'Plan document (Markdown)', preview: 'Preview', source: 'Edit source', markdownHelp: 'Headings, lists, task items, quotes, links, tables, bold and italic, inline code and code blocks. HTML and scripts are never executed; remote images are not loaded.', noContent: 'No document yet. Edit to add goals and steps.',
+      title: 'Title', description: 'Summary', content: 'Plan document (Markdown)', preview: 'Preview', source: 'Edit source', markdownHelp: 'Embed an image with ![Description](https://…). Your browser contacts the image source. Only direct HTTPS URLs are supported; HTML and scripts are not executed.', noContent: 'No document yet. Edit to add goals and steps.',
+      imageFailed: 'Image could not load', openImage: 'Open original image', todayRecord: 'View today’s check-in',
       start_date: 'Start date', end_date: 'End date (inclusive, optional)', frequency: 'Frequency', daily: 'Daily', weekly: 'Weekly', weekdays: 'Weekdays', mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun',
       status: 'Plan status', active: 'Active', paused: 'Paused', completed: 'Completed', freeze: 'Dates and recurrence are frozen after the first check-in. Document and status remain editable. Dates must be in 2000–2099.',
       done_count: 'Completed', skipped_count: 'Skipped', scheduled_count: 'Scheduled to date', completion_rate: 'Completion rate', current_streak: 'Current streak', longest_streak: 'Longest streak', statsHelp: 'Streaks count scheduled days, not calendar days. An unchecked scheduled today breaks the current streak.',
@@ -146,8 +148,13 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
 .bp-reading th,.bp-reading td{padding:8px 12px;border-bottom:1px solid var(--dsw-alias-border-l1);text-align:left;vertical-align:top;min-width:90px;overflow-wrap:anywhere}
 .bp-reading th{background:color-mix(in srgb,var(--dsw-alias-label-primary) 3%,transparent);font-weight:600;white-space:nowrap}
 .bp-reading tbody tr:last-child td{border-bottom:0}
-.bp-reading .bp-md-image{display:inline-flex;align-items:center;gap:4px}
-.bp-reading .bp-md-image::before{content:'▧';opacity:.55;font-size:.9em}
+.bp-reading .bp-md-image{display:inline-block;max-inline-size:100%;vertical-align:middle}
+.bp-reading .bp-md-image img{display:block;max-inline-size:100%;max-block-size:65vh;inline-size:auto;block-size:auto;object-fit:contain;border-radius:8px}
+.bp-reading .bp-image-failed{color:var(--dsw-alias-label-secondary);font-size:.9em}
+.bp-checkin-strip{margin-block:12px;border-block-start:1px solid var(--dsw-alias-border-l2);padding-block-start:10px}
+.bp-checkin-strip strong{font-size:13px}
+.bp-checkin-detail{scroll-margin-block-start:18px}
+.bp-checkin-detail h3{margin:0 0 10px;scroll-margin-block-start:18px}
 .bp-reading>:first-child{margin-top:0}
 .bp-reading>:last-child{margin-bottom:0}
 .bp-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
@@ -173,26 +180,44 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
 @media (prefers-reduced-motion:reduce){.bp-page *,.bp-page *::before,.bp-page *::after{transition:none!important;transform:none!important}}
 @media (hover:none){.bp-calendar .bp-day:not(.bp-done):not(.bp-skipped):hover:not(:disabled){background:var(--dsw-alias-bg-layer-1);border-color:var(--dsw-alias-border-l1)}}
 `;
-    function inline(text) {
+    function InlineImage({ src, alt, t }) {
+      const [failed, setFailed] = useState(false);
+      const link = { href: src, target: '_blank', rel: 'noopener noreferrer' };
+      return failed
+        ? h('span', { className: 'bp-image-failed' }, t('imageFailed') + (alt ? ': ' + alt : '') + ' · ', h('a', link, t('openImage')))
+        : h('a', { ...link, className: 'bp-md-image', 'aria-label': alt ? t('openImage') + ': ' + alt : t('openImage') },
+          h('img', { src, alt, loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer', onError: () => setFailed(true) }));
+    }
+    function imageSource(value) {
+      if (!/^https:\/\//i.test(value)) return null;
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+      } catch { return null; }
+    }
+    function inline(text, t) {
       const source = String(text == null ? '' : text), out = [];
-      const pattern = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\b__[^_\n]+__\b|~~[^~\n]+~~|!\[[^\]\n]*\]\((?:https?:|mailto:)[^\s)]+\)|\[[^\]\n]+\]\((?:https?:|mailto:)[^\s)]+\)|\*[^*\n]+\*|\b_[^_\n]+_\b)/g;
+      const pattern = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\b__[^_\n]+__\b|~~[^~\n]+~~|!\[[^\]\n]*\]\((?:<[^<>\s]+>|(?:[^\s()<>]|\([^\s()<>]*\))+)\)|\[[^\]\n]+\]\((?:https?:|mailto:)[^\s)]+\)|\*[^*\n]+\*|\b_[^_\n]+_\b)/g;
       let last = 0, match;
       while ((match = pattern.exec(source))) {
         if (match.index > last) out.push(source.slice(last, match.index));
         const token = match[0], key = out.length;
         if (token.startsWith('`')) out.push(h('code', { key }, token.slice(1, -1)));
-        else if (token.startsWith('**')) out.push(h('strong', { key }, inline(token.slice(2, -2))));
-        else if (token.startsWith('__')) out.push(h('strong', { key }, inline(token.slice(2, -2))));
-        else if (token.startsWith('~~')) out.push(h('del', { key }, inline(token.slice(2, -2))));
+        else if (token.startsWith('**')) out.push(h('strong', { key }, inline(token.slice(2, -2), t)));
+        else if (token.startsWith('__')) out.push(h('strong', { key }, inline(token.slice(2, -2), t)));
+        else if (token.startsWith('~~')) out.push(h('del', { key }, inline(token.slice(2, -2), t)));
         else if (token.startsWith('![')) {
-          const image = token.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
-          if (image) out.push(h('a', { key, className: 'bp-md-image', href: image[2], target: '_blank', rel: 'noopener noreferrer', title: image[2] }, image[1] || image[2]));
+          const image = token.match(/^!\[([^\]]*)\]\((?:<([^>]+)>|(.+))\)$/);
+          const value = image && (image[2] || image[3]);
+          const src = value && imageSource(value);
+          if (src) out.push(h(InlineImage, { key: key + ':' + src, src, alt: image[1], t }));
+          else if (value && /^http:\/\//i.test(value)) out.push(h('a', { key, href: value, target: '_blank', rel: 'noopener noreferrer' }, image[1] || value));
           else out.push(token);
         } else if (token.startsWith('[')) {
           const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-          if (link) out.push(h('a', { key, href: link[2], target: '_blank', rel: 'noopener noreferrer' }, inline(link[1])));
+          if (link) out.push(h('a', { key, href: link[2], target: '_blank', rel: 'noopener noreferrer' }, inline(link[1], t)));
           else out.push(token);
-        } else out.push(h('em', { key }, inline(token.slice(1, -1))));
+        } else out.push(h('em', { key }, inline(token.slice(1, -1), t)));
         last = pattern.lastIndex;
       }
       if (last < source.length) out.push(source.slice(last));
@@ -204,19 +229,20 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
       if (value.endsWith('|')) value = value.slice(0, -1);
       return value.split('|').map((cell) => cell.trim());
     }
-    function Markdown({ text }) {
+    function Markdown({ text, t }) {
+      const renderInline = value => inline(value, t);
       const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
       const nodes = [];
       let list = null, quote = null, code = null;
       const flushList = () => {
         if (!list) return;
         nodes.push(h(list.ordered ? 'ol' : 'ul', { key: nodes.length }, list.items.map((item, index) => h('li', { key: index, style: item.depth ? { marginInlineStart: item.depth * 18 } : undefined },
-          item.task == null ? inline(item.text) : h('label', { className: 'bp-task' }, h('input', { type: 'checkbox', checked: item.task, disabled: true, readOnly: true, onChange: () => {} }), h('span', null, inline(item.text)))))));
+          item.task == null ? renderInline(item.text) : h('label', { className: 'bp-task' }, h('input', { type: 'checkbox', checked: item.task, disabled: true, readOnly: true, onChange: () => {} }), h('span', null, renderInline(item.text)))))));
         list = null;
       };
       const flushQuote = () => {
         if (!quote) return;
-        nodes.push(h('blockquote', { key: nodes.length }, quote.map((line, index) => h('p', { key: index }, inline(line)))));
+        nodes.push(h('blockquote', { key: nodes.length }, quote.map((line, index) => h('p', { key: index }, renderInline(line)))));
         quote = null;
       };
       const flushAll = () => { flushList(); flushQuote(); };
@@ -232,7 +258,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
         if (!line.trim()) { flushAll(); continue; }
         if (/^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/.test(line)) { flushAll(); nodes.push(h('hr', { key: nodes.length })); continue; }
         const heading = line.match(/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/);
-        if (heading) { flushAll(); nodes.push(h('h' + heading[1].length, { key: nodes.length }, inline(heading[2]))); continue; }
+        if (heading) { flushAll(); nodes.push(h('h' + heading[1].length, { key: nodes.length }, renderInline(heading[2]))); continue; }
         const quoted = line.match(/^\s{0,3}>\s?(.*)$/);
         if (quoted) { flushList(); if (!quote) quote = []; quote.push(quoted[1]); continue; }
         const bullet = line.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
@@ -255,14 +281,14 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
             let next = index + 2;
             while (next < lines.length && lines[next].trim() && lines[next].includes('|')) { rows.push(splitRow(lines[next])); next++; }
             nodes.push(h('div', { key: nodes.length, className: 'bp-table-wrap' }, h('table', null,
-              h('thead', null, h('tr', null, head.map((cell, column) => h('th', { key: column, style: align[column] ? { textAlign: align[column] } : undefined }, inline(cell))))),
-              h('tbody', null, rows.map((row, rowIndex) => h('tr', { key: rowIndex }, head.map((_, column) => h('td', { key: column, style: align[column] ? { textAlign: align[column] } : undefined }, inline(row[column] || '')))))))));
+              h('thead', null, h('tr', null, head.map((cell, column) => h('th', { key: column, style: align[column] ? { textAlign: align[column] } : undefined }, renderInline(cell))))),
+              h('tbody', null, rows.map((row, rowIndex) => h('tr', { key: rowIndex }, head.map((_, column) => h('td', { key: column, style: align[column] ? { textAlign: align[column] } : undefined }, renderInline(row[column] || '')))))))));
             index = next - 1;
             continue;
           }
         }
         flushAll();
-        nodes.push(h('p', { key: nodes.length }, inline(line)));
+        nodes.push(h('p', { key: nodes.length }, renderInline(line)));
       }
       if (code) nodes.push(h('pre', { key: nodes.length }, h('code', null, code.lines.join('\n'))));
       flushAll();
@@ -287,6 +313,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
       } catch (_) { return false; }
     }
     const monthOf = day => day.slice(0, 7);
+    const backfillStart = day => new Date(Date.parse(day + 'T00:00:00Z') - 365 * 86400000).toISOString().slice(0, 10);
     const shiftMonth = (value, delta) => { const [y, m] = value.split('-').map(Number); return new Date(Date.UTC(y, m - 1 + delta, 1)).toISOString().slice(0, 7); };
     return { inject: ['slots', 'locale'], apply(ctx) {
       ctx.effect(() => ctx.locale.register(NS, 'zh', zh)); ctx.effect(() => ctx.locale.register(NS, 'en', en));
@@ -351,7 +378,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
             h(Field, { label: t('frequency') }, h('select', { value: form.frequency, onChange: e => change('frequency', e.target.value) }, ['daily', 'weekly'].map(x => h('option', { key: x, value: x }, t(x))))),
             h(Field, { label: t('status') }, h('select', { value: form.status, onChange: e => change('status', e.target.value) }, ['active', 'paused', 'completed'].map(x => h('option', { key: x, value: x }, t(x))))),
             form.frequency === 'weekly' && h('fieldset', { className: 'bp-wide' }, h('legend', null, t('weekdays')), h('div', { className: 'bp-row' }, ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((day, i) => h('label', { key: day, className: 'bp-check' }, h('input', { type: 'checkbox', checked: form.weekdays.includes(i), onChange: e => change('weekdays', e.target.checked ? [...form.weekdays, i].sort() : form.weekdays.filter(x => x !== i)) }), t(day))))),
-            h('div', { className: 'bp-wide' }, h('div', { className: 'bp-row bp-between' }, h('strong', null, t('content')), h(Button, { onClick: () => setPreview(x => !x) }, t(preview ? 'source' : 'preview'))), h('p', { className: 'bp-muted' }, t('markdownHelp')), preview ? h(Markdown, { text: form.content }) : h('textarea', { 'aria-label': t('content'), className: 'bp-document-input', value: form.content, maxLength: 50000, onChange: e => change('content', e.target.value) })),
+            h('div', { className: 'bp-wide' }, h('div', { className: 'bp-row bp-between' }, h('strong', null, t('content')), h(Button, { onClick: () => setPreview(x => !x) }, t(preview ? 'source' : 'preview'))), h('p', { className: 'bp-muted' }, t('markdownHelp')), preview ? h(Markdown, { text: form.content, t }) : h('textarea', { 'aria-label': t('content'), className: 'bp-document-input', value: form.content, maxLength: 50000, onChange: e => change('content', e.target.value) })),
           )),
           h('div', { className: 'bp-row', style: { marginTop: 16 } }, confirming
             ? h(React.Fragment, null, h('p', { className: 'bp-muted' }, t('discardHelp')), h(Button, { className: 'bp-danger', disabled: busy, onClick: discardDraft }, t('discard')), h(Button, { disabled: busy, onClick: () => setConfirming(false) }, t('keepEditing')))
@@ -425,6 +452,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
         const [navigationId, setNavigationId] = useState(null), [backupRevision, setBackupRevision] = useState(0);
         const [editor, setEditor] = useState(null), [checkin, setCheckin] = useState(null), [deleting, setDeleting] = useState(false), [retry, setRetry] = useState(null);
         const mounted = useRef(false), generation = useRef(0), reads = useRef(new Set()), lock = useRef(false), focusReturn = useRef(null), checkinRef = useRef(null), deleteRef = useRef(null), writeRequest = useRef(null);
+        const restoreFocus = useRef(false), pageHeading = useRef(null);
         useEffect(() => { mounted.current = true; return () => { mounted.current = false; ++generation.current; for (const controller of reads.current) controller.abort(); writeRequest.current?.abort(); }; }, []);
         const load = useCallback(async targetMonth => {
           const ticket = ++generation.current, controller = new AbortController(); reads.current.add(controller); setLoading(true); setLoadFailed(false);
@@ -438,7 +466,7 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
           return null;
         }, [scope]);
         useEffect(() => { load(); }, [load]);
-        const closeForms = () => { setEditor(null); setCheckin(null); setDeleting(false); focusReturn.current?.focus(); };
+        const closeForms = () => { restoreFocus.current = true; setEditor(null); setCheckin(null); setDeleting(false); };
         const newRequestId = () => globalThis.crypto?.randomUUID?.() || 'ui-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
         const mutate = async (action, args, requestId) => {
           if (lock.current) return; lock.current = true; setBusy(true); setError(''); setNotice(''); setRetry(null);
@@ -461,8 +489,17 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
                 if (latest) setEditor(current => current?.item ? { item: latest } : current);
                 else { setEditor(null); setError(t('noPlan')); }
               }
-              setCheckin(null); setDeleting(false);
-              if (data) setError(t('conflict'));
+               if (checkin && data) {
+                 const latest = data.next.plans.find(p => p.id === args.id);
+                 const day = data.cal.days[checkin.date];
+                 const writable = latest && day?.scheduled.includes(latest.id) && checkin.date <= data.next.today && checkin.date >= backfillStart(data.next.today) && (checkin.date !== data.next.today || latest.status === 'active');
+                 const saved = data.cal.checkins.find(c => c.plan_id === args.id && c.date === checkin.date);
+                 if (writable) setCheckin({ ...checkin, status: saved?.status, existing: !!saved });
+                 else closeForms();
+               } else if (!checkin) setDeleting(false);
+               if (data) setError(t('conflict'));
+             } else if (err.code === 'DAY_CHANGED') {
+               closeForms(); setError(err.message); await load();
             } else if (payload) {
               setError(err.message);
               if (err.uncertain) setRetry({ action, args: payload, requestId: payload.request_id });
@@ -470,6 +507,13 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
           } finally { writeRequest.current = null; lock.current = false; if (mounted.current) { setBusy(false); setLoading(false); } }
         };
         const plan = summary?.plans.find(x => x.id === selectedId), stats = summary?.stats?.[selectedId] || {}, editing = !!editor || !!checkin || deleting, disabled = busy || !!retry || editing;
+        useEffect(() => {
+          if (restoreFocus.current && !disabled && !loading) {
+            restoreFocus.current = false;
+            const trigger = focusReturn.current;
+            (trigger?.isConnected && !trigger.disabled ? trigger : pageHeading.current)?.focus();
+          }
+        }, [disabled, loading]);
         useEffect(() => {
           if (typeof workspaceNavigation === 'undefined') return;
           const panel = scope + '-plans';
@@ -489,29 +533,65 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
             setNavigationId({ ...navigationId, refreshed: true }); void load(month);
           } else { setNavigationId(null); setError(t('navMissing')); }
         }, [navigationId, summary, loading, disabled, loadFailed, load, month]);
-        const pickDay = (date, trigger, editable) => { if (!plan) return; focusReturn.current = trigger; const existing = calendar.checkins.find(c => c.plan_id === plan.id && c.date === date); setCheckin({ date, note: existing?.note || '', existing: !!existing, status: existing?.status, readOnly: !editable }); };
+        const pickDay = (date, trigger, editable, source = calendar, todayOnly = false) => {
+          if (!plan || !source) return;
+          const existing = source.checkins.find(c => c.plan_id === plan.id && c.date === date);
+          if (!editable && !existing) return;
+          focusReturn.current = trigger;
+          setError(''); setNotice('');
+          setCheckin({ date, note: existing?.note || '', existing: !!existing, status: existing?.status, readOnly: !editable, todayOnly });
+        };
         useEffect(() => { if (checkin) checkinRef.current?.focus(); }, [checkin?.date]);
         useEffect(() => { if (deleting) deleteRef.current?.focus(); }, [deleting]);
         const trend = summary?.trends?.[selectedId];
-        const todayState = plan && planDayStatus(plan, summary.today, summary.today, summary.today_scheduled.includes(plan.id), summary.today_checkins[plan.id]);
-        const todayCheckin = plan && h(Button, { className: 'bp-primary', disabled: disabled || loading || plan.status !== 'active' || !summary.today_scheduled.includes(plan.id), onClick: async e => { const trigger = e.currentTarget, target = monthOf(summary.today), data = month === target ? { cal: calendar } : await load(target); if (!data || !mounted.current) return; const existing = data.cal.checkins.find(c => c.plan_id === plan.id && c.date === summary.today); focusReturn.current = trigger; setCheckin({ date: summary.today, note: existing?.note || '', existing: !!existing }); } }, t('todayAction') + ' · ' + t(todayState));
-        const earliest = summary ? new Date(Date.parse(summary.today + 'T00:00:00Z') - 365 * 86400000).toISOString().slice(0, 10) : '';
+        const todayLogged = plan && summary.today_checkins[plan.id];
+        const todayEditable = plan?.status === 'active' && summary.today_scheduled.includes(plan.id);
+        const todayState = plan && planDayStatus(plan, summary.today, summary.today, summary.today_scheduled.includes(plan.id), todayLogged);
+        const openToday = async e => {
+          const trigger = e.currentTarget;
+          const data = await load();
+          if (!data || !mounted.current || monthOf(data.next.today) !== data.value) return;
+          const latest = data.next.plans.find(p => p.id === plan.id);
+          if (latest) pickDay(data.next.today, trigger, latest.status === 'active' && data.next.today_scheduled.includes(plan.id), data.cal, true);
+        };
+        const saveCheckin = status => mutate('checkin', { id: plan.id, version: plan.version, date: checkin.date, status, note: checkin.note, ...(checkin.todayOnly ? { today_only: true } : {}) });
+        const writeFeedback = h(React.Fragment, null,
+          error && h('div', { className: 'bp-notice bp-error', role: 'alert' }, error),
+          busy && h('p', { role: 'status' }, t('busy')),
+          retry && h('div', { className: 'bp-notice' }, h('p', null, t('uncertain')), h('div', { className: 'bp-row' }, h(Button, { disabled: busy, onClick: () => mutate(retry.action, retry.args, retry.requestId) }, t('retry')), h(Button, { disabled: busy, onClick: () => { setRetry(null); closeForms(); setError(''); load(month); } }, t('abandon')))));
+        const localFeedback = checkin && plan && !loadFailed;
+        const checkinPanel = checkin && plan && h('section', { className: 'bp-notice bp-checkin-detail', onKeyDown: e => { if (e.key === 'Escape' && !busy && !retry) closeForms(); } },
+          h('h3', { ref: checkinRef, tabIndex: -1 }, t('date') + ': ' + checkin.date + ' · ' + t(checkin.status || 'pending')),
+          localFeedback && writeFeedback,
+          checkin.readOnly
+            ? h(React.Fragment, null, h('p', { className: 'bp-muted' }, t('readOnlyCheckin')),
+              h(Field, { label: t('note') }, h('textarea', { value: checkin.note, readOnly: true })), h(Button, { onClick: closeForms }, t('closeCheckin')))
+            : h('form', { onSubmit: e => { e.preventDefault(); if (!busy && !retry && !loading) saveCheckin('done'); } },
+              h('fieldset', { disabled: busy || !!retry || loading },
+                h(Field, { label: t('note') }, h('textarea', { value: checkin.note, maxLength: 1000, onChange: e => setCheckin(c => ({ ...c, note: e.target.value })) })),
+                h('div', { className: 'bp-row' }, h('button', { type: 'submit', className: 'bp-primary' }, t('markDone')),
+                  h(Button, { onClick: () => saveCheckin('skipped') }, t('markSkip')),
+                  checkin.existing && h(Button, { className: 'bp-danger', onClick: () => mutate('undo_checkin', { id: plan.id, version: plan.version, date: checkin.date }) }, t('undo')),
+                  h(Button, { onClick: closeForms }, t('cancel'))))));
+        const earliest = summary ? backfillStart(summary.today) : '';
         return h('section', { className: 'bp-page dwp-page', 'aria-label': t(scope + '-plans') }, h('style', null, css), h('div', { className: 'bp-wrap dwp-content', 'aria-busy': loading },
           h('header', { className: 'dwp-heading' },
-            h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', null, t(scope + '-plans')))),
+             h('div', { className: 'dwp-identity' }, h('span', { className: 'dwp-mark' }, h(Icon, { size: 22 })), h('div', { className: 'dwp-copy' }, h('h1', { ref: pageHeading, tabIndex: -1 }, t(scope + '-plans')))),
             h('div', { className: 'dwp-actions' }, h(Button, { disabled: busy || loading || !!retry, onClick: () => { setError(''); setBackupRevision(n => n + 1); void load(month); } }, t('refresh')), h(Button, { className: 'bp-primary', disabled: disabled || loading || loadFailed, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: null }); } }, t('create')))),
-          error && h('div', { className: 'bp-notice bp-error', role: 'alert' }, error), notice && h('div', { className: 'bp-notice', role: 'status' }, notice),
-          retry && h('div', { className: 'bp-notice' }, h('p', null, t('uncertain')), h('div', { className: 'bp-row' }, h(Button, { disabled: busy, onClick: () => mutate(retry.action, retry.args, retry.requestId) }, t('retry')), h(Button, { disabled: busy, onClick: () => { setRetry(null); closeForms(); setError(''); load(month); } }, t('abandon')))),
+           !localFeedback && writeFeedback, notice && h('div', { className: 'bp-notice', role: 'status' }, notice),
           summary && h('p', { className: 'dwp-caption' }, t('today') + ': ' + summary.today + ' · ' + t('zone') + ': ' + summary.timezone),
-          busy && h('p', { role: 'status' }, t('busy')), loading && h('p', { role: 'status' }, t('loading')),
+           loading && h('p', { role: 'status' }, t('loading')),
           navigationId && disabled && h('p', { className: 'bp-notice', role: 'status' }, t('navQueued')),
           h(BackupPanel, { scope, revision: backupRevision, disabled, onRestored: () => load(month) }),
           editor && h(Editor, { key: editor.item?.id || 'new', scope, item: editor.item, today: summary.today, busy: busy || !!retry, onCancel: failed => { closeForms(); if (failed) setError(t('draftCleanup')); }, onSave: (item, version) => mutate('save', { item, ...(version ? { version } : {}) }) }),
           !loadFailed && summary && h(React.Fragment, null,
             summary.plans.length === 0 ? h('p', { className: 'bp-card' }, t('empty')) : h(Field, { label: t('select') }, h('select', { value: selectedId, disabled: disabled || loading, onChange: e => { setSelectedId(e.target.value); setError(''); setNotice(''); } }, summary.plans.map(p => h('option', { key: p.id, value: p.id }, p.title + ' · ' + t(p.status))))),
             plan && h(React.Fragment, null,
-              h('article', { className: 'bp-card' }, h('div', { className: 'bp-row bp-between bp-plan-head' }, h('h2', null, plan.title), h('div', { className: 'bp-row' }, todayCheckin, h(Button, { disabled, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: plan }); } }, t('edit')), h(Button, { className: 'bp-danger', disabled, onClick: e => { focusReturn.current = e.currentTarget; setDeleting(true); } }, t('remove')))),
-                h('p', { className: 'bp-muted' }, t(plan.status) + ' · ' + plan.start_date + ' → ' + (plan.end_date || '∞') + ' · ' + t(plan.frequency) + (plan.frequency === 'weekly' ? ' (' + plan.weekdays.map(i => t(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][i])).join(', ') + ')' : '')), plan.description && h('p', { className: 'bp-reading' }, plan.description), plan.content ? h(Markdown, { text: plan.content }) : h('p', { className: 'bp-muted' }, t('noContent')),
+               h('article', { className: 'bp-card' }, h('div', { className: 'bp-row bp-between bp-plan-head' }, h('h2', null, plan.title), h('div', { className: 'bp-row' }, h(Button, { disabled: disabled || loading, onClick: e => { focusReturn.current = e.currentTarget; setEditor({ item: plan }); } }, t('edit')), h(Button, { className: 'bp-danger', disabled: disabled || loading, onClick: e => { focusReturn.current = e.currentTarget; setDeleting(true); } }, t('remove')))),
+                 h('p', { className: 'bp-muted' }, t(plan.status) + ' · ' + plan.start_date + ' → ' + (plan.end_date || '∞') + ' · ' + t(plan.frequency) + (plan.frequency === 'weekly' ? ' (' + plan.weekdays.map(i => t(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][i])).join(', ') + ')' : '')),
+                 h('div', { className: 'bp-row bp-between bp-checkin-strip' }, h('strong', null, t('todayAction') + ' · ' + t(todayState)),
+                   (todayEditable || todayLogged) && h(Button, { className: todayLogged ? undefined : 'bp-primary', disabled: disabled || loading, onClick: openToday }, t(todayLogged ? 'todayRecord' : 'todayAction'))),
+                 checkinPanel, plan.description && h('p', { className: 'bp-reading' }, plan.description), plan.content ? h(Markdown, { text: plan.content, t }) : h('p', { className: 'bp-muted' }, t('noContent')),
                 deleting && h('div', { ref: deleteRef, tabIndex: -1, className: 'bp-notice', role: 'group', 'aria-label': t('confirmDelete'), onKeyDown: e => { if (e.key === 'Escape' && !busy && !retry) closeForms(); } }, h('p', null, t('deleteHelp')), h('strong', null, plan.title), h('div', { className: 'bp-row' }, h(Button, { className: 'bp-danger', disabled: busy || !!retry, onClick: () => mutate('delete', { id: plan.id, version: plan.version }) }, t('confirmDelete')), h(Button, { disabled: busy || !!retry, onClick: closeForms }, t('cancel'))))),
               h('div', { className: 'bp-stats' }, ['scheduled_count', 'done_count', 'skipped_count', 'completion_rate', 'current_streak', 'longest_streak'].map(key => h('div', { className: 'bp-stat', key }, h('strong', null, (stats[key] ?? 0) + (key === 'completion_rate' ? '%' : '')), h('span', { className: 'bp-muted' }, t(key))))), h('p', { className: 'bp-muted' }, t('statsHelp')),
               trend && h('div', { className: 'bp-row' }, h('strong', null, t('trend')),
@@ -520,19 +600,21 @@ p.bp-card{text-align:center;color:var(--dsw-alias-label-secondary);border-style:
               h('section', { className: 'bp-card' }, h('div', { className: 'bp-row bp-between' }, h('h2', null, t('month')), h('div', { className: 'bp-row' }, h(Button, { disabled: disabled || month <= '2000-01', 'aria-label': t('previous'), onClick: () => load(shiftMonth(month, -1)) }, '‹'), h('strong', null, month), h(Button, { disabled: disabled || month >= '2099-12', 'aria-label': t('next'), onClick: () => load(shiftMonth(month, 1)) }, '›'))), h('p', { className: 'bp-muted' }, t('checkinHelp')),
                 h('div', { className: 'bp-calendar' }, ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(x => h('span', { className: 'bp-muted', key: x, style: { textAlign: 'center' } }, t(x))),
                   Array.from({ length: (new Date(month + '-01T00:00:00Z').getUTCDay() + 6) % 7 }, (_, i) => h('span', { key: 'blank' + i })),
-                  Object.entries(calendar.days).map(([date, day]) => { const state = day.checkins[plan.id], scheduled = day.scheduled.includes(plan.id), label = t(planDayStatus(plan, date, summary.today, scheduled, state)), allowed = scheduled && date <= summary.today && date >= earliest && (date !== summary.today || plan.status === 'active'); return h(Button, { key: date, className: 'bp-day' + (state ? ' bp-' + state : '') + (checkin?.date === date ? ' bp-picked' : ''), disabled: disabled || loading || (!allowed && !state), 'aria-label': date + ' ' + label, title: date + ' ' + label, onClick: e => pickDay(date, e.currentTarget, allowed) }, h('span', null, Number(date.slice(-2))), h('small', null, label)); }))),
-              checkin && (checkin.readOnly ? h('section', { className: 'bp-card' },
-                 h('h2', { ref: checkinRef, tabIndex: -1 }, t('date') + ': ' + checkin.date + ' · ' + t(checkin.status)),
-                 h('p', { className: 'bp-muted' }, t('readOnlyCheckin')),
-                 h(Field, { label: t('note') }, h('textarea', { value: checkin.note, readOnly: true })),
-                 h(Button, { onClick: closeForms }, t('closeCheckin'))) : h('form', { className: 'bp-card', onSubmit: e => { e.preventDefault(); mutate('checkin', { id: plan.id, version: plan.version, date: checkin.date, status: 'done', note: checkin.note }); } }, h('h2', null, t('date') + ': ' + checkin.date), h('fieldset', { disabled: busy || !!retry }, h(Field, { label: t('note') }, h('textarea', { ref: checkinRef, value: checkin.note, maxLength: 1000, onChange: e => setCheckin(c => ({ ...c, note: e.target.value })) })), h('div', { className: 'bp-row', style: { marginTop: 12 } }, h('button', { type: 'submit', className: 'bp-primary' }, t('markDone')), h(Button, { onClick: () => mutate('checkin', { id: plan.id, version: plan.version, date: checkin.date, status: 'skipped', note: checkin.note }) }, t('markSkip')), checkin.existing && h(Button, { className: 'bp-danger', onClick: () => mutate('undo_checkin', { id: plan.id, version: plan.version, date: checkin.date }) }, t('undo')), h(Button, { onClick: closeForms }, t('cancel')))))),
+                   Object.entries(calendar.days).map(([date, day]) => { const state = day.checkins[plan.id], scheduled = day.scheduled.includes(plan.id), label = t(planDayStatus(plan, date, summary.today, scheduled, state)), allowed = scheduled && date <= summary.today && date >= earliest && (date !== summary.today || plan.status === 'active'); return h(Button, { key: date, className: 'bp-day' + (state ? ' bp-' + state : '') + (checkin?.date === date ? ' bp-picked' : ''), disabled: disabled || loading || (!allowed && !state), 'aria-label': date + ' ' + label, title: date + ' ' + label, onClick: e => pickDay(date, e.currentTarget, allowed) }, h('span', null, Number(date.slice(-2))), h('small', null, label)); }))),
             )),
         ));
       }
-      for (const [scope, order] of [['work', 45], ['personal', 46]]) {
-        const id = scope + '-plans';
-        ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: id, locale: NS }, () => h(Page, { scope, key: scope })));
-        ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id, order, locale: NS, label: () => t(id) }, props => h(Icon, props)));
+      if (typeof deskViews !== 'undefined') {
+        ctx.effect(() => {
+          deskViews.plans = ({ scope }) => h(Page, { scope, key: scope });
+          return () => { delete deskViews.plans; };
+        });
+      } else {
+        for (const [scope, order] of [['work', 45], ['personal', 46]]) {
+          const id = scope + '-plans';
+          ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: id, locale: NS }, () => h(Page, { scope, key: scope })));
+          ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id, order, locale: NS, label: () => t(id) }, props => h(Icon, props)));
+        }
       }
     } };
   },

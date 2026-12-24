@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-personal-workspace",
-  "version": "1.6.0",
+  "version": "1.6.3",
   "private": true,
   "description": "Work and personal workspace tools, sidebar views, and Agent modes for DeepSeek Harness",
   "type": "module",
@@ -19,6 +19,7 @@
     "modules/*/*.js",
     "cordis.patch.yml",
     "locale",
+    "skills",
     "icon.svg",
     "README.md"
   ],

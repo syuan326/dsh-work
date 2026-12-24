@@ -870,10 +870,18 @@ window.__ModuleLoader__.load({
             h('details', { className: 'sp-card' }, h('summary', null, t('overview')), h('p', { className: 'sp-muted' }, t('overviewHelp')), h(Button, { disabled: reminderBusy || busy, onClick: loadReminders }, t('refresh')), reminderBusy && h('p', { role: 'status' }, t('loading')), reminders && (!reminders.length ? h('p', { className: 'sp-empty' }, t('noReminders')) : h('ul', { className: 'sp-list' }, reminders.map((item, index) => h('li', { className: 'sp-item', key: (item.id || index) + ':' + index }, h('strong', null, item.title || item.item?.title || item.id), h('p', { className: 'sp-muted' }, [item.run_at, item.start, item.offset_minutes != null ? item.offset_minutes + ' min' : ''].filter(Boolean).join(' · '))))))),
           ));
         }
-        for (const [scope, view, order] of [['work', 'calendar', 41], ['work', 'tasks', 42], ['personal', 'calendar', 43], ['personal', 'tasks', 44]]) {
-          const id = scope + '-' + view, kind = view === 'calendar' ? 'events' : 'tasks';
-          ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: id, locale: NS }, () => h(Page, { scope, kind, panel: id, locale: ctx.locale, key: id })));
-          ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id, order, locale: NS, label: () => translate(id) }, props => h(Icon, { ...props, task: view === 'tasks' })));
+        if (typeof deskViews !== 'undefined') {
+          ctx.effect(() => {
+            deskViews.calendar = ({ scope }) => h(Page, { scope, kind: 'events', panel: scope + '-calendar', locale: ctx.locale, key: scope + '-calendar' });
+            deskViews.tasks = ({ scope }) => h(Page, { scope, kind: 'tasks', panel: scope + '-tasks', locale: ctx.locale, key: scope + '-tasks' });
+            return () => { delete deskViews.calendar; delete deskViews.tasks; };
+          });
+        } else {
+          for (const [scope, view, order] of [['work', 'calendar', 41], ['work', 'tasks', 42], ['personal', 'calendar', 43], ['personal', 'tasks', 44]]) {
+            const id = scope + '-' + view, kind = view === 'calendar' ? 'events' : 'tasks';
+            ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: id, locale: NS }, () => h(Page, { scope, kind, panel: id, locale: ctx.locale, key: id })));
+            ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id, order, locale: NS, label: () => translate(id) }, props => h(Icon, { ...props, task: view === 'tasks' })));
+          }
         }
       },
     };

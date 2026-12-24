@@ -29,4 +29,16 @@ test('failed, superseded and expired navigation never leaks stale selection', ()
   nav.open(layout, 'work-notes', { id: 'older' });
   now += 15_000;
   assert.equal(nav.take('work-notes'), null);
+  assert.equal(nav.takeArea('work-desk'), null);
+});
+
+test('embedded panels route through their host desk and preserve target intent', () => {
+  const nav = createWorkspaceNavigation();
+  let selected, area;
+  const stop = nav.subscribeArea('work-desk', () => { area = nav.takeArea('work-desk'); });
+  nav.open({ selectPanel: panel => { selected = panel; } }, 'work-tasks', { create: true });
+  assert.equal(selected, 'work-desk');
+  assert.equal(area, 'tasks');
+  assert.deepEqual(nav.take('work-tasks'), { create: true });
+  stop();
 });

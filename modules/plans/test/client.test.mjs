@@ -7,6 +7,16 @@ const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8');
 const helpers = source.slice(source.indexOf('    function planDayStatus('), source.indexOf('    const monthOf ='));
 const views = sessionStorage => runInNewContext(`${helpers}\n({ planDayStatus, trendText, storeDraft })`, { sessionStorage });
 
+test('inline images accept only absolute HTTPS URLs without credentials', () => {
+  const helper = source.slice(source.indexOf('    function imageSource('), source.indexOf('    function inline('));
+  const imageSource = runInNewContext(`${helper}\nimageSource`, { URL });
+  assert.equal(imageSource('https://example.test/photo.png?size=large#view'), 'https://example.test/photo.png?size=large#view');
+  assert.equal(imageSource('HTTPS://example.test/%E5%9B%BE.png'), 'https://example.test/%E5%9B%BE.png');
+  for (const url of ['http://example.test/photo.png', '//example.test/photo.png', './photo.png', 'file:///tmp/photo.png', 'data:image/png,foo', 'javascript:alert', 'https://example.test:bad', 'https://user:pw@example.test/photo.png']) {
+    assert.equal(imageSource(url), null, url);
+  }
+});
+
 test('today and calendar use the same state; inactivity never implies a missed check-in', () => {
   const { planDayStatus, trendText } = views();
   const today = '2026-11-19';

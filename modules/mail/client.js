@@ -396,9 +396,16 @@ window.__ModuleLoader__.load({
           const t = useT(), [scope, setScope] = useState('personal');
           return h('div', { className: 'sm-page sm-embed' }, h('style', null, css), h('div', { className: 'sm-wrap' }, h('h1', null, t('settings')), h('nav', { className: 'sm-tabs', 'aria-label': t('scope') }, ['personal', 'work'].map(s => h(Button, { key: s, 'aria-pressed': scope === s, onClick: () => setScope(s) }, t(s)))), h(Settings, { scope, key: scope }), h(ToolAccess, { key: 'tool-access' })));
         }
-        for (const [scope, id, order] of [['personal', 'personal-mail', 31], ['work', 'work-mail', 32]]) {
-          ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: id, locale: NS }, () => h(MailPage, { scope })));
-          ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id, order, locale: NS, label: () => translate(scope) }, Icon));
+        if (typeof deskViews !== 'undefined') {
+          ctx.effect(() => {
+            deskViews.mail = ({ scope }) => h(MailPage, { scope, key: scope });
+            return () => { delete deskViews.mail; };
+          });
+        } else {
+          for (const [scope, id, order] of [['personal', 'personal-mail', 31], ['work', 'work-mail', 32]]) {
+            ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: id, locale: NS }, () => h(MailPage, { scope })));
+            ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({ name: 'sidebar.panellist', id, order, locale: NS, label: () => translate(scope) }, Icon));
+          }
         }
         ctx.slots.inject('settings.section', () => ctx.slots.register({ name: 'settings.section', id: 'split-mail', order: 60, locale: NS, label: () => translate('settingsNav') }, SettingsPage));
         ctx.slots.inject('settings.section.icon', () => ctx.slots.register({ name: 'settings.section.icon', id: 'split-mail' }, Icon));

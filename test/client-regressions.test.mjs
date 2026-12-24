@@ -58,7 +58,7 @@ test('subscription tab reuses scoped renewal controls independently of ledger da
   assert.match(bundle, /create_ledger\(require, desk\.Subscriptions\)/);
   assert.match(desk, /\['personal', 'work'\]\.map\(space => h\(Records, \{ key: space, t, scope: space, active: active && scope === space, kind: 'renewal'/);
   assert.match(desk, /useList\(scope, kind \+ '_list', active/);
-  assert.match(desk, /choices: \['today', 'meeting', 'waiting'\], selected: area/);
+  assert.match(desk, /choices: areaChoices, labels: areaLabels, selected: area/);
   assert.match(desk, /go\('personal-ledger', \{ area: 'subscriptions', scope \}\)/);
   assert.match(ledger, /setSubscriptionIntent\(intent\)/);
   assert.doesNotMatch(desk, /active: area === 'renewal'/);

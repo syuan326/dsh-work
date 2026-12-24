@@ -111,8 +111,12 @@ test('combined Client registers the existing views and mounts the picker with it
   };
   plugin.apply(ctx);
   assert.ok(registrations.some(meta => meta.id === 'personal-ledger'));
+  assert.ok(registrations.some(meta => meta.id === 'work-desk' && meta.name === 'sidebar.panellist'));
+  assert.ok(registrations.some(meta => meta.id === 'personal-desk' && meta.name === 'sidebar.panellist'));
   assert.ok(registrations.some(meta => meta.id === 'split-mail' && meta.name === 'settings.section'));
-  assert.ok(registrations.some(meta => meta.id === 'work-notes'));
+  for (const hidden of ['work-mail', 'personal-mail', 'work-calendar', 'work-tasks', 'personal-calendar', 'personal-tasks', 'work-plans', 'personal-plans', 'work-notes', 'personal-notes']) {
+    assert.ok(!registrations.some(meta => meta.id === hidden && meta.name === 'sidebar.panellist'), `${hidden} must not be in sidebar`);
+  }
   assert.ok(!registrations.some(meta => meta.id === 'workspace-mode-picker'));
   assert.equal(pending.length, 1);
   assert.deepEqual([...pending[0].names], ['slots', 'locale', 'remote.agentPresets', 'sessions', 'conversation']);
