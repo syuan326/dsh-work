@@ -173,7 +173,7 @@ test('tool scopes and transport share identical core logic', async () => {
 });
 
 async function ui({ body = '{}', headers = {}, method = 'POST', url = '/api/split-notes/personal/list', admission } = {}, core) {
-  const peer = {};
+  const peer = { principal: { kind: 'owner' }, signal: new AbortController().signal };
   const connection = { browserPeer: peer, admit: () => admission ?? { peer } };
   const req = Readable.from([Buffer.from(body)]);
   Object.assign(req, { headers: { 'content-type': 'application/json', 'x-dsh-notes-ui': '1', ...headers }, method, url });

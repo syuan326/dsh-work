@@ -136,12 +136,13 @@ test('tracking requests are idempotent by scope and persist the earlier cancella
 });
 
 async function ui({ path='work/waiting_list', input={}, header='1', admit=true }={},desk) {
-  const peer={}, req=Object.assign(Readable.from([Buffer.from(JSON.stringify(input))]),{url:`/api/workspace-desk/${path}`,method:'POST',headers:{'content-type':'application/json','x-dsh-desk-ui':header}});
+  const peer = { principal: { kind: 'owner' }, signal: new AbortController().signal };
+  const req=Object.assign(Readable.from([Buffer.from(JSON.stringify(input))]),{url:`/api/workspace-desk/${path}`,method:'POST',headers:{'content-type':'application/json','x-dsh-desk-ui':header}});
   const output={};
   await createUiHandler({desk,connection:{browserPeer:peer,admit:()=>({peer:admit?peer:{}})}})(req,{writeHead:(status,headers)=>Object.assign(output,{status,headers}),end:raw=>{output.body=JSON.parse(raw);}});
   return output;
 }
-test('browser-only HTTP route authorizes confirmed selection and fences invalid peers',async()=>{
+test('owner-only HTTP route authorizes confirmed selection and fences invalid peers',async()=>{
   const f=setup(),desk=f.make();
   assert.equal((await ui({admit:false},desk)).status,403);
   assert.equal((await ui({header:'0'},desk)).status,403);

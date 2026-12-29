@@ -71,7 +71,8 @@ test('desk source deduplication and old unkeyed tools remain compatible after a 
 
 test('HTTP precise link and retry share the same scoped core', async () => {
   const { core } = setup();
-  const handler = createUiHandler({core,connection:{browserPeer:'ui',admit:()=>({peer:'ui'})}});
+  const peer = { principal: { kind: 'owner' }, signal: new AbortController().signal };
+  const handler = createUiHandler({ core, connection: { admit: () => ({ peer }) } });
   async function call(scope, action, data) {
     const req = (async function* () { yield Buffer.from(JSON.stringify(data)); })();
     Object.assign(req, { method:'POST', url:`/api/split-planner/${scope}/${action}`, headers:{'x-dsh-planner-ui':'1','content-type':'application/json'} });

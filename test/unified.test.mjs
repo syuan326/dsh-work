@@ -41,6 +41,7 @@ test('one Host entry opens the original domains and the scoped desk domains', as
   assert.equal(f.domains.length, 12);
   assert.equal(f.tools.size, 0, 'Host must not expose business tools');
   assert.equal(f.routes.size, 6);
+  for (const route of f.routes.values()) assert.equal(route.auth, 'required', route.path);
   assert.ok(f.routes.has('/api/workspace-desk'));
   for (const scope of ['work', 'personal']) {
     assert.ok(f.domains.some(d => d.name === `workspace_desk_${scope}`));
@@ -118,7 +119,7 @@ test('combined Client registers the existing views and mounts the picker with it
 
 test('dashboard writes reach scoped HTTP handlers with version checks and preserve follow-up details', async t => {
   const f = fixture();
-  const peer = {};
+  const peer = { principal: { kind: 'owner' }, signal: new AbortController().signal };
   Object.assign(f.ctx.connection, { browserPeer: peer, admit: () => ({peer}) });
   await apply(f.ctx, Config({}));
   t.after(() => f.dispose());

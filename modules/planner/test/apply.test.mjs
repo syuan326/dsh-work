@@ -22,7 +22,7 @@ function fakeCtx() {
     provide(name, service) { state.provided[name] = service; return () => {}; },
     inject(_deps, fn) { fn(ctx); },
     tools: { register(definition) { state.tools.push(definition); return () => {}; } },
-    connection: { admit: () => ({ peer: 'browser' }), browserPeer: 'browser' },
+    connection: { admit: () => ({ peer: { principal: { kind: 'owner' }, signal: new AbortController().signal } }) },
     webServer: { register(route) { state.routes.push(route); return () => {}; } },
     storageDomain: {
       async open(spec) {

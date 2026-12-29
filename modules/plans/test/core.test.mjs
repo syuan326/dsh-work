@@ -115,7 +115,8 @@ test('capacity never evicts receipts; reject reminders/projects/unknown argument
 });
 
 async function http(core, path, body, options = {}) {
-  const browserPeer = {}, connection = { browserPeer, admit: () => options.denied ? { rejection: 401 } : { peer: options.apiPeer ? {} : browserPeer } };
+  const owner = { principal: { kind: 'owner' }, signal: new AbortController().signal };
+  const connection = { admit: () => options.denied ? { rejection: 401 } : { peer: options.missingIdentity ? {} : owner } };
   const req = Readable.from([Buffer.from(typeof body === 'string' ? body : JSON.stringify(body))]);
   Object.assign(req, { method: options.method || 'POST', url: `/api/split-plans/${path}`, headers: { 'content-type': 'application/json', 'x-dsh-plans-ui': '1', ...options.headers } });
   const response = {};
@@ -147,10 +148,10 @@ test('disk-backed table reopen preserves plans, checkins, versions and receipts'
   }
 });
 
-test('HTTP browser-only auth, CSRF header, JSON, action allowlist, size bound', async () => {
+test('HTTP owner-only auth, CSRF header, JSON, action allowlist, size bound', async () => {
   const f = fixture();
   assert.equal((await http(f.core, 'personal/summary', {}, { denied: true })).status, 401);
-  assert.equal((await http(f.core, 'personal/summary', {}, { apiPeer: true })).status, 403);
+  assert.equal((await http(f.core, 'personal/summary', {}, { missingIdentity: true })).status, 403);
   assert.equal((await http(f.core, 'personal/summary', {}, { headers: { 'x-dsh-plans-ui': undefined } })).status, 403);
   assert.equal((await http(f.core, 'personal/summary', {}, { method: 'GET' })).status, 403);
   assert.equal((await http(f.core, 'personal/summary', {}, { headers: { 'content-type': 'application/json-bogus' } })).status, 403);
@@ -205,7 +206,7 @@ test('plan capacity and browser backup keep check-ins and receipts in the same s
   assert.equal(usage.counts.bytes, Buffer.byteLength(JSON.stringify(backup.state)));
   assert.equal(usage.counts.receipts, 2); assert.equal(usage.limits.bytes, 16 * 1024 * 1024); assert.equal(usage.limits.receipts, 2000);
   assert.equal((await f.core.call('work', 'usage')).value.counts.receipts, 0);
-  assert.equal((await http(f.core, 'personal/backup_export', {}, { apiPeer: true })).status, 403);
+  assert.equal((await http(f.core, 'personal/backup_export', {}, { missingIdentity: true })).status, 403);
   assert.equal((await toolDefinition(f.core, 'personal').execute({ action: 'backup_export' })).error.code, 'VALIDATION');
   const request = (core, scope, action, args) => http(core, `${scope}/${action}`, args);
   assert.equal((await request(d.core, 'work', 'backup_preview', { backup })).body.error.code, 'BACKUP_SCOPE');

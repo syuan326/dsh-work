@@ -10,7 +10,7 @@ function deferred() {
 function fixture() {
   const cleanup = [], domains = [];
   const entered = deferred(), release = deferred();
-  const peer = {};
+  const peer = { principal: { kind: 'owner' }, signal: new AbortController().signal };
   let service, route, writesAfterClose = 0;
   const ctx = {
     effect(setup) { const dispose = setup(); if (typeof dispose === 'function') cleanup.push(dispose); },

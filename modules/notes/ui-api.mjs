@@ -1,4 +1,5 @@
 import { UI_ACTIONS, BACKUP_BODY_BYTES } from './core.mjs';
+import { requireOwner } from '../security/auth.mjs';
 // 100000 characters can occupy 600000 bytes when JSON-escaped as \\uXXXX.
 // Additional room covers title, tags and protocol fields, including escapes.
 export const MAX_BODY_BYTES = 1024 * 1024;
@@ -10,12 +11,7 @@ export function createUiHandler({ connection, core }) {
     };
     const error = (status, code, message) => reply(status, { ok: false, error: { code, message } });
     try {
-      if (!peer) {
-        const admission = connection.admit({ headers: req.headers });
-        if (admission.rejection) return error(admission.rejection, 'UNAUTHORIZED', '请从已登录的 DSH 页面访问');
-        peer = admission.peer;
-      }
-      if (!peer) return error(403, 'UNAUTHORIZED', '请从已登录的 DSH 页面访问');
+      if (!requireOwner(connection, req, peer, reply)) return;
       if (req.method !== 'POST' || req.headers['x-dsh-notes-ui'] !== '1' || !/^application\/json(?:\s*;|$)/i.test(String(req.headers['content-type']))) return error(403, 'INVALID_REQUEST', '请求格式无效');
       const match = new URL(req.url, 'http://local').pathname.match(/^\/api\/split-notes\/(personal|work)\/([a-z_]+)$/);
       if (!match || !UI_ACTIONS.includes(match[2])) return error(404, 'NOT_FOUND', '操作不存在');

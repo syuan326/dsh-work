@@ -6,7 +6,7 @@ import { apply as registerPlanning } from '../planning-tools.mjs';
 import { createUiHandler } from '../ui-api.mjs';
 import { createLedgerCore, createInitialState } from '../core.mjs';
 
-const peer = { id: 'browser' };
+const peer = { id: 'browser', principal: { kind: 'owner' }, signal: new AbortController().signal };
 async function request(handler, payload, override = {}) {
   const req = Readable.from([Buffer.from(JSON.stringify(payload))]);
   req.method = 'POST';
@@ -44,7 +44,7 @@ test('basic ledger tools exclude planning and share operations with the UI', asy
   await assert.rejects(create.execute({ type: 'expense' }), /缺少/);
 });
 
-test('HTTP rejects unauthenticated/API-peer/CSRF requests without invoking core', async () => {
+test('HTTP rejects unauthenticated/missing-principal/CSRF requests without invoking core', async () => {
   let invoked = false;
   const call = () => { invoked = true; };
   const payload = { action: 'delete', args: {} };
@@ -94,7 +94,7 @@ test('HTTP failures remain explicit and version conflicts return 409', async () 
   assert.equal(response.value.error.message, '版本已变化');
 });
 
-test('savings writes require an admitted browser and AI cannot bypass the activity funds guard', async () => {
+test('savings writes require an admitted owner and AI cannot bypass the activity funds guard', async () => {
   let durable = createInitialState();
   const store = { get: () => durable, set: async value => { durable = value; } };
   const core = createLedgerCore({ store, now: () => new Date('2026-11-19T04:00:00Z') });

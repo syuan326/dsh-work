@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { requireOwner } from '../security/auth.mjs';
 
 export function createConfirmations(now = () => Date.now()) {
   const pending = new Map();
@@ -28,15 +29,8 @@ export function createUiHandler({ connection, core, confirmations, signal, toolA
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
       res.end(JSON.stringify(value));
     };
-    // DSH 0.3 authenticates an `auth: 'required'` WebRoute before dispatch
-    // and passes the admitted Peer as the third argument. Keep the explicit
-    // admission fallback only for hosts that do not provide that Peer.
-    if (!peer) {
-      const admission = connection.admit({ headers: req.headers });
-      if (admission.rejection) return reply(admission.rejection, { ok: false, error: { code: 'UNAUTHORIZED', message: '仅已认证的用户页面可访问' } });
-      peer = admission.peer;
-    }
-    if (!peer) return reply(403, { ok: false, error: { code: 'UNAUTHORIZED', message: '仅已认证的用户页面可访问' } });
+    peer = requireOwner(connection, req, peer, reply);
+    if (!peer) return;
     if (req.method !== 'POST' || req.headers['x-dsh-mail-ui'] !== '1' || !String(req.headers['content-type']).startsWith('application/json')) {
       return reply(403, { ok: false, error: { code: 'USER_ONLY', message: '请通过邮件页面操作' } });
     }

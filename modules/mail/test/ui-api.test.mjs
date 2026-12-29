@@ -24,7 +24,7 @@ async function call(handler, req) {
   return { code: res.code, body: JSON.parse(res.body || '{}') };
 }
 function setup({ peerOk = true } = {}) {
-  const peer = { id: 'peer-owner' };
+  const peer = { id: 'peer-owner', principal: { kind: 'owner' }, signal: new AbortController().signal };
   const calls = [];
   const handler = createUiHandler({
     connection: { browserPeer: peer, admit: () => (peerOk ? { peer } : { rejection: 401 }) },

@@ -46,9 +46,10 @@ test('parent deletion cannot leave children pointing to an absent task', async (
   assert.equal((await core.call('personal', 'delete', { kind: 'tasks', id: parent.id, version: 1 })).ok, true);
 });
 
+const owner = { principal: { kind: 'owner' }, signal: new AbortController().signal };
 test('UI and separate tools share operations without allowing scope overrides', async () => {
   const core = setup();
-  const handler = createUiHandler({ core, connection: { admit: () => ({ peer: 'owner' }), browserPeer: 'owner' } });
+  const handler = createUiHandler({ core, connection: { admit: () => ({ peer: owner }) } });
   const personal = toolDefinition(core, 'personal');
   const work = toolDefinition(core, 'work');
   const saved = await personal.execute({ action: 'save', kind: 'tasks', scope: 'work', item: { title: 'personal test' } });
@@ -71,12 +72,12 @@ test('UI and separate tools share operations without allowing scope overrides', 
 
 test('HTTP API rejects unauthenticated, non-owner and malformed requests', async () => {
   const core = setup();
-  for (const admission of [{ rejection: 401 }, { peer: 'api-peer' }]) {
-    const handler = createUiHandler({ core, connection: { admit: () => admission, browserPeer: 'owner' } });
+  for (const admission of [{ rejection: 401 }, { peer: 'api-peer' }, { peer: { ...owner, principal: { kind: 'guest' } } }]) {
+    const handler = createUiHandler({ core, connection: { admit: () => admission } });
     const res = await request(handler, 'personal', 'list', { kind: 'tasks' });
     assert.equal(res.status, admission.rejection || 403);
   }
-  const handler = createUiHandler({ core, connection: { admit: () => ({ peer: 'owner' }), browserPeer: 'owner' } });
+  const handler = createUiHandler({ core, connection: { admit: () => ({ peer: owner }) } });
   assert.equal((await request(handler, 'personal', 'save', { kind: 'tasks', item: { title: 'not saved' } }, { 'x-dsh-planner-ui': '' })).status, 403);
   assert.equal((await request(handler, 'other', 'list', { kind: 'tasks' })).status, 404);
   assert.equal((await request(handler, 'personal', 'list', [])).status, 400);
