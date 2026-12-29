@@ -7,13 +7,19 @@ export function createToolAccess(ctx, config = {}) {
     return { ...(config[key(scope)] ?? {}), ...(row?.inherited?.[key(scope)] ?? {}), ...(row?.override?.[key(scope)] ?? {}) };
   }
   async function presets() {
-    return (await ctx.agentPresets.list()).map(preset => ({ id: preset.id, name: preset.name ?? preset.id, broken: preset.broken ?? null }));
+    return (await ctx.agentPresets.list()).filter(preset => ['personal-mode', 'work-mode'].includes(preset.id))
+      .map(preset => ({ id: preset.id, name: preset.name ?? preset.id, broken: preset.broken ?? null }));
   }
   async function toolAccess() {
+    const roster = await presets();
+    const enabled = scope => {
+      const id = `${scope}-mode`, ids = rowConfig(scope).presets;
+      return roster.some(row => row.id === id) && Array.isArray(ids) && ids.includes(id) ? [id] : [];
+    };
     return {
-      presets: await presets(),
-      personal: Array.isArray(rowConfig('personal').presets) ? rowConfig('personal').presets : [],
-      work: Array.isArray(rowConfig('work').presets) ? rowConfig('work').presets : [],
+      presets: roster,
+      personal: enabled('personal'),
+      work: enabled('work'),
       available: Boolean(entry),
     };
   }
@@ -26,6 +32,7 @@ export function createToolAccess(ctx, config = {}) {
         return { ok: false, error: { code: 'INVALID_ARGUMENT', message: '预设列表格式无效' } };
       }
       lists[scope] = [...new Set(value)];
+      if (lists[scope].some(id => id !== `${scope}-mode`)) return { ok: false, error: { code: 'INVALID_PRESET', message: '邮件工具只能授权给对应的个人或工作模式。' } };
       if (lists[scope].some(id => !known.has(id))) return { ok: false, error: { code: 'UNKNOWN_PRESET', message: '列表包含未知预设，请刷新后重试' } };
     }
     if (!entry) return { ok: false, error: { code: 'UNAVAILABLE', message: '无法定位插件配置行' } };
@@ -33,8 +40,8 @@ export function createToolAccess(ctx, config = {}) {
       // Both spaces change in one validated write, preserving all other config.
       await ctx.configEditor.edit(entry, current => ({
         ...current,
-        personalMail: { ...rowConfig('personal'), ...(current.personalMail ?? {}), presets: lists.personal },
-        workMail: { ...rowConfig('work'), ...(current.workMail ?? {}), presets: lists.work },
+        ...(known.has('personal-mode') && { personalMail: { ...rowConfig('personal'), ...(current.personalMail ?? {}), presets: lists.personal } }),
+        ...(known.has('work-mode') && { workMail: { ...rowConfig('work'), ...(current.workMail ?? {}), presets: lists.work } }),
       }));
     } catch (error) {
       return { ok: false, error: { code: 'WRITE_FAILED', message: `保存失败：${error?.message ?? '配置被拒绝'}` } };

@@ -1,7 +1,6 @@
 import z from 'zod';
 import { createPlannerCore } from './core.mjs';
 import { createUiHandler } from './ui-api.mjs';
-import { toolDefinition } from './tools.mjs';
 
 export const name = 'split-planner';
 export const inject = ['storageDomain', 'connection', 'webServer'];
@@ -31,9 +30,4 @@ export async function apply(ctx, { timezone = 'Asia/Shanghai' } = {}) {
     auth: 'required',
     handler: createUiHandler({ connection: ctx.connection, core }),
   }));
-  ctx.inject(['tools'], scoped => {
-    for (const scope of ['work', 'personal']) {
-      scoped.effect(() => scoped.tools.register(toolDefinition(core, scope)));
-    }
-  });
 }

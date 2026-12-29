@@ -40,7 +40,7 @@ function fakeCtx() {
   return { ctx, state };
 }
 
-test('apply wires storage, HTTP route and tools', async () => {
+test('apply wires storage and HTTP route without registering Host tools', async () => {
   const { apply } = await import('../index.mjs');
   const { ctx, state } = fakeCtx();
   await apply(ctx);
@@ -48,7 +48,7 @@ test('apply wires storage, HTTP route and tools', async () => {
   const core = state.provided.splitPlanner;
   assert.equal(typeof core.call, 'function');
   assert.equal(state.routes[0].path, '/api/split-planner');
-  assert.deepEqual(state.tools.map(t => t.name).sort(), ['planner_personal', 'planner_work']);
+  assert.deepEqual(state.tools, []);
 
   const saved = await core.call('work', 'save', { kind: 'tasks', item: { title: '发布' } });
   assert.equal(saved.ok, true);

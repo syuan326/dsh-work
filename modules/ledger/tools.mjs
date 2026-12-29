@@ -9,11 +9,28 @@ const filters = {
   limit: { type: 'integer', description: '每页1至100条，默认30。' },
   entry_id: str('可选，精确读取一笔账目的ID。'),
 };
+const budget = {
+  month: str('预算月份 YYYY-MM。'),
+  idempotency_key: str('每次操作使用新 UUID，重试复用原键和参数。'),
+};
+const existing = {
+  ...budget, id: str('先从 ledger_summary.budgets 取对应月份的 ID。'),
+  version: { type: 'integer', minimum: 1, description: '该预算的当前版本。' },
+};
+const amounts = {
+  type: 'object', minProperties: 1, additionalProperties: { type: 'string' },
+  description: '支出分类到人民币元字符串，如 {"餐饮":"500.00"}。分类见 ledger_options，最多两位小数。',
+};
 export const TOOL_SPECS = [
+  { name: 'create_ledger_budget', action: 'budget_create', description: '仅按明确要求新增个人月预算，不覆盖已有月份。',
+    properties: { ...budget, amounts }, required: [...Object.keys(budget), 'amounts'] },
+  { name: 'update_ledger_budget', action: 'budget_update', description: '仅按明确要求修改个人月预算。只填变动分类的新限额，传"0"取消该分类预算，其他分类保留。',
+    properties: { ...existing, amounts }, required: [...Object.keys(existing), 'amounts'] },
+  { name: 'delete_ledger_budget', action: 'budget_delete', description: '仅在用户明确要求删除整月个人预算时使用。不删除账目；取消单项用 update_ledger_budget。',
+    properties: existing, required: Object.keys(existing) },
   { name: 'ledger_options', action: 'options', description: '只读：读取个人人民币账本收支分类、今天及默认时区。所有 *_cents 金额单位为分。', properties: {} },
   { name: 'ledger_query', action: 'query', description: '只读：分页查询个人账目；支持日期、方向、分类、关键词或单笔ID。', properties: filters },
   { name: 'ledger_summary', action: 'summary', description: '只读：查询日期区间收支、结余、分类和预算执行，默认本月；通过日期范围查询月、季或年。', properties: { start: date, end: date } },
-  { name: 'ledger_planning', action: 'planning', description: '只读：查询当前账面余额、手动储蓄、活动可用金额、储蓄目标分配，以及借贷分期、报销及结算进度。所有 *_cents 金额单位为分。', properties: {} },
   {
     name: 'create_ledger_entry', action: 'create',
     description: '仅在用户明确要求记账时新增一笔人民币账目。先查询 ledger_options 选择分类；金额、方向或分类不明确时先询问。不可修改或删除记录、调整预算或规划。',
@@ -35,12 +52,12 @@ export function toCents(raw) {
   if (!Number.isSafeInteger(cents) || cents <= 0 || cents > 100_000_000_000_000) throw new Error('金额超出范围');
   return cents;
 }
-export function createToolDefinitions(call) {
-  return TOOL_SPECS.map(spec => ({
+export function createToolDefinitions(call, { budgetOnly = false } = {}) {
+  return TOOL_SPECS.filter(spec => spec.action.startsWith('budget_') === budgetOnly).map(spec => ({
     name: spec.name, description: spec.description,
     parameters: { type: 'object', properties: spec.properties, required: spec.required ?? [], additionalProperties: false },
     output: { schema: { type: 'object', additionalProperties: true }, render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }] },
-    isConcurrencySafe: () => spec.action !== 'create',
+    isConcurrencySafe: () => ['options', 'query', 'summary'].includes(spec.action),
     async execute(args, exec) {
       exec?.signal?.throwIfAborted();
       if (!args || typeof args !== 'object' || Array.isArray(args)) throw new Error('账本参数须为对象');
@@ -52,6 +69,13 @@ export function createToolDefinitions(call) {
         if (schema.enum && !schema.enum.includes(value)) throw new Error(`参数值错误：${key}`);
       }
       if (spec.action === 'query' && args.limit !== undefined && (args.limit < 1 || args.limit > 100)) throw new Error('每页必须为1至100条');
+      if (spec.properties.amounts) {
+        const { amounts, ...data } = args;
+        if (!amounts || typeof amounts !== 'object' || Array.isArray(amounts) || !Object.keys(amounts).length) throw new Error('请指定支出分类和预算金额');
+        const cents = Object.fromEntries(Object.entries(amounts).map(([category, value]) => [category,
+          typeof value === 'string' && /^0+(\.0{1,2})?$/.test(value) ? 0 : toCents(value)]));
+        return call(spec.action, { ...data, amounts: cents });
+      }
       if (spec.action === 'create') {
         const { amount, ...data } = args;
         return call('create', { ...data, amount_cents: toCents(amount) });

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
 import { createToolDefinitions, toCents } from '../tools.mjs';
+import { apply as registerPlanning } from '../planning-tools.mjs';
 import { createUiHandler } from '../ui-api.mjs';
 import { createLedgerCore, createInitialState } from '../core.mjs';
 
@@ -23,23 +24,24 @@ test('amount conversion accepts ordinary decimals and rejects ambiguous/unsafe i
   for (const raw of ['0','-2','1.001','1e2','Infinity','NaN','1,000','9007199254740991',36.5]) assert.throws(() => toCents(raw));
 });
 
-test('only five narrow tools are exposed and both paths call the same operation', async () => {
+test('basic ledger tools exclude planning and share operations with the UI', async () => {
   const calls = [];
   const call = async (action, args) => { calls.push({ action, args }); return { action, args }; };
   const tools = createToolDefinitions(call);
-  assert.deepEqual(tools.map(t => t.name), ['ledger_options','ledger_query','ledger_summary','ledger_planning','create_ledger_entry']);
+  assert.deepEqual(tools.map(t => t.name), ['ledger_options','ledger_query','ledger_summary','create_ledger_entry']);
+  const create = tools.find(t => t.name === 'create_ledger_entry');
   const args = { type: 'expense', category: '餐饮', amount: '36.50', description: '午餐', idempotency_key: 'lunch-1' };
-  const result = await tools[4].execute(args, { signal: new AbortController().signal });
+  const result = await create.execute(args, { signal: new AbortController().signal });
   assert.equal(result.args.amount_cents, 3650);
   assert.equal(result.args.idempotency_key, 'lunch-1');
   const handler = createUiHandler({ connection, call });
   const response = await request(handler, { action: 'create', args: { ...result.args } });
   assert.equal(response.status, 200);
   assert.deepEqual(calls[0], calls[1]);
-  await assert.rejects(tools[4].execute({ ...args, action: 'delete' }), /未知/);
-  await assert.rejects(tools[4].execute({ ...args, amount: '0.001' }), /金额/);
+  await assert.rejects(create.execute({ ...args, action: 'delete' }), /未知/);
+  await assert.rejects(create.execute({ ...args, amount: '0.001' }), /金额/);
   await assert.rejects(tools[1].execute({ limit: 1000 }), /100/);
-  await assert.rejects(tools[4].execute({ type: 'expense' }), /缺少/);
+  await assert.rejects(create.execute({ type: 'expense' }), /缺少/);
 });
 
 test('HTTP rejects unauthenticated/API-peer/CSRF requests without invoking core', async () => {
@@ -107,11 +109,14 @@ test('savings writes require an admitted browser and AI cannot bypass the activi
   assert.equal(durable.savings_movements.length, 0);
   const tools = createToolDefinitions(call);
   const ai = tools.find(t => t.name === 'create_ledger_entry');
-  const planning = tools.find(t => t.name === 'ledger_planning');
+  const scoped = new Map();
+  registerPlanning({ personalLedger: core, effect: fn => fn(), agentPresets: { composedPreset: ctx => ctx.id },
+    tools: { register: tool => scoped.set(tool.name, tool) } });
+  const planning = scoped.get('ledger_planning');
   assert.ok(!tools.some(t => t.name.includes('savings')));
   await ai.execute({ type: 'income', category: '工资', amount: '3.00', idempotency_key: 'income' });
   assert.equal((await request(handler, deposit)).status, 200);
-  assert.equal((await planning.execute({})).savings.available_cents, 50);
+  assert.equal((await planning.execute({}, { agent: { ctx: { id: 'personal-mode' } } })).savings.available_cents, 50);
   const expense = { type: 'expense', category: '餐饮', amount: '1.00', idempotency_key: 'overspending' };
   await assert.rejects(ai.execute(expense), { code: 'INSUFFICIENT_AVAILABLE' });
   const { amount: _, ...args } = expense;

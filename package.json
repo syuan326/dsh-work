@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-personal-workspace",
-  "version": "1.6.3",
+  "version": "1.7.0",
   "private": true,
   "description": "Work and personal workspace tools, sidebar views, and Agent modes for DeepSeek Harness",
   "type": "module",
@@ -9,7 +9,9 @@
     "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
-    "./mask": "./modules/modes/mask.mjs",
+    "./workspace-tools": "./modules/modes/workspace-tools.mjs",
+    "./budget-tools": "./modules/ledger/budget-tools.mjs",
+    "./planning-tools": "./modules/ledger/planning-tools.mjs",
     "./package.json": "./package.json"
   },
   "files": [
@@ -31,7 +33,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0 || ^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

@@ -27,7 +27,7 @@ function fixture(config = Config({})) {
       }; domains.push(domain); return domain;
     } },
     credentials: {}, llm: {}, agentDefaultModel: {}, connection: {},
-    agentPresets: { async list() { return [{ id: 'standard', name: 'Standard' }, { id: 'cordis' }]; }, composedPreset(agentCtx) { return agentCtx.preset; } },
+    agentPresets: { async list() { return [{ id: 'standard', name: 'Standard' }, { id: 'cordis' }, { id: 'work-mode' }, { id: 'personal-mode' }]; }, composedPreset(agentCtx) { return agentCtx.preset; } },
     configEditor: {
       configuration() { return [{ entry, inherited: config, override: saved }]; },
       async edit(target, mutate) { assert.equal(target, entry); saved = Config(mutate(saved)); edits++; },
@@ -39,26 +39,15 @@ function fixture(config = Config({})) {
 test('one Host entry opens the original domains and the scoped desk domains', async () => {
   const f = fixture(); await apply(f.ctx, Config({}));
   assert.equal(f.domains.length, 12);
-  assert.equal(f.tools.size, 53);
-  for (const scope of ['work','personal']) {
-    const search = f.tools.get(`desk_${scope}_search`);
-    for (const preset of ['work-mode','personal-mode','standard']) {
-      assert.equal(search.options.when({ agent: { ctx: { preset } } }), preset === `${scope}-mode`);
-    }
-  }
+  assert.equal(f.tools.size, 0, 'Host must not expose business tools');
   assert.equal(f.routes.size, 6);
   assert.ok(f.routes.has('/api/workspace-desk'));
   for (const scope of ['work', 'personal']) {
     assert.ok(f.domains.some(d => d.name === `workspace_desk_${scope}`));
-    const tool = f.tools.get(`desk_${scope}_today`);
-    assert.equal(tool.options.when({ agent: { ctx: { preset: `${scope}-mode` } } }), true);
-    assert.equal(tool.options.when({ agent: { ctx: { preset: 'standard' } } }), false);
-    assert.equal(f.tools.has(`desk_${scope}_meeting_apply`), false);
   }
   assert.ok(f.domains.some(d => d.name === 'personal_ledger'));
   assert.ok(f.domains.some(d => d.name === 'workspace_notify_state'));
   for (const scope of ['personal', 'work']) for (const kind of ['mail', 'planner', 'plans', 'notes']) assert.ok(f.domains.some(d => d.name === `split_${kind}_${scope}`));
-  assert.equal(f.tools.get('personal_mail_read').options.when({ agent: { ctx: { preset: 'standard' } } }), false);
   assert.ok(f.ctx.splitMail && f.ctx.splitPlanner && f.ctx.splitPlans && f.ctx.splitNotes && f.ctx.personalLedger);
   await f.dispose(); assert.ok(f.domains.every(d => d.closed));
 });
@@ -66,12 +55,14 @@ test('one Host entry opens the original domains and the scoped desk domains', as
 test('one atomic config edit preserves independent action subsets and timezone', async () => {
   const config = Config({ personalMail: { presets: [], enabledTools: ['read'] }, workMail: { presets: [], enabledTools: ['list'] }, timezone: 'UTC' });
   const f = fixture(config), access = createToolAccess(f.ctx, config);
-  const result = await access.saveToolAccess({ personal: ['standard', 'standard'], work: ['cordis'] });
+  assert.equal((await access.saveToolAccess({ personal: ['standard'], work: ['cordis'] })).ok, false);
+  assert.equal(f.edits, 0);
+  const result = await access.saveToolAccess({ personal: ['personal-mode', 'personal-mode'], work: ['work-mode'] });
   assert.equal(result.ok, true); assert.equal(f.edits, 1);
-  assert.deepEqual(f.saved.personalMail, { presets: ['standard'], enabledTools: ['read'] });
-  assert.deepEqual(f.saved.workMail, { presets: ['cordis'], enabledTools: ['list'] });
+  assert.deepEqual(f.saved.personalMail, { presets: ['personal-mode'], enabledTools: ['read'] });
+  assert.deepEqual(f.saved.workMail, { presets: ['work-mode'], enabledTools: ['list'] });
   assert.equal(f.saved.timezone, 'UTC');
-  assert.deepEqual((await access.toolAccess()).personal, ['standard']);
+  assert.deepEqual((await access.toolAccess()).personal, ['personal-mode']);
   assert.equal((await access.saveToolAccess({ personal: ['unknown'], work: [] })).ok, false);
   assert.equal(f.edits, 1);
 });
@@ -90,7 +81,8 @@ test('invalid timezone fails before opening storage and Client artifact has one 
   ]);
   assert.match(patch, /personalMail:\n          presets: \[personal-mode\]/);
   assert.match(patch, /workMail:\n          presets: \[work-mode\]/);
-  assert.equal(patch.match(/@local\/dsh-personal-workspace\/mask/g)?.length, 2);
+  assert.equal(patch.match(/@local\/dsh-personal-workspace\/workspace-tools/g)?.length, 2);
+  assert.doesNotMatch(patch, /@local\/dsh-personal-workspace\/mask/);
   assert.doesNotMatch(patch, /@local\/dsh-workspace-agent-modes/);
 });
 

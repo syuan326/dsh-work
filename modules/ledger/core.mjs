@@ -385,9 +385,10 @@ export function createLedgerCore({store,now=()=>new Date()}) {
   async function execute(action, args) {
     object(args);
     const s = read(), day = today();
-    const mutations = ['save_options', 'save', 'delete', 'settle', 'create', 'import_apply', 'save_balance_snapshot', 'apply_balance_adjustment', 'savings_move'];
+    const budgetWrite = ['budget_create', 'budget_update', 'budget_delete'].includes(action);
+    const mutations = ['save_options', 'save', 'planning_save', 'delete', 'settle', 'create', 'import_apply', 'save_balance_snapshot', 'apply_balance_adjustment', 'savings_move'];
     const preview = action === 'delete_preview';
-    if (!preview && !mutations.includes(action)) {
+    if (!preview && !budgetWrite && !mutations.includes(action)) {
     if(action==='options')return {...s.options,today:day,timezone:'Asia/Shanghai'};
     if(action==='query'){const kind=args.kind||'entries';assert(KINDS.includes(kind),'资源不存在');if(args.start)date(args.start);if(args.end)date(args.end);integer(args.offset??0,Number.MAX_SAFE_INTEGER);integer(args.limit??50,200,1);if(args.type)choice(args.type,['income','expense']);const query=String(args.query||'').toLowerCase();const rows=s[kind].filter(r=>(!args.start||r.date>=args.start)&&(!args.end||r.date<=args.end)&&(!args.type||r.type===args.type)&&(!args.category||r.category===args.category)&&(!args.entry_id||r.id===args.entry_id)&&(!query||`${r.description||''} ${r.category||''}`.toLowerCase().includes(query))).sort((a,b)=>String(b.date||b.month||'').localeCompare(String(a.date||a.month||''))||b.created_at.localeCompare(a.created_at)||b.id.localeCompare(a.id));const offset=args.offset??0,limit=args.limit??50;return {items:rows.slice(offset,offset+limit),total:rows.length,offset,next_offset:offset+limit<rows.length?offset+limit:null,income_cents:sum(rows.filter(r=>r.type==='income').map(r=>r.amount_cents)),expense_cents:sum(rows.filter(r=>r.type==='expense').map(r=>r.amount_cents))};}
     if(action==='summary')return report(s,args.start,args.end,day);
@@ -426,9 +427,52 @@ export function createLedgerCore({store,now=()=>new Date()}) {
       return clone(prior.result);
     }
   }
+  // Merge only after replay detection, within the same queue as UI saves.
+  if (action === 'planning_save') {
+    const kind = choice(args.kind, ['goals', 'debts', 'reimbursements']);
+    if (args.id !== undefined) {
+      const old = find(s, kind, args.id);
+      version(old, args.version);
+      const editable = dataOf(old);
+      for (const field of INTERNAL) delete editable[field];
+      args.data = { ...editable, ...args.data };
+    }
+    if (kind === 'debts') {
+      choice(args.data.kind, ['loan', 'installment']);
+      if (args.data.kind === 'loan') choice(args.data.direction, ['in', 'out']);
+      else integer(args.data.periods, 360, 1);
+    }
+    action = 'save';
+  }
   const balancesBefore = savingsTotals(s);
   const before = ['save_options', 'save_balance_snapshot', 'import_apply'].includes(action) ? null : availabilityTimeline(s, day, balancesBefore.reserved_cents);
   let result;
+  // Resolve patches only after receipt lookup, inside the serialized write.
+  if (budgetWrite) {
+    const target = month(args.month);
+    const old = action === 'budget_create' ? null : find(s, 'budgets', args.id);
+    if (old) {
+      version(old, args.version);
+      assert(old.month === target, '预算月份与记录不符', 'CONFLICT');
+    }
+    if (action === 'budget_delete') {
+      simulateDelete(s, { kind: 'budgets', id: old.id, version: old.version }, day, balancesBefore, before);
+      result = { deleted: old.id, month: target };
+    } else {
+      const patch = validateData('budgets', { month: target, amounts: args.amounts });
+      assert(Object.keys(patch.amounts).length, '请指定预算分类');
+      for (const category of Object.keys(patch.amounts)) {
+        assert(s.options.expense_categories.includes(category) || (old && Object.hasOwn(old.amounts, category)), '请使用账本支出分类');
+      }
+      if (old) {
+        result = change(old, { ...dataOf(old), amounts: { ...old.amounts, ...patch.amounts } });
+      } else {
+        assert(!s.budgets.some(b => b.month === target), '此月份已有预算', 'CONFLICT');
+        result = record('budgets', { ...patch, origin: 'ai' });
+        s.budgets.push(result);
+      }
+    }
+  }
   if (action === 'savings_move') {
     const { idempotency_key: _key, ...input } = args;
     const data = validateSavingsMovement(input);

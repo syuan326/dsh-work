@@ -1,10 +1,9 @@
 import z from 'zod';
 import { createLedgerCore, createInitialState, validateState } from './core.mjs';
-import { createToolDefinitions } from './tools.mjs';
 import { createUiHandler } from './ui-api.mjs';
 
 export const name = 'personal-ledger';
-export const inject = ['storageDomain', 'tools', 'connection', 'webServer'];
+export const inject = ['storageDomain', 'connection', 'webServer'];
 
 export async function apply(ctx) {
   const schema = z.custom(value => {
@@ -31,7 +30,6 @@ export async function apply(ctx) {
   }
   // A single application operation is shared by the human page and narrow LLM tools.
   ctx.effect(() => ctx.provide('personalLedger', { call }));
-  for (const definition of createToolDefinitions(call)) ctx.effect(() => ctx.tools.register(definition));
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact', path: '/api/personal-ledger',
     // DSH 0.3 authenticates named Web routes before invoking the handler.

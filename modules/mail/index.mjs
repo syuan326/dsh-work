@@ -141,7 +141,10 @@ export async function apply(ctx, config = {}) {
     modelCacheAt = Date.now();
     return { default:fallbackRoute(), ...modelCache };
   };
-  ctx.effect(() => ctx.provide('splitMail', { call, toolAccess, saveToolAccess, models }));
+  ctx.effect(() => ctx.provide('splitMail', {
+    call, toolAccess, saveToolAccess, models,
+    toolConfig: { personal: config.personalMail, work: config.workMail },
+  }));
 
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix',

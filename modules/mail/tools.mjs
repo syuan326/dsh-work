@@ -1,6 +1,5 @@
 import { dsh } from './runtime.mjs';
-import { presetAllowed } from './tool-gate.mjs';
-export { presetAllowed };
+import { registerScoped } from '../modes/register.mjs';
 const { default: z } = await dsh('@deepseek-ai/schemastery');
 
 export const Config = z.object({
@@ -29,12 +28,12 @@ const specs = {
 };
 
 export function registerMailTools(ctx, config, scope) {
+  if (!config?.presets?.includes(`${scope}-mode`)) return;
   const allowed = config.enabledTools ?? [];
   if (allowed.some(action => !Object.hasOwn(specs, action))) throw new Error('Unknown mail tool action');
-  const presets = [...new Set(config.presets ?? [])];
   for (const action of allowed) {
     const [description, properties, required] = specs[action];
-    ctx.effect(() => ctx.tools.register({
+    registerScoped(ctx, scope, {
       name: `${scope}_mail_${action}`,
       description: `仅${scope === 'personal' ? '个人' : '工作'}邮件：${description}`,
       parameters: { type: 'object', properties, required, additionalProperties: false },
@@ -55,6 +54,6 @@ export function registerMailTools(ctx, config, scope) {
         }
         return ctx.splitMail.call(scope, action, args, { source: 'tool', signal: exec.signal });
       },
-    }, { when: context => presetAllowed(ctx, presets, context.agent) }));
+    });
   }
 }

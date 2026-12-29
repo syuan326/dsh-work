@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { apply, Config, inject, name } from '../index.mjs';
+import { toolDefinition } from '../tools.mjs';
 
 function hostFixture(persisted = new Map(), options = {}) {
   const disposers = [], services = new Map(), routes = new Map(), tools = new Map(), domains = [];
@@ -70,18 +71,18 @@ test('Config validates timezone and backend declares exact dependencies', () => 
   assert.throws(() => Config.parse({ timezone: 'invalid/not-a-zone' }));
 });
 
-test('apply opens isolated domains, registers shared core/tools/route, disposes all resources', async () => {
+test('apply opens isolated domains, registers only core and route, disposes all resources', async () => {
   const host = hostFixture();
   await apply(host.ctx, { timezone: 'UTC' });
   assert.deepEqual(host.domains.map(d => d.name).sort(), ['split_plans_personal', 'split_plans_work']);
-  assert.deepEqual([...host.tools.keys()].sort(), ['plans_personal', 'plans_work']);
+  assert.equal(host.tools.size, 0);
   const route = host.routes.get('/api/split-plans');
   assert.equal(route.kind, 'prefix'); assert.equal(typeof route.handler, 'function');
   const core = host.services.get('splitPlans');
-  const result = await host.tools.get('plans_personal').execute({ action: 'save', item: plan, request_id: 'lifecycle-create' });
+  const result = await toolDefinition(core, 'personal').execute({ action: 'save', item: plan, request_id: 'lifecycle-create' });
   assert.equal(result.ok, true, JSON.stringify(result));
   assert.equal((await core.call('personal', 'summary')).value.plans[0].id, result.value.item.id);
-  assert.equal((await host.tools.get('plans_work').execute({ action: 'summary' })).value.plans.length, 0);
+  assert.equal((await toolDefinition(core, 'work').execute({ action: 'summary' })).value.plans.length, 0);
   assert.equal((await core.call('personal', 'summary')).value.timezone, 'UTC');
   await host.dispose();
   assert.equal(host.services.size, 0); assert.equal(host.routes.size, 0); assert.equal(host.tools.size, 0);
@@ -91,11 +92,11 @@ test('apply opens isolated domains, registers shared core/tools/route, disposes 
 test('plugin remount revalidates persistent state and replays receipts', async () => {
   const first = hostFixture(); await apply(first.ctx);
   const args = { action: 'save', item: plan, request_id: 'persistent-plugin-create' };
-  const saved = await first.tools.get('plans_work').execute(args);
+  const saved = await toolDefinition(first.services.get('splitPlans'), 'work').execute(args);
   assert.equal(saved.ok, true);
   await first.dispose();
   const second = hostFixture(first.persisted); await apply(second.ctx);
-  const replay = await second.tools.get('plans_work').execute(args);
+  const replay = await toolDefinition(second.services.get('splitPlans'), 'work').execute(args);
   assert.deepEqual(replay, saved);
   assert.equal((await second.services.get('splitPlans').call('work', 'summary')).value.plans.length, 1);
   assert.equal((await second.services.get('splitPlans').call('personal', 'summary')).value.plans.length, 0);

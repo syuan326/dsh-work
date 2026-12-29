@@ -5,13 +5,13 @@ import { apply as plans } from './modules/plans/index.mjs';
 import { apply as notes } from './modules/notes/index.mjs';
 import { apply as ledger } from './modules/ledger/index.js';
 import { apply as desk } from './modules/desk/index.mjs';
-import { registerMailTools, Config as MailConfig } from './modules/mail/tools.mjs';
+import { Config as MailConfig } from './modules/mail/tools.mjs';
 import { backupDirectory, startBackup } from './modules/backup/index.mjs';
 import { setupNotifications } from './modules/notifications/index.mjs';
 
 const { default: Schema } = await dsh('@deepseek-ai/schemastery');
 export const name = 'personal-workspace';
-export const inject = ['storageDomain', 'credentials', 'llm', 'agentDefaultModel', 'connection', 'webServer', 'configEditor', 'agentPresets', 'tools'];
+export const inject = ['storageDomain', 'credentials', 'llm', 'agentDefaultModel', 'connection', 'webServer', 'configEditor', 'agentPresets'];
 export const Config = Schema.object({
   timezone: Schema.string().default('Asia/Shanghai'),
   personalMail: MailConfig.default({}),
@@ -36,8 +36,6 @@ export async function apply(ctx, config) {
   await notes(ctx);
   await ledger(ctx);
   await desk(ctx, { timezone:config.timezone, planner:ctx.splitPlanner, notes:ctx.splitNotes, plans:ctx.splitPlans });
-  registerMailTools(ctx, config.personalMail, 'personal');
-  registerMailTools(ctx, config.workMail, 'work');
   if (config.backup.enabled) {
     try {
       const directory = backupDirectory(config.backup.directory, ctx.get?.('profileContext'));
