@@ -3,13 +3,13 @@
 # (or here) so a preset sees exactly one mail space.
 - insert:
     - id: split-mail
-      name: '@local/dsh-split-mail'
+      name: '@syuan326/dsh-split-mail'
       config: {}
     - id: split-mail-personal-tools
-      name: '@local/dsh-split-mail/personal-tools'
+      name: '@syuan326/dsh-split-mail/personal-tools'
       config:
         presets: []
     - id: split-mail-work-tools
-      name: '@local/dsh-split-mail/work-tools'
+      name: '@syuan326/dsh-split-mail/work-tools'
       config:
         presets: []

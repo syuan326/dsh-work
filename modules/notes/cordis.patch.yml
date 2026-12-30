@@ -1,4 +1,4 @@
 - insert:
     - id: split-notes
-      name: '@local/dsh-split-notes'
+      name: '@syuan326/dsh-split-notes'
       config: {}

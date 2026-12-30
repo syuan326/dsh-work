@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-split-mail',
+  id: '@syuan326/dsh-split-mail',
   factory(require) {
     const React = require('react');
     const { useState, useEffect, useRef, useCallback, useSyncExternalStore } = React;

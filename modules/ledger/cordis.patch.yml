@@ -1,4 +1,4 @@
 - insert:
     - id: personal-ledger
-      name: '@local/personal-ledger'
+      name: '@syuan326/personal-ledger'
       config: {}

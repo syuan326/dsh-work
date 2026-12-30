@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/personal-ledger',
+  id: '@syuan326/personal-ledger',
   factory(require, Subscriptions) {
     const React = require('react');
     const h = React.createElement;

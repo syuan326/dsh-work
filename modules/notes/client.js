@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-split-notes',
+  id: '@syuan326/dsh-split-notes',
   factory(require) {
     const React = require('react'), { useState, useEffect, useRef, useCallback, useSyncExternalStore } = React;
     const h = React.createElement, NS = 'split-notes';

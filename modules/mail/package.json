@@ -1,5 +1,5 @@
 {
-  "name": "@local/dsh-split-mail",
+  "name": "@syuan326/dsh-split-mail",
   "version": "1.0.0",
   "private": true,
   "description": "Personal and work mail with isolated preset tools and DSH-native analysis",

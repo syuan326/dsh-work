@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-workspace-desk',
+  id: '@syuan326/dsh-workspace-desk',
   factory(require) {
     const React = require('react');
     const { createElement: h, useCallback, useEffect, useRef, useState, useSyncExternalStore } = React;

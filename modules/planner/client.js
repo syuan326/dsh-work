@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-split-planner',
+  id: '@syuan326/dsh-split-planner',
   factory(require) {
     const React = require('react');
     const { useState, useEffect, useRef, useCallback, useSyncExternalStore } = React;
