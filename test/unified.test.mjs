@@ -72,7 +72,7 @@ test('invalid timezone fails before opening storage and Client artifact has one 
   const f = fixture(); await assert.rejects(() => apply(f.ctx, { timezone: 'Not/AZone' })); assert.equal(f.domains.length, 0);
   const client = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8');
   assert.equal(client.match(/window\.__ModuleLoader__\.load\(/g)?.length, 1);
-  assert.ok(client.includes("id: '@local/dsh-personal-workspace'"));
+  assert.ok(client.includes("id: '@syuan326/dsh-personal-workspace'"));
   assert.ok(!client.includes("require('@deepseek-ai/dsh-client"));
   const patch = fs.readFileSync(new URL('../cordis.patch.yml', import.meta.url), 'utf8');
   assert.match(client, /const modes = create_modes\(require\)/);
@@ -82,8 +82,8 @@ test('invalid timezone fails before opening storage and Client artifact has one 
   ]);
   assert.match(patch, /personalMail:\n          presets: \[personal-mode\]/);
   assert.match(patch, /workMail:\n          presets: \[work-mode\]/);
-  assert.equal(patch.match(/@local\/dsh-personal-workspace\/workspace-tools/g)?.length, 2);
-  assert.doesNotMatch(patch, /@local\/dsh-personal-workspace\/mask/);
+  assert.equal(patch.match(/@syuan326\/dsh-personal-workspace\/workspace-tools/g)?.length, 2);
+  assert.doesNotMatch(patch, /@syuan326\/dsh-personal-workspace\/mask/);
   assert.doesNotMatch(patch, /@local\/dsh-workspace-agent-modes/);
 });
 
@@ -91,7 +91,7 @@ test('combined Client registers the existing views and mounts the picker with it
   const artifacts = [], registrations = [], pending = [];
   const client = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8');
   vm.runInNewContext(client, { window: { __ModuleLoader__: { load: entry => artifacts.push(entry) } } });
-  assert.deepEqual(artifacts.map(entry => entry.id), ['@local/dsh-personal-workspace']);
+  assert.deepEqual(artifacts.map(entry => entry.id), ['@syuan326/dsh-personal-workspace']);
   const plugin = artifacts[0].factory(name => { assert.equal(name, 'react'); return {}; });
   const ctx = {
     effect: setup => setup(),

@@ -61,7 +61,7 @@ async function fixture(t, options = {}) {
     t.after(() => scope.dispose());
     for (const plugin of row.config.plugins) {
       if (plugin.id === 'tool-registry-native') native.apply(scope.ctx, native.Config(plugin.config));
-      else if (plugin.name.startsWith('@local/')) {
+      else if (plugin.name.startsWith(`${root.name}/`)) {
         const mod = await import(plugin.name);
         for (const dep of mod.inject) assert.ok(scope.ctx.get(dep), `missing ${dep}`);
         const fiber = scope.ctx.plugin(mod, plugin.config);

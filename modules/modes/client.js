@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-personal-workspace/modes',
+  id: '@syuan326/dsh-personal-workspace/modes',
   factory(require) {
     const { createElement: h, useEffect, useId, useRef, useState } = require('react');
     const NS = 'workspaceModes';

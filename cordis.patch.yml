@@ -1,6 +1,6 @@
 - insert:
     - id: personal-workspace
-      name: '@local/dsh-personal-workspace'
+      name: '@syuan326/dsh-personal-workspace'
       config:
         timezone: Asia/Shanghai
         backup:
@@ -57,7 +57,7 @@
                 - work_mail_draft
                 - work_mail_send
           - id: workspace-tools
-            name: '@local/dsh-personal-workspace/workspace-tools'
+            name: '@syuan326/dsh-personal-workspace/workspace-tools'
             config:
               space: work
           - id: compaction
@@ -140,13 +140,13 @@
                 - preview_ledger_plan_delete
                 - delete_ledger_plan
           - id: workspace-tools
-            name: '@local/dsh-personal-workspace/workspace-tools'
+            name: '@syuan326/dsh-personal-workspace/workspace-tools'
             config:
               space: personal
           - id: personal-budget-tools
-            name: '@local/dsh-personal-workspace/budget-tools'
+            name: '@syuan326/dsh-personal-workspace/budget-tools'
           - id: personal-planning-tools
-            name: '@local/dsh-personal-workspace/planning-tools'
+            name: '@syuan326/dsh-personal-workspace/planning-tools'
           - id: compaction
             name: cordis:group
             group: true

@@ -1,6 +1,6 @@
 # DSH 工作与个人空间
 
-`@local/dsh-personal-workspace` 是一个面向 DeepSeek Harness（DSH）Web 的组合包。它在一个包里提供工作／个人邮件、日历与待办、周期计划与打卡、Markdown 笔记、个人账本，以及新会话的 **工作 / 个人** Agent 模式。
+`@syuan326/dsh-personal-workspace` 是一个面向 DeepSeek Harness（DSH）Web 的组合包。它在一个包里提供工作／个人邮件、日历与待办、周期计划与打卡、Markdown 笔记、个人账本，以及新会话的 **工作 / 个人** Agent 模式。
 
 从 **1.1.0** 起，本仓库已将原 `@local/dsh-workspace-agent-modes` 合并，**1.3.1** 将新版业务模块与模式一同发布，不再需要安装两个包。原有两个模式 ID、业务数据域和工具名称保持不变。
 
@@ -28,7 +28,7 @@
 
 | 项目 | 要求 |
 | --- | --- |
-| 安装的组合包 | `@local/dsh-personal-workspace` |
+| 安装的组合包 | `@syuan326/dsh-personal-workspace` |
 | DSH 版本 | 以包清单 `engines.dsh` 为准；隔离回归使用 `0.4.0-rc.1` |
 | Node.js | `>=22` |
 | 界面 | DSH Web Profile；选项和插件元数据提供简体中文、英文 |
@@ -77,10 +77,10 @@ pnpm test
 pnpm pack
 ```
 
-在 DSH 插件管理器中选择刚生成的 `local-dsh-personal-workspace-1.5.0.tgz` 安装并启用；也可在仓库根目录执行：
+在 DSH 插件管理器中选择 `pnpm pack` 输出的安装包并启用；也可在仓库根目录执行（版本号以实际输出为准）：
 
 ```bash
-dsh plugin --profile web add ./local-dsh-personal-workspace-1.5.0.tgz
+dsh plugin --profile web add ./syuan326-dsh-personal-workspace-1.7.1.tgz
 ```
 
 包内已经包含构建后的 Web 客户端，安装前不必重新构建。保留归档以便重新安装或回退。仅克隆仓库不会安装插件。仓库不包含邮箱凭据、业务数据或 Profile 的本地覆盖配置。
@@ -95,10 +95,10 @@ dsh --profile web --dump-config
 
 ## 从旧版迁移
 
-如果已经装有旧版 `@local/dsh-personal-workspace` 与独立 `@local/dsh-workspace-agent-modes`：
+如果已安装 `@local` 作用域下的旧版组合包或独立的 `@local/dsh-workspace-agent-modes`：
 
 1. 先备份目标 Profile 配置、DSH 数据以及旧版安装包或源码，记下当前邮件工具授权与时区。建议在没有正在处理的会话或邮件任务时切换。
-2. 在同一个 Profile 禁用旧的 `@local/dsh-workspace-agent-modes`，再安装或替换成新版 `@local/dsh-personal-workspace`。不要同时启用两个定义相同预设 ID 的组合包，也不要手动删除业务数据目录。
+2. 在同一个 Profile 中先移除旧作用域的组合包，若装有独立的 `@local/dsh-workspace-agent-modes` 也请先禁用，再安装 `@syuan326/dsh-personal-workspace`。不要同时启用两个定义相同预设 ID 的组合包，也不要手动删除业务数据目录。
 3. 检查 Profile 本地 patch 是否仍引用 `workspace-modes-ui`、旧包的 `/mask` 或覆盖了预设。只移除过时的引用，保留有用的设置。覆盖 `personal-workspace` 行时，高优先级 patch 会整体替换 `config`，不是按字段深度合并。
 4. 重启目标实例并刷新浏览器，确认两个模式、现有业务入口、账户和记录仍可用。检查无误后可以卸载独立旧包。
 

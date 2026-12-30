@@ -23,7 +23,7 @@ function fixture() {
 test('all planning tools including query are personal-only', async () => {
   const { gates } = fixture();
   const patch = readFileSync(new URL('../../../cordis.patch.yml', import.meta.url), 'utf8');
-  const rows = patch.split(/^    - id: /m).filter(row => row.includes('@local/dsh-personal-workspace/planning-tools'));
+  const rows = patch.split(/^    - id: /m).filter(row => row.includes('@syuan326/dsh-personal-workspace/planning-tools'));
   assert.equal(rows.length, 1);
   assert.match(rows[0], /^preset-personal-mode\n/);
   assert.equal(Object.keys(gates).length, 8);

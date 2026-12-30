@@ -53,7 +53,7 @@ test('all budget actions are exclusive writes', () => {
 
 test('only personal-mode mounts basic and budget tools; missing or wrong preset fails closed', async () => {
   const patch = readFileSync(new URL('../../../cordis.patch.yml', import.meta.url), 'utf8');
-  const mounts = patch.split(/^    - id: /m).filter(row => row.includes('@local/dsh-personal-workspace/budget-tools'));
+  const mounts = patch.split(/^    - id: /m).filter(row => row.includes('@syuan326/dsh-personal-workspace/budget-tools'));
   assert.equal(mounts.length, 1);
   assert.match(mounts[0], /^preset-personal-mode\n/);
   const tools = [];
